@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { RUDENESS_COLORS } from "./RudenessSlider";
+import { CANVAS_SCENES as SCENES, CANVAS_STYLE } from "@/config/rudenessCanvas";
 
 /**
  * The "rudeness canvas": one cinematic Reem + dummy picture per rudeness level.
@@ -14,19 +15,10 @@ import { RUDENESS_COLORS } from "./RudenessSlider";
  *    tint of the slider colour:           1-sympathy.png  3-sarcastic.png  5-savage.png
  * Until a picture exists the slot just stays empty.
  */
-type Scene = { level: number; src: string; kind: "room" | "cutout" };
-
-const SCENES: Scene[] = [
-  { level: 1, src: "/rudeness/1-sympathy.png", kind: "cutout" },
-  { level: 2, src: "/rudeness/2-motivational.png", kind: "room" },
-  { level: 3, src: "/rudeness/3-sarcastic.png", kind: "cutout" },
-  { level: 4, src: "/rudeness/4-harsh.png", kind: "room" },
-  { level: 5, src: "/rudeness/5-savage.png", kind: "cutout" },
-];
+const S = CANVAS_STYLE;
 
 // Soft edge for room scenes: the picture melts into whatever is behind it.
-const FEATHER =
-  "radial-gradient(ellipse 72% 78% at 50% 50%, #000 52%, rgba(0,0,0,.55) 74%, transparent 100%)";
+const FEATHER = `radial-gradient(ellipse ${S.featherWidth}% 78% at 50% 50%, #000 ${S.featherSolid}%, rgba(0,0,0,.55) ${(S.featherSolid + S.featherWidth) / 2 + 12}%, transparent 100%)`;
 
 interface RudenessCanvasProps {
   /** Current rudeness level (1–5). */
@@ -37,13 +29,13 @@ export function RudenessCanvas({ level }: RudenessCanvasProps) {
   const [missing, setMissing] = useState<Record<number, boolean>>({});
 
   return (
-    <div className="relative h-full w-full max-w-[440px]" aria-hidden="true">
+    <div className="relative h-full w-full" style={{ maxWidth: S.maxWidthPx }} aria-hidden="true">
       {SCENES.map((s) => {
         const active = s.level === level;
         const color = RUDENESS_COLORS[s.level];
         const fade = active
-          ? "opacity 1000ms ease-out 250ms, filter 1000ms ease-out 250ms, transform 1200ms ease-out 250ms"
-          : "opacity 1700ms ease-in, filter 1700ms ease-in, transform 1700ms ease-in";
+          ? `opacity ${S.fadeInMs}ms ease-out ${S.fadeInDelayMs}ms, filter ${S.fadeInMs}ms ease-out ${S.fadeInDelayMs}ms, transform ${S.fadeInMs + 200}ms ease-out ${S.fadeInDelayMs}ms`
+          : `opacity ${S.fadeOutMs}ms ease-in, filter ${S.fadeOutMs}ms ease-in, transform ${S.fadeOutMs}ms ease-in`;
         return (
           <div
             key={s.level}
@@ -51,7 +43,7 @@ export function RudenessCanvas({ level }: RudenessCanvasProps) {
             style={{
               display: missing[s.level] ? "none" : undefined,
               opacity: active ? 1 : 0,
-              filter: active ? "blur(0px)" : "blur(10px)",
+              filter: active ? "blur(0px)" : `blur(${S.mistBlurPx}px)`,
               transform: active ? "scale(1)" : "scale(1.04)",
               transition: fade,
             }}
@@ -61,8 +53,8 @@ export function RudenessCanvas({ level }: RudenessCanvasProps) {
               <div
                 className="absolute inset-[6%]"
                 style={{
-                  background: `radial-gradient(ellipse at 50% 55%, color-mix(in srgb, ${color} 30%, white) 0%, color-mix(in srgb, ${color} 14%, white) 55%, transparent 100%)`,
-                  filter: "blur(22px)",
+                  background: `radial-gradient(ellipse at 50% 55%, color-mix(in srgb, ${color} ${S.tintStrength}%, white) 0%, color-mix(in srgb, ${color} ${Math.round(S.tintStrength / 2)}%, white) 55%, transparent 100%)`,
+                  filter: `blur(${S.tintBlurPx}px)`,
                   opacity: 0.85,
                 }}
               />
