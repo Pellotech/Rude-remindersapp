@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { RudenessSlider } from "./RudenessSlider";
+import { RudenessCanvas } from "./RudenessCanvas";
 import { Card, CardContent } from "@/components/ui/card";
 import { BookDatePicker } from "./BookDatePicker";
 import { format } from "date-fns";
@@ -367,7 +368,12 @@ export default function ReminderForm({
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="mt-4">
-        <RolodexDeck initialIndex={rudenessSlot ? 1 : 0} bottomInset={bottomInset} names={widgetNames}>
+        <RolodexDeck
+          initialIndex={rudenessSlot ? 1 : 0}
+          bottomInset={bottomInset}
+          names={widgetNames}
+          topSlot={rudenessSlot ? <RudenessCanvas level={externalRudenessLevel ?? 3} /> : undefined}
+        >
           {/* Widget 1 — rudeness slider (owned by the page) */}
           {rudenessSlot ? <div className={widgetClass}>{rudenessSlot}</div> : null}
 

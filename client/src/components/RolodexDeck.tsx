@@ -22,18 +22,21 @@ interface RolodexDeckProps {
   /** Space kept free at the bottom of the screen (ad banner / nav bar). */
   bottomInset?: number;
   names?: string[];
+  /** Drawn in the empty space above the first widget while it is in focus (the "rudeness canvas"). */
+  topSlot?: ReactNode;
 }
 
 // Anything inside these keeps its own touch handling, so the deck needs a firmer swipe.
 const CONTROLS = "input, textarea, select, button, [role=slider], [role=tab], .rudeness-slider, [data-deck-control]";
 
-export function RolodexDeck({ children, initialIndex = 1, bottomInset = 120, names = [] }: RolodexDeckProps) {
+export function RolodexDeck({ children, initialIndex = 1, bottomInset = 120, names = [], topSlot }: RolodexDeckProps) {
   const items = Children.toArray(children);
   const count = items.length;
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [index, setIndex] = useState(Math.min(initialIndex, count - 1));
   const [stageHeight, setStageHeight] = useState(560);
+  const [focusTop, setFocusTop] = useState(0);
   const dragRef = useRef(0);
   const lastStepRef = useRef(0);
   const startRef = useRef<{ x: number; y: number; t: number; onControl: boolean; engaged: boolean; id: number } | null>(null);
@@ -69,6 +72,7 @@ export function RolodexDeck({ children, initialIndex = 1, bottomInset = 120, nam
     const PEEK = Math.max(46, room * 0.58);
     const PEEK2 = Math.max(22, room * 0.38);
     const top = Math.max(PEEK + 8, (H - hf) / 2) + dragRef.current;
+    setFocusTop(Math.round(top - dragRef.current));
     cardRefs.current.forEach((c, k) => {
       if (!c) return;
       const d = k - index;
@@ -191,6 +195,12 @@ export function RolodexDeck({ children, initialIndex = 1, bottomInset = 120, nam
           {child}
         </div>
       ))}
+
+      {topSlot && index === 0 && focusTop > 80 ? (
+        <div className="rolodex-top-slot" style={{ height: focusTop - 10 }}>
+          {topSlot}
+        </div>
+      ) : null}
 
       <nav className="rolodex-dots" data-deck-dots aria-label={tr("rolodex.widgets")}>
         {items.map((_, k) => (
