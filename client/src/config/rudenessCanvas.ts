@@ -1,6 +1,8 @@
 /**
- * Everything you might want to tweak about the rudeness canvas lives here.
- * Change a number or swap a picture, nothing else needs to be touched.
+ * The five rudeness pictures. To change a picture in the future, drop a new PNG
+ * in client/public/rudeness/ (same name), or point `src` at a different file.
+ * The fade, tint and blur look is fixed inside RudenessCanvas.tsx and is not
+ * something users can change.
  *
  * Pictures go in client/public/rudeness/ (PNG, 16:9 works best).
  *  - kind "room":   keeps its whole background, edges are feathered into the screen
@@ -20,24 +22,3 @@ export const CANVAS_SCENES: CanvasScene[] = [
   { level: 4, src: "/rudeness/4-harsh.png", kind: "room" },
   { level: 5, src: "/rudeness/5-savage.png", kind: "cutout" },
 ];
-
-export const CANVAS_STYLE = {
-  /** How long the old picture takes to dissolve (ms) — the slow "airbrush remnant". */
-  fadeOutMs: 1700,
-  /** How long the new picture takes to arrive (ms). */
-  fadeInMs: 1000,
-  /** Pause before the new picture starts arriving, so the old one lingers (ms). */
-  fadeInDelayMs: 250,
-  /** Blur on a picture that is leaving or waiting (px). */
-  mistBlurPx: 10,
-  /** Slider-colour strength of the tint behind cutouts, 0–100 (% colour, rest white). */
-  tintStrength: 30,
-  /** How blurred the tint's borders are (px). */
-  tintBlurPx: 22,
-  /** Room scenes: how far from the centre the picture stays fully solid, 0–100 (% of the fade radius). */
-  featherSolid: 45,
-  /** Room scenes: size of the fade radius, 30–100 (smaller = edges melt away sooner; ~50 reaches the picture's borders). */
-  featherWidth: 60,
-  /** Max width of the canvas (px). */
-  maxWidthPx: 440,
-} as const;

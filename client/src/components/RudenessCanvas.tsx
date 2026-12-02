@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { RUDENESS_COLORS } from "./RudenessSlider";
-import { CANVAS_SCENES as SCENES, CANVAS_STYLE } from "@/config/rudenessCanvas";
+import { CANVAS_SCENES as SCENES } from "@/config/rudenessCanvas";
 
 /**
  * The "rudeness canvas": one cinematic Reem + dummy picture per rudeness level.
@@ -15,7 +15,28 @@ import { CANVAS_SCENES as SCENES, CANVAS_STYLE } from "@/config/rudenessCanvas";
  *    tint of the slider colour:           1-sympathy.png  3-sarcastic.png  5-savage.png
  * Until a picture exists the slot just stays empty.
  */
-const S = CANVAS_STYLE;
+// Fixed look of the canvas (not user-facing): timings in ms, sizes in px, strengths in %.
+const S = {
+  /** How long the old picture takes to dissolve (ms) — the slow "airbrush remnant". */
+  fadeOutMs: 1700,
+  /** How long the new picture takes to arrive (ms). */
+  fadeInMs: 1000,
+  /** Pause before the new picture starts arriving, so the old one lingers (ms). */
+  fadeInDelayMs: 250,
+  /** Blur on a picture that is leaving or waiting (px). */
+  mistBlurPx: 10,
+  /** Slider-colour strength of the tint behind cutouts, 0–100 (% colour, rest white). */
+  tintStrength: 30,
+  /** How blurred the tint's borders are (px). */
+  tintBlurPx: 22,
+  /** Room scenes: how far from the centre the picture stays fully solid, 0–100 (% of the fade radius). */
+  featherSolid: 45,
+  /** Room scenes: size of the fade radius, 30–100 (smaller = edges melt away sooner; ~50 reaches the picture's borders). */
+  featherWidth: 60,
+  /** Max width of the canvas (px). */
+  maxWidthPx: 440,
+} as const;
+
 
 // Soft edge for room scenes: the picture melts into whatever is behind it.
 const FEATHER = `radial-gradient(ellipse ${S.featherWidth}% ${S.featherWidth}% at 50% 50%, #000 ${S.featherSolid}%, rgba(0,0,0,.5) ${(S.featherSolid + 100) / 2}%, transparent 100%)`;
