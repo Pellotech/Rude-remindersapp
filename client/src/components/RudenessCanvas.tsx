@@ -18,7 +18,7 @@ import { CANVAS_SCENES as SCENES, CANVAS_STYLE } from "@/config/rudenessCanvas";
 const S = CANVAS_STYLE;
 
 // Soft edge for room scenes: the picture melts into whatever is behind it.
-const FEATHER = `radial-gradient(ellipse ${S.featherWidth}% 78% at 50% 50%, #000 ${S.featherSolid}%, rgba(0,0,0,.55) ${(S.featherSolid + S.featherWidth) / 2 + 12}%, transparent 100%)`;
+const FEATHER = `radial-gradient(ellipse ${S.featherWidth}% ${S.featherWidth}% at 50% 50%, #000 ${S.featherSolid}%, rgba(0,0,0,.5) ${(S.featherSolid + 100) / 2}%, transparent 100%)`;
 
 interface RudenessCanvasProps {
   /** Current rudeness level (1–5). */

@@ -34,10 +34,10 @@ export const CANVAS_STYLE = {
   tintStrength: 30,
   /** How blurred the tint's borders are (px). */
   tintBlurPx: 22,
-  /** Room scenes: where the edge fade starts, 0–100 (% of the picture kept fully solid). */
-  featherSolid: 52,
-  /** Room scenes: width of the picture that is visible at all, 0–100. */
-  featherWidth: 72,
+  /** Room scenes: how far from the centre the picture stays fully solid, 0–100 (% of the fade radius). */
+  featherSolid: 45,
+  /** Room scenes: size of the fade radius, 30–100 (smaller = edges melt away sooner; ~50 reaches the picture's borders). */
+  featherWidth: 60,
   /** Max width of the canvas (px). */
   maxWidthPx: 440,
 } as const;
