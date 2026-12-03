@@ -17,10 +17,10 @@ import { CANVAS_SCENES as SCENES } from "@/config/rudenessCanvas";
  */
 // Fixed look of the canvas (not user-facing): timings in ms, sizes in px, strengths in %.
 const S = {
-  /** How long the old picture takes to dissolve (ms) — the slow "airbrush remnant". */
-  fadeOutMs: 1700,
-  /** How long the new picture takes to arrive (ms). */
-  fadeInMs: 1000,
+  /** How long the old picture takes to dissolve (ms) — the slow "airbrush remnant". Approved Dec 2 (original was 1700). */
+  fadeOutMs: 933,
+  /** How long the new picture takes to arrive (ms). Approved Dec 2 (original was 1000). */
+  fadeInMs: 1363,
   /** Pause before the new picture starts arriving, so the old one lingers (ms). */
   fadeInDelayMs: 250,
   /** Blur on a picture that is leaving or waiting (px). */
