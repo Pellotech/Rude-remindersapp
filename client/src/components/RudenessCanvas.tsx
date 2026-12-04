@@ -17,20 +17,20 @@ import { CANVAS_SCENES as SCENES } from "@/config/rudenessCanvas";
  */
 // Fixed look of the canvas (not user-facing): timings in ms, sizes in px, strengths in %.
 const S = {
-  /** How long the old picture takes to dissolve (ms) — the slow "airbrush remnant". Approved Dec 2 (original was 1700). */
-  fadeOutMs: 933,
-  /** How long the new picture takes to arrive (ms). Approved Dec 2 (original was 1000). */
-  fadeInMs: 1363,
+  /** How long the old picture takes to dissolve (ms) — the slow "airbrush remnant". Approved Dec 3 (first draft was 1700). */
+  fadeOutMs: 943,
+  /** How long the new picture takes to arrive (ms). Approved Dec 3 (first draft was 1000). */
+  fadeInMs: 843,
   /** Pause before the new picture starts arriving, so the old one lingers (ms). */
   fadeInDelayMs: 250,
   /** Blur on a picture that is leaving or waiting (px). */
-  mistBlurPx: 10,
+  mistBlurPx: 14,
   /** Slider-colour strength of the tint behind cutouts, 0–100 (% colour, rest white). */
-  tintStrength: 30,
+  tintStrength: 50,
   /** How blurred the tint's borders are (px). */
   tintBlurPx: 22,
   /** Room scenes: how far from the centre the picture stays fully solid, 0–100 (% of the fade radius). */
-  featherSolid: 45,
+  featherSolid: 38,
   /** Room scenes: size of the fade radius, 30–100 (smaller = edges melt away sooner; ~50 reaches the picture's borders). */
   featherWidth: 60,
   /** Max width of the canvas (px). */
