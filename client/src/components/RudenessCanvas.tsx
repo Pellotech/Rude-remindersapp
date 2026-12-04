@@ -26,7 +26,7 @@ const S = {
   /** Blur on a picture that is leaving or waiting (px). */
   mistBlurPx: 14,
   /** Slider-colour strength of the tint behind cutouts, 0–100 (% colour, rest white). */
-  tintStrength: 50,
+  tintStrength: 31,
   /** How blurred the tint's borders are (px). */
   tintBlurPx: 22,
   /** Room scenes: how far from the centre the picture stays fully solid, 0–100 (% of the fade radius). */
