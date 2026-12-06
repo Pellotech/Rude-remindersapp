@@ -138,7 +138,7 @@ export function ShareButton({
     if (scheduledTime) {
       text += `Scheduled: ${scheduledTime}\n\n`;
     }
-    text += `Get the app at rudereminders.app`;
+    text += `Get the app at rudeboxreminders.com`;
     return text;
   };
 
@@ -203,7 +203,7 @@ export function ShareButton({
               console.log(`📁 Image saved at: ${savedUri}`);
               const sharePayload = {
                 title: `Rude Box Reminders: ${reminderTitle}`,
-                text: "Get the app at rudereminders.app",
+                text: "Get the app at rudeboxreminders.com",
                 files: [savedUri],
                 dialogTitle: "Share your reminder",
               };
@@ -248,7 +248,7 @@ export function ShareButton({
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({
                 title: `Rude Box Reminders: ${reminderTitle}`,
-                text: "Get the app at rudereminders.app",
+                text: "Get the app at rudeboxreminders.com",
                 files: [file],
               });
               toast({
@@ -467,7 +467,7 @@ export function ShareButton({
               </div>
               
               <p className="text-tiny text-gray-400 text-center mt-3 pt-2 border-t border-gray-100">
-                rudereminders.app
+                rudeboxreminders.com
               </p>
             </div>
           </div>

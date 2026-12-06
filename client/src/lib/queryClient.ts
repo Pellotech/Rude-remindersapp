@@ -4,7 +4,7 @@ import { Capacitor } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
 
 // Production API URL for native apps (when UI is bundled locally)
-const PRODUCTION_API_URL = "https://rude-reminders.replit.app";
+const PRODUCTION_API_URL = "https://api.rudeboxreminders.com";
 
 // Parses the { error, code } JSON body that server error responses send back.
 // apiRequest() below wraps failures as `Error(\`HTTP ${status}: ${body}\`)`, so

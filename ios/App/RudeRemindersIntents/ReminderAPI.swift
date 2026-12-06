@@ -6,7 +6,7 @@ import Foundation
 /// is what makes "Hey Siri, add a reminder..." fast even if the app isn't
 /// running.
 enum ReminderAPI {
-    private static let baseURL = URL(string: "https://rude-reminders.replit.app")!
+    private static let baseURL = URL(string: "https://api.rudeboxreminders.com")!
 
     enum APIError: Error {
         case unauthorized

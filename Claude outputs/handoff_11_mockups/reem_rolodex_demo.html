@@ -1,0 +1,354 @@
+<title>Reem Rolodex Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pacifico&display=swap">
+<style>
+/* Layout: one phone screen. Gold banner on top, then a vertical rolodex of 4 floating widgets:
+   the focused one sits in the middle, its neighbours peek faded above and below. */
+:root {
+  --cream: #FDF3E3;
+  --cream-deep: #F5EDE0;
+  --gold: #C9A063;
+  --gold-dark: #A07840;
+  --navy: #1B2A5E;
+  --red: #C53B3B;
+  --ink: #1A1A1A;
+  --muted: #6B6255;
+  --card: #FFFFFF;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script: "Pacifico", "Brush Script MT", cursive;
+}
+html, body { height: 100%; }
+body {
+  background: #E9DFCF;
+  color: var(--ink);
+  font-family: var(--font);
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.app { height: 100%; display: flex; flex-direction: column; background: var(--cream); position: relative; overflow: hidden; }
+/* On a computer or iPad, show it at iPhone size so it looks like the phone app */
+@media (min-width: 560px) {
+  body { display: grid; place-items: center; }
+  .app { width: 393px; height: min(852px, calc(100% - 32px)); border-radius: 44px; box-shadow: 0 0 0 10px #1A1A1A, 0 30px 60px rgba(0,0,0,.35); }
+}
+
+.banner {
+  background: var(--gold);
+  padding-block: 14px 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex: none;
+}
+.brand { line-height: 1; }
+.brand .t1 { font: 600 13px var(--font); letter-spacing: .08em; text-transform: uppercase; color: #3B6FD8; }
+.brand .t2 { font: 26px var(--script); color: #E8452C; display: block; margin: 2px 0 0; }
+.brand .t3 { font: 700 13px var(--font); color: var(--ink); }
+.hey { font: 700 18px var(--font); color: var(--ink); }
+.badge { display: inline-block; margin-left: 6px; font: 600 11px var(--font); background: #FDE047; padding: 3px 8px; border-radius: 99px; vertical-align: middle; }
+
+.stage { position: relative; flex: 1; min-height: 0; touch-action: none; }
+.card {
+  position: absolute; left: 50%; top: 0;
+  width: min(88%, 420px);
+  box-sizing: border-box;
+  background: var(--card);
+  border-radius: 28px;
+  padding: 18px;
+  box-shadow: 0 18px 40px -12px rgba(60, 40, 10, .35), 0 2px 6px rgba(60, 40, 10, .08);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .35s ease, filter .35s ease;
+  will-change: transform;
+}
+.card:not(.is-focus) { cursor: pointer; }
+.card:not(.is-focus) * { pointer-events: none; }
+.stage.dragging .card { transition: none; }
+.card h2 { margin: 0 0 12px; font: 600 15px var(--font); color: var(--ink); }
+.card .eyebrow { font: 600 11px var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 8px; }
+
+/* Rudeness */
+.slider { width: 100%; accent-color: var(--level, #FDE047); height: 28px; touch-action: pan-x; }
+.levels { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.levels span { display: flex; flex-direction: column; gap: 2px; align-items: center; }
+.levels b { font-size: 20px; }
+.levels .on { color: var(--ink); font-weight: 700; }
+.levels .on b { font-size: 26px; }
+
+/* Reminder + book */
+.input { width: 100%; box-sizing: border-box; border: 2px solid var(--gold); background: var(--cream); border-radius: 14px; padding: 12px 14px; font: 500 16px var(--font); color: var(--ink); -webkit-user-select: text; user-select: text; }
+.input:focus { outline: none; border-color: var(--red); }
+.book { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; background: #6B3410; padding: 8px; border-radius: 12px; gap: 4px; touch-action: pan-y; position: relative; }
+.page { background: #FFFDF8; border-radius: 6px; padding: 12px 8px 10px; text-align: center; transition: transform .3s ease; }
+.page .d { font: 700 38px/1 var(--font); color: var(--ink); }
+.page .w { font: 600 13px var(--font); color: var(--red); margin-top: 4px; }
+.page .m { font: 500 11px var(--font); color: var(--gold-dark); }
+.page.faint .d, .page.faint .w { color: #C9C2B6; }
+.bookbar { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 8px; }
+.round { width: 40px; height: 36px; border-radius: 20px; border: 1.5px solid var(--gold); background: var(--cream); font-size: 16px; color: var(--ink); }
+.pick { flex: 1; height: 36px; border-radius: 20px; border: 1.5px solid var(--gold); background: var(--cream); font: 600 13px var(--font); color: var(--ink); }
+.pick.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.chips { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 2px; touch-action: pan-x; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 0; background: var(--cream); border-radius: 99px; padding: 9px 14px; font: 600 13px var(--font); color: var(--ink); }
+.chip.on { background: #B8261E; color: #fff; }
+
+/* Extras */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 14px; overflow: hidden; border: 1px solid var(--gold); }
+.tab { border: 0; background: var(--gold); padding: 12px 4px; font: 700 13px var(--font); color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tab + .tab { border-left: 1px solid var(--gold-dark); }
+.tab.on { background: var(--gold-dark); color: #fff; }
+.tab svg { width: 20px; height: 20px; }
+.panel { margin-top: 12px; background: var(--cream); border-radius: 14px; padding: 12px; font-size: 13px; color: var(--muted); min-height: 64px; }
+.slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+.slots i { aspect-ratio: 1; border: 1.5px dashed rgba(201, 160, 99, .5); border-radius: 10px; background: #fff; }
+
+/* Create */
+.create { width: 100%; border: 2px solid #F5B942; background: var(--navy); color: #fff; border-radius: 16px; padding: 20px; font: 700 18px var(--font); }
+.create:active { transform: scale(.98); }
+.quick { margin-top: 12px; }
+.quick .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.quick button { border: 1.5px solid var(--gold); background: #fff; border-radius: 10px; padding: 10px 0; font: 700 13px var(--font); color: var(--ink); }
+
+/* Side dots */
+.dots { position: absolute; right: max(6px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 50; }
+.dots button { width: 9px; height: 9px; border-radius: 9px; border: 0; padding: 0; background: rgba(160, 120, 64, .35); transition: height .25s ease, background .25s ease; }
+.dots button.on { height: 24px; background: var(--gold-dark); }
+
+.hint { position: absolute; left: 0; right: 0; bottom: max(10px, env(safe-area-inset-bottom, 0px)); text-align: center; font: 500 12px var(--font); color: var(--muted); padding-inline: 16px; pointer-events: none; }
+.toast { position: absolute; left: 50%; top: 14px; transform: translate(-50%, -20px); opacity: 0; background: var(--ink); color: #fff; font: 600 13px var(--font); padding: 9px 16px; border-radius: 99px; transition: all .3s ease; z-index: 60; pointer-events: none; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+:focus-visible { outline: 3px solid #3B6FD8; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .card, .page, .toast { transition: none; } }
+</style>
+
+<div class="app">
+  <header class="banner">
+    <div class="brand"><span class="t1">Reems</span><span class="t2">Rude</span><span class="t3">Reminders</span></div>
+    <div class="hey">Hey Mo<span class="badge">☆ Free</span></div>
+  </header>
+
+  <main class="stage" id="stage" aria-label="Create a reminder">
+    <section class="card" data-name="Rudeness">
+      <div class="eyebrow">Step 1</div>
+      <h2>Rudeness Level</h2>
+      <input id="rude" class="slider" type="range" min="1" max="5" step="1" value="3" aria-label="Rudeness level">
+      <div class="levels" id="levels">
+        <span><b>🤗</b>Sympathy</span><span><b>🙂</b>Motivational</span><span class="on"><b>😏</b>Sarcastic</span><span><b>😠</b>Harsh</span><span><b>🤬</b>Savage</span>
+      </div>
+    </section>
+
+    <section class="card" data-name="Reminder">
+      <div class="eyebrow">Step 2 · the main piece</div>
+      <h2>What do you need to be reminded about?</h2>
+      <input id="what" class="input" type="text" value="Call Telus to ask for a deal" aria-label="Reminder text">
+      <div class="book" id="book" aria-label="Pick a day: swipe the book left or right">
+        <div class="page faint"><div class="d" id="dPrev">26</div><div class="w" id="wPrev">Thu</div></div>
+        <div class="page"><div class="d" id="dCur">27</div><div class="w" id="wCur">Friday</div><div class="m">Nov</div></div>
+      </div>
+      <div class="bookbar">
+        <button class="round" id="prevDay" aria-label="Previous day">←</button>
+        <button class="pick on" id="pickDay">Selected</button>
+        <button class="round" id="nextDay" aria-label="Next day">→</button>
+      </div>
+      <div class="chips" id="hours" aria-label="Hour"></div>
+    </section>
+
+    <section class="card" data-name="Extras">
+      <div class="eyebrow">Step 3 · optional</div>
+      <h2>Add something extra</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="voice" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Voice</button>
+        <button class="tab on" data-tab="photo" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Photo</button>
+        <button class="tab" data-tab="quotes" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v6H5V9a2 2 0 0 1 2-2zM15 7h4v6h-6V9a2 2 0 0 1 2-2z"/><path d="M9 13v4M17 13v4"/></svg>Quotes</button>
+      </div>
+      <div class="panel" id="panel"></div>
+    </section>
+
+    <section class="card" data-name="Create">
+      <div class="eyebrow">Step 4</div>
+      <button class="create" id="create">Create Reminder</button>
+      <div class="quick">
+        <h2 style="margin:0">⚡ Quick Reminder</h2>
+        <div class="row"><button>10s</button><button>5m</button><button>15m</button><button>30m</button></div>
+      </div>
+    </section>
+
+    <nav class="dots" id="dots" aria-label="Widgets"></nav>
+    <div class="toast" id="toast"></div>
+    <p class="hint" id="hint">Swipe up or down firmly to change widget · tap a faded one to bring it forward</p>
+  </main>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const cards = [...stage.querySelectorAll('.card')];
+  const dotsEl = document.getElementById('dots');
+  const toastEl = document.getElementById('toast');
+  let index = 1;              // open on the main piece
+  let drag = 0;               // finger offset while dragging (with resistance)
+  let lastStep = 0;
+
+  // ---- layout: focused card centred, neighbours spread out to fill the screen ----
+  let PEEK = 46;              // how much of the next widget shows above/below (grows with the screen)
+  let PEEK2 = 22;             // extra for the widget two away
+  function layout() {
+    const H = stage.clientHeight;
+    const focus = cards[index];
+    const hf = focus.offsetHeight;
+    const room = Math.max(0, (H - hf) / 2 - 34);  // free space above and below the focused widget
+    PEEK = Math.max(46, room * 0.58);
+    PEEK2 = Math.max(22, room * 0.38);
+    const top = Math.max(PEEK + 8, (H - hf) / 2) + drag;   // every widget sits in the middle
+    cards.forEach((c, k) => {
+      const d = k - index;
+      const h = c.offsetHeight;
+      const far = Math.abs(d);
+      // scale shrinks around the centre, so (1 - s) / 2 of the height is the gap it leaves
+      const s = far === 0 ? 1 : far === 1 ? .92 : .84;
+      const o = far === 0 ? 1 : far === 1 ? .6 : far === 2 ? .3 : 0;
+      const z = 30 - far * 10;
+      const blur = far === 0 ? 0 : far === 1 ? 1.2 : 2;
+      const reach = PEEK + (far >= 2 ? PEEK2 : 0);
+      let y;
+      if (d === 0) y = top;
+      else if (d < 0) y = (top - reach) - h * (1 - s) / 2;              // its top edge peeks above
+      else y = (top + hf + reach) - h + h * (1 - s) / 2;               // its bottom edge peeks below
+      c.style.transform = `translate(-50%, ${y}px) scale(${s})`;
+      c.style.opacity = o;
+      c.style.zIndex = z;
+      c.style.filter = blur ? `blur(${blur}px)` : 'none';
+      c.classList.toggle('is-focus', d === 0);
+      c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+    [...dotsEl.children].forEach((b, k) => b.classList.toggle('on', k === index));
+  }
+
+  function go(next) {
+    next = Math.max(0, Math.min(cards.length - 1, next));
+    if (next === index) { layout(); return; }
+    index = next; lastStep = Date.now(); layout();
+  }
+
+  cards.forEach((c, k) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', c.dataset.name);
+    b.addEventListener('click', () => go(k));
+    dotsEl.appendChild(b);
+    c.addEventListener('click', () => { if (k !== index) go(k); });
+  });
+
+  // ---- firm swipe: only a deliberate vertical swipe moves the deck ----
+  const CONTROLS = 'input, button, .book, .chips, .tabs';
+  let start = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.dots')) return;
+    start = { x: e.clientX, y: e.clientY, t: performance.now(), onControl: !!e.target.closest(CONTROLS), engaged: false, id: e.pointerId };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!start.engaged) {
+      // On a control (slider, book, chips) you have to mean it: long and clearly vertical.
+      const need = start.onControl ? 70 : 14;
+      const ratio = start.onControl ? 2.5 : 1.4;
+      if (Math.abs(dy) > need && Math.abs(dy) > Math.abs(dx) * ratio) {
+        start.engaged = true; start.y = e.clientY; start.t = performance.now();
+        stage.classList.add('dragging');
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      } else return;
+    }
+    const raw = e.clientY - start.y;
+    drag = raw * 0.4;                         // resistance: the card follows, but heavily
+    if ((index === 0 && raw > 0) || (index === cards.length - 1 && raw < 0)) drag = raw * 0.15;
+    layout();
+  });
+  function end(e) {
+    if (!start) return;
+    const engaged = start.engaged;
+    const raw = e.clientY - start.y, dt = Math.max(1, performance.now() - start.t);
+    start = null; stage.classList.remove('dragging'); drag = 0;
+    if (!engaged) return;
+    const fast = Math.abs(raw) / dt > 0.7 && Math.abs(raw) > 45;
+    if ((Math.abs(raw) > 95 || fast) && Date.now() - lastStep > 350) go(index + (raw < 0 ? 1 : -1)); // one step per swipe
+    else layout();
+  }
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+  window.addEventListener('keydown', (e) => {
+    if (e.target.matches('input[type=text]')) return;
+    if (e.key === 'ArrowDown') go(index + 1);
+    if (e.key === 'ArrowUp') go(index - 1);
+  });
+  let wheelLock = 0;
+  stage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (Date.now() < wheelLock || Math.abs(e.deltaY) < 25) return;
+    wheelLock = Date.now() + 600; go(index + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // ---- widget contents (demo only) ----
+  const rude = document.getElementById('rude');
+  const levelColors = ['#38BDF8', '#22C55E', '#FDE047', '#F97316', '#B70D0D'];
+  rude.addEventListener('input', () => {
+    const v = +rude.value;
+    rude.style.setProperty('--level', levelColors[v - 1]);
+    [...document.getElementById('levels').children].forEach((s, k) => s.classList.toggle('on', k === v - 1));
+  });
+  rude.style.setProperty('--level', levelColors[2]);
+
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  let day = new Date(2026, 10, 27);
+  function showDay() {
+    const prev = new Date(day); prev.setDate(day.getDate() - 1);
+    document.getElementById('dCur').textContent = day.getDate();
+    document.getElementById('wCur').textContent = days[day.getDay()];
+    document.getElementById('dPrev').textContent = prev.getDate();
+    document.getElementById('wPrev').textContent = days[prev.getDay()].slice(0, 3);
+  }
+  const step = (n) => { day.setDate(day.getDate() + n); showDay(); };
+  document.getElementById('prevDay').onclick = () => step(-1);
+  document.getElementById('nextDay').onclick = () => step(1);
+  document.getElementById('pickDay').onclick = (e) => { e.currentTarget.classList.toggle('on'); e.currentTarget.textContent = e.currentTarget.classList.contains('on') ? 'Selected' : 'Select'; };
+  // swiping the book sideways turns pages and never moves the deck
+  const book = document.getElementById('book');
+  let bx = null;
+  book.addEventListener('pointerdown', (e) => { bx = e.clientX; });
+  book.addEventListener('pointerup', (e) => { if (bx !== null && Math.abs(e.clientX - bx) > 40) step(e.clientX < bx ? 1 : -1); bx = null; });
+
+  const hours = document.getElementById('hours');
+  for (let h = 0; h < 24; h++) {
+    const b = document.createElement('button');
+    b.className = 'chip' + (h === 9 ? ' on' : '');
+    b.textContent = `${(h % 12) || 12}:00 ${h < 12 ? 'AM' : 'PM'}`;
+    b.onclick = () => { [...hours.children].forEach(x => x.classList.remove('on')); b.classList.add('on'); };
+    hours.appendChild(b);
+  }
+
+  const panel = document.getElementById('panel');
+  const panels = {
+    voice: 'Voice character: <b style="color:var(--ink)">Scarlett</b> (free) · Will, Gerald and Karen with Premium',
+    photo: 'Add photos (0/5)<div class="slots"><i></i><i></i><i></i><i></i><i></i></div>',
+    quotes: 'Motivation style: <b style="color:var(--ink)">Sports Champions</b> — a quote gets added to your reminder',
+  };
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+    panel.innerHTML = panels[t.dataset.tab];
+  });
+  panel.innerHTML = panels.photo;
+
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+  document.getElementById('create').onclick = () => toast('Reminder created (demo)');
+  document.querySelectorAll('.quick .row button').forEach(b => b.onclick = () => toast(`Quick reminder in ${b.textContent} (demo)`));
+
+  showDay();
+  layout();
+  window.addEventListener('resize', layout);
+  new ResizeObserver(layout).observe(stage);
+})();
+</script>

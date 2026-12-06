@@ -82,7 +82,7 @@ async function findOrCreateSocialUser(opts: {
 // https://api.yourdomain.com) on the new host; until then the old address is used.
 function publicHost(): string {
   try {
-    return new URL(process.env.PUBLIC_URL || "https://rude-reminders.replit.app").host;
+    return new URL(process.env.PUBLIC_URL || "https://api.rudeboxreminders.com").host;
   } catch {
     return "rude-reminders.replit.app";
   }
