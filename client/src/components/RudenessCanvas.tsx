@@ -38,6 +38,9 @@ const S = {
 } as const;
 
 
+// Cutouts: soften only the left and right borders, so a character or dummy cut off by the picture's edge melts away instead of ending in a hard line.
+const SIDE_FADE = "linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%)";
+
 // Soft edge for room scenes: the picture melts into whatever is behind it.
 const FEATHER = `radial-gradient(ellipse ${S.featherWidth}% ${S.featherWidth}% at 50% 50%, #000 ${S.featherSolid}%, rgba(0,0,0,.5) ${(S.featherSolid + 100) / 2}%, transparent 100%)`;
 
@@ -89,7 +92,7 @@ export function RudenessCanvas({ level }: RudenessCanvasProps) {
               style={
                 s.kind === "room"
                   ? { WebkitMaskImage: FEATHER, maskImage: FEATHER }
-                  : { filter: "drop-shadow(0 6px 10px rgba(0,0,0,.18))" }
+                  : { filter: "drop-shadow(0 6px 10px rgba(0,0,0,.18))", WebkitMaskImage: SIDE_FADE, maskImage: SIDE_FADE }
               }
             />
           </div>
