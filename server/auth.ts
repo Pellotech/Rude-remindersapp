@@ -78,6 +78,16 @@ async function findOrCreateSocialUser(opts: {
 }
 
 // Native sign-in may only send the token back to OUR app — never to a URL from the request
+// The server's public address for links in emails. Set PUBLIC_URL (e.g.
+// https://api.yourdomain.com) on the new host; until then the old address is used.
+function publicHost(): string {
+  try {
+    return new URL(process.env.PUBLIC_URL || "https://rude-reminders.replit.app").host;
+  } catch {
+    return "rude-reminders.replit.app";
+  }
+}
+
 const NATIVE_AUTH_CALLBACK = "rudereminders://auth-callback";
 function safeNativeCallback(requested: unknown): string {
   return requested === NATIVE_AUTH_CALLBACK ? requested : NATIVE_AUTH_CALLBACK;
@@ -139,7 +149,7 @@ async function sendVerificationEmail(toEmail: string, token: string): Promise<bo
       },
     });
 
-    const domain = "rude-reminders.replit.app";
+    const domain = publicHost();
     const verifyUrl = `https://${domain}/api/auth/verify-email?token=${token}`;
     const logoUrl = `https://${domain}/logo.png`;
 
@@ -178,7 +188,7 @@ export async function sendPasswordResetEmail(toEmail: string, token: string): Pr
       },
     });
 
-    const domain = "rude-reminders.replit.app";
+    const domain = publicHost();
     const resetUrl = `https://${domain}/reset-password?token=${token}`;
     const logoUrl = `https://${domain}/logo.png`;
 

@@ -43,7 +43,9 @@ app.use((req, res, next) => {
     origin === "ionic://localhost" ||
     origin === "https://rudereminder.replit.app" ||
     (origin?.endsWith(".replit.app") ?? false) ||
-    (origin?.endsWith(".replit.dev") ?? false);
+    (origin?.endsWith(".replit.dev") ?? false) ||
+    // New host: set ALLOWED_ORIGINS="https://api.yourdomain.com,https://yourdomain.com"
+    (!!origin && (process.env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean).includes(origin));
 
   if (origin && isAllowed) {
     res.setHeader("Access-Control-Allow-Origin", origin);

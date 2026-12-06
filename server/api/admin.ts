@@ -9,7 +9,7 @@ import { getAuthUserId, isAdmin, requireDevSession, isAuthenticated } from "./sh
 export function registerAdminRoutes(app: Express) {
   // Admin: which environment is this server running in?
   app.get('/api/admin/env', isAuthenticated, isAdmin, requireDevSession, async (_req, res) => {
-    const isProd = process.env.NODE_ENV === 'production' || !!process.env.REPLIT_DEPLOYMENT;
+    const isProd = process.env.NODE_ENV === 'production';
     res.json({
       environment: isProd ? 'production' : 'development',
       nodeEnv: process.env.NODE_ENV || 'development',
