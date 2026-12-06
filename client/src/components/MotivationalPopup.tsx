@@ -91,7 +91,7 @@ export function MotivationalPopup({
         <div className="bg-reem-cream px-4 pt-4 pb-4 flex flex-row items-start gap-3">
           <img
             src={logoImage}
-            alt="Reems Rude Reminders"
+            alt="Rude Box Reminders"
             className="w-14 h-14 object-contain flex-shrink-0"
           />
           <p className="text-reem-ink font-bold text-base leading-snug">

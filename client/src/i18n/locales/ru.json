@@ -50,7 +50,7 @@
     "there": "друг"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "Профиль",
     "areYouSureYouWant": "Точно выйти из аккаунта?",
     "youLlNeedToSign": "Чтобы увидеть напоминания, нужно будет войти снова.",
@@ -93,7 +93,7 @@
     "aMotivationalQuoteFromYour": "К напоминанию добавится мотивирующая цитата из выбранной категории."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "Бесплатный лимит исчерпан",
     "youVeUsedAllYour": "Вы использовали все бесплатные напоминания за этот месяц. Они обновятся 1-го числа, или оформите Премиум: 120 в месяц и все функции.",
     "upgradeToPremium": "Получить Премиум",
@@ -157,9 +157,9 @@
   "analyticsLocked": {
     "completions": "Выполнено",
     "youReCrushingItKeep": "Вы на высоте — пусть линия растёт дальше! 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "Статистика закрыта",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders — первое в своём роде приложение для привычек. Статистика точно показывает, насколько вы последовательны: серии, процент выполнения и ваши лучшие дни. Ведь что измеряется, то делается.",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders — первое в своём роде приложение для привычек. Статистика точно показывает, насколько вы последовательны: серии, процент выполнения и ваши лучшие дни. Ведь что измеряется, то делается.",
     "unlockAnalytics": "Открыть статистику"
   },
   "rudeness": {

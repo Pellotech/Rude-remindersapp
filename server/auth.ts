@@ -120,7 +120,7 @@ function resultPage(title: string, message: string, ok: boolean): string {
 <title>${title}</title></head>
 <body style="margin:0;background:#FDF3E3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
   <div style="max-width:420px;margin:60px auto;padding:32px 24px;background:#fff;border:3px solid #C9A063;border-radius:20px;text-align:center;">
-    <img src="/logo.png" alt="Reems Rude Reminders" style="width:120px;height:auto;margin-bottom:16px;" />
+    <img src="/logo.png" alt="Rude Box Reminders" style="width:120px;height:auto;margin-bottom:16px;" />
     <div style="font-size:44px;margin-bottom:8px;">${ok ? "🎉" : "⏰"}</div>
     <h2 style="color:#1B2A5E;margin:0 0 10px;">${title}</h2>
     <p style="color:#374151;font-size:16px;line-height:1.5;margin:0;">${message}</p>
@@ -144,13 +144,13 @@ async function sendVerificationEmail(toEmail: string, token: string): Promise<bo
     const logoUrl = `https://${domain}/logo.png`;
 
     await transporter.sendMail({
-      from: `"Reems Rude Reminders" <${process.env.EMAIL_USER || "ruderemindersinfo@gmail.com"}>`,
+      from: `"Rude Box Reminders" <${process.env.EMAIL_USER || "ruderemindersinfo@gmail.com"}>`,
       to: toEmail,
-      subject: "Verify your Reems Rude Reminders account",
+      subject: "Verify your Rude Box Reminders account",
       html: `
         <div style="font-family:sans-serif;max-width:480px;margin:auto;padding:32px;text-align:center;">
-          <img src="${logoUrl}" alt="Reems Rude Reminders" style="width:120px;height:auto;margin-bottom:24px;" />
-          <h2 style="color:#1B2A5E;margin-top:0;">Welcome to Reems Rude Reminders!</h2>
+          <img src="${logoUrl}" alt="Rude Box Reminders" style="width:120px;height:auto;margin-bottom:24px;" />
+          <h2 style="color:#1B2A5E;margin-top:0;">Welcome to Rude Box Reminders!</h2>
           <p style="color:#374151;">Click the button below to verify your email address and activate your account.</p>
           <a href="${verifyUrl}" style="display:inline-block;background:#C53B3B;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:bold;margin:16px 0;font-size:16px;">
             Verify My Email
@@ -183,12 +183,12 @@ export async function sendPasswordResetEmail(toEmail: string, token: string): Pr
     const logoUrl = `https://${domain}/logo.png`;
 
     await transporter.sendMail({
-      from: `"Reems Rude Reminders" <${process.env.EMAIL_USER || "ruderemindersinfo@gmail.com"}>`,
+      from: `"Rude Box Reminders" <${process.env.EMAIL_USER || "ruderemindersinfo@gmail.com"}>`,
       to: toEmail,
-      subject: "Reset your Reems Rude Reminders password",
+      subject: "Reset your Rude Box Reminders password",
       html: `
         <div style="font-family:sans-serif;max-width:480px;margin:auto;padding:32px;text-align:center;">
-          <img src="${logoUrl}" alt="Reems Rude Reminders" style="width:120px;height:auto;margin-bottom:24px;" />
+          <img src="${logoUrl}" alt="Rude Box Reminders" style="width:120px;height:auto;margin-bottom:24px;" />
           <h2 style="color:#1B2A5E;margin-top:0;">Reset Your Password</h2>
           <p style="color:#374151;">Click the button below to reset your password. This link expires in 1 hour.</p>
           <a href="${resetUrl}" style="display:inline-block;background:#C53B3B;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:bold;margin:16px 0;font-size:16px;">
@@ -418,18 +418,18 @@ export async function setupAuth(app: Express) {
   app.get("/api/auth/verify-email", async (req, res) => {
     const { token } = req.query;
     if (!token || typeof token !== "string") {
-      return res.status(400).send(resultPage("Link not valid", "This verification link isn't complete. Open the Reems Rude Reminders app and tap <b>Resend Email</b> to get a new one.", false));
+      return res.status(400).send(resultPage("Link not valid", "This verification link isn't complete. Open the Rude Box Reminders app and tap <b>Resend Email</b> to get a new one.", false));
     }
     try {
       const user = await storage.getUserByVerificationToken(token);
       if (!user) {
-        return res.status(400).send(resultPage("Link already used", "This link has already been used or replaced by a newer one. If you've verified already, just go back to the Reems Rude Reminders app and log in.", false));
+        return res.status(400).send(resultPage("Link already used", "This link has already been used or replaced by a newer one. If you've verified already, just go back to the Rude Box Reminders app and log in.", false));
       }
       if (isVerificationTokenExpired(token)) {
-        return res.status(400).send(resultPage("Link expired", "Verification links last 24 hours. Open the Reems Rude Reminders app, try to log in, and tap <b>Resend Email</b> for a fresh one.", false));
+        return res.status(400).send(resultPage("Link expired", "Verification links last 24 hours. Open the Rude Box Reminders app, try to log in, and tap <b>Resend Email</b> for a fresh one.", false));
       }
       await storage.updateUser(user.id, { emailVerified: true, emailVerificationToken: null });
-      return res.send(resultPage("You're verified!", "Your account is ready. Go back to the <b>Reems Rude Reminders</b> app and log in — Reem's been waiting.", true));
+      return res.send(resultPage("You're verified!", "Your account is ready. Go back to the <b>Rude Box Reminders</b> app and log in — Reem's been waiting.", true));
     } catch (err) {
       console.error("Email verification error:", err);
       return res.status(500).send(resultPage("Something went wrong", "We couldn't verify you just now. Please try the link again in a minute.", false));

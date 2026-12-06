@@ -124,7 +124,7 @@ export default function Billing() {
               value={
                 <div className="flex items-center gap-2">
                   {isSubscribed && <Crown className="h-4 w-4 text-reem-gold" />}
-                  <span className="text-ui-label-2 text-body-lg">{isSubscribed ? "Reems Rude Reminders Premium" : "Free"}</span>
+                  <span className="text-ui-label-2 text-body-lg">{isSubscribed ? "Rude Box Reminders Premium" : "Free"}</span>
                 </div>
               }
             />
@@ -139,7 +139,7 @@ export default function Billing() {
             title="Subscription"
             footer={
               !isNative
-                ? "Subscriptions are bought and managed in the Reems Rude Reminders app on iPhone or Android."
+                ? "Subscriptions are bought and managed in the Rude Box Reminders app on iPhone or Android."
                 : isSubscribed
                 ? `Your subscription is billed through your ${storeName}.`
                 : "New phone or reinstalled the app? Tap Restore Purchases to get your Premium back."

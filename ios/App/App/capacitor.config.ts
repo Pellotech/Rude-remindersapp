@@ -2,7 +2,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.goosebumpsmw.rudereminders',
-  appName: 'Rude Reminders',
+  appName: 'Rude Box Reminders',
   webDir: 'dist/public',
   server: {
     androidScheme: 'https'

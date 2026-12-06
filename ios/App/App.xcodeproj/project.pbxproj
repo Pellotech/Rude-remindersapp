@@ -525,7 +525,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RudeRemindersIntents/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Reems Rude Reminders";
+				INFOPLIST_KEY_CFBundleDisplayName = "Rude Box Reminders";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -566,7 +566,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RudeRemindersIntents/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Reems Rude Reminders";
+				INFOPLIST_KEY_CFBundleDisplayName = "Rude Box Reminders";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (

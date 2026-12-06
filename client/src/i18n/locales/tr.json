@@ -50,7 +50,7 @@
     "there": "dostum"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "Profil",
     "areYouSureYouWant": "Çıkış yapmak istediğinden emin misin?",
     "youLlNeedToSign": "Hatırlatıcılarını görmek için tekrar giriş yapman gerekecek.",
@@ -93,7 +93,7 @@
     "aMotivationalQuoteFromYour": "Seçtiğin kategoriden motive edici bir alıntı hatırlatıcına eklenecek."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "Ücretsiz sınıra ulaştın",
     "youVeUsedAllYour": "Bu ayın tüm ücretsiz hatırlatıcılarını kullandın. Ayın 1'inde yenilenir; ya da Premium'a geç, ayda 120 hatırlatıcı ve tüm özellikler senin.",
     "upgradeToPremium": "Premium'a geç",
@@ -157,9 +157,9 @@
   "analyticsLocked": {
     "completions": "Tamamlananlar",
     "youReCrushingItKeep": "Döktürüyorsun, o çizgi tırmanmaya devam etsin! 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "İstatistikler kilitli",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders türünün ilk alışkanlık edinme uygulaması. Bu istatistikler ne kadar istikrarlı olduğunu tam olarak gösterir: seriler, tamamlama oranı ve en iyi günlerin. Çünkü ölçülen şey yapılır.",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders türünün ilk alışkanlık edinme uygulaması. Bu istatistikler ne kadar istikrarlı olduğunu tam olarak gösterir: seriler, tamamlama oranı ve en iyi günlerin. Çünkü ölçülen şey yapılır.",
     "unlockAnalytics": "İstatistikleri aç"
   },
   "rudeness": {

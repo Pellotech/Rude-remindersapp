@@ -201,10 +201,10 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
     return (
       <div className="bg-white rounded-[24px] p-6 shadow-[var(--rr-card-shadow)] border-[3px] border-reem-gold">
         <div className="text-center space-y-5">
-          <img src={logoImage} alt="Reems Rude Reminders" className="h-24 w-auto mx-auto" />
+          <img src={logoImage} alt="Rude Box Reminders" className="h-24 w-auto mx-auto" />
           <div>
             <h1 className="text-3xl font-bold text-reem-ink mb-1">Unlock Premium</h1>
-            <p className="text-sm text-reem-text-muted">Get the full Reems Rude Reminders experience</p>
+            <p className="text-sm text-reem-text-muted">Get the full Rude Box Reminders experience</p>
           </div>
 
           <div className="text-left space-y-2.5 bg-reem-paper rounded-[16px] p-4 border border-reem-line">
@@ -234,7 +234,7 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
 
           {!isNative && (
             <div className="bg-reem-cream border-[1.5px] border-reem-gold rounded-[12px] p-3 text-note text-reem-brown">
-              Subscriptions are available in the Reems Rude Reminders app on the App Store and Google Play.
+              Subscriptions are available in the Rude Box Reminders app on the App Store and Google Play.
             </div>
           )}
 
@@ -264,7 +264,7 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
 
           <div className="pt-4 border-t border-reem-line space-y-3">
             <p className="text-caption-sm text-reem-text-muted leading-relaxed">
-              Reems Rude Reminders Premium{selectedPrice ? ` · ${selectedPrice}/${selectedPlan === 'yearly' ? 'year' : 'month'}` : ''} is an auto-renewable subscription. Payment is charged to your {platform.isIOS ? 'Apple ID' : 'Google Play'} account at confirmation of purchase and renews {selectedPlan === 'yearly' ? 'yearly' : 'monthly'} unless cancelled at least 24 hours before the end of the current period. Manage or cancel anytime in your {platform.isIOS ? 'device Settings → Apple ID → Subscriptions' : 'Google Play Store → Menu → Subscriptions'}.
+              Rude Box Reminders Premium{selectedPrice ? ` · ${selectedPrice}/${selectedPlan === 'yearly' ? 'year' : 'month'}` : ''} is an auto-renewable subscription. Payment is charged to your {platform.isIOS ? 'Apple ID' : 'Google Play'} account at confirmation of purchase and renews {selectedPlan === 'yearly' ? 'yearly' : 'monthly'} unless cancelled at least 24 hours before the end of the current period. Manage or cancel anytime in your {platform.isIOS ? 'device Settings → Apple ID → Subscriptions' : 'Google Play Store → Menu → Subscriptions'}.
             </p>
             {legalLinks}
           </div>
@@ -277,9 +277,9 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
     <div className="bg-white rounded-[24px] p-8 shadow-[var(--rr-card-shadow)] border-[3px] border-reem-gold">
       <div className="space-y-6">
         <div className="flex flex-col items-center text-center gap-3">
-          <img src={logoImage} alt="Reems Rude Reminders" className="h-24 w-auto" />
+          <img src={logoImage} alt="Rude Box Reminders" className="h-24 w-auto" />
           <div>
-            <h1 className="text-2xl font-bold text-reem-ink">Reems Rude Reminders</h1>
+            <h1 className="text-2xl font-bold text-reem-ink">Rude Box Reminders</h1>
             <div className="flex items-center justify-center gap-2 mt-1">
               <span className="bg-reem-red text-white text-xs px-2 py-0.5 rounded-full font-semibold">Premium Active</span>
             </div>

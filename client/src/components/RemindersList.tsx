@@ -290,8 +290,8 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
               const hoursLeft = Math.floor(remainingMs / (60 * 60 * 1000));
               const minutesLeft = Math.floor((remainingMs % (60 * 60 * 1000)) / (60 * 1000));
               const shareMessage = reminder.completed
-                ? `I just crushed it! ✅ ${reminder.title} — tracked with Reems Rude Reminders 🔥`
-                : `Keeping it real — missed ${reminder.title} today. Tomorrow I'll do better 💪 — Reems Rude Reminders`;
+                ? `I just crushed it! ✅ ${reminder.title} — tracked with Rude Box Reminders 🔥`
+                : `Keeping it real — missed ${reminder.title} today. Tomorrow I'll do better 💪 — Rude Box Reminders`;
               return (
                 <SwipeableReminderCard
                   key={reminder.id}

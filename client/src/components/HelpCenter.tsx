@@ -74,7 +74,7 @@ export function HelpCenter({ isOpen, onClose, onStartTour }: HelpCenterProps) {
         <DrawerHeader className="p-0">
           <div className="flex items-center justify-between px-4 py-3 border-b border-[#B8914F]">
             <div className="flex items-center gap-2">
-              <img src={logoImage} alt="Reems Rude Reminders" className="h-10 w-auto" />
+              <img src={logoImage} alt="Rude Box Reminders" className="h-10 w-auto" />
               <DrawerTitle className="font-semibold text-white text-base">Help Center</DrawerTitle>
             </div>
             <Button variant="ghost" size="sm" onClick={handleClose} className="h-8 w-8 p-0 text-white hover:bg-white/20">

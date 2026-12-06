@@ -50,7 +50,7 @@
     "there": "يا صديقي"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "الملف الشخصي",
     "areYouSureYouWant": "هل تريد تسجيل الخروج فعلًا؟",
     "youLlNeedToSign": "ستحتاج لتسجيل الدخول مجددًا لرؤية تذكيراتك.",
@@ -94,7 +94,7 @@
     "aMotivationalQuoteFromYour": "سيُضاف إلى تذكيرك اقتباس تحفيزي من الفئة التي تختارها."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "وصلت إلى الحد المجاني",
     "youVeUsedAllYour": "استخدمت كل تذكيراتك المجانية لهذا الشهر. تتجدد في أول الشهر، أو اشترك في المميز لتحصل على 120 شهريًا وكل الميزات.",
     "upgradeToPremium": "الترقية إلى المميز",
@@ -158,9 +158,9 @@
   "analyticsLocked": {
     "completions": "الإنجازات",
     "youReCrushingItKeep": "أداؤك رائع، خلّي هذا الخط يصعد! 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "الإحصاءات مقفلة",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders تطبيق فريد من نوعه لبناء العادات. تُظهر لك هذه الإحصاءات مدى التزامك بالضبط: السلاسل، ونسبة الإنجاز، وأفضل أيامك. لأن ما يُقاس يُنجَز.",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders تطبيق فريد من نوعه لبناء العادات. تُظهر لك هذه الإحصاءات مدى التزامك بالضبط: السلاسل، ونسبة الإنجاز، وأفضل أيامك. لأن ما يُقاس يُنجَز.",
     "unlockAnalytics": "افتح الإحصاءات"
   },
   "rudeness": {

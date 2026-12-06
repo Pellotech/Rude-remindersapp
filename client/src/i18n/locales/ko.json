@@ -50,7 +50,7 @@
     "there": "친구"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "프로필",
     "areYouSureYouWant": "정말 로그아웃할까요?",
     "youLlNeedToSign": "리마인더를 보려면 다시 로그인해야 해요.",
@@ -93,7 +93,7 @@
     "aMotivationalQuoteFromYour": "고른 카테고리의 명언이 리마인더에 추가돼요."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "무료 한도에 도달했어요",
     "youVeUsedAllYour": "이번 달 무료 리마인더를 모두 썼어요. 매달 1일에 초기화돼요. 프리미엄이면 매달 120개와 모든 기능을 쓸 수 있어요.",
     "upgradeToPremium": "프리미엄으로 업그레이드",
@@ -157,9 +157,9 @@
   "analyticsLocked": {
     "completions": "완료 횟수",
     "youReCrushingItKeep": "최고예요, 이 선을 계속 올려요! 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "통계 잠김",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders는 새로운 방식의 습관 만들기 앱이에요. 이 통계는 연속 기록, 완료율, 가장 잘한 날까지 얼마나 꾸준한지 정확히 보여 줘요. 측정하는 것은 해내게 되니까요.",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders는 새로운 방식의 습관 만들기 앱이에요. 이 통계는 연속 기록, 완료율, 가장 잘한 날까지 얼마나 꾸준한지 정확히 보여 줘요. 측정하는 것은 해내게 되니까요.",
     "unlockAnalytics": "통계 잠금 해제"
   },
   "rudeness": {

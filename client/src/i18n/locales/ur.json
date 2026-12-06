@@ -50,7 +50,7 @@
     "there": "دوست"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "پروفائل",
     "areYouSureYouWant": "کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟",
     "youLlNeedToSign": "اپنی یاد دہانیاں دیکھنے کے لیے دوبارہ سائن ان کرنا ہوگا۔",
@@ -93,7 +93,7 @@
     "aMotivationalQuoteFromYour": "آپ کی منتخب کیٹیگری سے ایک حوصلہ افزا قول آپ کی یاد دہانی میں شامل کیا جائے گا۔"
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "مفت حد پوری ہو گئی",
     "youVeUsedAllYour": "آپ نے اس مہینے کی تمام مفت یاد دہانیاں استعمال کر لیں۔ یہ مہینے کی پہلی تاریخ کو دوبارہ ملیں گی، یا پریمیم لیں اور ہر مہینے 120 کے ساتھ تمام فیچرز پائیں۔",
     "upgradeToPremium": "پریمیم لیں",
@@ -157,9 +157,9 @@
   "analyticsLocked": {
     "completions": "مکمل کام",
     "youReCrushingItKeep": "آپ کمال کر رہے ہیں، یہ لکیر اوپر جاتی رہے! 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "تجزیہ مقفل ہے",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders اپنی طرز کی پہلی عادت بنانے والی ایپ ہے۔ یہ تجزیہ آپ کو دکھاتا ہے کہ آپ کتنے مستقل مزاج ہیں: سلسلے، تکمیل کی شرح اور آپ کے بہترین دن۔ کیونکہ جو ناپا جائے وہی ہوتا ہے۔",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders اپنی طرز کی پہلی عادت بنانے والی ایپ ہے۔ یہ تجزیہ آپ کو دکھاتا ہے کہ آپ کتنے مستقل مزاج ہیں: سلسلے، تکمیل کی شرح اور آپ کے بہترین دن۔ کیونکہ جو ناپا جائے وہی ہوتا ہے۔",
     "unlockAnalytics": "تجزیہ کھولیں"
   },
   "rudeness": {

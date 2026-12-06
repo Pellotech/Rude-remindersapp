@@ -184,11 +184,11 @@ class NotificationService {
       
       const mailOptions = {
         from: {
-          name: 'Reems Rude Reminders',
+          name: 'Rude Box Reminders',
           address: process.env.EMAIL_USER || 'ruderemindersinfo@gmail.com'
         },
         to: user.email,
-        subject: `🔔 Rude Reminder: ${reminder.title}`,
+        subject: `🔔 Rude Box Reminder: ${reminder.title}`,
         html: emailContent,
         text: this.generatePlainTextEmail(reminder)
       };
@@ -212,7 +212,7 @@ class NotificationService {
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Rude Reminder</title>
+        <title>Rude Box Reminder</title>
         <style>
           body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
           .header { background: #ef4444; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
@@ -224,7 +224,7 @@ class NotificationService {
       </head>
       <body>
         <div class="header">
-          <h1>🔔 Rude Reminder Alert!</h1>
+          <h1>🔔 Rude Box Reminder Alert!</h1>
         </div>
         <div class="content">
           <h2>Hey ${user.nickname || user.firstName || 'there'}!</h2>
@@ -248,7 +248,7 @@ class NotificationService {
         </div>
         
         <div class="footer">
-          <p>This reminder was sent by Reems Rude Reminders</p>
+          <p>This reminder was sent by Rude Box Reminders</p>
           <p>Manage your notifications in your account settings</p>
         </div>
       </body>
@@ -260,7 +260,7 @@ class NotificationService {
     const formattedDate = new Date(reminder.scheduledFor).toLocaleString();
     
     return `
-🔔 RUDE REMINDER ALERT!
+🔔 RUDE BOX REMINDER ALERT!
 
 📋 ${reminder.title}
 
@@ -273,7 +273,7 @@ ${reminder.motivationalQuote ? `💪 ${reminder.motivationalQuote}\n` : ''}
 Time to take action! 🚀
 
 ---
-This reminder was sent by Reems Rude Reminders
+This reminder was sent by Rude Box Reminders
 Manage your notifications in your account settings
     `.trim();
   }
@@ -287,11 +287,11 @@ Manage your notifications in your account settings
     try {
       const testMailOptions = {
         from: {
-          name: 'Reems Rude Reminders',
+          name: 'Rude Box Reminders',
           address: process.env.EMAIL_USER || 'ruderemindersinfo@gmail.com'
         },
         to: userEmail,
-        subject: '🔔 Test Email from Reems Rude Reminders - Gmail Updated!',
+        subject: '🔔 Test Email from Rude Box Reminders - Gmail Updated!',
         html: `
           <h2>🎉 Gmail Service is Working!</h2>
           <p>This test confirms your updated Gmail settings are working perfectly!</p>

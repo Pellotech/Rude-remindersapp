@@ -237,7 +237,7 @@ export default function PremiumScreen({ isPremium, onViewSubscription, isAuthent
           <div className="bg-white rounded-[24px] overflow-hidden p-8">
             <div className="text-center space-y-6">
               <div className="w-24 h-24 mx-auto bg-reem-paper rounded-full flex items-center justify-center">
-                <img src={logoImage} alt="Reems Rude Reminders" className="h-16 w-auto" />
+                <img src={logoImage} alt="Rude Box Reminders" className="h-16 w-auto" />
               </div>
             
               <div>

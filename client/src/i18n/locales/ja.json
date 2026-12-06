@@ -50,7 +50,7 @@
     "there": "あなた"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "プロフィール",
     "areYouSureYouWant": "本当にログアウトしますか？",
     "youLlNeedToSign": "リマインダーを見るには再度サインインが必要です。",
@@ -93,7 +93,7 @@
     "aMotivationalQuoteFromYour": "選んだカテゴリーの名言がリマインダーに追加されます。"
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "無料枠の上限です",
     "youVeUsedAllYour": "今月の無料リマインダーを使い切りました。毎月 1 日にリセットされます。プレミアムなら月 120 件とすべての機能が使えます。",
     "upgradeToPremium": "プレミアムにする",
@@ -157,9 +157,9 @@
   "analyticsLocked": {
     "completions": "達成数",
     "youReCrushingItKeep": "絶好調！このグラフを上げ続けよう 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "分析はロック中",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders は新しいタイプの習慣づくりアプリ。この分析で、連続記録、達成率、調子のいい曜日など、あなたの継続ぶりが一目でわかります。測れることは、やり遂げられる。",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders は新しいタイプの習慣づくりアプリ。この分析で、連続記録、達成率、調子のいい曜日など、あなたの継続ぶりが一目でわかります。測れることは、やり遂げられる。",
     "unlockAnalytics": "分析をアンロック"
   },
   "rudeness": {

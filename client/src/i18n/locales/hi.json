@@ -50,7 +50,7 @@
     "there": "दोस्त"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "प्रोफ़ाइल",
     "areYouSureYouWant": "क्या आप सच में लॉग आउट करना चाहते हैं?",
     "youLlNeedToSign": "अपने रिमाइंडर देखने के लिए फिर से साइन इन करना होगा।",
@@ -94,7 +94,7 @@
     "aMotivationalQuoteFromYour": "आपकी चुनी हुई श्रेणी से एक प्रेरक विचार आपके रिमाइंडर में जोड़ा जाएगा।"
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "मुफ़्त सीमा पूरी",
     "youVeUsedAllYour": "आपने इस महीने के सारे मुफ़्त रिमाइंडर इस्तेमाल कर लिए। ये महीने की 1 तारीख को फिर मिलेंगे, या प्रीमियम लें और हर महीने 120 रिमाइंडर और सारे फ़ीचर पाएँ।",
     "upgradeToPremium": "प्रीमियम लें",
@@ -158,9 +158,9 @@
   "analyticsLocked": {
     "completions": "पूरे काम",
     "youReCrushingItKeep": "कमाल कर रहे हो, यह लाइन ऊपर जाती रहे! 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "आँकड़े लॉक हैं",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders अपनी तरह का पहला आदत बनाने वाला ऐप है। ये आँकड़े दिखाते हैं कि आप कितने नियमित हैं: लगातार दिन, पूरा करने की दर और आपके सबसे अच्छे दिन। क्योंकि जो मापा जाता है, वही होता है।",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders अपनी तरह का पहला आदत बनाने वाला ऐप है। ये आँकड़े दिखाते हैं कि आप कितने नियमित हैं: लगातार दिन, पूरा करने की दर और आपके सबसे अच्छे दिन। क्योंकि जो मापा जाता है, वही होता है।",
     "unlockAnalytics": "आँकड़े खोलें"
   },
   "rudeness": {

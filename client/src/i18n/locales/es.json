@@ -50,7 +50,7 @@
     "there": "tú"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "Perfil",
     "areYouSureYouWant": "¿Seguro que quieres cerrar sesión?",
     "youLlNeedToSign": "Tendrás que volver a iniciar sesión para ver tus recordatorios.",
@@ -94,7 +94,7 @@
     "aMotivationalQuoteFromYour": "Se añadirá a tu recordatorio una frase motivadora de la categoría que elijas."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "Llegaste al límite gratis",
     "youVeUsedAllYour": "Usaste todos tus recordatorios gratis de este mes. Se renuevan el día 1, o hazte Premium para tener 120 al mes y todas las funciones.",
     "upgradeToPremium": "Hazte Premium",
@@ -158,9 +158,9 @@
   "analyticsLocked": {
     "completions": "Completados",
     "youReCrushingItKeep": "¡Vas con todo! Que esa línea siga subiendo 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "Estadísticas bloqueadas",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders es una app única para crear hábitos. Estas estadísticas te muestran exactamente qué tan constante eres: rachas, porcentaje de cumplimiento y tus mejores días. Porque lo que se mide, se hace.",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders es una app única para crear hábitos. Estas estadísticas te muestran exactamente qué tan constante eres: rachas, porcentaje de cumplimiento y tus mejores días. Porque lo que se mide, se hace.",
     "unlockAnalytics": "Desbloquear estadísticas"
   },
   "rudeness": {

@@ -50,7 +50,7 @@
     "there": "there"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "Profile",
     "areYouSureYouWant": "Are you sure you want to log out?",
     "youLlNeedToSign": "You'll need to sign back in to see your reminders.",
@@ -94,7 +94,7 @@
     "aMotivationalQuoteFromYour": "A motivational quote from your chosen category will be added to your reminder."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "Free Limit Reached",
     "youVeUsedAllYour": "You've used all your free reminders for this month. They reset on the 1st — or go Premium for 120 a month plus every feature.",
     "upgradeToPremium": "Upgrade to Premium",
@@ -158,9 +158,9 @@
   "analyticsLocked": {
     "completions": "Completions",
     "youReCrushingItKeep": "You're crushing it — keep that line climbing! 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "Analytics Locked",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders is the first of its kind habit-building app. These analytics show you exactly how consistent you're being — streaks, completion rates, and your best days. Because what gets measured, gets done.",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders is the first of its kind habit-building app. These analytics show you exactly how consistent you're being — streaks, completion rates, and your best days. Because what gets measured, gets done.",
     "unlockAnalytics": "Unlock Analytics"
   },
   "rudeness": {

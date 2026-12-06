@@ -14,7 +14,7 @@ import { palette } from "@/lib/theme";export default function SplashScreen() {
     >
       <img
         src="/rose_transparent.png"
-        alt="Reems Rude Reminders"
+        alt="Rude Box Reminders"
         className="rose-appear"
         style={{
           width: 180,

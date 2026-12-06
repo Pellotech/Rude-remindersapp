@@ -50,7 +50,7 @@
     "there": "朋友"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "个人资料",
     "areYouSureYouWant": "确定要退出登录吗？",
     "youLlNeedToSign": "你需要重新登录才能看到提醒。",
@@ -93,7 +93,7 @@
     "aMotivationalQuoteFromYour": "会从你选的类别中挑一句励志名言加到提醒里。"
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "已达免费上限",
     "youVeUsedAllYour": "你已用完本月的免费提醒。每月 1 日重置，或开通高级版，每月 120 条并解锁全部功能。",
     "upgradeToPremium": "开通高级版",
@@ -157,9 +157,9 @@
   "analyticsLocked": {
     "completions": "完成次数",
     "youReCrushingItKeep": "你太强了，让这条线继续往上走！🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "统计已锁定",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders 是首创的习惯养成应用。这些统计会准确显示你有多坚持：连续天数、完成率和你状态最好的日子。因为能被衡量的事，才会被完成。",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders 是首创的习惯养成应用。这些统计会准确显示你有多坚持：连续天数、完成率和你状态最好的日子。因为能被衡量的事，才会被完成。",
     "unlockAnalytics": "解锁统计"
   },
   "rudeness": {

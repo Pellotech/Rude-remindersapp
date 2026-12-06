@@ -21,7 +21,7 @@ function PaywallModal({ open, onClose, featureLabel, description }: PaywallModal
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={onClose}>
       <div className="bg-white rounded-[20px] p-6 mx-4 max-w-sm w-full shadow-xl border-2 border-reem-gold" onClick={e => e.stopPropagation()}>
         <div className="text-center space-y-4">
-          <img src={logoPath} alt="Reems Rude Reminders" className="w-16 h-16 mx-auto object-contain" />
+          <img src={logoPath} alt="Rude Box Reminders" className="w-16 h-16 mx-auto object-contain" />
           <h2 className="text-xl font-bold text-reem-ink">Premium Feature</h2>
           <p className="text-reem-text-muted text-sm">
             {description || <><strong>{featureLabel}</strong> is available with a Premium subscription. Upgrade to unlock this and other premium features.</>}

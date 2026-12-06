@@ -199,13 +199,13 @@ export default function HelpPage() {
 
               <Section title="Still stuck?">
                 <Row icon={<Mail className="h-4 w-4" />} title="Contact Support" subtitle="We usually reply within 24 hours" external
-                  onClick={() => openLink(mail("Reems Rude Reminders — Support", `\n\n—\nDevice: ${device}`))} testId="link-contact-support" />
+                  onClick={() => openLink(mail("Rude Box Reminders — Support", `\n\n—\nDevice: ${device}`))} testId="link-contact-support" />
                 <Divider />
                 <Row icon={<Bug className="h-4 w-4" />} title="Report a Bug" subtitle="Tell us what went wrong" external accent
-                  onClick={() => openLink(mail("Reems Rude Reminders — Bug Report", `What happened:\n\nWhat I expected:\n\nSteps to repeat it:\n\n—\nDevice: ${device}`))} testId="link-report-bug" />
+                  onClick={() => openLink(mail("Rude Box Reminders — Bug Report", `What happened:\n\nWhat I expected:\n\nSteps to repeat it:\n\n—\nDevice: ${device}`))} testId="link-report-bug" />
                 <Divider />
                 <Row icon={<Icon name="Lightbulb" className="h-4 w-4" />} title="Suggest a Feature" subtitle="Ideas make Reem better" external
-                  onClick={() => openLink(mail("Reems Rude Reminders — Feature Idea", `My idea:\n\n—\nDevice: ${device}`))} testId="link-suggest-feature" />
+                  onClick={() => openLink(mail("Rude Box Reminders — Feature Idea", `My idea:\n\n—\nDevice: ${device}`))} testId="link-suggest-feature" />
               </Section>
 
               <Section title="Legal">
@@ -214,7 +214,7 @@ export default function HelpPage() {
                 <Row icon={<Icon name="FileText" className="h-4 w-4" />} title="Terms of Use" onClick={() => openLink(TERMS_URL)} external />
               </Section>
 
-              <p className="text-center text-caption text-[#636366]">Reems Rude Reminders{appVersion ? ` · v${appVersion}` : ""}</p>
+              <p className="text-center text-caption text-[#636366]">Rude Box Reminders{appVersion ? ` · v${appVersion}` : ""}</p>
             </>
           )}
         </div>

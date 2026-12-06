@@ -120,7 +120,7 @@ export function RichReminderNotification({
 
         {/* Header bar */}
         <div className="sticky top-0 z-10 bg-white border-b border-reem-gold/30 px-3 py-2 flex items-center justify-between">
-          <img src={logoImage} alt="Reems Rude Reminders" className="h-12 w-auto" />
+          <img src={logoImage} alt="Rude Box Reminders" className="h-12 w-auto" />
           <ShareButton
             reminder={reminder}
             className="h-8 px-3 text-xs font-bold text-reem-gold bg-white border-2 border-reem-gold rounded-full hover:bg-reem-cream"

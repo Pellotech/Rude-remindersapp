@@ -50,7 +50,7 @@
     "there": "toi"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "Profil",
     "areYouSureYouWant": "Voulez-vous vraiment vous déconnecter ?",
     "youLlNeedToSign": "Vous devrez vous reconnecter pour voir vos rappels.",
@@ -94,7 +94,7 @@
     "aMotivationalQuoteFromYour": "Une citation motivante de la catégorie choisie sera ajoutée à votre rappel."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "Limite gratuite atteinte",
     "youVeUsedAllYour": "Vous avez utilisé tous vos rappels gratuits ce mois-ci. Ils reviennent le 1er, ou passez à Premium pour 120 par mois et toutes les fonctions.",
     "upgradeToPremium": "Passer à Premium",
@@ -158,9 +158,9 @@
   "analyticsLocked": {
     "completions": "Réussites",
     "youReCrushingItKeep": "Vous assurez ! Faites grimper cette courbe 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "Statistiques verrouillées",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders est une app d'habitudes unique en son genre. Ces statistiques montrent précisément votre régularité : séries, taux de réussite et meilleurs jours. Parce que ce qui se mesure se fait.",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders est une app d'habitudes unique en son genre. Ces statistiques montrent précisément votre régularité : séries, taux de réussite et meilleurs jours. Parce que ce qui se mesure se fait.",
     "unlockAnalytics": "Débloquer les statistiques"
   },
   "rudeness": {

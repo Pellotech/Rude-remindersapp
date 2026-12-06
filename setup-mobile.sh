@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Rude Reminders - Mobile Setup Script
+# Rude Box Reminders - Mobile Setup Script
 # This script automates the mobile setup process to avoid manual work
 
-echo "🚀 Setting up Rude Reminders mobile development..."
+echo "🚀 Setting up Rude Box Reminders mobile development..."
 
 # Check if we're in the right directory
 if [ ! -f "capacitor.config.ts" ]; then

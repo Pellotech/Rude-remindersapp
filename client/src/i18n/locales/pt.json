@@ -50,7 +50,7 @@
     "there": "você"
   },
   "nav": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "profile": "Perfil",
     "areYouSureYouWant": "Tem certeza de que quer sair?",
     "youLlNeedToSign": "Você vai precisar entrar de novo para ver seus lembretes.",
@@ -94,7 +94,7 @@
     "aMotivationalQuoteFromYour": "Uma frase motivacional da categoria escolhida será adicionada ao seu lembrete."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "freeLimitReached": "Limite grátis atingido",
     "youVeUsedAllYour": "Você usou todos os lembretes grátis deste mês. Eles voltam no dia 1º, ou seja Premium para ter 120 por mês e todos os recursos.",
     "upgradeToPremium": "Seja Premium",
@@ -158,9 +158,9 @@
   "analyticsLocked": {
     "completions": "Concluídos",
     "youReCrushingItKeep": "Você está arrasando, continue subindo essa linha! 🔥",
-    "reemsRudeReminders": "Reems Rude Reminders",
+    "reemsRudeReminders": "Rude Box Reminders",
     "analyticsLocked": "Estatísticas bloqueadas",
-    "reemsRudeRemindersIsThe": "Reems Rude Reminders é um app único para criar hábitos. Estas estatísticas mostram exatamente o quanto você é constante: sequências, taxa de conclusão e seus melhores dias. Porque o que é medido é feito.",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders é um app único para criar hábitos. Estas estatísticas mostram exatamente o quanto você é constante: sequências, taxa de conclusão e seus melhores dias. Porque o que é medido é feito.",
     "unlockAnalytics": "Liberar estatísticas"
   },
   "rudeness": {

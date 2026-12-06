@@ -71,7 +71,7 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Monthly subscription for Rude Reminders Pro",
+              "description" : "Monthly subscription for Rude Box Reminders Pro",
               "displayName" : "Rude Monthly Pro",
               "locale" : "en_US"
             }
@@ -96,7 +96,7 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Yearly subscription for Rude Reminders Pro",
+              "description" : "Yearly subscription for Rude Box Reminders Pro",
               "displayName" : "Rude Yearly Pro",
               "locale" : "en_US"
             }

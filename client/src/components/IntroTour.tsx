@@ -64,7 +64,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
       case 0:
         return (
           <div className="text-center">
-            <img src={logoImage} alt="Reems Rude Reminders" style={{ width: 52, height: 'auto', margin: '0 auto 12px' }} />
+            <img src={logoImage} alt="Rude Box Reminders" style={{ width: 52, height: 'auto', margin: '0 auto 12px' }} />
             <div style={{ position: 'relative', display: 'inline-block', marginBottom: 8 }}>
               <div style={{
                 background: 'white',
@@ -97,7 +97,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
               Meet Rudy. Your new accountability partner.
             </h2>
             <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5 }}>
-              He doesn't sugarcoat. He doesn't let you off the hook. Reems Rude Reminders delivers blunt, funny, AI-generated reminders that actually get you moving.
+              He doesn't sugarcoat. He doesn't let you off the hook. Rude Box Reminders delivers blunt, funny, AI-generated reminders that actually get you moving.
             </p>
           </div>
         );
@@ -551,7 +551,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
         `}</style>
 
         <DialogHeader className="sr-only">
-          <DialogTitle>Welcome to Reems Rude Reminders</DialogTitle>
+          <DialogTitle>Welcome to Rude Box Reminders</DialogTitle>
           <DialogDescription>
             A short tour of how to create reminders, set rudeness levels, and track your habit progress.
           </DialogDescription>

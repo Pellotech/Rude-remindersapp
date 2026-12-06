@@ -202,7 +202,7 @@ export function ShareButton({
             if (savedUri) {
               console.log(`📁 Image saved at: ${savedUri}`);
               const sharePayload = {
-                title: `Reems Rude Reminders: ${reminderTitle}`,
+                title: `Rude Box Reminders: ${reminderTitle}`,
                 text: "Get the app at rudereminders.app",
                 files: [savedUri],
                 dialogTitle: "Share your reminder",
@@ -224,7 +224,7 @@ export function ShareButton({
         // Fallback to text-only share on native
         console.log("📝 Falling back to text-only share");
         const textPayload = {
-          title: `Reems Rude Reminders: ${reminderTitle}`,
+          title: `Rude Box Reminders: ${reminderTitle}`,
           text: shareText,
           dialogTitle: "Share your reminder",
         };
@@ -247,7 +247,7 @@ export function ShareButton({
             
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({
-                title: `Reems Rude Reminders: ${reminderTitle}`,
+                title: `Rude Box Reminders: ${reminderTitle}`,
                 text: "Get the app at rudereminders.app",
                 files: [file],
               });
@@ -264,7 +264,7 @@ export function ShareButton({
         
         // Fallback to text-only share on web
         await navigator.share({
-          title: `Reems Rude Reminders: ${reminderTitle}`,
+          title: `Rude Box Reminders: ${reminderTitle}`,
           text: shareText,
         });
         
@@ -372,7 +372,7 @@ export function ShareButton({
               <div className="flex items-center justify-center mb-3">
                 <img
                   src={logoImage}
-                  alt="Reems Rude Reminders"
+                  alt="Rude Box Reminders"
                   className="h-12 w-auto"
                   crossOrigin="anonymous"
                 />

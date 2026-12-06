@@ -9,7 +9,7 @@ export default function AppHeader({ className = "" }: AppHeaderProps) {
     <div className={`text-center ${className}`}>
       <img 
         src={logoImage} 
-        alt="Reems Rude Reminders" 
+        alt="Rude Box Reminders" 
         className="mx-auto max-w-[160px] w-full h-auto object-contain"
         data-testid="app-logo"
       />
