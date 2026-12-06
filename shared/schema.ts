@@ -37,6 +37,11 @@ export const users = pgTable("users", {
   // App language code from shared/languages.ts ("en", "es", "ar"…). Null = English.
   // Added at startup by server/utils/userLanguage.ts if missing.
   language: varchar("language", { length: 8 }),
+  // The user's last known time zone (IANA name like "America/Edmonton", or a
+  // UTC offset in minutes as text). Lets background jobs (reminders that fire
+  // while the app is closed) know the user's local time of day.
+  // Added at startup by server/utils/userTime.ts if missing.
+  timeZone: varchar("time_zone", { length: 64 }),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   nickname: varchar("nickname"), // Optional preferred name; used for in-app greetings/notifications instead of firstName when set

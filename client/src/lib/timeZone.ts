@@ -182,3 +182,44 @@ export function describeTimeZone(tz: string, at: Date = new Date()): string {
   const city = tz.split("/").pop()!.replace(/_/g, " ");
   return `${city} (${utc})`;
 }
+
+// Well-known cities people recognise, so a zone can be described as
+// "same time as Denver, Calgary" instead of only a code. Matching uses the
+// offset right now, so daylight-saving changes are handled automatically.
+const REFERENCE_CITIES: Array<[string, string]> = [
+  ["Honolulu", "Pacific/Honolulu"], ["Anchorage", "America/Anchorage"],
+  ["Los Angeles", "America/Los_Angeles"], ["Vancouver", "America/Vancouver"],
+  ["Phoenix", "America/Phoenix"], ["Denver", "America/Denver"], ["Calgary", "America/Edmonton"],
+  ["Edmonton", "America/Edmonton"], ["Chicago", "America/Chicago"], ["Mexico City", "America/Mexico_City"],
+  ["Winnipeg", "America/Winnipeg"], ["New York", "America/New_York"], ["Toronto", "America/Toronto"],
+  ["Miami", "America/New_York"], ["Halifax", "America/Halifax"], ["St. John's", "America/St_Johns"],
+  ["Bogotá", "America/Bogota"], ["São Paulo", "America/Sao_Paulo"], ["Buenos Aires", "America/Argentina/Buenos_Aires"],
+  ["Reykjavik", "Atlantic/Reykjavik"], ["London", "Europe/London"], ["Dublin", "Europe/Dublin"],
+  ["Lisbon", "Europe/Lisbon"], ["Paris", "Europe/Paris"], ["Berlin", "Europe/Berlin"], ["Madrid", "Europe/Madrid"],
+  ["Rome", "Europe/Rome"], ["Cairo", "Africa/Cairo"], ["Athens", "Europe/Athens"], ["Lagos", "Africa/Lagos"],
+  ["Johannesburg", "Africa/Johannesburg"], ["Istanbul", "Europe/Istanbul"], ["Moscow", "Europe/Moscow"],
+  ["Nairobi", "Africa/Nairobi"], ["Riyadh", "Asia/Riyadh"], ["Dubai", "Asia/Dubai"], ["Karachi", "Asia/Karachi"],
+  ["Delhi", "Asia/Kolkata"], ["Dhaka", "Asia/Dhaka"], ["Bangkok", "Asia/Bangkok"], ["Jakarta", "Asia/Jakarta"],
+  ["Singapore", "Asia/Singapore"], ["Hong Kong", "Asia/Hong_Kong"], ["Manila", "Asia/Manila"],
+  ["Beijing", "Asia/Shanghai"], ["Seoul", "Asia/Seoul"], ["Tokyo", "Asia/Tokyo"], ["Perth", "Australia/Perth"],
+  ["Sydney", "Australia/Sydney"], ["Auckland", "Pacific/Auckland"],
+];
+
+/** Up to `max` big cities that have the same clock time as `tz` right now. */
+export function sameTimeCities(tz: string, max = 3, at: Date = new Date()): string[] {
+  if (!isValidTimeZone(tz)) return [];
+  const target = offsetMinutesAt(at, tz);
+  const own = tz.split("/").pop()!.replace(/_/g, " ");
+  const out: string[] = [];
+  for (const [city, zone] of REFERENCE_CITIES) {
+    if (city === own || out.length >= max) continue;
+    if (isValidTimeZone(zone) && offsetMinutesAt(at, zone) === target) out.push(city);
+  }
+  return out;
+}
+
+/** "Same time as: Denver, Calgary" (empty when no well-known city matches). */
+export function describeSameTime(tz: string, max = 3): string {
+  const cities = sameTimeCities(tz, max);
+  return cities.length ? `Same time as ${cities.join(", ")}` : "";
+}

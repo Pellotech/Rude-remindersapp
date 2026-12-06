@@ -14,6 +14,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { Request, Response, NextFunction, RequestHandler } from "express";
+import { eq, sql } from "drizzle-orm";
+import { db } from "../db";
+import { users } from "@shared/schema";
 
 /** IANA name ("America/Edmonton"), fixed offset in minutes east of UTC, or null = server clock. */
 export type Zone = string | number | null;
@@ -58,9 +61,75 @@ export function withUserZone(auth: RequestHandler): RequestHandler {
   return (req: Request, res: Response, next: NextFunction) => {
     auth(req, res, (err?: any) => {
       if (err) return next(err);
-      zoneStore.run({ zone: zoneFromRequest(req) }, () => next());
+      const zone = zoneFromRequest(req);
+      const userId = (req as any).tokenUserId || (req as any).session?.userId || (req as any).user?.claims?.sub;
+      if (userId && zone !== null) void rememberUserZone(userId, zone);
+      zoneStore.run({ zone }, () => next());
     });
   };
+}
+
+// ── Remembering each user's zone for background work ────────────────────────
+// Reminders are written and fired by background jobs that have no request (and
+// so no ?tz=). Without a stored zone they'd use the server's UTC clock and say
+// "early morning" at 10 PM in Edmonton.
+const stored = new Map<string, { zone: Zone; at: number }>();
+const STORED_MS = 10 * 60_000;
+
+/** Adds users.time_zone at startup if missing (same pattern as users.language). */
+export async function ensureTimeZoneColumn(): Promise<void> {
+  try {
+    await db.execute(sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS time_zone varchar(64)`);
+  } catch (err) {
+    console.error("❌ users.time_zone column could not be ensured:", err instanceof Error ? err.message : err);
+  }
+}
+
+function zoneToText(zone: Zone): string | null {
+  return zone === null ? null : String(zone);
+}
+function zoneFromText(text: string | null | undefined): Zone {
+  if (!text) return null;
+  if (/^-?\d{1,4}$/.test(text)) return parseInt(text, 10);
+  return isValidTimeZone(text) ? text : null;
+}
+
+/** Saves the zone when it changed (cached, so most requests cost nothing). */
+export async function rememberUserZone(userId: string, zone: Zone): Promise<void> {
+  const text = zoneToText(zone);
+  if (!text) return;
+  const hit = stored.get(userId);
+  if (hit && zoneToText(hit.zone) === text && Date.now() - hit.at < STORED_MS) return;
+  stored.set(userId, { zone, at: Date.now() });
+  try {
+    await db.update(users).set({ timeZone: text }).where(eq(users.id, userId));
+  } catch {
+    stored.delete(userId);
+  }
+}
+
+async function getStoredZone(userId: string): Promise<Zone> {
+  const hit = stored.get(userId);
+  if (hit && Date.now() - hit.at < STORED_MS) return hit.zone;
+  try {
+    const [row] = await db.select({ timeZone: users.timeZone }).from(users).where(eq(users.id, userId));
+    const zone = zoneFromText(row?.timeZone);
+    stored.set(userId, { zone, at: Date.now() });
+    return zone;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Runs `fn` knowing the user's zone. Inside a request that is the request's
+ * zone; in a background job it is the zone we last saw from the user's phone.
+ */
+export async function withUserZoneFor<T>(userId: string | null | undefined, fn: () => Promise<T>): Promise<T> {
+  if (currentZone() !== null || !userId) return fn();
+  const zone = await getStoredZone(userId);
+  if (zone === null) return fn();
+  return zoneStore.run({ zone }, fn);
 }
 
 /** The current request's zone (null when unknown). */

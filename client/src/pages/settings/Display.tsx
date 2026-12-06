@@ -7,9 +7,10 @@ import { getTextSize, setTextSize, type TextSize } from "@/lib/textSize";
 import { TextSizeTiles } from "@/components/settings/TextSizeTiles";
 import {
   FIXED_OFFSET_ZONES,
+  describeSameTime,
   describeTimeZone,
   getDeviceTimeZone,
-    getManualTimeZone,
+  getManualTimeZone,
   setManualTimeZone,
 } from "@/lib/timeZone";
 
@@ -100,7 +101,8 @@ export default function Display() {
     return listTimeZones().map((id) => {
       const label = describeTimeZone(id);
       const place = id.startsWith("Etc/") || id === "UTC" ? "Fixed offset" : id.replace(/_/g, " ");
-      return { id, label, place, haystack: `${label} ${place}`.toLowerCase() };
+      const same = describeSameTime(id);
+      return { id, label, place, same, haystack: `${label} ${place} ${same}`.toLowerCase() };
     });
   }, [picking]);
   const matches = useMemo(() => {
@@ -166,14 +168,14 @@ export default function Display() {
             <div role="radiogroup" aria-label="Time zone">
               <ChoiceRow
                 label="Automatic"
-                detail={`Uses your phone: ${describeTimeZone(deviceZone)}`}
+                detail={[`Uses your phone: ${describeTimeZone(deviceZone)}`, describeSameTime(deviceZone)].filter(Boolean).join(" · ")}
                 selected={!manualZone}
                 onClick={() => chooseZone(null)}
                 testId="time-zone-automatic"
               />
               <ChoiceRow
                 label="Choose a time zone"
-                detail={manualZone ? describeTimeZone(manualZone) : "Pick one yourself if the time looks wrong"}
+                detail={manualZone ? [describeTimeZone(manualZone), describeSameTime(manualZone)].filter(Boolean).join(" · ") : "Pick one yourself if the time looks wrong"}
                 selected={!!manualZone}
                 onClick={() => setPicking((p) => !p)}
                 last={!picking}
@@ -205,7 +207,7 @@ export default function Display() {
                     <ChoiceRow
                       key={z.id}
                       label={z.label}
-                      detail={z.place}
+                      detail={z.same ? `${z.place} · ${z.same}` : z.place}
                       selected={manualZone === z.id}
                       onClick={() => chooseZone(z.id)}
                       last={i === matches.length - 1}

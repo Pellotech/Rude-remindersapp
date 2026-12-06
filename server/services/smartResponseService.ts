@@ -1,5 +1,5 @@
 import { storage } from "../storage";
-import { zonedHour } from "../utils/userTime";
+import { zonedHour, withUserZoneFor } from "../utils/userTime";
 import type { Reminder } from "@shared/schema";
 import { DeepSeekService } from './deepseekService.js';
 import { isUserPremium } from '../utils/premiumCheck.js';
@@ -33,6 +33,11 @@ class SmartResponseService {
   
   // Generate truly personalized AI responses using DeepSeek API for maximum freshness
   async getPersonalizedResponse(reminder: Reminder, forceRefresh = false, clientLocalTime?: string): Promise<string[]> {
+    // Background jobs have no request, so use the zone we saved for this user
+    return withUserZoneFor(reminder.userId, () => this.getPersonalizedResponseInZone(reminder, forceRefresh, clientLocalTime));
+  }
+
+  private async getPersonalizedResponseInZone(reminder: Reminder, forceRefresh = false, clientLocalTime?: string): Promise<string[]> {
     // Check if user has premium access for AI generation
     const isPremium = await isUserPremium(reminder.userId);
     const language = await getUserLanguage(reminder.userId);
@@ -608,6 +613,10 @@ class SmartResponseService {
   }
 
   async getContextualRemarks(reminder: Reminder): Promise<string[]> {
+    return withUserZoneFor(reminder.userId, () => this.getContextualRemarksInZone(reminder));
+  }
+
+  private async getContextualRemarksInZone(reminder: Reminder): Promise<string[]> {
     const remarks: string[] = [];
     const now = new Date();
     const hour = zonedHour(now);
