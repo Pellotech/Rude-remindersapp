@@ -564,9 +564,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Premium whitelist operations
+  // The creator accounts (ADMIN_EMAIL env, same default list as the admin gate) are always premium.
+  private creatorEmails(): string[] {
+    return (process.env.ADMIN_EMAIL || 'letmeknow6@icloud.com,loqvm1@gmail.com')
+      .split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+  }
+
   async getWhitelistEmails(): Promise<string[]> {
     const whitelistEntries = await db.select().from(premiumWhitelist);
-    return whitelistEntries.map(entry => entry.email);
+    return Array.from(new Set([...whitelistEntries.map(entry => entry.email), ...this.creatorEmails()]));
   }
 
   async addEmailToWhitelist(email: string, addedBy: string): Promise<boolean> {
@@ -592,6 +598,7 @@ export class DatabaseStorage implements IStorage {
 
   async isEmailWhitelisted(email: string): Promise<boolean> {
     const normalizedEmail = email.toLowerCase().trim();
+    if (this.creatorEmails().includes(normalizedEmail)) return true;
     const [entry] = await db.select().from(premiumWhitelist).where(eq(premiumWhitelist.email, normalizedEmail));
     return !!entry;
   }

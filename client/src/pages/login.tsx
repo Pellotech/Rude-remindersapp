@@ -261,12 +261,13 @@ export default function LoginPage() {
               >
                 {resendLoading ? "Sending..." : "Resend Email"}
               </Button>
-              <button
+              <Button
+                variant="outline"
                 onClick={() => { setShowVerificationScreen(false); setActiveTab("login"); }}
-                className="text-sm text-reem-text-muted hover:text-reem-ink"
+                className="w-full border-reem-navy text-reem-navy rounded-[14px] h-[48px]"
               >
                 Back to Login
-              </button>
+              </Button>
             </CardContent>
           </Card>
         </div>

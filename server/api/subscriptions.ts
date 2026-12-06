@@ -39,12 +39,13 @@ export function registerSubscriptionsRoutes(app: Express) {
         return res.status(404).json({ message: 'User not found' });
       }
 
+      const creatorPremium = !!user.email && await storage.isEmailWhitelisted(user.email);
       // Return stored RevenueCat customer info or default free status
       const customerInfo = {
         userId: userId,
         entitlements: user.revenueCatEntitlements || {},
-        subscriptionStatus: user.subscriptionStatus || 'free',
-        subscriptionPlan: user.subscriptionPlan || 'free',
+        subscriptionStatus: creatorPremium ? 'active' : (user.subscriptionStatus || 'free'),
+        subscriptionPlan: creatorPremium ? 'premium' : (user.subscriptionPlan || 'free'),
         subscriptionEndsAt: user.subscriptionEndsAt
       };
 

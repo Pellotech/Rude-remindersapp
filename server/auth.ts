@@ -133,7 +133,8 @@ function resultPage(title: string, message: string, ok: boolean): string {
     <img src="/logo.png" alt="Rude Box Reminders" style="width:120px;height:auto;margin-bottom:16px;" />
     <div style="font-size:44px;margin-bottom:8px;">${ok ? "🎉" : "⏰"}</div>
     <h2 style="color:#1B2A5E;margin:0 0 10px;">${title}</h2>
-    <p style="color:#374151;font-size:16px;line-height:1.5;margin:0;">${message}</p>
+    <p style="color:#374151;font-size:16px;line-height:1.5;margin:0 0 20px;">${message}</p>
+    <a href="/login" style="display:inline-block;background:#C53B3B;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:16px;">Go to login</a>
   </div>
 </body></html>`;
 }
