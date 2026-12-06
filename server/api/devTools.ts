@@ -212,6 +212,7 @@ export function registerDevToolsRoutes(app: Express) {
         selectedDays: [],
         isMultiDay: false,
         daySpecificMessages: null,
+        fromCreator: false,
         completed: false,
         completedAt: null,
         notAccomplished: false,

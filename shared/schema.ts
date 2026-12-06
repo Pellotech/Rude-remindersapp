@@ -114,10 +114,36 @@ export const reminders = pgTable("reminders", {
   isMultiDay: boolean("is_multi_day").default(false),
   selectedDays: text("selected_days").array().default(sql`'{}'::text[]`), // ["monday", "wednesday", "friday"]
   daySpecificMessages: text("day_specific_messages"), // JSON string with day-specific rude messages
+  // True for a personal reminder the creator wrote for this user (the "wind
+  // tunnel"). Its wording is never rewritten by the AI. Set only by the server;
+  // users cannot send it. Added at startup by server/utils/windTunnel.ts.
+  fromCreator: boolean("from_creator").default(false),
 
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
+
+// Log of everything the creator sent through the wind tunnel (email or personal reminder).
+// Created at startup by server/utils/windTunnel.ts.
+export const creatorMessages = pgTable("creator_messages", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  kind: varchar("kind", { length: 16 }).notNull(), // "email" | "reminder"
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userCode: varchar("user_code", { length: 10 }),
+  toEmail: varchar("to_email"),
+  subject: text("subject").notNull(),
+  body: text("body").notNull(),
+  deliverAt: timestamp("deliver_at").notNull(),
+  timeMode: varchar("time_mode", { length: 16 }).notNull(), // "now" | "user_local" | "my_time"
+  timeZoneUsed: varchar("time_zone_used", { length: 64 }),
+  status: varchar("status", { length: 16 }).notNull().default("scheduled"), // scheduled | sent | failed | cancelled
+  reminderId: varchar("reminder_id"),
+  error: text("error"),
+  createdBy: varchar("created_by"),
+  createdAt: timestamp("created_at").defaultNow(),
+  sentAt: timestamp("sent_at"),
+});
+export type CreatorMessage = typeof creatorMessages.$inferSelect;
 
 export const rudePhrasesData = pgTable("rude_phrases_data", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -189,6 +215,7 @@ const baseInsertReminderSchema = createInsertSchema(reminders).omit({
   updatedAt: true,
   completedAt: true,
   loggedAt: true,
+  fromCreator: true,
 });
 
 export const insertReminderSchema = baseInsertReminderSchema.refine((data) => {

@@ -12,6 +12,7 @@ import { eq, and, isNotNull, sql } from "drizzle-orm";
 import { backfillUserCodes, ensureUserCodeColumn } from "./utils/userCode";
 import { ensureLanguageColumn } from "./utils/userLanguage";
 import { ensureTimeZoneColumn } from "./utils/userTime";
+import { ensureWindTunnelTables } from "./services/windTunnelService";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -286,6 +287,7 @@ app.use("/api/auth/reset-password", authLimiter);
   await ensureUserCodeColumn();
   await ensureLanguageColumn();
   await ensureTimeZoneColumn();
+  await ensureWindTunnelTables();
 
   const server = await registerRoutes(app);
 

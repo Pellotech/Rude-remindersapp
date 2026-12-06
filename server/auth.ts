@@ -2,7 +2,7 @@ import { log as slog } from "./utils/logger";
 import { Strategy as LocalStrategy } from "passport-local";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
-import nodemailer from "nodemailer";
+import { sendMail, mailConfigured } from "./services/mailer";
 
 import passport from "passport";
 import session from "express-session";
@@ -121,8 +121,8 @@ function resendBlockedReason(email: string, ip: string): string | null {
   return null;
 }
 
-if (!process.env.EMAIL_APP_PASSWORD) {
-  console.error("⚠️  EMAIL_APP_PASSWORD is not set — verification and password-reset emails CANNOT be sent. New email sign-ups will be stuck until this secret is added.");
+if (!mailConfigured()) {
+  console.error("⚠️  No email sending is configured (set RESEND_API_KEY, or EMAIL_APP_PASSWORD on a host that allows SMTP) — verification and password-reset emails CANNOT be sent. New email sign-ups will be stuck until this is added.");
 }
 
 function resultPage(title: string, message: string, ok: boolean): string {
@@ -141,20 +141,11 @@ function resultPage(title: string, message: string, ok: boolean): string {
 // --- Email Verification Sender ---
 async function sendVerificationEmail(toEmail: string, token: string): Promise<boolean> {
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER || "ruderemindersinfo@gmail.com",
-        pass: process.env.EMAIL_APP_PASSWORD,
-      },
-    });
-
     const domain = publicHost();
     const verifyUrl = `https://${domain}/api/auth/verify-email?token=${token}`;
     const logoUrl = `https://${domain}/logo.png`;
 
-    await transporter.sendMail({
-      from: `"Rude Box Reminders" <${process.env.EMAIL_USER || "ruderemindersinfo@gmail.com"}>`,
+    await sendMail({
       to: toEmail,
       subject: "Verify your Rude Box Reminders account",
       html: `
@@ -180,20 +171,11 @@ async function sendVerificationEmail(toEmail: string, token: string): Promise<bo
 // --- Password Reset Email Sender ---
 export async function sendPasswordResetEmail(toEmail: string, token: string): Promise<boolean> {
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER || "ruderemindersinfo@gmail.com",
-        pass: process.env.EMAIL_APP_PASSWORD,
-      },
-    });
-
     const domain = publicHost();
     const resetUrl = `https://${domain}/reset-password?token=${token}`;
     const logoUrl = `https://${domain}/logo.png`;
 
-    await transporter.sendMail({
-      from: `"Rude Box Reminders" <${process.env.EMAIL_USER || "ruderemindersinfo@gmail.com"}>`,
+    await sendMail({
       to: toEmail,
       subject: "Reset your Rude Box Reminders password",
       html: `

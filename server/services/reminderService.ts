@@ -101,16 +101,20 @@ class ReminderService {
       // const { smartResponseService } = await import('./smartResponseService');
       // const { followUpService } = await import('./followupService');
 
+      // A personal reminder from the creator is delivered word for word: no AI
+      // rewrite, no extra remarks, no follow-ups.
+      const fromCreator = !!(reminder as any).fromCreator;
+
       // Get personalized and contextual responses
-      let personalizedResponses = await smartResponseService.getPersonalizedResponse(reminder);
-      const contextualRemarks = await smartResponseService.getContextualRemarks(reminder);
+      let personalizedResponses = fromCreator ? [reminder.rudeMessage] : await smartResponseService.getPersonalizedResponse(reminder);
+      const contextualRemarks = fromCreator ? [] : await smartResponseService.getContextualRemarks(reminder);
 
       // This regenerates a FRESH response independent of whatever was checked
       // at creation time, so it needs its own moderation pass before it goes
       // out in a real notification. Falls back to the already-approved
       // rudeMessage from creation time rather than blocking the notification
       // entirely — the user still gets reminded, just with safe text.
-      if (personalizedResponses[0]) {
+      if (!fromCreator && personalizedResponses[0]) {
         const outputCheck = await moderationService.checkContent(personalizedResponses[0]);
         if (outputCheck.flagged) {
           slog.warn('content_blocked', {
@@ -147,7 +151,7 @@ class ReminderService {
       await notificationService.sendRealtimeNotification(enhancedReminder, user);
 
       // Schedule follow-up responses
-      await followUpService.scheduleFollowUps(reminder);
+      if (!fromCreator) await followUpService.scheduleFollowUps(reminder);
 
     } catch (error) {
       console.error(`Error triggering reminder ${reminder.id}:`, error);

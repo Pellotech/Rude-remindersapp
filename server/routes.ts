@@ -20,6 +20,8 @@ import { registerDevToolsRoutes } from "./api/devTools";
 import { registerQuotesRoutes } from "./api/quotes";
 import { registerSubscriptionsRoutes } from "./api/subscriptions";
 import { registerAdminRoutes } from "./api/admin";
+import { registerWindTunnelRoutes } from "./api/windTunnel";
+import { startWindTunnelScheduler } from "./services/windTunnelService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -44,6 +46,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerQuotesRoutes(app);
   registerSubscriptionsRoutes(app);
   registerAdminRoutes(app);
+  registerWindTunnelRoutes(app);
 
   const httpServer = createServer(app);
 
@@ -63,6 +66,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Initialize reminder scheduling
   reminderService.initializeScheduler();
+  startWindTunnelScheduler();
 
   return httpServer;
 }

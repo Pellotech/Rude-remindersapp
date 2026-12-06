@@ -2,6 +2,7 @@ import type { WebSocketServer } from "ws";
 import type { Reminder, User } from "@shared/schema";
 import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
+import { sendMail, mailConfigured } from './mailer';
 
 class NotificationService {
   private wss: WebSocketServer | null = null;
@@ -12,6 +13,9 @@ class NotificationService {
   }
 
   private initializeEmailService() {
+    // With RESEND_API_KEY set, mail goes out over HTTPS (see mailer.ts) and no
+    // SMTP connection is needed (Railway's Hobby plan blocks SMTP anyway).
+    if (process.env.RESEND_API_KEY) return;
     // Initialize email transporter with Gmail SMTP
     try {
       this.emailTransporter = nodemailer.createTransport({
@@ -173,7 +177,7 @@ class NotificationService {
   }
 
   async sendEmailNotification(reminder: Reminder, user: User) {
-    if (!this.emailTransporter) {
+    if (!mailConfigured() || (!process.env.RESEND_API_KEY && !this.emailTransporter)) {
       console.error('Email service not available - falling back to console log');
       console.log(`Would send email to ${user.email}: ${reminder.rudeMessage}`);
       return;
@@ -182,19 +186,13 @@ class NotificationService {
     try {
       const emailContent = this.generateEmailContent(reminder, user);
       
-      const mailOptions = {
-        from: {
-          name: 'Rude Box Reminders',
-          address: process.env.EMAIL_USER || 'ruderemindersinfo@gmail.com'
-        },
+      const messageId = await sendMail({
         to: user.email,
         subject: `🔔 Rude Box Reminder: ${reminder.title}`,
         html: emailContent,
-        text: this.generatePlainTextEmail(reminder)
-      };
-
-      const info = await this.emailTransporter.sendMail(mailOptions);
-      console.log(`✅ Email sent successfully to ${user.email}:`, info.messageId);
+        text: this.generatePlainTextEmail(reminder),
+      });
+      console.log(`✅ Email sent successfully to ${user.email}:`, messageId);
       
     } catch (error) {
       console.error(`❌ Failed to send email to ${user.email}:`, error);

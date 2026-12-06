@@ -173,6 +173,7 @@ export function registerRemindersRoutes(app: Express) {
             selectedDays: [], // Individual reminders don't have selectedDays
             isMultiDay: false,
             daySpecificMessages: null,
+            fromCreator: false,
             completed: false,
             completedAt: null,
             notAccomplished: false,
@@ -326,6 +327,7 @@ export function registerRemindersRoutes(app: Express) {
           selectedDays: [],
           isMultiDay: false,
           daySpecificMessages: null,
+          fromCreator: false,
           completed: false,
           completedAt: null,
           notAccomplished: false,
@@ -471,6 +473,15 @@ export function registerRemindersRoutes(app: Express) {
     try {
       const userId = signedInUserId(req);
       const validatedData = updateReminderSchema.parse(req.body);
+      // A personal reminder from the creator keeps its exact wording: the user
+      // can still move, complete or delete it, but not rewrite it (editing the
+      // text would make the server regenerate it as a normal rude reminder).
+      const existing = await storage.getReminder(req.params.id, userId);
+      if ((existing as any)?.fromCreator) {
+        delete (validatedData as any).originalMessage;
+        delete (validatedData as any).rudenessLevel;
+        delete (validatedData as any).title;
+      }
       const reminder = await storage.updateReminder(req.params.id, userId, validatedData);
 
       // Reschedule if needed
@@ -495,6 +506,9 @@ export function registerRemindersRoutes(app: Express) {
         return res.status(404).json({ message: "Reminder not found" });
       }
 
+      // Creator reminders are never regenerated
+      if ((reminder as any).fromCreator) return res.json(reminder);
+
       // Generate AI response
       const updatedReminder = await reminderService.generateReminderResponse(reminder);
 
@@ -516,6 +530,17 @@ export function registerRemindersRoutes(app: Express) {
 
       if (!reminder) {
         return res.status(404).json({ message: "Reminder not found" });
+      }
+
+      // Creator reminders have exactly one wording
+      if ((reminder as any).fromCreator) {
+        return res.json({
+          personalizedResponses: [reminder.rudeMessage],
+          contextualRemarks: [],
+          additionalResponses: [],
+          totalCount: 1,
+          generatedAt: new Date().toISOString(),
+        });
       }
 
       const { smartResponseService } = await import('../services/smartResponseService');

@@ -108,7 +108,7 @@ export async function rememberUserZone(userId: string, zone: Zone): Promise<void
   }
 }
 
-async function getStoredZone(userId: string): Promise<Zone> {
+export async function getStoredZone(userId: string): Promise<Zone> {
   const hit = stored.get(userId);
   if (hit && Date.now() - hit.at < STORED_MS) return hit.zone;
   try {
