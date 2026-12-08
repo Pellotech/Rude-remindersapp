@@ -14,6 +14,7 @@ import { ensureLanguageColumn } from "./utils/userLanguage";
 import { ensureTimeZoneColumn } from "./utils/userTime";
 import { ensureWindTunnelTables } from "./services/windTunnelService";
 import { ensureCostTables } from "./services/costGuard";
+import { ensureConsoleTables } from "./api/console";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -290,6 +291,7 @@ app.use("/api/auth/reset-password", authLimiter);
   await ensureTimeZoneColumn();
   await ensureWindTunnelTables();
   await ensureCostTables();
+  await ensureConsoleTables();
 
   const server = await registerRoutes(app);
 
@@ -316,6 +318,20 @@ app.use("/api/auth/reset-password", authLimiter);
 
     res.status(status).json({ message });
   });
+
+  // Admin console: its own page on admin.<domain> (or /console on any host).
+  // Never part of the mobile app bundle; the app page is untouched.
+  if (app.get("env") !== "development") {
+    app.use((req, res, next) => {
+      if (req.method !== "GET" || req.path.startsWith("/api")) return next();
+      const onAdminHost = (req.hostname || "").toLowerCase().startsWith("admin.");
+      const isConsolePath = req.path === "/console" || req.path.startsWith("/console/");
+      if (!(onAdminHost || isConsolePath) || path.extname(req.path)) return next();
+      res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      res.setHeader("Cache-Control", "no-store");
+      res.sendFile(path.resolve(__dirname, "public", "admin.html"));
+    });
+  }
 
   // Serve static files from client dist
   app.use(express.static(path.join(__dirname, '../client/dist')));
