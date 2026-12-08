@@ -106,7 +106,16 @@ class ReminderService {
       const fromCreator = !!(reminder as any).fromCreator;
 
       // Get personalized and contextual responses
-      let personalizedResponses = fromCreator ? [reminder.rudeMessage] : await smartResponseService.getPersonalizedResponse(reminder);
+      // Reuse the messages written (and already moderated) when the reminder was created, picking a
+      // random one to lead. This is the second AI call we no longer make: only a reminder with no saved
+      // messages falls back to generating fresh ones.
+      const saved = ((reminder as any).responses as string[] | undefined)?.filter((r) => typeof r === 'string' && r.trim()) ?? [];
+      const reusedSaved = !fromCreator && saved.length > 0;
+      let personalizedResponses = fromCreator
+        ? [reminder.rudeMessage]
+        : reusedSaved
+          ? [...saved].sort(() => Math.random() - 0.5)
+          : await smartResponseService.getPersonalizedResponse(reminder);
       const contextualRemarks = fromCreator ? [] : await smartResponseService.getContextualRemarks(reminder);
 
       // This regenerates a FRESH response independent of whatever was checked
@@ -114,7 +123,7 @@ class ReminderService {
       // out in a real notification. Falls back to the already-approved
       // rudeMessage from creation time rather than blocking the notification
       // entirely — the user still gets reminded, just with safe text.
-      if (!fromCreator && personalizedResponses[0]) {
+      if (!fromCreator && !reusedSaved && personalizedResponses[0]) {
         const outputCheck = await moderationService.checkContent(personalizedResponses[0]);
         if (outputCheck.flagged) {
           slog.warn('content_blocked', {
