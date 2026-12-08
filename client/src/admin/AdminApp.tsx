@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, Users, Send, Crown, Gauge, ToggleLeft, ThumbsUp, UserCog, ScrollText,
-  Lock, LogOut, Loader2, Shield, Search, Clock, LayoutGrid, FlaskConical,
+  Lock, LogOut, Loader2, Shield, Search, Clock, LayoutGrid, FlaskConical, BarChart3,
 } from "lucide-react";
 import { apiRequest, setAuthToken, clearAuthToken, getAuthToken } from "@/lib/queryClient";
 import { apiErrorText } from "@/lib/admin";
@@ -67,6 +67,58 @@ function Dashboard() {
   );
 }
 
+function Bars({ rows, label, value }: { rows: any[]; label: (r: any) => string; value: (r: any) => number }) {
+  const max = Math.max(1, ...rows.map(value));
+  return (
+    <div className="flex items-end gap-1.5 h-28">
+      {rows.map((r, i) => (
+        <div key={i} className="flex-1 flex flex-col items-center justify-end h-full" title={`${label(r)}: ${value(r)}`}>
+          <div className="w-full rounded-t" style={{ height: `${(value(r) / max) * 100}%`, minHeight: value(r) ? 4 : 1, background: GOLD }} />
+          <div className="text-[10px] mt-1 truncate w-full text-center" style={{ color: palette.uiLabel3 }}>{label(r)}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function UsagePage() {
+  const { data, isLoading, error } = useQuery<any>({ queryKey: ["/api/console/usage"] });
+  if (isLoading) return <Loader2 className="h-6 w-6 animate-spin" style={{ color: GOLD }} />;
+  if (error || !data) return <p style={{ color: palette.red }}>Couldn't load usage.</p>;
+  const t = data.totals;
+  const tiles: [string, string | number, string?][] = [
+    ["Active today", data.active.dau, "made a reminder in 24h"], ["Active this week", data.active.wau], ["Active this month", data.active.mau],
+    ["Activated", `${t.activationPct}%`, `${t.usersWithReminder} of ${t.users} users made a reminder`],
+    ["Completion rate", `${t.completionPct}%`, "reminders marked done"], ["It Hit rate", `${t.hitPct}%`, "of completed reminders"],
+    ["Avg per active user", t.avgPerActiveUser, "reminders"], ["Free users at limit", t.freeAtLimit, "15+ reminders this month (upgrade group)"],
+  ];
+  return (
+    <div className="space-y-4">
+      <p className="text-xs" style={{ color: palette.uiLabel3 }}>"Active" means created a reminder. App opens and screen visits aren't tracked yet.</p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {tiles.map(([l, v, sub]) => (
+          <div key={l} className="rounded-xl p-4" style={card}>
+            <div className="text-2xl font-bold text-white">{v}</div>
+            <div className="text-xs mt-1 text-white">{l}</div>
+            {sub && <div className="text-[11px] mt-0.5" style={{ color: palette.uiLabel3 }}>{sub}</div>}
+          </div>
+        ))}
+      </div>
+      <Panel><div className="text-sm font-semibold text-white mb-3">Reminders created per week</div>
+        <Bars rows={data.weekly} label={(r) => r.week.slice(5)} value={(r) => r.reminders} /></Panel>
+      <Panel><div className="text-sm font-semibold text-white mb-3">Active users per week</div>
+        <Bars rows={data.weekly} label={(r) => r.week.slice(5)} value={(r) => r.activeUsers} /></Panel>
+      <div className="grid md:grid-cols-2 gap-4">
+        <Panel><div className="text-sm font-semibold text-white mb-3">Rudeness levels</div>
+          <Bars rows={data.rudeness} label={(r) => `L${r.level}`} value={(r) => r.n} /></Panel>
+        <Panel><div className="text-sm font-semibold text-white mb-2">Top voices</div>
+          {data.voices.map((v: any) => <p key={v.voice} className="text-sm text-white flex justify-between"><span>{v.voice}</span><span style={{ color: palette.uiLabel3 }}>{v.n}</span></p>)}
+          <p className="text-xs pt-3" style={{ color: palette.uiLabel3 }}>Multi-day reminders: {t.multiDay} · From the creator: {t.fromCreator}</p></Panel>
+      </div>
+    </div>
+  );
+}
+
 function UsersPage({ canWrite }: { canWrite: boolean }) {
   const [q, setQ] = useState("");
   const [term, setTerm] = useState("");
@@ -117,6 +169,20 @@ function UsersPage({ canWrite }: { canWrite: boolean }) {
                 {detail.data.user.country ?? "no country"} · {detail.data.user.language ?? "en"} · {detail.data.user.time_zone ?? "no time zone"} ·
                 plan {detail.data.user.subscription_plan}/{detail.data.user.subscription_status}{detail.data.whitelisted ? " · on premium list" : ""}
               </p>
+              {detail.data.usage && (
+                <div className="pt-3 space-y-2">
+                  <p className="font-semibold">Usage</p>
+                  <p style={{ color: palette.uiLabel3 }}>
+                    {detail.data.usage.total} reminders ({detail.data.usage.last30} in 30 days) · {detail.data.usage.completionPct}% completed · {detail.data.usage.hits} It Hit ·
+                    avg rudeness {detail.data.usage.avgRudeness ?? "—"} · {detail.data.usage.activeDays30} active days in 30 · favourite voice {detail.data.usage.topVoice ?? "—"}
+                  </p>
+                  <p style={{ color: palette.uiLabel3 }}>
+                    First reminder {detail.data.usage.firstAt ? new Date(detail.data.usage.firstAt).toLocaleDateString() : "—"} · last {detail.data.usage.lastAt ? new Date(detail.data.usage.lastAt).toLocaleDateString() : "—"} ·
+                    AI {detail.data.usage.ai30.calls} calls / ${detail.data.usage.ai30.usd} (30d) · uploads {detail.data.usage.uploads.files} files, {detail.data.usage.uploads.mb} MB
+                  </p>
+                  <Bars rows={detail.data.usage.weekly} label={(r: any) => r.week.slice(5)} value={(r: any) => r.n} />
+                </div>
+              )}
               <p className="pt-2 font-semibold">Latest reminders</p>
               {detail.data.reminders.length === 0 ? <p style={{ color: palette.uiLabel3 }}>None</p> :
                 detail.data.reminders.map((r: any) => (
@@ -311,6 +377,7 @@ export default function AdminApp() {
   const pages: PageDef[] = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, perm: "dashboard", group: "Overview", render: () => <Dashboard /> },
     { id: "users", label: "Users", icon: Users, perm: "users.read", group: "People", render: () => <UsersPage canWrite={can("users.write")} /> },
+    { id: "usage", label: "Usage", icon: BarChart3, perm: "usage", group: "People", render: () => <UsagePage /> },
     { id: "wind", label: "Wind tunnel", icon: Send, perm: "wind", group: "People", render: () => <WindTunnel /> },
     { id: "premium", label: "Premium list", icon: Crown, perm: "premium", group: "Money", render: () => <DevWhitelist /> },
     { id: "costs", label: "AI & costs", icon: Gauge, perm: "costs", group: "Money", render: () => <AdminCosts /> },

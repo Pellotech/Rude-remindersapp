@@ -3,6 +3,7 @@
 import type { Express } from "express";
 import { pool } from "../db";
 import { storage } from "../storage";
+import { appUsage, userUsage } from "./usage";
 import { getAuthUserId, isAuthenticated, ADMIN_EMAILS } from "./shared";
 
 export type StaffRole = "owner" | "admin" | "support" | "viewer";
@@ -11,12 +12,12 @@ export const ROLES: StaffRole[] = ["owner", "admin", "support", "viewer"];
 // What each role may do. Owner can do everything.
 export type Perm =
   | "dashboard" | "users.read" | "users.write" | "premium" | "wind"
-  | "costs" | "flags" | "staff" | "audit" | "apppages";
+  | "costs" | "flags" | "staff" | "audit" | "apppages" | "usage";
 const PERMS: Record<StaffRole, Perm[]> = {
-  owner: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "staff", "audit", "apppages"],
-  admin: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "audit", "apppages"],
+  owner: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "staff", "audit", "apppages", "usage"],
+  admin: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "audit", "apppages", "usage"],
   support: ["dashboard", "users.read", "users.write"],
-  viewer: ["dashboard", "users.read", "costs"],
+  viewer: ["dashboard", "users.read", "costs", "usage"],
 };
 export const permsFor = (role: StaffRole) => PERMS[role];
 
@@ -170,8 +171,14 @@ export function registerConsoleRoutes(app: Express) {
       const reminders = (await pool.query(
         `SELECT id, title, rudeness_level, scheduled_for, completed, from_creator, created_at
          FROM reminders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 20`, [u.id])).rows;
-      res.json({ user: u, whitelisted: wl, reminders });
+      const usage = PERMS[(req as any).staff.role as StaffRole].includes("usage") ? await userUsage(u.id) : null;
+      res.json({ user: u, whitelisted: wl, reminders, usage });
     } catch (e) { console.error("[Console] user", e); res.status(500).json({ message: "Failed to load user" }); }
+  });
+
+  app.get("/api/console/usage", isAuthenticated, requireStaff("usage"), async (_req, res) => {
+    try { res.json(await appUsage()); }
+    catch (e) { console.error("[Console] usage", e); res.status(500).json({ message: "Failed to load usage" }); }
   });
 
   // Staff management (owner only)
