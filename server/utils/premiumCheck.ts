@@ -6,9 +6,9 @@ function getCurrentMonthKey(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 }
 
-const FREE_MONTHLY_LIMIT = 15;
-const POST_TRIAL_FREE_MONTHLY_LIMIT = 10;
-const PREMIUM_MONTHLY_LIMIT = 120;
+export const FREE_MONTHLY_LIMIT = 15;
+export const POST_TRIAL_FREE_MONTHLY_LIMIT = 10;
+export const PREMIUM_MONTHLY_LIMIT = 120;
 const FREE_TIER_DURATION_MONTHS = 6;
 
 function getFreeLimitForUser(createdAt: Date | string | null | undefined): number {

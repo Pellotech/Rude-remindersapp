@@ -9,6 +9,7 @@ import { palette } from '@/lib/theme';
 const card = { background: palette.uiCard, border: `1px solid ${palette.uiSeparator}` } as const;
 
 interface Costs {
+  caps: { group: string; label: string; value: string; used?: string; change: string }[];
   aiSwitchOn: boolean;
   limits: {
     aiDailyCapPerUser: number; aiDailyBudgetUsd: number;
@@ -47,6 +48,25 @@ export function AdminCosts() {
 
   return (
     <div className="space-y-4">
+      {d && d.caps && (
+        <div className="rounded-xl p-4 space-y-3" style={card}>
+          <div className="text-white font-semibold">Limits in force</div>
+          {Array.from(new Set(d.caps.map((c) => c.group))).map((g) => (
+            <div key={g} className="space-y-1">
+              <div className="text-xs uppercase tracking-wide" style={label}>{g}</div>
+              {d.caps.filter((c) => c.group === g).map((c) => (
+                <div key={c.label} className="flex items-start justify-between gap-3 text-sm">
+                  <div className="min-w-0">
+                    <div className="text-white">{c.label}</div>
+                    <div className="text-[11px]" style={label}>{c.used ? `${c.used} · ` : ''}{c.change}</div>
+                  </div>
+                  <div className="text-white font-semibold whitespace-nowrap">{c.value}</div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
       <div className="rounded-xl p-4 space-y-3" style={card}>
         <div className="flex items-center gap-2 text-white font-semibold"><Gauge className="h-4 w-4" style={{ color: palette.gold }} />AI text</div>
         {q.isLoading && <div className="text-sm" style={label}>Loading…</div>}
