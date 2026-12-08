@@ -34,6 +34,8 @@ interface ReminderContext {
   language?: LanguageCode;
   /** Who the call is for, so AI use can be counted per user */
   userId?: string;
+  /** The creator's own lines (premium library) — shown to the AI as examples of the voice */
+  styleExamples?: string[];
 }
 
 export class DeepSeekService {
@@ -139,6 +141,10 @@ export class DeepSeekService {
       }
     }
     
+    const styleBlock = context.styleExamples?.length
+      ? `\nThe creator's own lines are below. Study their voice, humor and warmth, then write NEW lines in the same spirit. Never copy them word for word:\n${context.styleExamples.map((l) => `- ${l}`).join('\n')}\n`
+      : '';
+
     return `Generate ${count} unique, personalized reminder messages for this task: "${task}"
 
 Context:
@@ -162,7 +168,8 @@ ${context.language && context.language !== 'en' ? `LANGUAGE: Write all ${count} 
 
 ` : ''}${rudenessLevel === 1 ? `9. SYMPATHY LEVEL: lead with empathy ("I know it's been a long day", "It's okay if you're not feeling it"), then encourage. Sound like a caring friend, never a drill sergeant.
 
-` : ''}Format: Return exactly ${count} messages, one per line, numbered 1-${count}.`;
+` : ''}${styleBlock}
+Format: Return exactly ${count} messages, one per line, numbered 1-${count}.`;
   }
 
   private parseResponses(content: string, expectedCount: number, language?: LanguageCode): string[] {

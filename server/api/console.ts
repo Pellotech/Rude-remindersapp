@@ -3,6 +3,9 @@
 import type { Express } from "express";
 import { pool } from "../db";
 import { storage } from "../storage";
+import { listLines, validateLine, ensureLineTables, MAX_LINE } from "../services/lineLibrary";
+import { moderationService } from "../services/moderationService";
+import { smartResponseService } from "../services/smartResponseService";
 import { appUsage, userUsage } from "./usage";
 import { getAuthUserId, isAuthenticated, ADMIN_EMAILS } from "./shared";
 
@@ -179,6 +182,79 @@ export function registerConsoleRoutes(app: Express) {
   app.get("/api/console/usage", isAuthenticated, requireStaff("usage"), async (_req, res) => {
     try { res.json(await appUsage()); }
     catch (e) { console.error("[Console] usage", e); res.status(500).json({ message: "Failed to load usage" }); }
+  });
+
+  // ── Reminder Lab: the creator's intro / landing line library + live tester ──
+  app.get("/api/console/lines", isAuthenticated, requireStaff("apppages"), async (req, res) => {
+    try { res.json({ max: MAX_LINE, rows: await listLines(req.query as any) }); }
+    catch (e) { console.error("[Console] lines", e); res.status(500).json({ message: "Failed to load lines" }); }
+  });
+
+  // Add one line, or many at once ({ texts: [...] }, one per line in the form)
+  app.post("/api/console/lines", isAuthenticated, requireStaff("apppages"), async (req: any, res) => {
+    try {
+      await ensureLineTables();
+      const texts: string[] = Array.isArray(req.body?.texts) ? req.body.texts : [req.body?.text];
+      if (texts.length > 100) return res.status(400).json({ message: "Add up to 100 lines at a time" });
+      let added = 0; const skipped: string[] = [];
+      for (const raw of texts) {
+        const v = validateLine({ ...req.body, text: raw });
+        if (!v.ok) { if (String(raw ?? "").trim()) skipped.push(`"${String(raw).slice(0, 40)}": ${v.message}`); continue; }
+        const mod = await moderationService.checkContent(v.value.text);
+        if (mod.flagged) { skipped.push(`"${v.value.text.slice(0, 40)}": blocked by the content check`); continue; }
+        await pool.query(
+          `INSERT INTO message_lines (tier, level, kind, text, created_by) VALUES ($1,$2,$3,$4,$5)`,
+          [v.value.tier, v.value.level, v.value.kind, v.value.text, req.staff.email],
+        );
+        added++;
+      }
+      if (added) await audit(req.staff, "lines.add", `${added} line(s)`, `${req.body?.kind}/${req.body?.tier}/level ${req.body?.level ?? "any"}`);
+      if (!added && skipped.length) return res.status(400).json({ message: skipped.join("; ") });
+      res.json({ success: true, added, skipped });
+    } catch (e) { console.error("[Console] add lines", e); res.status(500).json({ message: "Failed to add lines" }); }
+  });
+
+  app.patch("/api/console/lines/:id", isAuthenticated, requireStaff("apppages"), async (req: any, res) => {
+    try {
+      await ensureLineTables();
+      const cur = (await pool.query(`SELECT * FROM message_lines WHERE id = $1`, [req.params.id])).rows[0];
+      if (!cur) return res.status(404).json({ message: "Line not found" });
+      const v = validateLine({ tier: req.body?.tier ?? cur.tier, level: "level" in (req.body ?? {}) ? req.body.level : cur.level, kind: req.body?.kind ?? cur.kind, text: req.body?.text ?? cur.text });
+      if (!v.ok) return res.status(400).json({ message: v.message });
+      if (v.value.text !== cur.text) {
+        const mod = await moderationService.checkContent(v.value.text);
+        if (mod.flagged) return res.status(400).json({ message: "Blocked by the content check" });
+      }
+      const active = typeof req.body?.active === "boolean" ? req.body.active : cur.active;
+      await pool.query(`UPDATE message_lines SET tier=$1, level=$2, kind=$3, text=$4, active=$5 WHERE id=$6`,
+        [v.value.tier, v.value.level, v.value.kind, v.value.text, active, req.params.id]);
+      await audit(req.staff, "lines.edit", req.params.id, active !== cur.active ? (active ? "turned on" : "turned off") : "edited");
+      res.json({ success: true });
+    } catch (e) { console.error("[Console] edit line", e); res.status(500).json({ message: "Failed to update line" }); }
+  });
+
+  app.delete("/api/console/lines/:id", isAuthenticated, requireStaff("apppages"), async (req: any, res) => {
+    try {
+      await ensureLineTables();
+      const r = await pool.query(`DELETE FROM message_lines WHERE id = $1 RETURNING text`, [req.params.id]);
+      if (r.rowCount) await audit(req.staff, "lines.delete", req.params.id, String(r.rows[0].text).slice(0, 80));
+      res.json({ success: true });
+    } catch (e) { res.status(500).json({ message: "Failed to delete line" }); }
+  });
+
+  // Try it: what would a Free / Premium user get for this task? Nothing is saved.
+  app.post("/api/console/lab/preview", isAuthenticated, requireStaff("apppages"), async (req: any, res) => {
+    try {
+      const task = String(req.body?.task ?? "").trim().slice(0, 200);
+      const level = Number(req.body?.level) || 3;
+      const tier = req.body?.tier === "premium" ? "premium" : "free";
+      if (task.length < 2) return res.status(400).json({ message: "Type a task first" });
+      if (!(level >= 1 && level <= 5)) return res.status(400).json({ message: "Level must be 1 to 5" });
+      res.json(await smartResponseService.previewForLab(task, level, tier, getAuthUserId(req) as string));
+    } catch (e: any) {
+      console.error("[Console] lab preview", e);
+      res.status(500).json({ message: e?.message?.includes("paused") ? "AI is switched off (see AI & costs)" : (e?.message || "Preview failed") });
+    }
   });
 
   // Staff management (owner only)

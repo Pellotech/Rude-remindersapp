@@ -15,6 +15,7 @@ import { ensureTimeZoneColumn } from "./utils/userTime";
 import { ensureWindTunnelTables } from "./services/windTunnelService";
 import { ensureCostTables } from "./services/costGuard";
 import { ensureConsoleTables } from "./api/console";
+import { ensureLineTables } from "./services/lineLibrary";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -292,6 +293,7 @@ app.use("/api/auth/reset-password", authLimiter);
   await ensureWindTunnelTables();
   await ensureCostTables();
   await ensureConsoleTables();
+  await ensureLineTables();
 
   const server = await registerRoutes(app);
 

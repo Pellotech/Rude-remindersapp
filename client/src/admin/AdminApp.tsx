@@ -14,7 +14,7 @@ import { AdminFeatureFlags } from "@/components/admin/AdminFeatureFlags";
 import { AdminHits } from "@/components/admin/AdminHits";
 import { DevWhitelist } from "@/components/dev/DevWhitelist";
 import { AppPages } from "./AppPages";
-import DevPreview from "@/pages/DevPreview";
+import { ReminderLab } from "./ReminderLab";
 
 const GOLD = palette.gold;
 const SESSION_KEY = "dev_space_session";
@@ -384,7 +384,7 @@ export default function AdminApp() {
     { id: "hits", label: "“It Hit” feedback", icon: ThumbsUp, perm: "flags", group: "Content", render: () => <AdminHits /> },
     { id: "flags", label: "Feature flags", icon: ToggleLeft, perm: "flags", group: "System", render: () => <AdminFeatureFlags /> },
     { id: "apppages", label: "App pages", icon: LayoutGrid, perm: "apppages", group: "App", render: () => <AppPages /> },
-    { id: "lab", label: "Reminder lab", icon: FlaskConical, perm: "apppages", group: "App", render: () => <div className="rounded-xl overflow-hidden bg-white"><DevPreview /></div> },
+    { id: "lab", label: "Reminder lab", icon: FlaskConical, perm: "apppages", group: "App", render: () => <ReminderLab /> },
     { id: "staff", label: "Staff", icon: UserCog, perm: "staff", group: "System", render: () => <StaffPage /> },
     { id: "audit", label: "Audit log", icon: ScrollText, perm: "audit", group: "System", render: () => <AuditPage /> },
   ];

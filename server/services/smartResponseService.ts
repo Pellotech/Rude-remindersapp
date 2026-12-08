@@ -7,6 +7,8 @@ import { moderationService } from './moderationService.js';
 import { log as slog } from '../utils/logger.js';
 import { getUserLanguage } from '../utils/userLanguage';
 import { localizeLines } from './localize';
+import { decorateForFree, examplesForPremium } from './lineLibrary';
+import { randomUUID } from 'crypto';
 
 interface UserBehaviorData {
   userId: string;
@@ -67,7 +69,8 @@ class SmartResponseService {
           timeOfDay,
           clientLocalTime,
           language,
-          userId: reminder.userId
+          userId: reminder.userId,
+          styleExamples: await examplesForPremium(reminder.rudenessLevel, reminder.originalMessage)
         };
         
         console.log(`\n🤖 Calling DeepSeek API with context:`, JSON.stringify(context, null, 2));
@@ -114,10 +117,27 @@ class SmartResponseService {
     
     // Fallback to template responses for free users or if DeepSeek is unavailable
     console.log('\n📝 Using fallback template responses instead of AI');
-    const templates = await this.getLegacyPersonalizedResponse(reminder, forceRefresh);
+    const stock = await this.getLegacyPersonalizedResponse(reminder, forceRefresh);
+    const templates = await decorateForFree(stock, reminder.rudenessLevel, reminder.originalMessage);
     return localizeLines(templates, language);
   }
   
+  // Reminder Lab (admin console): see what Free or Premium would produce for a task, without saving anything.
+  async previewForLab(task: string, level: number, tier: 'free' | 'premium', userId: string): Promise<{ responses: string[]; examples: string[] }> {
+    if (tier === 'premium') {
+      if (!this.deepseekService) throw new Error('The AI service is not available');
+      const examples = await examplesForPremium(level, task);
+      const responses = await this.deepseekService.generatePersonalizedResponses({
+        task, category: this.categorizeReminder(task), rudenessLevel: level,
+        timeOfDay: this.getTimeOfDay(new Date()), language: 'en', userId, styleExamples: examples,
+      } as any, 4);
+      return { responses, examples };
+    }
+    const tmp = { id: randomUUID(), userId, originalMessage: task, title: task, context: null, rudenessLevel: level } as unknown as Reminder;
+    const stock = await this.getLegacyPersonalizedResponse(tmp, true);
+    return { responses: await decorateForFree(stock, level, task), examples: [] };
+  }
+
   // Existing logic as fallback
   private async getLegacyPersonalizedResponse(reminder: Reminder, forceRefresh = false): Promise<string[]> {
     const userBehavior = await this.getUserBehaviorData(reminder.userId);
