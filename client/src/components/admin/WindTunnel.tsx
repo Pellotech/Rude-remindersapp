@@ -26,7 +26,7 @@ interface LogRow {
   deliverAt: string;
   timeMode: string;
   timeZoneUsed: string | null;
-  status: 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled';
+  status: 'scheduled' | 'sending' | 'sent' | 'failed' | 'cancelled' | 'pending_approval' | 'approving' | 'rejected';
   error: string | null;
   createdAt: string | null;
 }
@@ -71,6 +71,9 @@ const STATUS_STYLE: Record<LogRow['status'], { bg: string; fg: string; label: st
   sent: { bg: '#0F3B24', fg: '#4ADE80', label: 'Sent' },
   failed: { bg: '#4A1414', fg: '#F87171', label: 'Failed' },
   cancelled: { bg: '#2A2A2A', fg: '#9CA3AF', label: 'Cancelled' },
+  pending_approval: { bg: '#3B2F0B', fg: '#F5C451', label: 'Needs approval' },
+  approving: { bg: '#3B2F0B', fg: '#F5C451', label: 'Approving' },
+  rejected: { bg: '#2A2A2A', fg: '#9CA3AF', label: 'Rejected' },
 };
 
 export function WindTunnel() {
@@ -125,6 +128,12 @@ export function WindTunnel() {
     mutationFn: (id: string) => apiRequest(`/api/admin/wind-tunnel/${id}/cancel`, { method: 'POST' }),
     onSuccess: () => { toast({ title: 'Cancelled' }); qc.invalidateQueries({ queryKey: ['/api/admin/wind-tunnel/log'] }); },
     onError: (e) => toast({ title: "Couldn't cancel", description: apiErrorText(e, 'It may already have gone out.'), variant: 'destructive' }),
+  });
+
+  const review = useMutation({
+    mutationFn: ({ id, action }: { id: string; action: 'approve' | 'reject' }) => apiRequest(`/api/admin/wind-tunnel/${id}/${action}`, { method: 'POST' }),
+    onSuccess: (_d, v) => { toast({ title: v.action === 'approve' ? 'Approved' : 'Rejected' }); qc.invalidateQueries({ queryKey: ['/api/admin/wind-tunnel/log'] }); },
+    onError: (e) => toast({ title: "Couldn't update it", description: apiErrorText(e, 'Try again.'), variant: 'destructive' }),
   });
 
   const canSend = !!user && subject.trim() && body.trim() && !send.isPending
@@ -254,7 +263,16 @@ export function WindTunnel() {
                 {m.status === 'scheduled' ? 'Lands' : 'Landed'} {fmt(m.deliverAt, m.timeZoneUsed)}{m.timeZoneUsed ? ` (their clock, ${m.timeZoneUsed})` : ''}
               </div>
               {m.error && <div className="text-xs mt-1" style={{ color: '#F87171' }}>{m.error}</div>}
-              {m.status === 'scheduled' && (
+              {m.status === 'pending_approval' && (
+                <div className="mt-2">
+                  <div className="text-xs whitespace-pre-wrap mb-2" style={{ color: palette.uiLabel2 }}>{m.body}</div>
+                  <div className="flex gap-3">
+                    <button onClick={() => review.mutate({ id: m.id, action: 'approve' })} disabled={review.isPending} className="text-xs px-3 py-1 rounded-md" style={{ background: palette.gold, color: palette.ink }} data-testid={`wt-approve-${m.id}`}>Approve</button>
+                    <button onClick={() => review.mutate({ id: m.id, action: 'reject' })} disabled={review.isPending} className="text-xs" style={{ color: '#F87171' }} data-testid={`wt-reject-${m.id}`}>Reject</button>
+                  </div>
+                </div>
+              )}
+              {(m.status === 'scheduled' || m.status === 'pending_approval') && (
                 <button onClick={() => cancel.mutate(m.id)} disabled={cancel.isPending} className="mt-2 text-xs flex items-center gap-1" style={{ color: '#F87171' }} data-testid={`wt-cancel-${m.id}`}>
                   <X className="h-3 w-3" />Cancel
                 </button>

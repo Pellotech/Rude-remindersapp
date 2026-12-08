@@ -8,7 +8,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'wouter';
-import { Shield, ChevronLeft, ChevronRight, LogIn, Loader2, Lock, LayoutGrid, Crown, Users, ToggleLeft, Target, FlaskConical, RotateCcw, Wind } from 'lucide-react';
+import { Shield, ChevronLeft, ChevronRight, LogIn, Loader2, Lock, LayoutGrid, Crown, Users, ToggleLeft, Target, FlaskConical, RotateCcw, Wind, Gauge } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { apiRequest } from '@/lib/queryClient';
 import { isAdminEmail, apiErrorText } from '@/lib/admin';
@@ -16,6 +16,7 @@ import { AdminUsers } from '@/components/admin/AdminUsers';
 import { AdminFeatureFlags } from '@/components/admin/AdminFeatureFlags';
 import { AdminHits } from '@/components/admin/AdminHits';
 import { WindTunnel } from '@/components/admin/WindTunnel';
+import { AdminCosts } from '@/components/admin/AdminCosts';
 import { AdminEnvBadge } from '@/components/admin/AdminEnvBadge';
 import { DevWhitelist } from '@/components/dev/DevWhitelist';
 import { PagePreview, PAGES, ViewMode } from '@/components/dev/PagePreview';
@@ -27,12 +28,13 @@ const SESSION_KEY = 'dev_space_session';
 const GOLD = palette.gold;
 const card = { background: palette.uiCard, border: `1px solid ${palette.uiSeparator}` } as const;
 
-type Tab = 'pages' | 'whitelist' | 'users' | 'wind' | 'toggles' | 'hits' | 'lab';
+type Tab = 'pages' | 'whitelist' | 'users' | 'wind' | 'costs' | 'toggles' | 'hits' | 'lab';
 const TABS: { id: Tab; label: string; icon: JSX.Element }[] = [
   { id: 'pages', label: 'Pages', icon: <LayoutGrid className="h-4 w-4" /> },
   { id: 'whitelist', label: 'Whitelist', icon: <Crown className="h-4 w-4" /> },
   { id: 'users', label: 'Users', icon: <Users className="h-4 w-4" /> },
   { id: 'wind', label: 'Wind Tunnel', icon: <Wind className="h-4 w-4" /> },
+  { id: 'costs', label: 'Costs', icon: <Gauge className="h-4 w-4" /> },
   { id: 'toggles', label: 'Toggles', icon: <ToggleLeft className="h-4 w-4" /> },
   { id: 'hits', label: 'Hits', icon: <Target className="h-4 w-4" /> },
   { id: 'lab', label: 'Reminder Lab', icon: <FlaskConical className="h-4 w-4" /> },
@@ -268,6 +270,7 @@ export default function DevSpace() {
           {tab === 'whitelist' && <DevWhitelist />}
           {tab === 'users' && <AdminUsers />}
           {tab === 'wind' && <WindTunnel />}
+          {tab === 'costs' && <AdminCosts />}
           {tab === 'toggles' && <AdminFeatureFlags />}
           {tab === 'hits' && <AdminHits />}
           {tab === 'lab' && <div className="rounded-xl overflow-hidden bg-white"><DevPreview /></div>}

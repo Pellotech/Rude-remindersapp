@@ -1,18 +1,29 @@
 // Wind tunnel (creator → one user). Admin-only, behind the Developer Space lock.
 // The logic lives in server/services/windTunnelService.ts.
 import type { Express } from "express";
-import { getAuthUserId, isAdmin, requireDevSession, isAuthenticated } from "./shared";
+import { getAuthUserId, isAdmin, requireDevSession, isAuthenticated, ADMIN_EMAILS } from "./shared";
+import { storage } from "../storage";
 import {
+  approveCreatorMessage,
+  rejectCreatorMessage,
   cancelCreatorMessage,
   listCreatorMessages,
   lookupUser,
   sendCreatorMessage,
   type DeliverVia,
+  type SenderRole,
   type TimeMode,
 } from "../services/windTunnelService";
 
 const VIA: DeliverVia[] = ["reminder", "email", "both"];
 const MODES: TimeMode[] = ["now", "user_local", "my_time"];
+
+/** The creator emails are owners; anyone else who ever gets in here is staff. */
+async function roleOf(req: any): Promise<SenderRole> {
+  const id = getAuthUserId(req);
+  const user = id ? await storage.getUser(id) : undefined;
+  return user?.email && ADMIN_EMAILS.includes(user.email.toLowerCase()) ? "owner" : "staff";
+}
 
 export function registerWindTunnelRoutes(app: Express) {
   const guard = [isAuthenticated, isAdmin, requireDevSession] as const;
@@ -51,6 +62,7 @@ export function registerWindTunnelRoutes(app: Express) {
         localTime: typeof b.localTime === "string" ? b.localTime : undefined,
         atIso: typeof b.atIso === "string" ? b.atIso : undefined,
         createdBy: String(getAuthUserId(req) ?? "admin"),
+        role: await roleOf(req),
       });
       res.json({ sent });
     } catch (err: any) {
@@ -67,6 +79,30 @@ export function registerWindTunnelRoutes(app: Express) {
     } catch (err) {
       console.error("[WindTunnel] log failed:", err);
       res.status(500).json({ message: "Failed to load the log" });
+    }
+  });
+
+  app.post("/api/admin/wind-tunnel/:id/approve", ...guard, async (req: any, res) => {
+    try {
+      if ((await roleOf(req)) !== "owner") return res.status(403).json({ message: "Only an owner can approve messages." });
+      const ok = await approveCreatorMessage(String(req.params.id));
+      if (!ok) return res.status(409).json({ message: "That message isn't waiting for approval." });
+      res.json({ ok: true });
+    } catch (err) {
+      console.error("[WindTunnel] approve failed:", err);
+      res.status(500).json({ message: "Approve failed" });
+    }
+  });
+
+  app.post("/api/admin/wind-tunnel/:id/reject", ...guard, async (req: any, res) => {
+    try {
+      if ((await roleOf(req)) !== "owner") return res.status(403).json({ message: "Only an owner can reject messages." });
+      const ok = await rejectCreatorMessage(String(req.params.id));
+      if (!ok) return res.status(409).json({ message: "That message isn't waiting for approval." });
+      res.json({ ok: true });
+    } catch (err) {
+      console.error("[WindTunnel] reject failed:", err);
+      res.status(500).json({ message: "Reject failed" });
     }
   });
 

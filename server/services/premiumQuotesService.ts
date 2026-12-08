@@ -1,4 +1,5 @@
 import { DeepSeekService } from './deepseekService.js';
+import { requireAi, recordAiUsage } from './costGuard.js';
 import { getUserLanguage } from '../utils/userLanguage';
 import { localizeText } from './localize';
 import { zonedHour } from "../utils/userTime";
@@ -74,6 +75,7 @@ export class PremiumQuotesService {
         timeOfDay: context.timeOfDay || timeOfDay
       });
 
+      await requireAi(userId);
       const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -102,6 +104,7 @@ export class PremiumQuotesService {
       }
 
       const data = await response.json();
+      void recordAiUsage({ userId, service: 'quotes', usage: data.usage });
       const content = data.choices[0]?.message?.content?.trim();
       
       if (content) {

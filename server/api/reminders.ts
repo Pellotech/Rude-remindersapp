@@ -9,6 +9,8 @@ import { reminderService } from "../services/reminderService";
 import crypto from "crypto";
 import { log as slog } from "../utils/logger";
 import multer from "multer";
+import fs from "fs";
+import { checkUpload, recordUpload } from "../services/costGuard";
 import { getAuthUserId, isJunkFeedbackText, upload, isAuthenticated, getNextDayOccurrence, signedInUserId } from "./shared";
 
 export function registerRemindersRoutes(app: Express) {
@@ -27,10 +29,21 @@ export function registerRemindersRoutes(app: Express) {
   });
 
   // File upload endpoint (protected - requires authentication)
-  app.post('/api/upload', isAuthenticated, upload.single('file'), (req, res) => {
+  app.post('/api/upload', isAuthenticated, upload.single('file'), async (req: any, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ error: 'No file uploaded' });
+      }
+
+      // Storage quota and daily upload limit (see services/costGuard.ts)
+      const uploaderId = getAuthUserId(req);
+      if (uploaderId) {
+        const verdict = await checkUpload(uploaderId, req.file.size);
+        if (!verdict.ok) {
+          try { fs.unlinkSync(req.file.path); } catch { /* already gone */ }
+          return res.status(413).json({ error: verdict.message || 'Upload limit reached.' });
+        }
+        await recordUpload(uploaderId, req.file.filename, req.file.size, req.file.mimetype);
       }
       
       // Return the file path relative to attached_assets

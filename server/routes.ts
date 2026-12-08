@@ -21,6 +21,7 @@ import { registerQuotesRoutes } from "./api/quotes";
 import { registerSubscriptionsRoutes } from "./api/subscriptions";
 import { registerAdminRoutes } from "./api/admin";
 import { registerWindTunnelRoutes } from "./api/windTunnel";
+import { registerCostRoutes } from "./api/costs";
 import { startWindTunnelScheduler } from "./services/windTunnelService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -47,6 +48,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerSubscriptionsRoutes(app);
   registerAdminRoutes(app);
   registerWindTunnelRoutes(app);
+  registerCostRoutes(app);
 
   const httpServer = createServer(app);
 

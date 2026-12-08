@@ -66,7 +66,8 @@ class SmartResponseService {
           culturalBackground: user?.ethnicity || undefined,
           timeOfDay,
           clientLocalTime,
-          language
+          language,
+          userId: reminder.userId
         };
         
         console.log(`\n🤖 Calling DeepSeek API with context:`, JSON.stringify(context, null, 2));

@@ -1,4 +1,5 @@
 import { languageInfo, type LanguageCode } from "@shared/languages";
+import { requireAi, recordAiUsage } from "./costGuard";
 
 interface DeepSeekResponse {
   id: string;
@@ -31,6 +32,8 @@ interface ReminderContext {
   clientLocalTime?: string;
   /** Write the messages in this language (default English) */
   language?: LanguageCode;
+  /** Who the call is for, so AI use can be counted per user */
+  userId?: string;
 }
 
 export class DeepSeekService {
@@ -59,6 +62,7 @@ export class DeepSeekService {
         hour12: true,
       });
 
+      await requireAi(context.userId);
       const response = await fetch(`${this.baseUrl}/chat/completions`, {
         method: 'POST',
         headers: {
@@ -87,6 +91,7 @@ export class DeepSeekService {
       }
 
       const data: DeepSeekResponse = await response.json();
+      void recordAiUsage({ userId: context.userId, service: 'responses', usage: data.usage });
       const content = data.choices[0]?.message?.content;
       
       if (!content) {
@@ -258,6 +263,7 @@ ${context.language && context.language !== 'en' ? `LANGUAGE: Write all ${count} 
     if (lines.length === 0) return [];
     const target = languageInfo(language).english;
     try {
+      await requireAi();
       const response = await fetch(`${this.baseUrl}/chat/completions`, {
         method: 'POST',
         headers: {
@@ -279,6 +285,7 @@ ${context.language && context.language !== 'en' ? `LANGUAGE: Write all ${count} 
       });
       if (!response.ok) throw new Error(`DeepSeek API error: ${response.status}`);
       const data: DeepSeekResponse = await response.json();
+      void recordAiUsage({ service: 'translation', usage: data.usage });
       const content = data.choices[0]?.message?.content ?? '';
       const jsonText = content.slice(content.indexOf('['), content.lastIndexOf(']') + 1);
       const parsed = JSON.parse(jsonText);

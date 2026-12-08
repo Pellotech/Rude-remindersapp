@@ -20,11 +20,62 @@ import { creatorMessages, reminders, users, type CreatorMessage } from "@shared/
 import { sendMail } from "./mailer";
 import { reminderService } from "./reminderService";
 import { fromWall, getStoredZone, toWall, type Zone } from "../utils/userTime";
+import { checkContent } from "./moderationService";
+import { storage } from "../storage";
 
 export type TimeMode = "now" | "user_local" | "my_time";
 export type DeliverVia = "reminder" | "email" | "both";
 
 const MAX_DAYS_AHEAD = 60;
+
+// ── Staff safeguards ─────────────────────────────────────────────────────────
+// Owners (the creator emails) can send anything. Staff messages are screened,
+// limited per day, and (unless the owner turns it off) held for approval.
+export type SenderRole = "owner" | "staff";
+
+const LINK_ALLOW = (process.env.WIND_TUNNEL_LINK_ALLOW || "rudeboxreminders.com")
+  .split(",").map((d) => d.trim().toLowerCase()).filter(Boolean);
+const STAFF_DAILY_CAP = Number(process.env.WIND_TUNNEL_STAFF_DAILY_CAP) > 0 ? Number(process.env.WIND_TUNNEL_STAFF_DAILY_CAP) : 20;
+
+/** What staff may not put in a message: contact details and links outside the allowed list. */
+export function findBlockedContent(text: string): string | null {
+  if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(text)) return "email addresses";
+  for (const run of text.match(/\+?\d[\d\s().-]{7,}\d/g) ?? []) {
+    if (run.replace(/\D/g, "").length >= 9) return "phone numbers or long ID numbers";
+  }
+  const links = text.match(/(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|co|app|me|ly|gg|xyz|info|biz|ru|cn|tk|link|click|top|site|online|dev|ai)\b[^\s]*/gi) ?? [];
+  for (const l of links) {
+    const host = l.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split(/[/?#:]/)[0].toLowerCase();
+    if (!LINK_ALLOW.some((d) => host === d || host.endsWith("." + d))) return "links to other sites";
+  }
+  return null;
+}
+
+/** Throws a plain-English Error when a staff message shouldn't go out. */
+export async function screenStaffMessage(subject: string, body: string): Promise<void> {
+  const text = `${subject}\n${body}`;
+  const blocked = findBlockedContent(text);
+  if (blocked) throw new Error(`Staff messages can't include ${blocked}.`);
+  const mod = await checkContent(text);
+  if (mod.flagged) throw new Error("That message was blocked by the content check. Reword it and try again.");
+}
+
+async function enforceStaffCap(staffId: string): Promise<void> {
+  const r = await db.execute(sql`SELECT COUNT(*) AS c FROM creator_messages WHERE created_by = ${staffId} AND created_at >= now() - interval '24 hours'`);
+  if (Number((r.rows[0] as any)?.c ?? 0) >= STAFF_DAILY_CAP) {
+    throw new Error(`Daily send limit reached (${STAFF_DAILY_CAP}). Try again tomorrow.`);
+  }
+}
+
+/** Staff messages wait for an owner unless the "wind_tunnel_approval" flag has been switched off. */
+export async function approvalRequired(): Promise<boolean> {
+  try {
+    const flag = await storage.getFeatureFlag("wind_tunnel_approval");
+    return flag ? flag.enabled : true;
+  } catch {
+    return true;
+  }
+}
 
 /** Creates what the wind tunnel needs. Safe to run on every start. */
 export async function ensureWindTunnelTables(): Promise<void> {
@@ -94,6 +145,7 @@ export interface SendInput {
   localTime?: string;   // HH:mm       (user_local)
   atIso?: string;       // ISO instant (my_time)
   createdBy: string;
+  role?: SenderRole;    // default owner
 }
 
 /** Works out the real instant to deliver at. Throws a plain-English Error when it can't. */
@@ -178,6 +230,13 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
   if (!user) throw new Error("User not found.");
   const { at, zoneUsed } = await resolveDeliverAt(input);
 
+  let pending = false;
+  if (input.role === "staff") {
+    await screenStaffMessage(input.subject, input.body);
+    await enforceStaffCap(input.createdBy);
+    pending = await approvalRequired();
+  }
+
   const base = {
     userId: user.id,
     userCode: user.userCode ?? null,
@@ -194,26 +253,33 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
   if (input.via === "reminder" || input.via === "both") {
     // "Now" gets a minute's head start so the reminder is still in the future when it lands.
     const when = input.timeMode === "now" ? new Date(Date.now() + 60_000) : at;
-    const [rem] = await db.insert(reminders).values({
-      userId: user.id,
-      title: input.subject,
-      rudeMessage: input.body,
-      originalMessage: input.body,
-      rudenessLevel: 3,
-      scheduledFor: when,
-      fromCreator: true,
-      browserNotification: true,
-      voiceNotification: false,
-      emailNotification: false,
-    }).returning();
-    const [log] = await db.insert(creatorMessages).values({ ...base, kind: "reminder", deliverAt: when, reminderId: rem.id }).returning();
-    written.push(log);
-    if (when.getTime() - Date.now() < 20 * 86_400_000) reminderService.scheduleReminder(rem);
+    if (pending) {
+      const [log] = await db.insert(creatorMessages).values({ ...base, kind: "reminder", deliverAt: when, status: "pending_approval" }).returning();
+      written.push(log);
+    } else {
+      const [rem] = await db.insert(reminders).values({
+        userId: user.id,
+        title: input.subject,
+        rudeMessage: input.body,
+        originalMessage: input.body,
+        rudenessLevel: 3,
+        scheduledFor: when,
+        fromCreator: true,
+        browserNotification: true,
+        voiceNotification: false,
+        emailNotification: false,
+      }).returning();
+      const [log] = await db.insert(creatorMessages).values({ ...base, kind: "reminder", deliverAt: when, reminderId: rem.id }).returning();
+      written.push(log);
+      if (when.getTime() - Date.now() < 20 * 86_400_000) reminderService.scheduleReminder(rem);
+    }
   }
 
   if (input.via === "email" || input.via === "both") {
-    const [log] = await db.insert(creatorMessages).values({ ...base, kind: "email" }).returning();
-    if (input.timeMode === "now") {
+    const [log] = await db.insert(creatorMessages).values({ ...base, kind: "email", ...(pending ? { status: "pending_approval" } : {}) }).returning();
+    if (pending) {
+      written.push(log);
+    } else if (input.timeMode === "now") {
       const taken = await claim(log.id);
       if (taken) await deliverEmailRow(taken);
       const [fresh] = await db.select().from(creatorMessages).where(eq(creatorMessages.id, log.id));
@@ -230,7 +296,7 @@ export async function cancelCreatorMessage(id: string): Promise<boolean> {
   const rows = await db
     .update(creatorMessages)
     .set({ status: "cancelled" })
-    .where(and(eq(creatorMessages.id, id), eq(creatorMessages.status, "scheduled")))
+    .where(and(eq(creatorMessages.id, id), sql`${creatorMessages.status} IN ('scheduled', 'pending_approval')`))
     .returning();
   const row = rows[0];
   if (!row) return false;
@@ -239,6 +305,52 @@ export async function cancelCreatorMessage(id: string): Promise<boolean> {
     await db.delete(reminders).where(and(eq(reminders.id, row.reminderId), eq(reminders.fromCreator, true), eq(reminders.completed, false)));
   }
   return true;
+}
+
+/** Owner approves a staff message that was held back; it then goes out as normal. */
+export async function approveCreatorMessage(id: string): Promise<boolean> {
+  const taken = await db
+    .update(creatorMessages)
+    .set({ status: "approving" })
+    .where(and(eq(creatorMessages.id, id), eq(creatorMessages.status, "pending_approval")))
+    .returning();
+  const row = taken[0];
+  if (!row) return false;
+  try {
+    const soonest = new Date(Date.now() + (row.kind === "reminder" ? 60_000 : 0));
+    const deliverAt = row.deliverAt.getTime() < soonest.getTime() ? soonest : row.deliverAt;
+    if (row.kind === "reminder") {
+      const [rem] = await db.insert(reminders).values({
+        userId: row.userId,
+        title: row.subject,
+        rudeMessage: row.body,
+        originalMessage: row.body,
+        rudenessLevel: 3,
+        scheduledFor: deliverAt,
+        fromCreator: true,
+        browserNotification: true,
+        voiceNotification: false,
+        emailNotification: false,
+      }).returning();
+      await db.update(creatorMessages).set({ status: "scheduled", reminderId: rem.id, deliverAt }).where(eq(creatorMessages.id, id));
+      if (deliverAt.getTime() - Date.now() < 20 * 86_400_000) reminderService.scheduleReminder(rem);
+    } else {
+      await db.update(creatorMessages).set({ status: "scheduled", deliverAt }).where(eq(creatorMessages.id, id));
+    }
+    return true;
+  } catch (err) {
+    await db.update(creatorMessages).set({ status: "pending_approval" }).where(eq(creatorMessages.id, id));
+    throw err;
+  }
+}
+
+export async function rejectCreatorMessage(id: string): Promise<boolean> {
+  const rows = await db
+    .update(creatorMessages)
+    .set({ status: "rejected" })
+    .where(and(eq(creatorMessages.id, id), eq(creatorMessages.status, "pending_approval")))
+    .returning();
+  return rows.length > 0;
 }
 
 export async function listCreatorMessages(limit = 100) {
