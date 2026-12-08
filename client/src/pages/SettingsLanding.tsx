@@ -2,7 +2,6 @@ import { Link } from "wouter";
 import { ChevronLeft, ChevronRight, User, Bell, CreditCard, Mic, Shield, LifeBuoy, Type, Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/useAuth";
-import { isAdminEmail } from "@/lib/admin";
 import { SettingsIntro } from "@/components/SettingsIntro";
 import { useIntroTour } from "@/components/IntroTour";
 import { getPlatformInfo } from "@/utils/platformDetection";
@@ -39,7 +38,6 @@ function SettingsRow({ icon, title, href }: SettingsRowProps) {
 export default function SettingsLanding() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const isAdmin = isAdminEmail((user as any)?.email);
   const { showIntro, closeIntro } = useIntroTour({
     storageKey: 'settingsIntroShownCount',
     maxShows: 1,
@@ -102,16 +100,6 @@ export default function SettingsLanding() {
               title={tr("settingsLanding.paymentBilling")}
               href="/settings/billing"
             />
-            {isAdmin && (
-              <>
-                <div className="h-px bg-ui-separator ms-12" />
-                <SettingsRow
-                  icon={<Shield className="h-5 w-5 text-reem-gold" />}
-                  title={tr("settingsLanding.developerSpace")}
-                  href="/dev"
-                />
-              </>
-            )}
           </div>
 
           {/* Help — its own section, always last */}

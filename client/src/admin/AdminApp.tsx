@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, Users, Send, Crown, Gauge, ToggleLeft, ThumbsUp, UserCog, ScrollText,
-  Lock, LogOut, Loader2, Shield, Search, ExternalLink, Clock,
+  Lock, LogOut, Loader2, Shield, Search, Clock, LayoutGrid, FlaskConical,
 } from "lucide-react";
 import { apiRequest, setAuthToken, clearAuthToken, getAuthToken } from "@/lib/queryClient";
 import { apiErrorText } from "@/lib/admin";
@@ -13,6 +13,8 @@ import { AdminCosts } from "@/components/admin/AdminCosts";
 import { AdminFeatureFlags } from "@/components/admin/AdminFeatureFlags";
 import { AdminHits } from "@/components/admin/AdminHits";
 import { DevWhitelist } from "@/components/dev/DevWhitelist";
+import { AppPages } from "./AppPages";
+import DevPreview from "@/pages/DevPreview";
 
 const GOLD = palette.gold;
 const SESSION_KEY = "dev_space_session";
@@ -314,6 +316,8 @@ export default function AdminApp() {
     { id: "costs", label: "AI & costs", icon: Gauge, perm: "costs", group: "Money", render: () => <AdminCosts /> },
     { id: "hits", label: "“It Hit” feedback", icon: ThumbsUp, perm: "flags", group: "Content", render: () => <AdminHits /> },
     { id: "flags", label: "Feature flags", icon: ToggleLeft, perm: "flags", group: "System", render: () => <AdminFeatureFlags /> },
+    { id: "apppages", label: "App pages", icon: LayoutGrid, perm: "apppages", group: "App", render: () => <AppPages /> },
+    { id: "lab", label: "Reminder lab", icon: FlaskConical, perm: "apppages", group: "App", render: () => <div className="rounded-xl overflow-hidden bg-white"><DevPreview /></div> },
     { id: "staff", label: "Staff", icon: UserCog, perm: "staff", group: "System", render: () => <StaffPage /> },
     { id: "audit", label: "Audit log", icon: ScrollText, perm: "audit", group: "System", render: () => <AuditPage /> },
   ];
@@ -336,7 +340,6 @@ export default function AdminApp() {
             ))}
           </div>
         ))}
-        <a href="/dev" className="flex items-center gap-2 px-2.5 py-2 text-xs" style={{ color: palette.uiLabel3 }}><ExternalLink className="h-3.5 w-3.5" />App page preview (Dev Space)</a>
       </aside>
       <main className="flex-1 min-w-0">
         <header className="flex items-center justify-between gap-3 px-4 py-3 border-b" style={{ borderColor: palette.uiSeparator }}>

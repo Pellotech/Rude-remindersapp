@@ -18,9 +18,7 @@ import { useLanguageSync } from "@/hooks/useLanguageSync";
 import { useLanguageKey } from "@/i18n";
 import HelpPage from "@/pages/settings/Help";
 import ReminderHistory from "@/pages/settings/ReminderHistory";
-import DevPreview from "@/pages/DevPreview";
 import Subscribe from "@/pages/subscribe";
-import DevSpace from "@/pages/DevSpace";
 import LoginPage from "@/pages/login";
 import NotFound from "@/pages/not-found";
 import DeleteAccount from "@/pages/DeleteAccount";
@@ -132,11 +130,6 @@ function AppRouter() {
           <Route path="/settings/notifications" component={Notifications} />
           <Route path="/settings/history" component={ReminderHistory} />
           <Route path="/settings" component={Settings} />
-          <Route path="/dev-preview" component={DevPreview} />
-          {/* Dev Space (old /admin links open it too) */}
-          <Route path="/dev" component={DevSpace} />
-          <Route path="/admin/:rest*" component={DevSpace} />
-          <Route path="/admin" component={DevSpace} />
         </>
       ) : (
         <>
