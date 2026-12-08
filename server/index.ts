@@ -324,7 +324,10 @@ app.use("/api/auth/reset-password", authLimiter);
   if (app.get("env") !== "development") {
     app.use((req, res, next) => {
       if (req.method !== "GET" || req.path.startsWith("/api")) return next();
-      const onAdminHost = (req.hostname || "").toLowerCase().startsWith("admin.");
+      // ADMIN_HOST="admin324.rudeboxreminders.com" (comma-separated for more). Unset = any admin.* host.
+      const host = (req.hostname || "").toLowerCase();
+      const adminHosts = (process.env.ADMIN_HOST || "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+      const onAdminHost = adminHosts.length ? adminHosts.includes(host) : host.startsWith("admin.");
       const isConsolePath = req.path === "/console" || req.path.startsWith("/console/");
       if (!(onAdminHost || isConsolePath) || path.extname(req.path)) return next();
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
