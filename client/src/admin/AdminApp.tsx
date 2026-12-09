@@ -119,6 +119,98 @@ function UsagePage() {
   );
 }
 
+function RevenuePage() {
+  const { data, isLoading, error } = useQuery<any>({ queryKey: ["/api/console/revenue"] });
+  const [q, setQ] = useState("");
+  const [res, setRes] = useState<any>(null);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const qc = useQueryClient();
+  if (isLoading) return <Loader2 className="h-6 w-6 animate-spin" style={{ color: GOLD }} />;
+  if (error || !data) return <p style={{ color: palette.red }}>Couldn't load revenue.</p>;
+  const w = data.webhook, l = data.last30;
+  const usd = (n: number) => `$${n.toFixed(2)}`;
+  const check = async () => {
+    setBusy(true); setMsg(""); setRes(null);
+    try { setRes(await apiRequest(`/api/console/revenue/check?q=${encodeURIComponent(q.trim())}`)); }
+    catch (e: any) { setMsg(apiErrorText(e)); }
+    setBusy(false);
+  };
+  const fix = async () => {
+    setBusy(true); setMsg("");
+    try { const j = await apiRequest("/api/console/revenue/resync", { method: "POST", body: { userId: res.user.id } }); setRes({ ...res, ...j }); qc.invalidateQueries({ queryKey: ["/api/console/revenue"] }); setMsg("Database now matches RevenueCat."); }
+    catch (e: any) { setMsg(apiErrorText(e)); }
+    setBusy(false);
+  };
+  const tiles: [string, string | number, string?][] = [
+    ["Paying subscribers", data.subscribers.active, "premium list members not counted"],
+    ["Ending soon", data.subscribers.ending, "auto-renew off, still active"],
+    ["New (30d)", l.newSubs], ["Renewals (30d)", l.renewals],
+    ["Lost (30d)", l.expirations, "subscriptions that expired"],
+    ["Gross (30d)", usd(l.gross), "before store fee"],
+    ["Est. take-home (30d)", usd(l.net), "after store fee, estimated"],
+    ["Refunds (30d)", usd(l.refunds)],
+  ];
+  return (
+    <div className="space-y-4">
+      <Panel>
+        <div className="text-sm font-semibold text-white mb-1">Is RevenueCat connected?</div>
+        {w.total === 0 ? (
+          <p className="text-sm" style={{ color: palette.red }}>
+            No RevenueCat events have reached this server yet. Premium only updates when someone buys through the app, and renewals/expirations are missed.
+            In RevenueCat: Project settings → Integrations → Webhooks → URL https://api.rudeboxreminders.com/api/webhooks/revenuecat, with an Authorization header equal to REVENUECAT_WEBHOOK_SECRET.
+          </p>
+        ) : (
+          <p className="text-sm text-white">{w.total} events received · last {new Date(w.lastAt).toLocaleString()}{w.sandbox ? ` · ${w.sandbox} sandbox (test) events excluded from money` : ""}{w.unmatched ? ` · ${w.unmatched} could not be matched to a user` : ""}</p>
+        )}
+        <p className="text-xs mt-2" style={{ color: palette.uiLabel3 }}>
+          Webhook secret {w.secretSet ? "set" : "NOT SET (webhooks are rejected in production)"} · RevenueCat API key {w.apiKeySet ? "set" : "NOT SET (checks below can't run)"}
+        </p>
+      </Panel>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {tiles.map(([label, v, sub]) => (
+          <div key={label} className="rounded-xl p-4" style={card}>
+            <div className="text-2xl font-bold text-white">{v}</div>
+            <div className="text-xs mt-1 text-white">{label}</div>
+            {sub && <div className="text-[11px] mt-0.5" style={{ color: palette.uiLabel3 }}>{sub}</div>}
+          </div>
+        ))}
+      </div>
+      <Panel><div className="text-sm font-semibold text-white mb-3">Gross revenue per day (30 days)</div>
+        <Bars rows={data.daily} label={(r) => r.day} value={(r) => Math.round(r.usd)} /></Panel>
+      <Panel>
+        <div className="text-sm font-semibold text-white mb-2">Check a user against RevenueCat</div>
+        <div className="flex gap-2">
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="email or user id" className="flex-1 rounded-lg px-3 py-2 text-sm text-white" style={{ background: palette.uiRaised }} />
+          <button disabled={busy || !q.trim()} onClick={check} className="rounded-lg px-4 py-2 text-sm font-semibold" style={{ background: GOLD, color: "#000" }}>Check</button>
+        </div>
+        {msg && <p className="text-sm mt-2 text-white">{msg}</p>}
+        {res && (
+          <div className="mt-3 text-sm text-white space-y-1">
+            <p>{res.user.email}</p>
+            <p>RevenueCat says: <b>{res.revenueCat.premium ? "premium" : "free"}</b>{res.revenueCat.entitlements.map((e: any) => ` · ${e.product} until ${e.expires ? new Date(e.expires).toLocaleDateString() : "no end"}`).join("")}</p>
+            <p>Our database says: <b>{res.database.premium ? "premium" : "free"}</b> ({res.database.status}/{res.database.plan}{res.database.endsAt ? `, ends ${new Date(res.database.endsAt).toLocaleDateString()}` : ""})</p>
+            <p style={{ color: res.match ? "#4ade80" : palette.red }}>{res.match ? "They match." : "MISMATCH."}</p>
+            {!res.match && <button disabled={busy} onClick={fix} className="rounded-lg px-4 py-2 text-sm font-semibold" style={{ background: GOLD, color: "#000" }}>Fix from RevenueCat</button>}
+          </div>
+        )}
+      </Panel>
+      <Panel>
+        <div className="text-sm font-semibold text-white mb-2">Recent events</div>
+        {data.recent.length === 0 && <p className="text-sm" style={{ color: palette.uiLabel3 }}>Nothing yet.</p>}
+        {data.recent.map((e: any) => (
+          <p key={e.id} className="text-xs text-white flex flex-wrap gap-x-3 py-1 border-b" style={{ borderColor: palette.uiSeparator }}>
+            <span style={{ color: palette.uiLabel3 }}>{new Date(e.event_at).toLocaleString()}</span>
+            <b>{e.type}</b><span>{e.email ?? "unknown user"}</span><span>{e.product_id ?? ""}</span>
+            {e.price != null && <span>{usd(e.price)}</span>}{e.environment === "SANDBOX" && <span style={{ color: GOLD }}>sandbox</span>}
+            <span style={{ color: palette.uiLabel3 }}>{e.applied ?? ""}</span>
+          </p>
+        ))}
+      </Panel>
+    </div>
+  );
+}
+
 function UsersPage({ canWrite }: { canWrite: boolean }) {
   const [q, setQ] = useState("");
   const [term, setTerm] = useState("");
@@ -380,6 +472,7 @@ export default function AdminApp() {
     { id: "usage", label: "Usage", icon: BarChart3, perm: "usage", group: "People", render: () => <UsagePage /> },
     { id: "wind", label: "Wind tunnel", icon: Send, perm: "wind", group: "People", render: () => <WindTunnel /> },
     { id: "premium", label: "Premium list", icon: Crown, perm: "premium", group: "Money", render: () => <DevWhitelist /> },
+    { id: "revenue", label: "Revenue", icon: Crown, perm: "revenue", group: "Money", render: () => <RevenuePage /> },
     { id: "costs", label: "AI & costs", icon: Gauge, perm: "costs", group: "Money", render: () => <AdminCosts /> },
     { id: "hits", label: "“It Hit” feedback", icon: ThumbsUp, perm: "flags", group: "Content", render: () => <AdminHits /> },
     { id: "flags", label: "Feature flags", icon: ToggleLeft, perm: "flags", group: "System", render: () => <AdminFeatureFlags /> },

@@ -2,6 +2,7 @@
 import type { Express } from "express";
 import { storage } from "../storage";
 import { log as slog } from "../utils/logger";
+import { handleRevenueCatEvent } from "../services/revenue";
 import { getAuthUserId, isAuthenticated, signedInUserId } from "./shared";
 
 export function registerSubscriptionsRoutes(app: Express) {
@@ -92,10 +93,12 @@ export function registerSubscriptionsRoutes(app: Express) {
       );
 
       if (isPremium) {
+        const ends = Object.values(entitlements).map((e: any) => (e.expires_date ? new Date(e.expires_date).getTime() : Infinity));
         await storage.updateUser(userId, {
           subscriptionStatus: 'active',
           subscriptionPlan: 'premium',
-        });
+          subscriptionEndsAt: ends.includes(Infinity) ? null : new Date(Math.max(...ends)),
+        } as any);
         slog.info('subscription_synced', {
           userId,
           plan: 'premium',
@@ -169,37 +172,8 @@ export function registerSubscriptionsRoutes(app: Express) {
     }
 
     try {
-      const eventType = rcEvent.event.type;
-      const appUserId = rcEvent.event.app_user_id;
-      
-      switch (eventType) {
-        case 'INITIAL_PURCHASE':
-        case 'RENEWAL':
-        case 'PRODUCT_CHANGE':
-          // User has active subscription
-          const entitlements = rcEvent.event.entitlements || {};
-          await storage.updateUser(appUserId, {
-            subscriptionStatus: 'active',
-            subscriptionPlan: 'premium',
-            revenueCatEntitlements: entitlements,
-            subscriptionEndsAt: null
-          });
-          break;
-          
-        case 'CANCELLATION':
-        case 'EXPIRATION':
-          // Subscription ended
-          await storage.updateUser(appUserId, {
-            subscriptionStatus: 'canceled',
-            subscriptionPlan: 'free',
-            revenueCatEntitlements: {},
-            subscriptionEndsAt: new Date()
-          });
-          break;
-
-        default:
-          console.log('Unhandled RevenueCat event type:', eventType);
-      }
+      const outcome = await handleRevenueCatEvent(rcEvent.event);
+      slog.info('revenuecat_event', { type: rcEvent.event.type, userId: rcEvent.event.app_user_id, outcome });
 
       res.json({ received: true });
     } catch (error) {

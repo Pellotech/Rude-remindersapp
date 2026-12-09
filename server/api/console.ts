@@ -6,6 +6,7 @@ import { storage } from "../storage";
 import { listLines, validateLine, ensureLineTables, MAX_LINE } from "../services/lineLibrary";
 import { moderationService } from "../services/moderationService";
 import { smartResponseService } from "../services/smartResponseService";
+import { revenueSummary, checkUserWithRevenueCat, resyncUserFromRevenueCat, ensureRevenueTables } from "../services/revenue";
 import { appUsage, userUsage } from "./usage";
 import { getAuthUserId, isAuthenticated, ADMIN_EMAILS } from "./shared";
 
@@ -15,10 +16,10 @@ export const ROLES: StaffRole[] = ["owner", "admin", "support", "viewer"];
 // What each role may do. Owner can do everything.
 export type Perm =
   | "dashboard" | "users.read" | "users.write" | "premium" | "wind"
-  | "costs" | "flags" | "staff" | "audit" | "apppages" | "usage";
+  | "costs" | "flags" | "staff" | "audit" | "apppages" | "usage" | "revenue";
 const PERMS: Record<StaffRole, Perm[]> = {
-  owner: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "staff", "audit", "apppages", "usage"],
-  admin: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "audit", "apppages", "usage"],
+  owner: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "staff", "audit", "apppages", "usage", "revenue"],
+  admin: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "audit", "apppages", "usage", "revenue"],
   support: ["dashboard", "users.read", "users.write"],
   viewer: ["dashboard", "users.read", "costs", "usage"],
 };
@@ -47,6 +48,7 @@ export function ensureConsoleTables(): Promise<void> {
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )`);
       await pool.query(`CREATE INDEX IF NOT EXISTS audit_log_created ON audit_log(created_at DESC)`);
+      await ensureRevenueTables();
     })().catch((e) => { ready = null; throw e; });
   }
   return ready;
@@ -177,6 +179,32 @@ export function registerConsoleRoutes(app: Express) {
       const usage = PERMS[(req as any).staff.role as StaffRole].includes("usage") ? await userUsage(u.id) : null;
       res.json({ user: u, whitelisted: wl, reminders, usage });
     } catch (e) { console.error("[Console] user", e); res.status(500).json({ message: "Failed to load user" }); }
+  });
+
+  app.get("/api/console/revenue", isAuthenticated, requireStaff("revenue"), async (_req, res) => {
+    try { res.json(await revenueSummary()); }
+    catch (e) { console.error("[Console] revenue", e); res.status(500).json({ message: "Failed to load revenue" }); }
+  });
+
+  // Look a user up by email or id and compare our database with RevenueCat's live answer.
+  app.get("/api/console/revenue/check", isAuthenticated, requireStaff("revenue"), async (req, res) => {
+    try {
+      const q = String(req.query.q || "").trim();
+      if (!q) return res.status(400).json({ message: "Enter an email or user id" });
+      const row = (await pool.query(`SELECT id, email FROM users WHERE id = $1 OR lower(email) = lower($1) LIMIT 1`, [q])).rows[0];
+      if (!row) return res.status(404).json({ message: "No user with that email or id" });
+      res.json({ user: row, ...(await checkUserWithRevenueCat(row.id)) });
+    } catch (e: any) { res.status(502).json({ message: e.message || "Check failed" }); }
+  });
+
+  app.post("/api/console/revenue/resync", isAuthenticated, requireStaff("revenue"), async (req: any, res) => {
+    try {
+      const id = String(req.body?.userId || "");
+      if (!id) return res.status(400).json({ message: "userId required" });
+      const out = await resyncUserFromRevenueCat(id);
+      await audit(req.staff, "revenue.resync", id, `premium now: ${out.database.premium}`);
+      res.json(out);
+    } catch (e: any) { res.status(502).json({ message: e.message || "Resync failed" }); }
   });
 
   app.get("/api/console/usage", isAuthenticated, requireStaff("usage"), async (_req, res) => {
