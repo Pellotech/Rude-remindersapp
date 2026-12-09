@@ -5,6 +5,8 @@ import { formatDate } from "@/i18n/dates";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import rudeRemindersLogo from '@assets/reems_logo_trimmed.png';
+import bookClosedImg from '@assets/book-closed.png';
+import bookOpenImg from '@assets/book-open.png';
 
 import { palette } from "@/lib/theme";
 import { tr } from "@/i18n";
@@ -352,150 +354,60 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
         {/* ══ CLOSED STATE ══════════════════════════════════════════════ */}
         {!bookOpen && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', position: 'relative' }}>
-            {/* Closed book */}
+            {/* Closed book: real photo, logo + title printed on the cover */}
             <div
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}
               onMouseDown={onMouseDown}
               onMouseUp={onMouseUp}
               style={{
-                width: isTablet ? '40%' : '33%',
-                minWidth: isTablet ? undefined : 145,
+                position: 'relative',
                 height: isTablet ? 260 : 168,
-                boxShadow: '6px 6px 18px rgba(0,0,0,0.32), -6px 6px 18px rgba(0,0,0,0.22)',
-                borderRadius: '5px 7px 7px 5px',
-                display: 'flex',
-                overflow: 'hidden',
+                aspectRatio: '244 / 325',
                 transform: closedExiting ? 'scale(0.95)' : 'scale(1)',
                 opacity: closedExiting ? 0 : 1,
                 transition: 'transform 0.2s ease, opacity 0.2s ease',
                 cursor: 'grab',
+                filter: 'drop-shadow(5px 7px 9px rgba(0,0,0,0.35))',
+                margin: '6px 0',
               }}>
-
-              {/* Spine */}
+              <img src={bookClosedImg} alt="" draggable={false}
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', userSelect: 'none' }} />
+              {/* Cover print */}
               <div style={{
-                width: 14,
-                background: palette.brown,
-                borderRadius: '5px 0 0 5px',
-                flexShrink: 0,
-                position: 'relative',
+                position: 'absolute', left: '13%', right: '5%', top: 0, bottom: 0,
+                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                gap: isTablet ? 7 : 5, pointerEvents: 'none',
               }}>
-                <div style={{
-                  position: 'absolute', right: 0, top: 0, bottom: 0, width: 3,
-                  background: 'rgba(255,255,255,0.06)',
-                }} />
+                <img src={rudeRemindersLogo} alt=""
+                  style={{ width: isTablet ? 76 : 60, height: isTablet ? 76 : 60, objectFit: 'contain', filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.5))' }} />
+                <div style={{ width: isTablet ? 32 : 26, height: 1, background: 'rgba(201,160,99,0.4)' }} />
+                <div style={{ color: palette.gold, fontSize: isTablet ? 11 : 8, letterSpacing: '0.12em', fontWeight: 500, textAlign: 'center', lineHeight: 1.7, textShadow: '0 1px 1px rgba(0,0,0,0.5)' }}>RUDE BOX REMINDERS</div>
+                <div style={{ color: 'rgba(201,160,99,0.7)', fontSize: isTablet ? 9 : 7, letterSpacing: '0.07em' }}>{tr("book.yourWeekAhead")}</div>
               </div>
-
-              {/* Cover */}
+              {/* Swipe nudge arrow */}
               <div style={{
-                flex: 1,
-                background: palette.brown,
-                borderRadius: '0 7px 7px 0',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: isTablet ? 7 : 5,
-                padding: isTablet ? 13 : 10,
+                position: 'absolute', bottom: 10, right: 12,
+                display: 'flex', gap: 2, alignItems: 'center',
+                animation: 'swipeNudge 2.2s ease-in-out infinite', zIndex: 2, pointerEvents: 'none',
               }}>
-                {/* Inner spine shadow */}
-                <div style={{
-                  position: 'absolute', left: 0, top: 0, bottom: 0, width: 6,
-                  background: 'rgba(0,0,0,0.15)',
-                }} />
-
-                {/* Logo overlapping a smaller gold box (logo size is fixed, independent of box size) */}
-                <div style={{
-                  width: isTablet ? 58 : 46,
-                  height: isTablet ? 58 : 46,
-                  background: 'transparent', // secondary option: '#A0522D' (sienna brown)
-                  borderRadius: 8,
-                  flexShrink: 0,
-                  position: 'relative',
-                  zIndex: 1,
-                  overflow: 'visible',
-                }}>
-                  <img
-                    src={rudeRemindersLogo}
-                    style={{
-                      width: isTablet ? 76 : 60,
-                      height: isTablet ? 76 : 60,
-                      objectFit: 'contain',
-                      position: 'absolute',
-                      top: '50%',
-                      left: '50%',
-                      transform: 'translate(-50%, -50%)',
-                      flexShrink: 0,
-                      maxWidth: 'none',
-                      pointerEvents: 'none',
-                    }}
-                    alt=""
-                  />
-                </div>
-                {/* Divider */}
-                <div style={{ width: isTablet ? 32 : 26, height: 1, background: 'rgba(201,160,99,0.3)', position: 'relative', zIndex: 1 }} />
-                {/* Title */}
-                <div style={{
-                  color: palette.gold, fontSize: isTablet ? 11 : 8, letterSpacing: '0.12em',
-                  fontWeight: 500, textAlign: 'center', lineHeight: 1.7,
-                  position: 'relative', zIndex: 1,
-                }}>RUDE BOX REMINDERS</div>
-                {/* Sub */}
-                <div style={{
-                  color: 'rgba(201,160,99,0.5)', fontSize: isTablet ? 9 : 7,
-                  letterSpacing: '0.07em', position: 'relative', zIndex: 1,
-                }}>{tr("book.yourWeekAhead")}</div>
-
-                {/* Right page edge — stacked vertical lines (uniform across phone/tablet) */}
-                <div style={{
-                  position: 'absolute', right: 0, top: 0, bottom: 0, width: 7,
-                  display: 'flex', flexDirection: 'row', overflow: 'hidden',
-                  borderRadius: '0 7px 7px 0',
-                  background: '#FFFFFF',
-                }}>
-                  {Array.from({ length: 6 }).map((_, i) => (
-                    <div key={i} style={{
-                      flex: 1,
-                      background: '#FFFFFF',
-                      borderRight: i < 5 ? '1px solid rgba(120,80,30,0.28)' : 'none',
-                    }} />
-                  ))}
-                </div>
-
-                {/* Swipe nudge arrow */}
-                <div style={{
-                  position: 'absolute', bottom: 10, right: 14,
-                  display: 'flex', gap: 2, alignItems: 'center',
-                  animation: 'swipeNudge 2.2s ease-in-out infinite',
-                  zIndex: 2,
-                }}>
-                  {[0, 1, 2].map(i => (
-                    <div key={i} style={{
-                      width: 4, height: 4,
-                      borderRight: '1.5px solid rgba(201,160,99,0.55)',
-                      borderTop: '1.5px solid rgba(201,160,99,0.55)',
-                      transform: 'rotate(45deg)',
-                      opacity: 1 - i * 0.25,
-                    }} />
-                  ))}
-                </div>
-
-                {/* One-time-per-session sweeping hand across the closed book */}
-                {showSwipeHand && (
-                  <div style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: 0,
-                    transform: 'translateY(-50%)',
-                    fontSize: 20,
-                    zIndex: 9,
-                    pointerEvents: 'none',
-                    animation: 'sweepAcross 1.6s ease-in-out 3 forwards',
-                  }}>👆</div>
-                )}
+                {[0, 1, 2].map(i => (
+                  <div key={i} style={{
+                    width: 4, height: 4,
+                    borderRight: '1.5px solid rgba(201,160,99,0.7)',
+                    borderTop: '1.5px solid rgba(201,160,99,0.7)',
+                    transform: 'rotate(45deg)', opacity: 1 - i * 0.25,
+                  }} />
+                ))}
               </div>
+              {/* One-time-per-session sweeping hand */}
+              {showSwipeHand && (
+                <div style={{
+                  position: 'absolute', top: '50%', left: 0, transform: 'translateY(-50%)',
+                  fontSize: 20, zIndex: 9, pointerEvents: 'none',
+                  animation: 'sweepAcross 1.6s ease-in-out 3 forwards',
+                }}>👆</div>
+              )}
             </div>
 
             {/* One-time-per-session "swipe to open" label —
@@ -519,227 +431,102 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
           </div>
         )}
 
-        {/* ══ OPEN STATE ════════════════════════════════════════════════ */}
+        {/* ══ OPEN STATE: real open-book photo, dates written on the pages ═══ */}
         {bookOpen && (
-          <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', width: '100%', padding: '6px 0' }}>
           <div
             key={`open-${openKey.current}`}
             style={{
               position: 'relative',
-              width: isTablet ? '67%' : '56%',
-              minWidth: isTablet ? undefined : 230,
-              height: isTablet ? '260px' : '168px',
+              width: isTablet ? '67%' : '62%',
+              minWidth: isTablet ? undefined : 240,
+              aspectRatio: '476 / 360',
               animation: 'bookOpenIn 0.3s ease both',
-              boxShadow: '6px 6px 18px rgba(0,0,0,0.32), -6px 6px 18px rgba(0,0,0,0.22)',
+              filter: 'drop-shadow(5px 7px 9px rgba(0,0,0,0.35))',
+              perspective: 1200,
             }}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
             onMouseDown={onMouseDown}
             onMouseUp={onMouseUp}
           >
-            {/* Top edge */}
+            <img src={bookOpenImg} alt="" draggable={false}
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', userSelect: 'none' }} />
+
+            {/* Left page: faint previous day; turns back when you go to an earlier day */}
             <div style={{
-              position: 'absolute', top: 0, left: 0, right: 0,
-              height: 6, background: palette.brown,
-              borderRadius: 0, zIndex: 10,
-            }} />
-            {/* Bottom edge */}
-            <div style={{
-              position: 'absolute', bottom: 0, left: 0, right: 0,
-              height: 6, background: palette.brown,
-              borderRadius: 0, zIndex: 10,
-            }} />
-            {/* Open book */}
-            <div style={{
-              width: '100%', height: isTablet ? 260 : 168,
-              display: 'flex',
-              borderRadius: 0,
-              overflow: 'hidden',
-              perspective: '1200px',
+              position: 'absolute', left: '8%', width: '38%', top: '7%', height: '86%',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              transformOrigin: 'right center', transformStyle: 'preserve-3d', backfaceVisibility: 'hidden',
+              background: isExiting && direction.current === 'back' ? 'linear-gradient(90deg, #e6d3a2, #f0e2b8)' : 'transparent',
+              ...(isExiting && direction.current === 'back'
+                ? { transform: 'rotateY(180deg)', transition: 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)' }
+                : { transform: 'rotateY(0deg)', transition: 'none' }),
             }}>
-
-              {/* Left outer cover strip */}
-              <div style={{
-                width: 13, background: palette.brown,
-                borderRadius: 0, flexShrink: 0,
-              }} />
-
-              {/* Left page section */}
-              {/* (right outer cover strip is rendered after the right page below) */}
-              <div style={{
-                flex: '1 1 0',
-                minWidth: 0,
-                width: 0,
-                overflow: 'hidden',
-                boxSizing: 'border-box',
-                position: 'relative',
-                background: '#FFFFFF',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                transformOrigin: 'right center',
-                transformStyle: 'preserve-3d',
-                perspective: 1200,
-                ...(isExiting && direction.current === 'back'
-                  ? { transform: 'rotateY(180deg)', transition: 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)' }
-                  : { transform: 'rotateY(0deg)', transition: 'none' }
-                ),
-              }}>
-                {/* Depth overlays */}
-                <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 20, background: 'linear-gradient(to right, rgba(60,25,5,0.22), transparent)', zIndex: 4, pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 20, background: 'linear-gradient(to left, rgba(60,25,5,0.2), transparent)', zIndex: 4, pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(255,248,230,0.45) 0%, transparent 68%)', zIndex: 3, pointerEvents: 'none' }} />
-                {/* Ghost: previous page number + day */}
-                {ghostPage && (
-                  <div style={{ position: 'relative', zIndex: 6, textAlign: 'center' }}>
-                    <div style={{ fontSize: 32, fontWeight: 500, color: 'rgba(50,20,5,0.2)', lineHeight: 1 }}>
-                      {formatDate(ghostPage, 'd')}
-                    </div>
-                    <div style={{ fontSize: 10, color: 'rgba(50,20,5,0.15)', marginTop: 2 }}>
-                      {formatDate(ghostPage, 'EEE')}
-                    </div>
+              {ghostPage && (
+                <div style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: isTablet ? 44 : 30, fontWeight: 500, color: 'rgba(50,20,5,0.28)', lineHeight: 1 }}>
+                    {formatDate(ghostPage, 'd')}
                   </div>
-                )}
-              </div>
+                  <div style={{ fontSize: isTablet ? 13 : 10, color: 'rgba(50,20,5,0.25)', marginTop: 2 }}>
+                    {formatDate(ghostPage, 'EEE')}
+                  </div>
+                </div>
+              )}
+            </div>
 
-              {/* Right page section */}
-              <div style={{
-                flex: '1 1 0',
-                minWidth: 0,
-                width: 0,
-                overflow: 'hidden',
-                boxSizing: 'border-box',
-                position: 'relative',
-                background: '#FFFFFF',
-                display: 'flex', flexDirection: 'column',
-                alignItems: 'center', justifyContent: 'center', gap: 4,
-                borderLeft: '3px solid #a07830',
-                transformOrigin: 'left center',
-                transformStyle: 'preserve-3d',
-                backfaceVisibility: 'hidden',
-                ...(isExiting && direction.current === 'forward'
-                  ? {
-                      transform: 'rotateY(-180deg)',
-                      transition: 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
-                    }
-                  : {
-                      transform: 'rotateY(0deg)',
-                      transition: 'none',
-                    }
-                ),
-              }}>
-
-                {/* Back face — white to match front page */}
+            {/* Right page: the chosen day; turns forward when you go to a later day */}
+            <div style={{
+              position: 'absolute', left: '52%', width: '42%', top: '7%', height: '86%',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4,
+              transformOrigin: 'left center', transformStyle: 'preserve-3d', backfaceVisibility: 'hidden',
+              background: isExiting && direction.current === 'forward' ? 'linear-gradient(90deg, #e6d3a2, #f0e2b8)' : 'transparent',
+              ...(isExiting && direction.current === 'forward'
+                ? { transform: 'rotateY(-180deg)', transition: 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)' }
+                : { transform: 'rotateY(0deg)', transition: 'none' }),
+            }}>
+              {/* Today badge */}
+              {displayIdx === 1 && (
                 <div style={{
-                  position: 'absolute',
-                  top: 0, left: 0, width: '100%', height: '100%',
-                  backfaceVisibility: 'hidden',
-                  transform: 'rotateY(180deg)',
-                  background: '#FFFFFF',
-                  zIndex: 20,
-                }} />
+                  position: 'absolute', top: 4, left: '50%', transform: 'translateX(-50%)', zIndex: 8,
+                  background: '#FEF9C3', color: palette.brown, fontSize: 9, fontWeight: 600,
+                  padding: '2px 8px', borderRadius: 20, whiteSpace: 'nowrap',
+                }}>{tr("book.today")}</div>
+              )}
 
-                {/* Depth overlays */}
-                <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 20, background: 'linear-gradient(to right, rgba(60,25,5,0.22), transparent)', zIndex: 4, pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 20, background: 'linear-gradient(to left, rgba(60,25,5,0.2), transparent)', zIndex: 4, pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(255,248,230,0.45) 0%, transparent 68%)', zIndex: 3, pointerEvents: 'none' }} />
-
-                {/* Ruled lines */}
+              <div key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
+                <div style={{ fontSize: isTablet ? 64 : 41, fontWeight: 500, lineHeight: 1, color: palette.charcoal }}>
+                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
+                </div>
                 <div style={{
-                  position: 'absolute', inset: 0, zIndex: 5, pointerEvents: 'none',
-                  display: 'flex', flexDirection: 'column',
-                  justifyContent: 'flex-end', padding: '8px 12px', gap: 10,
+                  fontSize: isTablet ? 20 : 13,
+                  color: isPageSelected(displayIdx) ? 'rgba(183,13,13,0.85)' : '#3d2010',
+                  transition: 'color 0.2s',
                 }}>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <div key={i} style={{ height: 1, background: 'rgba(150,100,50,0.13)' }} />
-                  ))}
+                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'EEEE') : ''}
                 </div>
-
-                {/* Today badge */}
-                {displayIdx === 1 && (
-                  <div style={{
-                    position: 'absolute', top: '10px', left: '50%', transform: 'translateX(-50%)', zIndex: 8,
-                    background: '#FEF9C3', color: palette.brown,
-                    fontSize: 9, fontWeight: 600,
-                    padding: '2px 8px', borderRadius: 20,
-                    whiteSpace: 'nowrap',
-                  }}>{tr("book.today")}</div>
-                )}
-
-                {/* Date content */}
-                <div
-                  key={`content-${displayIdx}`}
-                  style={{
-                    position: 'relative', zIndex: 6,
-                    display: 'flex', flexDirection: 'column',
-                    alignItems: 'center', gap: 2,
-                  }}
-                >
-                  {/* Day number */}
-                  <div style={{
-                    fontSize: isTablet ? 64 : 41, fontWeight: 500, lineHeight: 1,
-                    color: palette.charcoal,
-                  }}>
-                    {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
-                  </div>
-                  {/* Day name */}
-                  <div style={{
-                    fontSize: isTablet ? 20 : 13,
-                    color: isPageSelected(displayIdx) ? 'rgba(183,13,13,0.78)' : '#3d2010',
-                    transition: 'color 0.2s',
-                  }}>
-                    {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'EEEE') : ''}
-                  </div>
-                  {/* Month */}
-                  <div style={{ fontSize: isTablet ? 16 : 11, fontWeight: 500, color: palette.gold }}>
-                    {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'MMM') : ''}
-                  </div>
+                <div style={{ fontSize: isTablet ? 16 : 11, fontWeight: 600, color: '#8a5a1a' }}>
+                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'MMM') : ''}
                 </div>
-
-                {/* Rudy scribble — key resets animation on select */}
-                <svg
-                  key={`scribble-${displayIdx}-${isPageSelected(displayIdx)}`}
-                  width="36" height="36"
-                  viewBox="0 0 46 46"
-                  fill="none"
-                  style={{
-                    position: 'absolute', bottom: 10, left: 10,
-                    zIndex: 8, pointerEvents: 'none',
-                    opacity: isPageSelected(displayIdx) ? 1 : 0,
-                  }}
-                >
-                  {isPageSelected(displayIdx) && (
-                    <>
-                      <circle cx="23" cy="21" r="12"
-                        stroke={palette.navy} strokeWidth="1.8" strokeLinecap="round"
-                        strokeDasharray="300" strokeDashoffset="300"
-                        style={{ animation: 'scribble 0.65s ease forwards' }}
-                      />
-                      <circle cx="19" cy="18" r="1.8" fill={palette.navy} />
-                      <circle cx="27" cy="18" r="1.8" fill={palette.navy} />
-                      <path d="M18 25 Q23 30 28 25"
-                        stroke={palette.navy} strokeWidth="1.8" strokeLinecap="round"
-                        strokeDasharray="300" strokeDashoffset="300"
-                        style={{ animation: 'scribble 0.65s ease forwards 0.2s' }}
-                      />
-                      <path d="M16 13 Q18 11 20 13"
-                        stroke={palette.gold} strokeWidth="1.4" strokeLinecap="round"
-                        strokeDasharray="100" strokeDashoffset="100"
-                        style={{ animation: 'scribble 0.4s ease forwards 0.4s' }}
-                      />
-                      <path d="M26 13 Q28 11 30 13"
-                        stroke={palette.gold} strokeWidth="1.4" strokeLinecap="round"
-                        strokeDasharray="100" strokeDashoffset="100"
-                        style={{ animation: 'scribble 0.4s ease forwards 0.5s' }}
-                      />
-                    </>
-                  )}
-                </svg>
               </div>
 
-              {/* Right outer cover strip */}
-              <div style={{
-                width: 13, background: palette.brown,
-                borderRadius: 0, flexShrink: 0,
-              }} />
+              {/* Rudy scribble when a day is selected */}
+              <svg
+                key={`scribble-${displayIdx}-${isPageSelected(displayIdx)}`}
+                width="36" height="36" viewBox="0 0 46 46" fill="none"
+                style={{ position: 'absolute', bottom: 4, left: 6, zIndex: 8, pointerEvents: 'none', opacity: isPageSelected(displayIdx) ? 1 : 0 }}
+              >
+                {isPageSelected(displayIdx) && (
+                  <>
+                    <circle cx="23" cy="21" r="12" stroke={palette.navy} strokeWidth="1.8" strokeLinecap="round" strokeDasharray="300" strokeDashoffset="300" style={{ animation: 'scribble 0.65s ease forwards' }} />
+                    <circle cx="19" cy="18" r="1.8" fill={palette.navy} />
+                    <circle cx="27" cy="18" r="1.8" fill={palette.navy} />
+                    <path d="M18 25 Q23 30 28 25" stroke={palette.navy} strokeWidth="1.8" strokeLinecap="round" strokeDasharray="300" strokeDashoffset="300" style={{ animation: 'scribble 0.65s ease forwards 0.2s' }} />
+                    <path d="M16 13 Q18 11 20 13" stroke={palette.gold} strokeWidth="1.4" strokeLinecap="round" strokeDasharray="100" strokeDashoffset="100" style={{ animation: 'scribble 0.4s ease forwards 0.4s' }} />
+                    <path d="M26 13 Q28 11 30 13" stroke={palette.gold} strokeWidth="1.4" strokeLinecap="round" strokeDasharray="100" strokeDashoffset="100" style={{ animation: 'scribble 0.4s ease forwards 0.5s' }} />
+                  </>
+                )}
+              </svg>
             </div>
           </div>
           </div>
