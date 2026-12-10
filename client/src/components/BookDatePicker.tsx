@@ -495,13 +495,12 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               )}
 
               <div key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal, borderBottom: '2px solid #b70d0d', padding: '0 8px 2px', marginBottom: 3 }}>
+                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
                 </div>
                 <div style={{
                   fontSize: isTablet ? 20 : 13,
-                  color: isPageSelected(displayIdx) ? 'rgba(183,13,13,0.85)' : '#3d2010',
-                  transition: 'color 0.2s',
+                  color: '#3d2010',
                 }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'EEEE') : ''}
                 </div>
