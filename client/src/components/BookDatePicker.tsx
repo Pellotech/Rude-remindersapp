@@ -56,6 +56,8 @@ const RIGHT_FAN = [
 
 export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDatePickerProps) {
   const isTablet = typeof window !== 'undefined' && window.innerWidth >= 768;
+  // The closed cover and the open spread are the same book: same height, the open one is two pages wide.
+  const BOOK_H = isTablet ? 260 : 176;
   /* ─── navigation state ───────────────────────────────────────────────── */
   const [currentIdx, setCurrentIdx]       = useState(0);
   const [displayIdx, setDisplayIdx]       = useState(0);
@@ -362,8 +364,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
               onMouseUp={onMouseUp}
               style={{
                 position: 'relative',
-                height: isTablet ? 260 : 168,
-                aspectRatio: '244 / 325',
+                height: BOOK_H,
+                aspectRatio: '238 / 360',
                 transform: closedExiting ? 'scale(0.95)' : 'scale(1)',
                 opacity: closedExiting ? 0 : 1,
                 transition: 'transform 0.2s ease, opacity 0.2s ease',
@@ -438,8 +440,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
             key={`open-${openKey.current}`}
             style={{
               position: 'relative',
-              width: isTablet ? '67%' : '62%',
-              minWidth: isTablet ? undefined : 240,
+              height: BOOK_H,
               aspectRatio: '476 / 360',
               animation: 'bookOpenIn 0.3s ease both',
               filter: 'drop-shadow(5px 7px 9px rgba(0,0,0,0.35))',
