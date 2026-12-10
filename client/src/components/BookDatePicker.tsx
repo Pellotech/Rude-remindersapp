@@ -20,7 +20,7 @@ interface ScheduleResult {
 interface BookDatePickerProps {
   onScheduleChange: (result: ScheduleResult) => void;
   onDateEventFired?: (type: 'date_today' | 'date_tomorrow' | 'date_future') => void;
-  /** 1-5. Sarcastic (3) and ruder get the LOCKED IN stamp, milder gets LET'S GET IT. */
+  /** 1-5. Milder than sarcastic (1-2) gets LOCKED IN, sarcastic and ruder (3-5) gets LET'S GET IT. */
   rudenessLevel?: number;
 }
 
@@ -512,7 +512,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
               {/* Rubber stamp when a day is selected */}
               {isPageSelected(displayIdx) && (() => {
-                const locked = rudenessLevel >= 3;
+                const locked = rudenessLevel < 3;
                 const w = isTablet ? 120 : 92;
                 return (
                   <svg
