@@ -401,6 +401,7 @@ export default function ReminderForm({
             <FormItem data-deck-control>
               <FormControl>
                 <BookDatePicker
+                  rudenessLevel={rudenessLevel}
                   onScheduleChange={(result) => {
                     setScheduleValid(result.hasValidSchedule);
                     if (result.scheduledFor) {

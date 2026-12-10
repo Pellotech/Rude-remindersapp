@@ -20,6 +20,8 @@ interface ScheduleResult {
 interface BookDatePickerProps {
   onScheduleChange: (result: ScheduleResult) => void;
   onDateEventFired?: (type: 'date_today' | 'date_tomorrow' | 'date_future') => void;
+  /** 1-5. Sarcastic (3) and ruder get the LOCKED IN stamp, milder gets LET'S GET IT. */
+  rudenessLevel?: number;
 }
 
 const DAY_NAMES = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
@@ -54,7 +56,7 @@ const RIGHT_FAN = [
   { right: 8, bg: '#FFFFFF' },
 ];
 
-export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDatePickerProps) {
+export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLevel = 2 }: BookDatePickerProps) {
   const isTablet = typeof window !== 'undefined' && window.innerWidth >= 768;
   // The closed cover and the open spread are the same book: same height, the open one is two pages wide.
   const BOOK_H = isTablet ? 260 : 176;
@@ -324,6 +326,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
           to   { transform: scale(1);   opacity: 1; }
         }
         @keyframes scribble { to { stroke-dashoffset: 0; } }
+        @keyframes stampThump { 0% { opacity: 0; transform: rotate(var(--stamp-rot)) scale(1.7); } 100% { opacity: 1; transform: rotate(var(--stamp-rot)) scale(1); } }
         @keyframes swipeNudge {
           0%,100% { opacity: 0.5; transform: translateX(0); }
           50%      { opacity: 1;   transform: translateX(4px); }
@@ -492,7 +495,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
               )}
 
               <div key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                <div style={{ fontSize: isTablet ? 64 : 41, fontWeight: 500, lineHeight: 1, color: palette.charcoal }}>
+                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal, borderBottom: '2px solid #b70d0d', padding: '0 8px 2px', marginBottom: 3 }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
                 </div>
                 <div style={{
@@ -507,23 +510,32 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
                 </div>
               </div>
 
-              {/* Rudy scribble when a day is selected */}
-              <svg
-                key={`scribble-${displayIdx}-${isPageSelected(displayIdx)}`}
-                width="36" height="36" viewBox="0 0 46 46" fill="none"
-                style={{ position: 'absolute', bottom: 4, left: 6, zIndex: 8, pointerEvents: 'none', opacity: isPageSelected(displayIdx) ? 1 : 0 }}
-              >
-                {isPageSelected(displayIdx) && (
-                  <>
-                    <circle cx="23" cy="21" r="12" stroke={palette.navy} strokeWidth="1.8" strokeLinecap="round" strokeDasharray="300" strokeDashoffset="300" style={{ animation: 'scribble 0.65s ease forwards' }} />
-                    <circle cx="19" cy="18" r="1.8" fill={palette.navy} />
-                    <circle cx="27" cy="18" r="1.8" fill={palette.navy} />
-                    <path d="M18 25 Q23 30 28 25" stroke={palette.navy} strokeWidth="1.8" strokeLinecap="round" strokeDasharray="300" strokeDashoffset="300" style={{ animation: 'scribble 0.65s ease forwards 0.2s' }} />
-                    <path d="M16 13 Q18 11 20 13" stroke={palette.gold} strokeWidth="1.4" strokeLinecap="round" strokeDasharray="100" strokeDashoffset="100" style={{ animation: 'scribble 0.4s ease forwards 0.4s' }} />
-                    <path d="M26 13 Q28 11 30 13" stroke={palette.gold} strokeWidth="1.4" strokeLinecap="round" strokeDasharray="100" strokeDashoffset="100" style={{ animation: 'scribble 0.4s ease forwards 0.5s' }} />
-                  </>
-                )}
-              </svg>
+              {/* Rubber stamp when a day is selected */}
+              {isPageSelected(displayIdx) && (() => {
+                const locked = rudenessLevel >= 3;
+                const w = isTablet ? 120 : 92;
+                return (
+                  <svg
+                    key={`stamp-${displayIdx}-${locked}`}
+                    width={w} height={w * 0.5} viewBox="0 0 90 45"
+                    style={{ position: 'absolute', bottom: 6, left: 4, zIndex: 8, pointerEvents: 'none', transformOrigin: 'center', animation: 'stampThump 0.28s cubic-bezier(.2,1.4,.4,1) both', ['--stamp-rot' as any]: '-9deg' }}
+                  >
+                    <rect x="2" y="2" width="86" height="41" rx="3" fill="none" stroke="#b3261e" strokeWidth="2.4" opacity="0.88" />
+                    <rect x="6.5" y="6.5" width="77" height="32" rx="2" fill="none" stroke="#b3261e" strokeWidth="0.9" opacity="0.88" />
+                    {locked ? (
+                      <>
+                        <text x="45" y="21" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#b3261e" letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">LOCKED</text>
+                        <text x="45" y="34" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#b3261e" letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">IN</text>
+                      </>
+                    ) : (
+                      <>
+                        <text x="45" y="21" textAnchor="middle" fontSize="11" fontWeight="500" fill="#b3261e" letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">LET&apos;S</text>
+                        <text x="45" y="34" textAnchor="middle" fontSize="11" fontWeight="500" fill="#b3261e" letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">GET IT</text>
+                      </>
+                    )}
+                  </svg>
+                );
+              })()}
             </div>
           </div>
           </div>
