@@ -14,7 +14,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Link, useLocation } from "wouter";
 import type { User } from "@shared/schema";
-import logoImage from "@assets/reems_logo_trimmed.png";
+import bannerWide from "@assets/rr-banner-wide.png";
+import bannerBlonde from "@assets/rr-icon-blonde.png";
 import { clearAuthToken, apiRequest, queryClient } from "@/lib/queryClient";
 
 import { tr } from "@/i18n";
@@ -47,11 +48,17 @@ export default function Navigation() {
           {/* Centered logo — no bottom margin so header ends at logo bottom */}
           <div className="flex justify-center">
             <Link href="/">
-              <img 
-                src={logoImage} 
-                alt={tr("nav.reemsRudeReminders")} 
-                className="h-[120px] sm:h-[140px] w-auto object-contain cursor-pointer"
+              <img
+                src={bannerWide}
+                alt={tr("nav.reemsRudeReminders")}
+                className="h-[120px] sm:h-[140px] w-auto object-contain cursor-pointer dark:hidden"
                 data-testid="nav-logo"
+              />
+              <img
+                src={bannerBlonde}
+                alt={tr("nav.reemsRudeReminders")}
+                className="hidden dark:block h-[120px] sm:h-[140px] w-auto object-contain cursor-pointer"
+                data-testid="nav-logo-dark"
               />
             </Link>
           </div>

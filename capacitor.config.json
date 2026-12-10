@@ -1,6 +1,6 @@
 {
   "appId": "com.goosebumpsmw.rudereminders",
-  "appName": "Rude Daily Reminders",
+  "appName": "Rude Box Reminders",
   "webDir": "client/dist",
   "server": {
     "androidScheme": "https"

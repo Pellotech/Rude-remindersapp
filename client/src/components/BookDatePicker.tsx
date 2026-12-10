@@ -381,7 +381,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
                 display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
               }}>
                 <img src={bookCoverLogo} alt="Rude Box Reminders" draggable={false}
-                  style={{ width: '100%', height: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.45))' }} />
+                  style={{ width: isTablet ? 76 : 60, height: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.45))' }} />
               </div>
               {/* Swipe nudge arrow */}
               <div style={{
