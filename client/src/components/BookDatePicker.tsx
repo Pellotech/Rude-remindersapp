@@ -4,7 +4,7 @@ import { addDays, isSameDay } from "date-fns";
 import { formatDate } from "@/i18n/dates";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import rudeRemindersLogo from '@assets/reems_logo_trimmed.png';
+import bookCoverLogo from '@assets/rr-icon-blonde.png';
 import bookClosedImg from '@assets/book-closed.png';
 import bookOpenImg from '@assets/book-open.png';
 
@@ -375,17 +375,13 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired }: BookDateP
               }}>
               <img src={bookClosedImg} alt="" draggable={false}
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', userSelect: 'none' }} />
-              {/* Cover print */}
+              {/* Cover print: blonde-lettered logo so it reads on the brown cloth */}
               <div style={{
                 position: 'absolute', left: '13%', right: '5%', top: 0, bottom: 0,
-                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                gap: isTablet ? 7 : 5, pointerEvents: 'none',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
               }}>
-                <img src={rudeRemindersLogo} alt=""
-                  style={{ width: isTablet ? 76 : 60, height: isTablet ? 76 : 60, objectFit: 'contain', filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.5))' }} />
-                <div style={{ width: isTablet ? 32 : 26, height: 1, background: 'rgba(201,160,99,0.4)' }} />
-                <div style={{ color: palette.gold, fontSize: isTablet ? 11 : 8, letterSpacing: '0.12em', fontWeight: 500, textAlign: 'center', lineHeight: 1.7, textShadow: '0 1px 1px rgba(0,0,0,0.5)' }}>RUDE BOX REMINDERS</div>
-                <div style={{ color: 'rgba(201,160,99,0.7)', fontSize: isTablet ? 9 : 7, letterSpacing: '0.07em' }}>{tr("book.yourWeekAhead")}</div>
+                <img src={bookCoverLogo} alt="Rude Box Reminders" draggable={false}
+                  style={{ width: '100%', height: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.45))' }} />
               </div>
               {/* Swipe nudge arrow */}
               <div style={{
