@@ -83,6 +83,14 @@ export async function sweepAttachments(): Promise<{ delivered: number; orphans: 
     for (const r of rowsOf(await db.execute(sql`SELECT DISTINCT unnest(attachments) AS url FROM reminders WHERE cardinality(attachments) > 0`))) {
       used.add(nameOf(String(r.url)));
     }
+    // a voice note still waiting to be emailed must not be swept
+    try {
+      for (const r of rowsOf(await db.execute(sql`SELECT voice_url AS url FROM creator_messages WHERE voice_url IS NOT NULL AND kind = 'email' AND status IN ('scheduled', 'sending', 'pending_approval')`))) {
+        used.add(nameOf(String(r.url)));
+      }
+    } catch {
+      /* the table may not exist yet */
+    }
     for (const r of rowsOf(await db.execute(sql`SELECT profile_image_url AS url FROM users WHERE profile_image_url IS NOT NULL`))) {
       used.add(nameOf(String(r.url)));
     }

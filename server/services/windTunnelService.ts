@@ -14,6 +14,8 @@
 // the next time the app opens (client/src/lib/notificationResync.ts), exactly
 // like a reminder made by Siri. Emails go out from a once-a-minute check here.
 // ─────────────────────────────────────────────────────────────────────────────
+import fs from "fs";
+import path from "path";
 import { and, desc, eq, lte, sql } from "drizzle-orm";
 import { db } from "../db";
 import { creatorMessages, reminders, users, type CreatorMessage } from "@shared/schema";
@@ -100,6 +102,7 @@ export async function ensureWindTunnelTables(): Promise<void> {
         created_at timestamp DEFAULT now(),
         sent_at timestamp
       )`);
+    await db.execute(sql`ALTER TABLE creator_messages ADD COLUMN IF NOT EXISTS voice_url text`);
     await db.execute(sql`CREATE INDEX IF NOT EXISTS creator_messages_due_idx ON creator_messages (status, deliver_at)`);
   } catch (err) {
     console.error("❌ Wind tunnel tables could not be ensured:", err instanceof Error ? err.message : err);
@@ -200,11 +203,22 @@ async function deliverEmailRow(row: CreatorMessage): Promise<void> {
   try {
     const [u] = await db.select().from(users).where(eq(users.id, row.userId));
     if (!u?.email) throw new Error("User has no email address.");
+    let attachments: { filename: string; content: Buffer }[] | undefined;
+    if (row.voiceUrl) {
+      const file = String(row.voiceUrl).split("/").pop() || "";
+      if (!/^\d{13}-[0-9a-f]{16}\.(m4a|mp3|ogg|wav|aac|weba)$/i.test(file)) throw new Error("The voice note file name isn't valid.");
+      try {
+        attachments = [{ filename: `voice-note${file.slice(file.lastIndexOf("."))}`, content: await fs.promises.readFile(path.join(process.cwd(), "attached_assets", file)) }];
+      } catch {
+        throw new Error("The voice note file is no longer available.");
+      }
+    }
     await sendMail({
       to: u.email,
       subject: row.subject,
-      html: emailHtml(u.nickname || u.firstName || null, row.subject, row.body),
+      html: emailHtml(u.nickname || u.firstName || null, row.subject, row.body + (attachments ? "\n\n(Voice note attached.)" : "")),
       text: row.body,
+      attachments,
     });
     await db.update(creatorMessages).set({ status: "sent", sentAt: new Date(), error: null }).where(eq(creatorMessages.id, row.id));
     console.log(`[WindTunnel] email ${row.id} sent`);
@@ -248,6 +262,7 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
     timeMode: input.timeMode,
     timeZoneUsed: zoneUsed,
     createdBy: input.createdBy,
+    voiceUrl: input.voiceUrl ?? null,
   };
   const written: CreatorMessage[] = [];
 

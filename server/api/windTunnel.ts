@@ -81,7 +81,6 @@ export function registerWindTunnelRoutes(app: Express) {
       if (voiceUrl) {
         if ((await roleOf(req)) !== "owner") return res.status(403).json({ message: "Voice notes can only be sent from the owner account." });
         if (!VOICE_URL.test(voiceUrl) || !fs.existsSync(path.join(VOICE_DIR, voiceUrl.split("/").pop()!))) return res.status(400).json({ message: "That voice note isn't available. Record or choose it again." });
-        if (b.via === "email") return res.status(400).json({ message: "Voice notes go in the app reminder. Choose reminder or both." });
         if (!body) body = "You have a voice note.";
       }
       if (!b.userId || typeof b.userId !== "string") return res.status(400).json({ message: "Pick a user first." });

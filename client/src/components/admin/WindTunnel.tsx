@@ -241,9 +241,9 @@ export function WindTunnel() {
           <textarea className={inputCls} style={{ ...raised, minHeight: 110 }} maxLength={2000} placeholder="Your message — delivered exactly as written"
             value={body} onChange={(e) => setBody(e.target.value)} data-testid="input-wt-body" />
 
-          {via !== 'email' && (
+          {(
             <div className="rounded-lg p-3" style={raised}>
-              <div className="text-xs mb-2" style={{ color: palette.uiLabel3 }}>Voice note (owner account only, plays in the reminder)</div>
+              <div className="text-xs mb-2" style={{ color: palette.uiLabel3 }}>Voice note (owner account only). {via === 'email' ? 'Attached to the email.' : via === 'both' ? 'Plays in the reminder and is attached to the email.' : 'Plays in the reminder.'}</div>
               <div className="flex flex-wrap items-center gap-2">
                 {!recording ? (
                   <button type="button" onClick={startRecording} disabled={voiceBusy} className="px-3 py-1.5 rounded text-sm"

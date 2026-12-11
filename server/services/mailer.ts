@@ -15,6 +15,8 @@ export interface MailMessage {
   subject: string;
   html: string;
   text?: string;
+  /** Files to attach (e.g. a voice note). */
+  attachments?: { filename: string; content: Buffer }[];
 }
 
 const DEFAULT_NAME = "Rude Box Reminders";
@@ -45,6 +47,7 @@ export async function sendMail(msg: MailMessage): Promise<string> {
         subject: msg.subject,
         html: msg.html,
         ...(msg.text ? { text: msg.text } : {}),
+        ...(msg.attachments?.length ? { attachments: msg.attachments.map((a) => ({ filename: a.filename, content: a.content.toString("base64") })) } : {}),
       }),
     });
     const body: any = await res.json().catch(() => ({}));
@@ -67,6 +70,7 @@ export async function sendMail(msg: MailMessage): Promise<string> {
     subject: msg.subject,
     html: msg.html,
     ...(msg.text ? { text: msg.text } : {}),
+    ...(msg.attachments?.length ? { attachments: msg.attachments } : {}),
   });
   return String(info.messageId ?? "");
 }

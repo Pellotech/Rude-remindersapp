@@ -142,6 +142,7 @@ export const creatorMessages = pgTable("creator_messages", {
   createdBy: varchar("created_by"),
   createdAt: timestamp("created_at").defaultNow(),
   sentAt: timestamp("sent_at"),
+  voiceUrl: text("voice_url"), // a voice note (owner only): attached to the email / reminder
 });
 export type CreatorMessage = typeof creatorMessages.$inferSelect;
 
