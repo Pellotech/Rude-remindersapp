@@ -89,7 +89,14 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], topSlot }
           const d = Math.abs(r.top + r.height / 2 - fy);
           if (d < bestD) { bestD = d; best = k; }
         });
-        if (bestD > 6) scrollToCard(best);
+        if (bestD <= 6) return;
+        // the first widget has the rudeness art above it: never pull the page back down to it,
+        // so scrolling up to the top stays at the top
+        if (best === 0) {
+          const r0 = cardRefs.current[0]?.getBoundingClientRect();
+          if (r0 && r0.top + r0.height / 2 > fy) return;
+        }
+        scrollToCard(best);
       }, 160);
     };
     const onResize = () => { setVh(window.innerHeight); paint(); };
