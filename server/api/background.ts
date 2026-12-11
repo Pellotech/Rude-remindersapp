@@ -3,6 +3,7 @@ import { reminders } from "@shared/schema";
 import { db } from "../db";
 import { and, lt, sql } from "drizzle-orm";
 import { cleanupExpiredSubscriptions } from "../utils/premiumCheck";
+import { startAttachmentSweeper } from "../services/attachmentCleanup";
 
 export function startBackgroundJobs() {
   // Auto-delete reminders older than 365 days
@@ -77,4 +78,7 @@ export function startBackgroundJobs() {
   };
   cleanupLoggedReminders();
   setInterval(cleanupLoggedReminders, 60 * 60 * 1000);
+
+  // Photos and videos are not kept: removed once their reminder has been delivered
+  startAttachmentSweeper();
 }
