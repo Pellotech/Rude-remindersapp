@@ -114,6 +114,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const touchStartX  = useRef<number | null>(null);
   const mouseStartX  = useRef<number | null>(null);
   const direction    = useRef<'forward' | 'back'>('forward');
+  const hourRowRef   = useRef<HTMLDivElement | null>(null);
 
   const today = zonedNow(); // "today" in the user's time zone
   const pages = Array.from({ length: 7 }, (_, i) => addDays(today, i));
@@ -181,6 +182,26 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
     slot.setHours(hour, minute, 0, 0);
     return slot < now;
   };
+
+  /* When the hour row opens (or the day changes) start it at a useful hour, not 12 AM:
+     8 AM, or the first hour still ahead if that's later. Earlier hours are a scroll away. */
+  const firstDayKey = selectedDates.length > 0 ? [...selectedDates].sort((a, b) => a.getTime() - b.getTime())[0].toDateString() : '';
+  useEffect(() => {
+    if (!firstDayKey) return;
+    const raf = requestAnimationFrame(() => {
+      const row = hourRowRef.current;
+      if (!row) return;
+      let target = 8;
+      for (let h = 0; h < 24; h++) {
+        if (!isTimeInPast(h)) { target = Math.max(8, h); break; }
+      }
+      if (selectedHour !== null) target = selectedHour;
+      const btn = row.querySelector<HTMLElement>(`[data-hour="${target}"]`);
+      if (btn) row.scrollLeft = Math.max(0, btn.offsetLeft - row.offsetLeft);
+    });
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [firstDayKey]);
 
   /* ─── selection helpers ───────────────────────────────────────────────── */
   const getPageDate      = (idx: number) => pages[idx - 1];
@@ -701,13 +722,14 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
       {selectedDates.length > 0 && (
         <Card className="border-reem-gold">
           <CardContent className="pt-3 pb-3">
-            <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+            <div ref={hourRowRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
               {generateTimeSlots().map((slot) => {
                 const isSel  = selectedHour === slot.value;
                 const isPast = isTimeInPast(slot.value);
                 return (
                   <button
                     key={slot.value}
+                    data-hour={slot.value}
                     type="button"
                     onClick={() => !isPast && handleHourSelect(slot.value)}
                     disabled={isPast}
