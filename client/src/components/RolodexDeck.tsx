@@ -24,8 +24,6 @@ interface RolodexDeckProps {
 /** Where the focused widget's centre sits, as a share of the visible height (0.5 = dead centre). */
 const FOCUS_RATIO = 0.4;
 const MAX_BLUR = 1.8;
-/** Height of a folded widget: a slim pill. */
-const PILL_H = 26;
 /** Smallest gap between the top of the screen and a focused widget (clears the notch / status bar). */
 const TOP_BUFFER = 76;
 
@@ -40,42 +38,25 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], topSlot }
 
   const focusY = () => (window.innerHeight - insetRef.current) * FOCUS_RATIO;
 
-  // Each widget keeps its full-size slot (so the page never jumps and nothing is shrunk). Away from
-  // the focus line it is clipped down to a slim, blurred pill at the top of its slot; the closer it
-  // gets, the more it opens, until the whole widget is revealed in focus.
+  // blur by distance from the focus line; also reports which widget is in focus
   const paint = useCallback(() => {
     const fy = focusY();
     const visible = window.innerHeight - insetRef.current;
     let best = 0;
     let bestD = Infinity;
-    const info = cardRefs.current.map((c, k) => {
-      if (!c) return null;
+    cardRefs.current.forEach((c, k) => {
+      if (!c) return;
       const r = c.getBoundingClientRect();
       const d = Math.abs(r.top + r.height / 2 - fy);
+      // a widget that is taller than the screen counts as focused while it fills it
+      const slack = Math.max(r.height * 0.25, 24);
+      const k01 = Math.min(1, Math.max(0, (d - slack) / (visible * 0.35)));
+      c.style.filter = k01 > 0.01 ? `blur(${(k01 * MAX_BLUR).toFixed(2)}px)` : "none";
+      c.style.opacity = String(+(1 - k01 * 0.22).toFixed(2));
       if (d < bestD) {
         bestD = d;
         best = k;
       }
-      // a widget stays fully open while it's near the line; taller ones stay open longer
-      const slack = Math.max(r.height * 0.45, 48);
-      const open = 1 - Math.min(1, Math.max(0, (d - slack) / (visible * 0.28)));
-      return { c, h: r.height, open };
-    });
-    info.forEach((it, k) => {
-      if (!it) return;
-      const { c, h, open } = it;
-      const e = open * open * (3 - 2 * open); // ease
-      const inset = Math.max(0, (1 - e) * (h - PILL_H));
-      const side = (1 - e) * 10;
-      const rad = PILL_H / 2 + e * (28 - PILL_H / 2);
-      c.style.clipPath = e > 0.995 ? "none" : `inset(0px ${side}px ${inset}px ${side}px round ${rad}px)`;
-      c.style.filter = e > 0.99 ? "none" : `blur(${((1 - e) * MAX_BLUR).toFixed(2)}px)`;
-      // only the very next widget keeps a pill showing; the rest are out of sight until they open
-      const showPill = k === best + 1 ? 1 : 0;
-      c.style.opacity = String(+Math.max(e, showPill * 0.9).toFixed(2));
-      c.style.pointerEvents = e > 0.5 ? "auto" : "none";
-      const inner = c.firstElementChild as HTMLElement | null;
-      if (inner) inner.style.opacity = String(+Math.min(1, Math.max(0, (e - 0.4) / 0.6)).toFixed(2));
     });
     setIndex((cur) => (cur === best ? cur : best));
   }, []);
@@ -112,9 +93,6 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], topSlot }
           if (d < bestD) { bestD = d; best = k; }
         });
         if (bestD <= 6) return;
-        // a tall widget (the date picker) scrolls freely so its hours and minutes stay reachable
-        const hb = cardRefs.current[best]?.getBoundingClientRect().height ?? 0;
-        if (hb > (window.innerHeight - insetRef.current) * 0.7) return;
         // the first widget has the rudeness art above it: never pull the page back down to it,
         // so scrolling up to the top stays at the top
         if (best === 0) {
@@ -150,12 +128,9 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], topSlot }
           ref={(el) => {
             cardRefs.current[k] = el;
           }}
-          className="rolodex-card rounded-[28px] bg-white dark:bg-reem-concrete-widget"
-          onClick={() => {
-            if (k !== index) scrollToCard(k);
-          }}
+          className="rolodex-card"
         >
-          <div>{child}</div>
+          {child}
         </div>
       ))}
 
