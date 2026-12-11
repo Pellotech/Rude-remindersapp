@@ -95,6 +95,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   const [dbgOn, setDbgOn] = useState(() => {
     try { return localStorage.getItem("deckDebugOff") !== "1"; } catch { return true; }
   });
+  const [copied, setCopied] = useState(false);
   const dbgOnRef = useRef(dbgOn);
   dbgOnRef.current = dbgOn;
   const raf = useRef(0);
@@ -138,6 +139,8 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
 
     // lock state follows the page position; while locked the page is held in place
     let touching = false;
+    let lastEnd = 0;
+    let ignoreTouch = false; // finger started on the debug panel
     const onScroll = () => {
       const off = offset();
       if (touching) {
@@ -147,7 +150,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
         if (st.current.scrolls++ < 8) log(`SCROLL y=${y.toFixed(1)} off=${off.toFixed(1)} clampBelow=${off < LOCK_Y}`);
       }
       // a sideways swipe that drifts a little up/down must not drag the page out of scroll mode
-      if (touching && lockedRef.current && !exitingRef.current && off < LOCK_Y) {
+      if ((touching || Date.now() - lastEnd < 900) && lockedRef.current && !exitingRef.current && Math.abs(off - LOCK_Y) > 1) {
         const t0 = trackRef.current;
         if (t0) window.scrollTo(0, t0.getBoundingClientRect().top + window.scrollY - lockTopRef.current + LOCK_Y);
         return;
@@ -171,6 +174,8 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     let nativeOk = false; // finger started on something that scrolls/drags sideways by itself (hour row, slider, text box)
     let strict = false; // started on the date book / a control: needs a straighter swipe
     const onEnd = () => {
+      lastEnd = Date.now();
+      if (ignoreTouch) { ignoreTouch = false; touching = false; return; }
       if (touching) {
         const q = st.current;
         log(`END mode=${q.mode} moves=${q.moves} prevented=${q.prevented} dx=${Math.round(q.dx)} dy=${Math.round(q.dy)} pageMoved=${(q.maxY - q.minY).toFixed(1)}px steps=${q.steps}${q.skip ? " SKIP:" + q.skip : ""}`);
@@ -178,10 +183,11 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       touching = false;
     };
     const onStart = (e: TouchEvent) => {
-      touching = true;
       const el = e.target as Element | null;
+      if (el && el.closest && el.closest("[data-deck-debug]")) { ignoreTouch = true; return; }
+      touching = true;
       strict = !!(el && el.closest && el.closest("[data-deck-control]"));
-      nativeOk = !!(el && el.closest && el.closest(".overflow-x-auto, input, textarea, select, [role=slider], [data-orientation]"));
+      nativeOk = !!(el && el.closest && el.closest(".overflow-x-auto, input, textarea, select, [role=slider], .touch-none"));
       sx = e.touches[0].clientX;
       sy = ly = e.touches[0].clientY;
       acc = 0;
@@ -192,6 +198,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     };
     const pd = (e: TouchEvent) => { st.current.prevented++; e.preventDefault(); };
     const onMove = (e: TouchEvent) => {
+      if (ignoreTouch) return;
       if (!lockedRef.current || typing() || dialogOpen()) {
         if (!st.current.skip) st.current.skip = `locked=${lockedRef.current} typing=${typing()} dialog=${dialogOpen()}`;
         return;
@@ -284,6 +291,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     dbgOn && typeof document !== "undefined"
       ? createPortal(
           <div
+            data-deck-debug
             style={{ position: "fixed", left: 4, right: 4, bottom: 4, zIndex: 99999, background: "rgba(0,0,0,.82)", color: "#9dfc9d", font: "10px/1.25 ui-monospace,Menlo,monospace", padding: "4px 6px", borderRadius: 6, pointerEvents: "none", maxHeight: "34vh", overflow: "hidden" }}
           >
             <div style={{ color: "#fff" }}>
@@ -295,8 +303,12 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
             <div style={{ position: "absolute", top: 2, right: 4, display: "flex", gap: 10, pointerEvents: "auto" }}>
               <span
                 style={{ color: "#fff", padding: "2px 6px", background: "#2a6", borderRadius: 4 }}
-                onClick={() => { try { navigator.clipboard.writeText(dbgLines.current.join("\n")); log("COPIED log"); } catch {} }}
-              >copy</span>
+                onClick={() => {
+                  const txt = dbgLines.current.join("\n");
+                  const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1500); };
+                  try { navigator.clipboard.writeText(txt).then(done, () => setCopied(false)); } catch { setCopied(false); }
+                }}
+              >{copied ? "copied ✓" : "copy"}</span>
               <span style={{ color: "#fff", padding: "2px 6px", background: "#a33", borderRadius: 4 }} onClick={() => { try { localStorage.setItem("deckDebugOff", "1"); } catch {} setDbgOn(false); }}>x</span>
             </div>
           </div>,
