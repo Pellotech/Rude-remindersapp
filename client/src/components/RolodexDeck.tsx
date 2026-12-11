@@ -131,7 +131,10 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     // touch: one step per swipe, no momentum
     let sx = 0, sy = 0, ly = 0, acc = 0;
     let mode: "none" | "v" | "h" = "none";
+    let strict = false; // started on the date book / a control: needs a straighter swipe
     const onStart = (e: TouchEvent) => {
+      const el = e.target as Element | null;
+      strict = !!(el && el.closest && el.closest("[data-deck-control]"));
       sx = e.touches[0].clientX;
       sy = ly = e.touches[0].clientY;
       acc = 0;
@@ -144,7 +147,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
         const dx = Math.abs(t.clientX - sx);
         const dy = Math.abs(t.clientY - sy);
         if (dx < 6 && dy < 6) return;
-        mode = dy > dx * 1.2 ? "v" : "h";
+        mode = dy > dx * (strict ? 2 : 1.2) ? "v" : "h";
       }
       if (mode !== "v") return; // sideways gestures belong to the slider, the book and the hour row
       const dy = ly - t.clientY; // >0 = finger moving up = next widget
