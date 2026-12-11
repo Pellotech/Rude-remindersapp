@@ -344,7 +344,7 @@ app.use("/api/auth/reset-password", authLimiter);
   // Serve uploaded attachments — and ONLY those. This folder also holds project
   // files (pasted notes, logs, source, store art) that must never be public, so
   // anything that isn't named like an uploaded photo/video gets a 404.
-  const UPLOADED_FILE = /^\d{13}-[0-9a-f]{1,16}\.(jpe?g|png|gif|webp|heic|heif|mp4|mov|m4v|webm)$/i;
+  const UPLOADED_FILE = /^\d{13}-[0-9a-f]{1,16}\.(jpe?g|png|gif|webp|heic|heif|mp4|mov|m4v|webm|m4a|mp3|ogg|wav|aac|weba)$/i;
   app.use('/attached_assets', (req, res, next) => {
     let name = '';
     try { name = decodeURIComponent(req.path.slice(1)); } catch { /* bad URL → 404 below */ }

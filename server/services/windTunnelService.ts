@@ -146,6 +146,7 @@ export interface SendInput {
   atIso?: string;       // ISO instant (my_time)
   createdBy: string;
   role?: SenderRole;    // default owner
+  voiceUrl?: string;    // a voice note (owner only); attached to the reminder
 }
 
 /** Works out the real instant to deliver at. Throws a plain-English Error when it can't. */
@@ -264,6 +265,7 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
         originalMessage: input.body,
         rudenessLevel: 3,
         scheduledFor: when,
+        attachments: input.voiceUrl ? [input.voiceUrl] : [],
         fromCreator: true,
         browserNotification: true,
         voiceNotification: false,

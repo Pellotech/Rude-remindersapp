@@ -26,6 +26,8 @@ const isImagePath = (path: string): boolean => {
   return imageExtensions.some(ext => pathWithoutQuery.endsWith(ext));
 };
 
+const isAudioPath = (path: string): boolean => /\.(m4a|mp3|ogg|wav|aac|weba)$/i.test((path || '').split('?')[0]);
+
 const getImageSrc = (attachment: string): string => {
   if (attachment.startsWith('blob:') ||
       attachment.startsWith('data:') ||
@@ -190,12 +192,20 @@ export function RichReminderNotification({
             hitAt={reminder.hitAt}
           />
 
+          {/* Voice note (from the creator): a player, not a thumbnail */}
+          {(reminder.attachments || []).filter((a: string) => isAudioPath(a)).map((a: string, i: number) => (
+            <div key={`voice-${i}`} className="rounded-lg border border-reem-gold bg-reem-cream p-2" data-testid={`voice-note-${i}`}>
+              <div className="text-xs font-medium text-gray-600 mb-1">Voice note</div>
+              <audio controls preload="auto" src={getImageSrc(a)} className="w-full" />
+            </div>
+          ))}
+
           {/* Attachments */}
-          {reminder.attachments && reminder.attachments.length > 0 && (
+          {reminder.attachments && reminder.attachments.filter((a: string) => !isAudioPath(a)).length > 0 && (
             <div>
               <Label className="text-xs font-medium text-gray-500">Attachments</Label>
               <div className="mt-1 flex gap-1.5 overflow-x-auto">
-                {reminder.attachments.slice(0, 4).map((attachment: string, index: number) => {
+                {reminder.attachments.filter((a: string) => !isAudioPath(a)).slice(0, 4).map((attachment: string, index: number) => {
                   const isImage = isImagePath(attachment);
                   const imageSrc = getImageSrc(attachment);
                   return (

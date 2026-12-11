@@ -137,10 +137,12 @@ export async function apiRequest(url: string, options?: ApiRequestOptions) {
   const fullUrl = withTimeZoneParam(url.startsWith('/') ? `${getApiBaseUrl()}${url}` : url);
   console.log('apiRequest fullUrl:', fullUrl);
   
+  // A Blob / FormData body (a file upload) is sent as is; the caller sets its Content-Type if needed.
+  const binaryBody = typeof Blob !== 'undefined' && (options?.body instanceof Blob || options?.body instanceof FormData);
   const fetchOptions: RequestInit = {
     ...(options as RequestInit),
     headers: {
-      'Content-Type': 'application/json',
+      ...(binaryBody ? {} : { 'Content-Type': 'application/json' }),
       ...getAuthHeaders(),
       ...options?.headers,
     },
@@ -148,7 +150,7 @@ export async function apiRequest(url: string, options?: ApiRequestOptions) {
   };
 
   // Stringify body if it's an object
-  if (options?.body && typeof options.body === 'object') {
+  if (options?.body && typeof options.body === 'object' && !binaryBody) {
     fetchOptions.body = JSON.stringify(options.body);
   }
 

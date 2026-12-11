@@ -19,7 +19,7 @@ import { sql } from "drizzle-orm";
 import { db } from "../db";
 
 const UPLOAD_DIR = path.join(process.cwd(), "attached_assets");
-const UPLOADED_FILE = /^\d{13}-[0-9a-f]{1,16}\.(jpe?g|png|gif|webp|heic|heif|mp4|mov|m4v|webm)$/i;
+const UPLOADED_FILE = /^\d{13}-[0-9a-f]{1,16}\.(jpe?g|png|gif|webp|heic|heif|mp4|mov|m4v|webm|m4a|mp3|ogg|wav|aac|weba)$/i;
 const GRACE_HOURS = Number(process.env.ATTACHMENT_GRACE_HOURS) >= 0 && process.env.ATTACHMENT_GRACE_HOURS ? Number(process.env.ATTACHMENT_GRACE_HOURS) : 3;
 const ORPHAN_HOURS = 24;
 

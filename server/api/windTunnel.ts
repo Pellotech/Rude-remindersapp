@@ -1,6 +1,9 @@
 // Wind tunnel (creator → one user). Admin-only, behind the Developer Space lock.
 // The logic lives in server/services/windTunnelService.ts.
-import type { Express } from "express";
+import express, { type Express } from "express";
+import fs from "fs";
+import path from "path";
+import crypto from "crypto";
 import { getAuthUserId, isAdmin, requireDevSession, isAuthenticated, ADMIN_EMAILS } from "./shared";
 import { storage } from "../storage";
 import {
@@ -14,6 +17,15 @@ import {
   type SenderRole,
   type TimeMode,
 } from "../services/windTunnelService";
+
+// Voice notes (owner only): audio is stored like any other attachment and removed after delivery.
+const VOICE_EXT: Record<string, string> = {
+  "audio/mp4": ".m4a", "audio/x-m4a": ".m4a", "audio/m4a": ".m4a", "audio/aac": ".aac",
+  "audio/mpeg": ".mp3", "audio/mp3": ".mp3", "audio/ogg": ".ogg", "audio/webm": ".weba",
+  "audio/wav": ".wav", "audio/x-wav": ".wav", "audio/wave": ".wav",
+};
+const VOICE_URL = /^\/attached_assets\/\d{13}-[0-9a-f]{16}\.(m4a|mp3|ogg|wav|aac|weba)$/i;
+const VOICE_DIR = path.join(process.cwd(), "attached_assets");
 
 const VIA: DeliverVia[] = ["reminder", "email", "both"];
 const MODES: TimeMode[] = ["now", "user_local", "my_time"];
@@ -41,11 +53,37 @@ export function registerWindTunnelRoutes(app: Express) {
     }
   });
 
+  // Upload a voice note (raw audio body). Owner only.
+  app.post("/api/admin/wind-tunnel/voice", ...guard, express.raw({ type: () => true, limit: "8mb" }), async (req: any, res) => {
+    try {
+      if ((await roleOf(req)) !== "owner") return res.status(403).json({ message: "Voice notes can only be sent from the owner account." });
+      const mime = String(req.headers["content-type"] ?? "").split(";")[0].trim().toLowerCase();
+      const ext = VOICE_EXT[mime];
+      if (!ext) return res.status(400).json({ message: "Use an audio file (m4a, mp3, ogg, wav or aac) or record one here." });
+      const buf: Buffer = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
+      if (buf.length < 1000) return res.status(400).json({ message: "That recording is empty." });
+      const name = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${ext}`;
+      await fs.promises.mkdir(VOICE_DIR, { recursive: true });
+      await fs.promises.writeFile(path.join(VOICE_DIR, name), buf);
+      res.json({ url: `/attached_assets/${name}`, bytes: buf.length });
+    } catch (err) {
+      console.error("[WindTunnel] voice upload failed:", err);
+      res.status(500).json({ message: "Upload failed" });
+    }
+  });
+
   app.post("/api/admin/wind-tunnel/send", ...guard, async (req: any, res) => {
     try {
       const b = req.body ?? {};
       const subject = String(b.subject ?? "").trim();
-      const body = String(b.body ?? "").trim();
+      const voiceUrl = typeof b.voiceUrl === "string" && b.voiceUrl ? b.voiceUrl : undefined;
+      let body = String(b.body ?? "").trim();
+      if (voiceUrl) {
+        if ((await roleOf(req)) !== "owner") return res.status(403).json({ message: "Voice notes can only be sent from the owner account." });
+        if (!VOICE_URL.test(voiceUrl) || !fs.existsSync(path.join(VOICE_DIR, voiceUrl.split("/").pop()!))) return res.status(400).json({ message: "That voice note isn't available. Record or choose it again." });
+        if (b.via === "email") return res.status(400).json({ message: "Voice notes go in the app reminder. Choose reminder or both." });
+        if (!body) body = "You have a voice note.";
+      }
       if (!b.userId || typeof b.userId !== "string") return res.status(400).json({ message: "Pick a user first." });
       if (!VIA.includes(b.via)) return res.status(400).json({ message: "Choose email, reminder or both." });
       if (!MODES.includes(b.timeMode)) return res.status(400).json({ message: "Choose when to send." });
@@ -63,6 +101,7 @@ export function registerWindTunnelRoutes(app: Express) {
         atIso: typeof b.atIso === "string" ? b.atIso : undefined,
         createdBy: String(getAuthUserId(req) ?? "admin"),
         role: await roleOf(req),
+        voiceUrl,
       });
       res.json({ sent });
     } catch (err: any) {

@@ -1,7 +1,7 @@
 // Wind tunnel: send a message from the creator to ONE user — an email, a personal
 // reminder inside their account, or both — now or at a time on THEIR clock.
 // Server side: server/services/windTunnelService.ts
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Wind, Search, Send, X } from 'lucide-react';
 import { apiRequest } from '@/lib/queryClient';
@@ -85,6 +85,13 @@ export function WindTunnel() {
   const [via, setVia] = useState<Via>('reminder');
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
+  // Voice note (owner only): recorded here or chosen from a file; uploaded as soon as it is ready
+  const [voiceUrl, setVoiceUrl] = useState('');
+  const [voiceName, setVoiceName] = useState('');
+  const [voiceBusy, setVoiceBusy] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const recRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
   const [mode, setMode] = useState<Mode>('user_local');
   const [localDate, setLocalDate] = useState('');
   const [localTime, setLocalTime] = useState('18:00');
@@ -112,13 +119,14 @@ export function WindTunnel() {
   const send = useMutation({
     mutationFn: () => {
       const payload: Record<string, unknown> = { userId: user!.id, via, subject, body, timeMode: mode };
+      if (voiceUrl) payload.voiceUrl = voiceUrl;
       if (mode === 'user_local') { payload.localDate = localDate; payload.localTime = localTime; }
       if (mode === 'my_time') payload.atIso = myTime ? new Date(myTime).toISOString() : '';
       return apiRequest('/api/admin/wind-tunnel/send', { method: 'POST', body: JSON.stringify(payload) });
     },
     onSuccess: () => {
       toast({ title: mode === 'now' ? 'Sent 💨' : 'Scheduled 💨', description: `For ${user?.email}` });
-      setSubject(''); setBody('');
+      setSubject(''); setBody(''); setVoiceUrl(''); setVoiceName('');
       qc.invalidateQueries({ queryKey: ['/api/admin/wind-tunnel/log'] });
     },
     onError: (e) => toast({ title: "Couldn't send", description: apiErrorText(e, 'Try again'), variant: 'destructive' }),
@@ -136,7 +144,38 @@ export function WindTunnel() {
     onError: (e) => toast({ title: "Couldn't update it", description: apiErrorText(e, 'Try again.'), variant: 'destructive' }),
   });
 
-  const canSend = !!user && subject.trim() && body.trim() && !send.isPending
+  const uploadVoice = async (blob: Blob, label: string) => {
+    setVoiceBusy(true);
+    try {
+      const r = await apiRequest('/api/admin/wind-tunnel/voice', { method: 'POST', body: blob, headers: { 'Content-Type': blob.type || 'audio/mp4' } }) as { url: string };
+      setVoiceUrl(r.url); setVoiceName(label);
+    } catch (e) {
+      toast({ title: "Couldn't add the voice note", description: apiErrorText(e, 'Try again'), variant: 'destructive' });
+    } finally { setVoiceBusy(false); }
+  };
+  const startRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // m4a plays everywhere; fall back to what the browser offers
+      const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find((t) => MediaRecorder.isTypeSupported(t));
+      const rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+      chunksRef.current = [];
+      rec.ondataavailable = (e) => { if (e.data.size) chunksRef.current.push(e.data); };
+      rec.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunksRef.current, { type: (rec.mimeType || type || 'audio/mp4').split(';')[0] });
+        uploadVoice(blob, 'Recording');
+      };
+      rec.start();
+      recRef.current = rec;
+      setRecording(true);
+    } catch {
+      toast({ title: 'Microphone not available', description: 'Allow the microphone, or choose an audio file instead.', variant: 'destructive' });
+    }
+  };
+  const stopRecording = () => { recRef.current?.stop(); setRecording(false); };
+
+  const canSend = !!user && subject.trim() && (body.trim() || voiceUrl) && !send.isPending && !voiceBusy && !recording
     && (mode !== 'user_local' || (!!user.timeZone && !!localDate && !!localTime))
     && (mode !== 'my_time' || !!myTime);
 
@@ -201,6 +240,35 @@ export function WindTunnel() {
             value={subject} onChange={(e) => setSubject(e.target.value)} data-testid="input-wt-subject" />
           <textarea className={inputCls} style={{ ...raised, minHeight: 110 }} maxLength={2000} placeholder="Your message — delivered exactly as written"
             value={body} onChange={(e) => setBody(e.target.value)} data-testid="input-wt-body" />
+
+          {via !== 'email' && (
+            <div className="rounded-lg p-3" style={raised}>
+              <div className="text-xs mb-2" style={{ color: palette.uiLabel3 }}>Voice note (owner account only, plays in the reminder)</div>
+              <div className="flex flex-wrap items-center gap-2">
+                {!recording ? (
+                  <button type="button" onClick={startRecording} disabled={voiceBusy} className="px-3 py-1.5 rounded text-sm"
+                    style={{ background: palette.gold, color: palette.ink }} data-testid="button-wt-record">Record</button>
+                ) : (
+                  <button type="button" onClick={stopRecording} className="px-3 py-1.5 rounded text-sm text-white"
+                    style={{ background: '#B91C1C' }} data-testid="button-wt-stop">Stop recording</button>
+                )}
+                <label className="px-3 py-1.5 rounded text-sm cursor-pointer" style={{ background: palette.uiRaised, color: '#fff', border: '1px solid rgba(255,255,255,.2)' }}>
+                  Choose file
+                  <input type="file" accept="audio/*" className="hidden" disabled={voiceBusy || recording}
+                    onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadVoice(f, f.name); e.target.value = ''; }} data-testid="input-wt-voice-file" />
+                </label>
+                {voiceBusy && <span className="text-xs" style={{ color: palette.uiLabel2 }}>Uploading…</span>}
+                {recording && <span className="text-xs" style={{ color: '#FCA5A5' }}>Recording…</span>}
+                {voiceUrl && !voiceBusy && (
+                  <span className="text-xs flex items-center gap-2" style={{ color: palette.uiLabel2 }}>
+                    Ready: {voiceName}
+                    <button type="button" className="underline" onClick={() => { setVoiceUrl(''); setVoiceName(''); }}>remove</button>
+                  </span>
+                )}
+              </div>
+              {voiceUrl && <audio controls src={voiceUrl} className="w-full mt-2" />}
+            </div>
+          )}
 
           <div>
             <div className="text-xs mb-1.5" style={{ color: palette.uiLabel3 }}>When</div>
