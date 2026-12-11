@@ -27,12 +27,12 @@ interface BookDatePickerProps {
 // Where the rubber stamp lands, by day-of-month. mt = overlap with the date (px, negative = over it), dx = sideways nudge, rot = tilt.
 const STAMP_SPOTS = [
   { anchor: 'flow', mt: -16, dx: 0,   rot: -9 },   // under the date, tilted
-  { anchor: 'flow', mt: -8,  dx: -14, rot: 0 },    // under the date, straight, nudged left
-  { anchor: 'page', top: '50%', dx: 6, rot: -14 }, // dead centre, tilted
-  { anchor: 'flow', mt: 6,   dx: 16,  rot: 10 },   // just below, nudged right
+  { anchor: 'flow', mt: -8,  dx: -8, rot: 0 },    // under the date, straight, nudged left
+  { anchor: 'page', top: '64%', dx: 4, rot: -12 }, // dead centre, tilted
+  { anchor: 'flow', mt: 6,   dx: 9,  rot: 10 },   // just below, nudged right
   { anchor: 'flow', mt: -24, dx: 0,   rot: 0 },    // over the weekday/month, straight
-  { anchor: 'page', bottom: '3%', dx: -10, rot: 8 }, // low on the page
-  { anchor: 'page', top: '56%', dx: 0, rot: 0 },   // middle-low, straight and square
+  { anchor: 'page', bottom: '4%', dx: -6, rot: 8 }, // low on the page
+  { anchor: 'page', top: '72%', dx: 0, rot: 0 },   // middle-low, straight and square
 ] as const;
 
 const DAY_NAMES = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
@@ -143,7 +143,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const pageRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [stampTop, setStampTop] = useState<number | null>(null);
-  const stampW = isTablet ? 120 : 92;   // the stamp keeps this size at any text size
+  const stampW = isTablet ? 96 : 72;   // the stamp keeps this size at any text size
   const stampH = stampW * 0.5;
   useLayoutEffect(() => {
     const page = pageRef.current, c = contentRef.current;
@@ -158,7 +158,10 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
       else if (sp.top) top = pageH * (parseFloat(sp.top) / 100) - stampH / 2;
       else top = pageH * (1 - parseFloat(sp.bottom) / 100) - stampH;
       // keep the whole stamp (including its tilt) inside the page
-      top = Math.min(Math.max(top, 2), pageH - stampH - 8);
+      const rad = Math.abs(sp.rot) * Math.PI / 180;
+      const rh = stampW * Math.sin(rad) + stampH * Math.cos(rad); // height once tilted
+      const pad = (rh - stampH) / 2;
+      top = Math.min(Math.max(top, 4 + pad), pageH - stampH - 10 - pad);
       setStampTop(Math.round(top));
     };
     calc();
