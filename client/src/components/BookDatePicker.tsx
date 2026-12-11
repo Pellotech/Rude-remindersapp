@@ -544,7 +544,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               </div>
 
               {/* Rubber stamp — the date sits at the top of the page; the stamp lands below it, overlapping the
-                  bottom of the date a little. The spot changes from day to day (6 spots), like a real stamp. */}
+                  bottom of the date a little. The spot changes from day to day (7 spots), like a real stamp. */}
               {isPageSelected(displayIdx) && (() => {
                 const locked = rudenessLevel < 3;
                 const w = isTablet ? 120 : 92;
@@ -552,12 +552,13 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 const k = isTablet ? 1.3 : 1;
                 // anchor 'flow' = right under the date (negative margin = overlaps the date), 'page' = placed on the page itself
                 const SPOTS = [
-                  { anchor: 'flow', mt: -16, dx: 0,   rot: -9 },
-                  { anchor: 'flow', mt: -8,  dx: -14, rot: 7 },
-                  { anchor: 'page', top: '50%', dx: 6, rot: -14 },
-                  { anchor: 'flow', mt: 6,   dx: 16,  rot: 10 },
-                  { anchor: 'flow', mt: -24, dx: 0,   rot: -5 },
-                  { anchor: 'page', bottom: '3%', dx: -10, rot: 8 },
+                  { anchor: 'flow', mt: -16, dx: 0,   rot: -9 },   // under the date, tilted
+                  { anchor: 'flow', mt: -8,  dx: -14, rot: 0 },    // under the date, straight, nudged left
+                  { anchor: 'page', top: '50%', dx: 6, rot: -14 }, // dead centre, tilted
+                  { anchor: 'flow', mt: 6,   dx: 16,  rot: 10 },   // just below, nudged right
+                  { anchor: 'flow', mt: -24, dx: 0,   rot: 0 },    // over the weekday/month, straight
+                  { anchor: 'page', bottom: '3%', dx: -10, rot: 8 }, // low on the page
+                  { anchor: 'page', top: '56%', dx: 0, rot: 0 },   // middle-low, straight and square
                 ] as const;
                 const sp: any = SPOTS[dayN % SPOTS.length];
                 const box: React.CSSProperties = sp.anchor === 'flow'
