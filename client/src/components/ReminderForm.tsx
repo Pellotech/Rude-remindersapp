@@ -365,6 +365,13 @@ export default function ReminderForm({
     tr("form.createReminder"),
   ];
 
+  // Faint, smaller copy of the rudeness picture — fills the empty space under the short widgets (3 and 4)
+  const filler = (
+    <div aria-hidden="true" className="rolodex-top-slot" style={{ height: "clamp(90px, 14vh, 140px)", opacity: 0.3, pointerEvents: "none" }}>
+      <RudenessCanvas level={externalRudenessLevel ?? 3} />
+    </div>
+  );
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="mt-4">
@@ -475,6 +482,7 @@ export default function ReminderForm({
 
           {/* Widget 3 — Voice / Photo / Quotes */}
           {!isSimplifiedInterface ? (
+            <div className="space-y-3">
             <div className={widgetClass} data-deck-control>
               <FeatureTabs
                 form={form}
@@ -493,9 +501,12 @@ export default function ReminderForm({
                 onQuotesTap={onQuotesTap}
               />
             </div>
+            {filler}
+            </div>
           ) : null}
 
           {/* Widget 4 — Create Reminder + Quick Reminder */}
+          <div className="space-y-3">
           <div className={`${widgetClass} space-y-3`}>
             <Button
               ref={createButtonRef}
@@ -521,6 +532,8 @@ export default function ReminderForm({
 
             {/* Quick Reminder — always available (fires from right now, no date needed) */}
             <QuickReminder onPick={handleQuickReminder} />
+          </div>
+          {filler}
           </div>
         </RolodexDeck>
 
