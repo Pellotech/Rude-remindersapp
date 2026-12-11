@@ -140,6 +140,26 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     // lock state follows the page position; while locked the page is held in place
     let touching = false;
     let lastEnd = 0;
+    // ease the page into its resting spot (instead of an abrupt jump) when the finger is up
+    let settling = false;
+    const settle = () => {
+      const t = trackRef.current;
+      if (settling || !t) return;
+      const target = t.getBoundingClientRect().top + window.scrollY - lockTopRef.current + LOCK_Y;
+      const from = window.scrollY;
+      if (Math.abs(target - from) < 2) return;
+      settling = true;
+      const t0 = performance.now();
+      const D = 240;
+      const tick = (now: number) => {
+        const k = Math.min(1, (now - t0) / D);
+        const e = 1 - Math.pow(1 - k, 3);
+        window.scrollTo(0, from + (target - from) * e);
+        if (k < 1 && lockedRef.current && !exitingRef.current) requestAnimationFrame(tick);
+        else settling = false;
+      };
+      requestAnimationFrame(tick);
+    };
     let ignoreTouch = false; // finger started on the debug panel
     const onScroll = () => {
       const off = offset();
@@ -151,8 +171,11 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       }
       // a sideways swipe that drifts a little up/down must not drag the page out of scroll mode
       if ((touching || Date.now() - lastEnd < 900) && lockedRef.current && !exitingRef.current && Math.abs(off - LOCK_Y) > 1) {
-        const t0 = trackRef.current;
-        if (t0) window.scrollTo(0, t0.getBoundingClientRect().top + window.scrollY - lockTopRef.current + LOCK_Y);
+        if (settling) return;
+        if (touching) {
+          const t0 = trackRef.current;
+          if (t0) window.scrollTo(0, t0.getBoundingClientRect().top + window.scrollY - lockTopRef.current + LOCK_Y);
+        } else settle();
         return;
       }
       const nowLocked = off > 2;
@@ -161,6 +184,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
         lockedRef.current = nowLocked;
         setLocked(nowLocked);
         if (!nowLocked) setIndex(0);
+        else if (!touching) settle();
       }
       if (nowLocked && !exitingRef.current && off > LOCK_Y + 30) {
         const t = trackRef.current;
@@ -210,7 +234,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       st.current.dx = t.clientX - sx;
       st.current.dy = t.clientY - sy;
       // on the date book / controls: any real sideways travel (either direction) kills the widget change for this whole swipe
-      if (strict && adx >= 22 && mode !== "h") { mode = "h"; acc = 0; st.current.mode = "h(drift)"; log(`DRIFT cancel dx=${Math.round(t.clientX - sx)} dy=${Math.round(t.clientY - sy)}`); }
+      if (strict && adx >= 22 && adx > ady * 0.45 && mode !== "h") { mode = "h"; acc = 0; st.current.mode = "h(drift)"; log(`DRIFT cancel dx=${Math.round(t.clientX - sx)} dy=${Math.round(t.clientY - sy)}`); }
       if (mode === "none") {
         const need = strict ? 16 : 6; // strict: wait for more travel so early finger jitter can't decide
         if (adx < need && ady < need) { if (!nativeOk && e.cancelable) pd(e); return; }
