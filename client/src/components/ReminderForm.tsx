@@ -371,10 +371,17 @@ export default function ReminderForm({
         <RolodexDeck
           bottomInset={bottomInset}
           names={widgetNames}
-          topSlot={rudenessSlot ? <RudenessCanvas level={externalRudenessLevel ?? 3} /> : undefined}
+          lockedTitle={tr("header.hey", { name: (user as any)?.nickname || (user as any)?.firstName || (user as any)?.username || tr("header.there") })}
         >
-          {/* Widget 1 — rudeness slider (owned by the page) */}
-          {rudenessSlot ? <div className={widgetClass}>{rudenessSlot}</div> : null}
+          {/* Widget 1 — the rudeness art and the slider, locked together (the slider is owned by the page) */}
+          {rudenessSlot ? (
+            <div className="space-y-3">
+              <div className="rolodex-top-slot" style={{ height: "clamp(120px, 19vh, 190px)" }}>
+                <RudenessCanvas level={externalRudenessLevel ?? 3} />
+              </div>
+              <div className={widgetClass}>{rudenessSlot}</div>
+            </div>
+          ) : null}
 
           {/* Widget 2 — the main piece */}
           <div className={`${widgetClass} space-y-3`}>

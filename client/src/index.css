@@ -130,7 +130,8 @@ html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    overflow-x: hidden;
+    /* clip (not hidden) so the body is not a scroll container: scroll mode relies on position: sticky */
+    overflow-x: clip;
     max-width: 100vw;
   }
 
@@ -458,38 +459,31 @@ html[data-text-size="xlarge"] .reem-tight-tab { font-size: 0.76rem; gap: 0.25rem
 }
 
 
-/* ── Create screen: spaced-out widgets, the one nearest the focus line is sharp (RolodexDeck) ── */
-.rolodex-list { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.rolodex-card {
-  position: relative;
-  width: 94%;
-  max-width: 420px;
-  box-sizing: border-box;
-  transition: filter .25s ease, opacity .25s ease;
+/* ── Create screen: scroll mode with one widget in focus and a card fan on the left (RolodexDeck) ── */
+.rolodex-stage { position: sticky; z-index: 5; }
+.rolodex-title {
+  display: flex; align-items: center; font-size: 17px; font-weight: 700; padding: 0 4px;
+  color: #1f2937; opacity: 0; transition: opacity .25s ease; pointer-events: none;
 }
+html.dark .rolodex-title { color: #fff; }
+.rolodex-title.on { opacity: 1; }
+.rolodex-body { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; overflow-y: auto; scrollbar-width: none; }
+.rolodex-body::-webkit-scrollbar { display: none; }
+.rolodex-card { display: none; width: 100%; max-width: 420px; box-sizing: border-box; transition: margin-top .3s cubic-bezier(.3, .8, .3, 1); }
+.rolodex-card.is-focus { display: block; animation: deckIn .26s cubic-bezier(.3, .8, .3, 1) both; }
+@keyframes deckIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 /* iPad and web: widgets grow with the screen so they stay in proportion with the book and slider */
 @media (min-width: 768px) { .rolodex-card { max-width: 600px; } }
 @media (min-width: 1100px) { .rolodex-card { max-width: 660px; } }
-.rolodex-dots {
-  position: fixed;
-  right: 2px;
-  top: 40%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  z-index: 50;
+.rolodex-fan { position: absolute; left: -44px; width: 0; height: 0; z-index: 20; }
+.rolodex-fan button {
+  position: absolute; left: -7px; top: -12px; width: 15px; height: 24px; padding: 0; border-radius: 3px;
+  background: rgba(160, 120, 64, .22); border: 0.5px solid rgba(160, 120, 64, .6);
+  transition: transform .3s cubic-bezier(.3, .8, .3, 1), background .2s ease;
 }
-.rolodex-dots button {
-  width: 9px; height: 9px; border-radius: 9px; border: 0; padding: 0;
-  background: rgba(160, 120, 64, .35);
-  transition: height .25s ease, background .25s ease;
-}
-.rolodex-dots button.on { height: 24px; background: #A07840; }
-html.dark .rolodex-dots button { background: rgba(247, 248, 250, .3); }
-html.dark .rolodex-dots button.on { background: #2B65CF; }
-@media (prefers-reduced-motion: reduce) { .rolodex-card { transition: none; } }
-
-/* Rudeness canvas — fills the empty space above the first rolodex widget */
-.rolodex-top-slot { position: relative; width: 100%; height: clamp(150px, 26vh, 240px); margin-bottom: -4px; pointer-events: none; display: flex; align-items: flex-end; justify-content: center; animation: rudenessCanvasIn .5s ease both; }
-@keyframes rudenessCanvasIn { from { opacity: 0; } to { opacity: 1; } }
+.rolodex-fan button.on { background: #A07840; border-color: transparent; }
+html.dark .rolodex-fan button { background: rgba(247, 248, 250, .18); border-color: rgba(247, 248, 250, .4); }
+html.dark .rolodex-fan button.on { background: #2B65CF; }
+@media (prefers-reduced-motion: reduce) { .rolodex-card, .rolodex-card.is-focus { transition: none; animation: none; } }
+/* Rudeness canvas — sits at the top of the first widget */
+.rolodex-top-slot { display: flex; align-items: flex-end; justify-content: center; }
