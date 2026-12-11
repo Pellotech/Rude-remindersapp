@@ -369,6 +369,7 @@ export default function ReminderForm({
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="mt-4">
         <RolodexDeck
+          initialIndex={rudenessSlot ? 1 : 0}
           bottomInset={bottomInset}
           names={widgetNames}
           topSlot={rudenessSlot ? <RudenessCanvas level={externalRudenessLevel ?? 3} /> : undefined}
