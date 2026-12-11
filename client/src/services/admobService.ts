@@ -133,15 +133,13 @@ export class AdMobService {
     try {
       const { insets } = await SafeArea.getSafeAreaInsets();
       console.log(`[AdMob] raw safe-area inset.bottom: ${insets.bottom}px`);
-      // Pinned to a flat 48px — the minimum needed to clear a standard 3-button
-      // nav bar without the banner sitting under/behind the nav buttons. Going
-      // lower risks that overlap, so this is as close to the nav bar as it's
-      // safe to sit. (Was a 48-80px range following the raw safe-area inset,
-      // which floated higher than necessary on some devices and cramped the
-      // content above it.)
-      return 48;
+      // The AdMob plugin already lifts the banner above the system nav bar, so an extra
+      // 48px margin stacked on top of that left the banner floating too high (cluttered
+      // the screen). Sit it right on the nav bar. If it ever overlaps the nav buttons on
+      // some phone, raise this number.
+      return 0;
     } catch {
-      return 48;
+      return 0;
     }
   }
 

@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { BannerAdPosition } from '@capacitor-community/admob';
 import { useAdMob } from '@/hooks/useAdMob';
 import { Eye, EyeOff } from 'lucide-react';
+import { adPreviewOn } from '@/lib/adPreview';
 
 interface AdMobManagerProps {
   isPremium: boolean;
@@ -31,10 +32,11 @@ export function AdMobManager({
     isAvailable
   } = useAdMob();
 
-  // Auto-show banner for all users (free and premium) when component mounts
+  // Banner: free users only. Premium gets no ads (unless the owner's layout-preview switch is on).
   useEffect(() => {
     if (isInitialized && isAvailable) {
-      showBanner(BannerAdPosition.BOTTOM_CENTER);
+      if (!isPremium || adPreviewOn()) showBanner(BannerAdPosition.BOTTOM_CENTER);
+      else removeBanner();
     }
 
     // Cleanup: remove banner when component unmounts (navigating away from Home).
@@ -47,7 +49,7 @@ export function AdMobManager({
     return () => {
       removeBanner();
     };
-  }, [isInitialized, isAvailable]);
+  }, [isInitialized, isAvailable, isPremium]);
 
   // FREE users: a full-screen ad after every reminder they create (normal or Quick).
   // It waits until Reem's button-shove animation has finished (~2.5s) so the two

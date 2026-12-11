@@ -1,6 +1,7 @@
 import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { tr } from "@/i18n";
+import { adPreviewOn, setAdPreview } from "@/lib/adPreview";
 
 /**
  * RolodexDeck — the Create screen's "scroll mode".
@@ -142,6 +143,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     let lastEnd = 0;
     // ease the page into its resting spot (instead of an abrupt jump) when the finger is up
     let settling = false;
+    let settleId = 0;
     const settle = () => {
       const t = trackRef.current;
       if (settling || !t) return;
@@ -149,9 +151,11 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       const from = window.scrollY;
       if (Math.abs(target - from) < 2) return;
       settling = true;
+      const myId = ++settleId;
       const t0 = performance.now();
       const D = 240;
       const tick = (now: number) => {
+        if (myId !== settleId) return; // a finger came down: stop easing, the hold takes over
         const k = Math.min(1, (now - t0) / D);
         const e = 1 - Math.pow(1 - k, 3);
         window.scrollTo(0, from + (target - from) * e);
@@ -210,6 +214,8 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       const el = e.target as Element | null;
       if (el && el.closest && el.closest("[data-deck-debug]")) { ignoreTouch = true; return; }
       touching = true;
+      settling = false;
+      settleId++;
       strict = !!(el && el.closest && el.closest("[data-deck-control]"));
       nativeOk = !!(el && el.closest && el.closest(".overflow-x-auto, input, textarea, select, [role=slider], .touch-none"));
       sx = e.touches[0].clientX;
@@ -333,6 +339,10 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
                   try { navigator.clipboard.writeText(txt).then(done, () => setCopied(false)); } catch { setCopied(false); }
                 }}
               >{copied ? "copied ✓" : "copy"}</span>
+              <span
+                style={{ color: "#fff", padding: "2px 6px", background: "#36a", borderRadius: 4 }}
+                onClick={() => { setAdPreview(!adPreviewOn()); window.location.reload(); }}
+              >{adPreviewOn() ? "ads:on" : "ads:off"}</span>
               <span style={{ color: "#fff", padding: "2px 6px", background: "#a33", borderRadius: 4 }} onClick={() => { try { localStorage.setItem("deckDebugOff", "1"); } catch {} setDbgOn(false); }}>x</span>
             </div>
           </div>,

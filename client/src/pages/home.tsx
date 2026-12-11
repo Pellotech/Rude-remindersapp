@@ -13,6 +13,7 @@ import RemindersList from "@/components/RemindersList";
 import { RichReminderNotification } from "@/components/RichReminderNotification";
 import { NotificationTest } from "@/components/NotificationTest";
 import { AdMobManager } from "@/components/AdMobManager";
+import { adPreviewOn } from "@/lib/adPreview";
 import { RudyEventType } from "@/components/RudyWidget";
 import { HomeHeader } from "@/components/HomeHeader";
 import { RudenessSlider } from "@/components/RudenessSlider";
@@ -79,6 +80,8 @@ interface HomeProps {
 
 export default function Home({ isPremium }: HomeProps) {
   const { isAndroid } = getPlatformInfo();
+  // Premium never shows a banner (the owner can switch a layout preview on from the debug panel)
+  const bannerShown = !isPremium || adPreviewOn();
   const { user } = useAuth();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
@@ -378,9 +381,9 @@ export default function Home({ isPremium }: HomeProps) {
             : "container mx-auto px-4 md:px-[20%] py-8 max-w-7xl"
         }
         style={
-          isPremium
-            ? { paddingBottom: isAndroid ? "150px" : "80px" }
-            : { paddingBottom: isAndroid ? "170px" : "120px" } // free: clear the ad banner
+          !bannerShown
+            ? { paddingBottom: isAndroid ? "90px" : "80px" }
+            : { paddingBottom: isAndroid ? "130px" : "120px" } // free: clear the ad banner
         }
       >
         {/* Welcome Header — standalone component, movable anywhere */}
@@ -458,7 +461,7 @@ export default function Home({ isPremium }: HomeProps) {
                   onChange={setBadgeRudenessLevel}
                 />
               }
-              bottomInset={isPremium ? (isAndroid ? 150 : 80) : (isAndroid ? 170 : 120)}
+              bottomInset={bannerShown ? (isAndroid ? 112 : 120) : (isAndroid ? 60 : 80)}
               onReminderCreated={() => {
                 if (isPremium) {
                   hasFiredCreatingRef.current = false;
@@ -502,7 +505,7 @@ export default function Home({ isPremium }: HomeProps) {
             {isPremium ? (
               <AnalyticsPanel
                 onRudyEvent={fireEvent}
-                bottomInset={isAndroid ? 150 : 80}
+                bottomInset={bannerShown ? (isAndroid ? 112 : 120) : (isAndroid ? 60 : 80)}
                 lockedTitle={tr("header.hey", { name: (user as any)?.nickname || (user as any)?.firstName || (user as any)?.username || tr("header.there") })}
               />
             ) : (
