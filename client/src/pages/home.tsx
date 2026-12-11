@@ -429,18 +429,18 @@ export default function Home({ isPremium }: HomeProps) {
               {tr("home.create")}
             </TabsTrigger>
             <TabsTrigger
-              value="analytics"
-              className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
-            >
-              <TrendingUp className="h-4 w-4" />
-              {tr("home.analytics")}
-            </TabsTrigger>
-            <TabsTrigger
               value="manage"
               className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
             >
               <Target className="h-4 w-4" />
               {tr("home.manage")}
+            </TabsTrigger>
+            <TabsTrigger
+              value="analytics"
+              className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
+            >
+              <TrendingUp className="h-4 w-4" />
+              {tr("home.analytics")}
             </TabsTrigger>
           </TabsList>
 
@@ -500,7 +500,11 @@ export default function Home({ isPremium }: HomeProps) {
 
           <TabsContent value="analytics" className="space-y-4">
             {isPremium ? (
-              <AnalyticsPanel onRudyEvent={fireEvent} />
+              <AnalyticsPanel
+                onRudyEvent={fireEvent}
+                bottomInset={isAndroid ? 150 : 80}
+                lockedTitle={tr("header.hey", { name: (user as any)?.nickname || (user as any)?.firstName || (user as any)?.username || tr("header.there") })}
+              />
             ) : (
               <AnalyticsLocked onUpgrade={() => setLocation("/subscribe")} />
             )}

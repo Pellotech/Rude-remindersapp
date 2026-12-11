@@ -16,6 +16,7 @@ import {
 } from "recharts";
 import { RudyEventType } from "@/components/RudyWidget";
 import { cn } from "@/lib/utils";
+import { RolodexDeck } from "@/components/RolodexDeck";
 
 import { palette } from "@/lib/theme";
 /**
@@ -35,9 +36,13 @@ interface AnalyticsPanelProps {
   onRudyEvent?: (event: RudyEventType) => void;
   /** Extra classes for the outer wrapper. */
   className?: string;
+  /** Space kept free at the bottom of the screen (ad banner / nav bar) for scroll mode. */
+  bottomInset?: number;
+  /** Pinned greeting shown while scroll mode is locked in. */
+  lockedTitle?: React.ReactNode;
 }
 
-export function AnalyticsPanel({ onRudyEvent, className }: AnalyticsPanelProps) {
+export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitle }: AnalyticsPanelProps) {
   const [graphTab, setGraphTab] = useState<"week" | "year" | "tenWeeks">("week");
   const [showTooltip, setShowTooltip] = useState(
     () => !localStorage.getItem("analytics_tooltip_seen")
@@ -68,8 +73,11 @@ export function AnalyticsPanel({ onRudyEvent, className }: AnalyticsPanelProps) 
     }
   }, [graphTab]);
 
+  // Scroll mode: the journey graph, the level card and the stats grid (its cards stay side by side)
+  // are one widget each. The first-visit tip rides along with the graph.
   return (
-    <div className={cn("space-y-4", className)}>
+    <RolodexDeck bottomInset={bottomInset} names={["Journey", "Level", "Stats"]} lockedTitle={lockedTitle}>
+      <div className="space-y-4">
       {/* One-time Rudy tooltip — first Analytics visit only */}
       {showTooltip && (
         <div style={{
@@ -273,6 +281,7 @@ export function AnalyticsPanel({ onRudyEvent, className }: AnalyticsPanelProps) 
           </div>
         </CardContent>
       </Card>
+      </div>
       {/* ── 66-DAY PROGRESS + LEVEL CARDS ── */}
       {(() => {
         const allReminders = reminders as any[];
@@ -510,7 +519,7 @@ export function AnalyticsPanel({ onRudyEvent, className }: AnalyticsPanelProps) 
           </CardContent>
         </Card>
       </div>
-    </div>
+    </RolodexDeck>
   );
 }
 
