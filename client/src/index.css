@@ -465,7 +465,6 @@ html[data-text-size="xlarge"] .reem-tight-tab { font-size: 0.76rem; gap: 0.25rem
   width: 94%;
   max-width: 420px;
   box-sizing: border-box;
-  transition: filter .25s ease, opacity .25s ease;
 }
 /* iPad and web: widgets grow with the screen so they stay in proportion with the book and slider */
 @media (min-width: 768px) { .rolodex-card { max-width: 600px; } }
