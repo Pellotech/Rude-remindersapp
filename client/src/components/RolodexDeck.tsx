@@ -5,14 +5,13 @@ import { tr } from "@/i18n";
  * RolodexDeck — the Create screen's "scroll mode".
  *
  * The main page scrolls normally. When the page header (banner, greeting, tabs) has scrolled away,
- * the deck locks in just below the camera area with a pinned greeting, and from there every
- * scroll step brings the next widget to the middle of the screen. Only the focused widget is
- * shown; a small fan of cards on the left edge shows how many widgets there are and which one you
- * are on. Scrolling back up leaves scroll mode and returns to the main page.
+ * the deck locks in just below the camera area with a pinned greeting. From there the page no
+ * longer scrolls: a swipe (or mouse wheel) moves exactly ONE widget, there is no momentum, so a
+ * hard flick can never skip a widget. Only the focused widget is shown, centred on the screen; a
+ * small fan of cards on the left edge shows how many there are and which one you are on.
  *
- * Nothing captures touches: it is ordinary page scrolling over a tall spacer, so sliders, the book
- * and the hour row keep their own gestures. While a field is focused the widget never changes
- * (the keyboard moves the page).
+ * Swiping down on the first widget leaves scroll mode and scrolls back up to the main page.
+ * Sideways gestures (slider, book, hour row) and typing are never touched.
  *
  * Each child is one widget. `names` are the fan-card labels.
  */
@@ -26,10 +25,13 @@ interface RolodexDeckProps {
   lockedTitle?: ReactNode;
 }
 
-const STEP = 240; // how far the page scrolls for one widget
 const TITLE_H = 32; // pinned greeting strip
-const FAN_W = 40; // room kept for the card fan on the left
 const FOCUS_RATIO = 0.42; // where the focused widget sits in the space (0.5 = dead centre)
+const LOCK_EXTRA = 120; // page scroll the locked stage can absorb
+const LOCK_Y = 40; // where the page is held while locked
+const SWIPE_PX = 70; // finger travel for one step
+const WHEEL_PX = 60; // mouse-wheel travel for one step
+const COOLDOWN = 260; // ms between steps, so one hard flick = one widget
 
 export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTitle }: RolodexDeckProps) {
   const items = Children.toArray(children);
@@ -43,7 +45,6 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   const [lockTop, setLockTop] = useState(8);
   const [stageH, setStageH] = useState(600);
   const [cardH, setCardH] = useState(0);
-  const frozen = useRef(false);
   const idxRef = useRef(0);
   idxRef.current = index;
   const lockTopRef = useRef(lockTop);
@@ -78,66 +79,129 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     return () => ro.disconnect();
   }, [index, count]);
 
-  // ---- the page scroll picks the widget ----
+  // ---- scroll mode ----
   const offset = () => {
     const t = trackRef.current;
     return t ? lockTopRef.current - t.getBoundingClientRect().top : 0;
   };
+  const lockedRef = useRef(false);
+  const exitingRef = useRef(false);
+  const lastStep = useRef(0);
+
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      if (Date.now() - lastStep.current < COOLDOWN) return;
+      lastStep.current = Date.now();
+      setIndex((cur) => Math.max(0, Math.min(count - 1, cur + dir)));
+    },
+    [count],
+  );
+
+  const exitMode = useCallback(() => {
+    const t = trackRef.current;
+    if (!t) return;
+    exitingRef.current = true;
+    const docTop = t.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.max(0, docTop - lockTopRef.current - 300), behavior: "smooth" });
+    setTimeout(() => (exitingRef.current = false), 900);
+  }, []);
 
   useEffect(() => {
-    let raf = 0;
-    let idle: ReturnType<typeof setTimeout> | undefined;
-    const pick = () => {
-      raf = 0;
-      if (frozen.current) return;
-      const off = offset();
-      setLocked(off > 1);
-      const next = off <= 0 ? 0 : Math.max(0, Math.min(count - 1, Math.round(off / STEP)));
-      setIndex((cur) => (cur === next ? cur : next));
+    const typing = () => {
+      const a = document.activeElement as HTMLElement | null;
+      return !!a && !!a.matches?.("input, textarea, select, [contenteditable=true]") && !!stageRef.current?.contains(a);
     };
+    const dialogOpen = () => !!document.querySelector("[role=dialog], [role=alertdialog]");
+
+    // lock state follows the page position; while locked the page is held in place
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(pick);
-      if (idle) clearTimeout(idle);
-      // settle on the nearest widget once the scrolling stops
-      idle = setTimeout(() => {
-        if (frozen.current) return;
-        const off = offset();
-        const end = (count - 1) * STEP;
-        if (off <= 0 || off >= end) return;
-        const target = Math.round(off / STEP) * STEP;
-        if (Math.abs(target - off) > 2) window.scrollBy({ top: target - off, behavior: "smooth" });
-      }, 150);
+      const off = offset();
+      const nowLocked = off > 2;
+      if (nowLocked !== lockedRef.current) {
+        lockedRef.current = nowLocked;
+        setLocked(nowLocked);
+        if (!nowLocked) setIndex(0);
+      }
+      if (nowLocked && !exitingRef.current && off > LOCK_Y + 30) {
+        const t = trackRef.current;
+        if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - lockTopRef.current + LOCK_Y);
+      }
     };
-    // typing: the keyboard moves the page, so the widget must not change under the finger
-    const onFocusIn = (e: FocusEvent) => {
-      if ((e.target as HTMLElement)?.matches?.("input, textarea, select, [contenteditable=true]")) frozen.current = true;
+
+    // touch: one step per swipe, no momentum
+    let sx = 0, sy = 0, ly = 0, acc = 0;
+    let mode: "none" | "v" | "h" = "none";
+    const onStart = (e: TouchEvent) => {
+      sx = e.touches[0].clientX;
+      sy = ly = e.touches[0].clientY;
+      acc = 0;
+      mode = "none";
     };
-    const onFocusOut = () => {
-      setTimeout(() => {
-        const a = document.activeElement as HTMLElement | null;
-        frozen.current = !!a && a.matches?.("input, textarea, select, [contenteditable=true]") && !!stageRef.current?.contains(a);
-      }, 50);
+    const onMove = (e: TouchEvent) => {
+      if (!lockedRef.current || typing() || dialogOpen()) return;
+      const t = e.touches[0];
+      if (mode === "none") {
+        const dx = Math.abs(t.clientX - sx);
+        const dy = Math.abs(t.clientY - sy);
+        if (dx < 6 && dy < 6) return;
+        mode = dy > dx * 1.2 ? "v" : "h";
+      }
+      if (mode !== "v") return; // sideways gestures belong to the slider, the book and the hour row
+      const dy = ly - t.clientY; // >0 = finger moving up = next widget
+      ly = t.clientY;
+      if (idxRef.current === 0 && t.clientY - sy > 12) {
+        // pulling down on the first widget: leave scroll mode and go back up the main page
+        e.preventDefault();
+        if (!exitingRef.current) exitMode();
+        return;
+      }
+      e.preventDefault();
+      acc += dy;
+      if (Math.abs(acc) >= SWIPE_PX) {
+        step(acc > 0 ? 1 : -1);
+        acc = 0;
+      }
     };
-    pick();
+    // wheel (web / iPad with trackpad)
+    let wacc = 0;
+    let wt: ReturnType<typeof setTimeout> | undefined;
+    const onWheel = (e: WheelEvent) => {
+      if (!lockedRef.current || typing() || dialogOpen()) return;
+      e.preventDefault();
+      wacc += e.deltaY;
+      if (wt) clearTimeout(wt);
+      wt = setTimeout(() => (wacc = 0), 200);
+      if (Math.abs(wacc) >= WHEEL_PX) {
+        if (wacc < 0 && idxRef.current === 0) {
+          if (!exitingRef.current) exitMode();
+        } else step(wacc > 0 ? 1 : -1);
+        wacc = 0;
+      }
+    };
+
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    stageRef.current?.addEventListener("focusin", onFocusIn);
-    stageRef.current?.addEventListener("focusout", onFocusOut);
-    const stage = stageRef.current;
+    document.addEventListener("touchstart", onStart, { passive: true });
+    document.addEventListener("touchmove", onMove, { passive: false });
+    document.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       window.removeEventListener("scroll", onScroll);
-      stage?.removeEventListener("focusin", onFocusIn);
-      stage?.removeEventListener("focusout", onFocusOut);
-      if (raf) cancelAnimationFrame(raf);
-      if (idle) clearTimeout(idle);
+      document.removeEventListener("touchstart", onStart);
+      document.removeEventListener("touchmove", onMove);
+      document.removeEventListener("wheel", onWheel);
+      if (wt) clearTimeout(wt);
     };
-  }, [count]);
+  }, [step, exitMode]);
 
   // jump to a widget from the fan
   const go = (k: number) => {
     const t = trackRef.current;
     if (!t) return;
-    const trackDocTop = t.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: trackDocTop - lockTop + k * STEP, behavior: "smooth" });
+    if (!lockedRef.current) {
+      const docTop = t.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: docTop - lockTop + LOCK_Y, behavior: "smooth" });
+    }
+    setIndex(Math.max(0, Math.min(count - 1, k)));
   };
 
   const bodyH = stageH - TITLE_H;
@@ -145,14 +209,14 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   const marginTop = locked ? Math.max(0, Math.round((bodyH - cardH) * FOCUS_RATIO)) : 0;
 
   return (
-    <div ref={trackRef} style={{ height: stageH + (count - 1) * STEP }}>
+    <div ref={trackRef} style={{ height: stageH + LOCK_EXTRA }}>
       <div ref={probeRef} aria-hidden="true" style={{ position: "absolute", visibility: "hidden", height: "env(safe-area-inset-top, 0px)", width: 0 }} />
       <div ref={stageRef} className="rolodex-stage" style={{ height: stageH, top: lockTop }}>
         <div className={`rolodex-title${locked ? " on" : ""}`} style={{ height: TITLE_H }}>
           {lockedTitle}
         </div>
 
-        <div className="rolodex-body" style={{ height: bodyH, paddingLeft: FAN_W }}>
+        <div className="rolodex-body" style={{ height: bodyH }}>
           {items.map((child, k) => (
             <div
               key={k}
