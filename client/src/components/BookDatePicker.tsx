@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef, useEffect, useLayoutEffect } from "react";
 import { zonedNow, fromZoned } from "@/lib/timeZone";
 import { addDays, isSameDay } from "date-fns";
 import { formatDate } from "@/i18n/dates";
@@ -23,6 +23,17 @@ interface BookDatePickerProps {
   /** 1-5. Milder than sarcastic (1-2) gets LOCKED IN, sarcastic and ruder (3-5) gets LET'S GET IT. */
   rudenessLevel?: number;
 }
+
+// Where the rubber stamp lands, by day-of-month. mt = overlap with the date (px, negative = over it), dx = sideways nudge, rot = tilt.
+const STAMP_SPOTS = [
+  { anchor: 'flow', mt: -16, dx: 0,   rot: -9 },   // under the date, tilted
+  { anchor: 'flow', mt: -8,  dx: -14, rot: 0 },    // under the date, straight, nudged left
+  { anchor: 'page', top: '50%', dx: 6, rot: -14 }, // dead centre, tilted
+  { anchor: 'flow', mt: 6,   dx: 16,  rot: 10 },   // just below, nudged right
+  { anchor: 'flow', mt: -24, dx: 0,   rot: 0 },    // over the weekday/month, straight
+  { anchor: 'page', bottom: '3%', dx: -10, rot: 8 }, // low on the page
+  { anchor: 'page', top: '56%', dx: 0, rot: 0 },   // middle-low, straight and square
+] as const;
 
 const DAY_NAMES = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
 
@@ -127,6 +138,36 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
     return () => cancelAnimationFrame(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeFocus]);
+
+  // ── stamp placement: measured, so it always stays on the page whatever the text size ──
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const [stampTop, setStampTop] = useState<number | null>(null);
+  const stampW = isTablet ? 120 : 92;   // the stamp keeps this size at any text size
+  const stampH = stampW * 0.5;
+  useLayoutEffect(() => {
+    const page = pageRef.current, c = contentRef.current;
+    if (!page || !c) return;
+    const calc = () => {
+      const k = isTablet ? 1.3 : 1;
+      const pageH = page.clientHeight;
+      const dayN = pages[displayIdx - 1] ? pages[displayIdx - 1].getDate() : 0;
+      const sp: any = STAMP_SPOTS[dayN % STAMP_SPOTS.length];
+      let top: number;
+      if (sp.anchor === 'flow') top = c.offsetTop + c.offsetHeight + sp.mt * k;
+      else if (sp.top) top = pageH * (parseFloat(sp.top) / 100) - stampH / 2;
+      else top = pageH * (1 - parseFloat(sp.bottom) / 100) - stampH;
+      // keep the whole stamp (including its tilt) inside the page
+      top = Math.min(Math.max(top, 2), pageH - stampH - 8);
+      setStampTop(Math.round(top));
+    };
+    calc();
+    const ro = new ResizeObserver(calc);
+    ro.observe(page);
+    ro.observe(c);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [displayIdx, bookOpen, isTablet]);
 
   const today = zonedNow(); // "today" in the user's time zone
   const pages = Array.from({ length: 7 }, (_, i) => addDays(today, i));
@@ -510,7 +551,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             </div>
 
             {/* Right page: the chosen day; turns forward when you go to a later day */}
-            <div style={{
+            <div ref={pageRef} style={{
               position: 'absolute', left: '52%', width: '42%', top: '7%', height: '86%',
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 4, paddingTop: isTablet ? 30 : 20,
               transformOrigin: 'left center', transformStyle: 'preserve-3d', backfaceVisibility: 'hidden',
@@ -528,7 +569,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 }}>{tr("book.today")}</div>
               )}
 
-              <div key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
+              <div ref={contentRef} key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
                 <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
                 </div>
@@ -547,23 +588,11 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                   bottom of the date a little. The spot changes from day to day (7 spots), like a real stamp. */}
               {isPageSelected(displayIdx) && (() => {
                 const locked = rudenessLevel < 3;
-                const w = isTablet ? 120 : 92;
+                const w = stampW;
                 const dayN = getPageDate(displayIdx).getDate();
                 const k = isTablet ? 1.3 : 1;
-                // anchor 'flow' = right under the date (negative margin = overlaps the date), 'page' = placed on the page itself
-                const SPOTS = [
-                  { anchor: 'flow', mt: -16, dx: 0,   rot: -9 },   // under the date, tilted
-                  { anchor: 'flow', mt: -8,  dx: -14, rot: 0 },    // under the date, straight, nudged left
-                  { anchor: 'page', top: '50%', dx: 6, rot: -14 }, // dead centre, tilted
-                  { anchor: 'flow', mt: 6,   dx: 16,  rot: 10 },   // just below, nudged right
-                  { anchor: 'flow', mt: -24, dx: 0,   rot: 0 },    // over the weekday/month, straight
-                  { anchor: 'page', bottom: '3%', dx: -10, rot: 8 }, // low on the page
-                  { anchor: 'page', top: '56%', dx: 0, rot: 0 },   // middle-low, straight and square
-                ] as const;
-                const sp: any = SPOTS[dayN % SPOTS.length];
-                const box: React.CSSProperties = sp.anchor === 'flow'
-                  ? { position: 'relative', marginTop: sp.mt * k, left: sp.dx * k }
-                  : { position: 'absolute', left: sp.dx * k, right: -sp.dx * k, ...(sp.top ? { top: sp.top, marginTop: -(w * 0.25) } : { bottom: sp.bottom }) };
+                const sp: any = STAMP_SPOTS[dayN % STAMP_SPOTS.length];
+                const box: React.CSSProperties = { position: 'absolute', top: stampTop ?? 60, left: sp.dx * k, right: -sp.dx * k };
                 return (
                   <div style={{ ...box, zIndex: 7, display: 'flex', justifyContent: 'center', pointerEvents: 'none', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}>
                     <svg
