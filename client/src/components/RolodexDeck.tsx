@@ -240,11 +240,11 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       st.current.dx = t.clientX - sx;
       st.current.dy = t.clientY - sy;
       // on the date book / controls: any real sideways travel (either direction) kills the widget change for this whole swipe
-      if (strict && adx >= 22 && adx > ady * 0.45 && mode !== "h") { mode = "h"; acc = 0; st.current.mode = "h(drift)"; log(`DRIFT cancel dx=${Math.round(t.clientX - sx)} dy=${Math.round(t.clientY - sy)}`); }
+      if (strict && adx >= 28 && adx > ady * 0.5 && mode !== "h") { mode = "h"; acc = 0; st.current.mode = "h(drift)"; log(`DRIFT cancel dx=${Math.round(t.clientX - sx)} dy=${Math.round(t.clientY - sy)}`); }
       if (mode === "none") {
-        const need = strict ? 16 : 6; // strict: wait for more travel so early finger jitter can't decide
+        const need = strict ? 12 : 6; // strict: wait for more travel so early finger jitter can't decide
         if (adx < need && ady < need) { if (!nativeOk && e.cancelable) pd(e); return; }
-        mode = ady > adx * (strict ? 2 : 1.2) ? "v" : "h";
+        mode = ady > adx * (strict ? 1.6 : 1.2) ? "v" : "h";
         st.current.mode = mode;
         log(`MODE ${mode} dx=${Math.round(t.clientX - sx)} dy=${Math.round(t.clientY - sy)}`);
       }
@@ -260,7 +260,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       }
       pd(e);
       acc += dy;
-      if (Math.abs(acc) >= (strict ? 90 : SWIPE_PX)) {
+      if (Math.abs(acc) >= (strict ? 76 : SWIPE_PX)) {
         step(acc > 0 ? 1 : -1);
         acc = 0;
       }

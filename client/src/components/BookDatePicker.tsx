@@ -106,6 +106,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const [selectedDates, setSelectedDates] = useState<Date[]>([]);
   const [selectedHour, setSelectedHour]   = useState<number | null>(null);
   const [selectedMinute, setSelectedMinute] = useState(0);
+  // hours and minutes share one row: the one being picked gets the room, the other folds to a small chip
+  const [timeFocus, setTimeFocus] = useState<'hour' | 'minute'>('hour');
 
   /* ─── refs ───────────────────────────────────────────────────────────── */
   const isAnimating  = useRef(false);
@@ -115,6 +117,16 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const mouseStartX  = useRef<number | null>(null);
   const direction    = useRef<'forward' | 'back'>('forward');
   const hourRowRef   = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (timeFocus !== 'hour' || selectedHour === null) return;
+    const id = requestAnimationFrame(() => {
+      const row = hourRowRef.current;
+      const el = row?.querySelector<HTMLElement>(`[data-hour="${selectedHour}"]`);
+      if (row && el) row.scrollLeft = el.offsetLeft - row.clientWidth / 2 + el.clientWidth / 2;
+    });
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeFocus]);
 
   const today = zonedNow(); // "today" in the user's time zone
   const pages = Array.from({ length: 7 }, (_, i) => addDays(today, i));
@@ -289,6 +301,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   /* ─── time pickers (UNCHANGED) ────────────────────────────────────────── */
   const handleHourSelect = (hour: number) => {
     setSelectedHour(hour);
+    setTimeFocus('minute');
     fireChange(selectedDates, hour, selectedMinute);
   };
   const handleMinuteSelect = (minute: number) => {
@@ -528,17 +541,17 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 <div style={{ fontSize: isTablet ? 16 : 11, fontWeight: 600, color: '#8a5a1a' }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'MMM') : ''}
                 </div>
-              </div>
 
               {/* Rubber stamp when a day is selected */}
               {isPageSelected(displayIdx) && (() => {
                 const locked = rudenessLevel < 3;
                 const w = isTablet ? 120 : 92;
                 return (
+                  <div style={{ position: 'absolute', top: '100%', left: -10, right: -10, marginTop: -2, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
                   <svg
                     key={`stamp-${displayIdx}-${locked}`}
                     width={w} height={w * 0.5} viewBox="0 0 90 45"
-                    style={{ position: 'absolute', bottom: 6, left: 4, zIndex: 8, pointerEvents: 'none', transformOrigin: 'center', animation: 'stampThump 0.28s cubic-bezier(.2,1.4,.4,1) both', ['--stamp-rot' as any]: '-9deg' }}
+                    style={{ display: 'block', pointerEvents: 'none', transformOrigin: 'center', animation: 'stampThump 0.28s cubic-bezier(.2,1.4,.4,1) both', ['--stamp-rot' as any]: '-9deg' }}
                   >
                     <rect x="2" y="2" width="86" height="41" rx="3" fill="none" stroke="#b3261e" strokeWidth="2.4" opacity="0.88" />
                     <rect x="6.5" y="6.5" width="77" height="32" rx="2" fill="none" stroke="#b3261e" strokeWidth="0.9" opacity="0.88" />
@@ -554,8 +567,10 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                       </>
                     )}
                   </svg>
+                  </div>
                 );
               })()}
+              </div>
             </div>
           </div>
           </div>
@@ -718,62 +733,74 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
       </div>{/* end controls + meta wrapper */}
 
-      {/* ── HOUR PICKER (UNCHANGED) ───────────────────────────────────────── */}
-      {selectedDates.length > 0 && (
-        <Card className="border-reem-gold">
-          <CardContent className="pt-3 pb-3">
-            <div ref={hourRowRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-              {generateTimeSlots().map((slot) => {
-                const isSel  = selectedHour === slot.value;
-                const isPast = isTimeInPast(slot.value);
-                return (
-                  <button
-                    key={slot.value}
-                    data-hour={slot.value}
-                    type="button"
-                    onClick={() => !isPast && handleHourSelect(slot.value)}
-                    disabled={isPast}
-                    className={cn(
-                      "h-12 min-w-[90px] rounded-full shadow-sm text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all",
-                      !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
-                      isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white",
-                      isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
-                    )}
-                  >{slot.display}</button>
-                );
-              })}
-            </div>
-          </CardContent>
-        </Card>
-      )}
+      {/* ── HOUR + MINUTE (one row: the open one takes the space, the other folds to a chip) ── */}
+      {selectedDates.length > 0 && (() => {
+        const hourOpen = timeFocus === 'hour' || selectedHour === null;
+        const slots = generateTimeSlots();
+        const hourChip = selectedHour !== null
+          ? (slots.find((x) => x.value === selectedHour)?.display ?? '').replace(':00 ', ' ')
+          : '';
+        const minuteChip = QUARTER_SLOTS.find((x) => x.value === selectedMinute)?.label ?? ':00';
+        const chipCls = "h-12 px-4 rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 bg-reem-red-deep text-white hover:bg-[#a83030]";
+        return (
+          <Card className="border-reem-gold">
+            <CardContent className="pt-3 pb-3">
+              <div className="flex gap-2 items-center">
+                {hourOpen ? (
+                  <div ref={hourRowRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide flex-1 min-w-0">
+                    {slots.map((slot) => {
+                      const isSel  = selectedHour === slot.value;
+                      const isPast = isTimeInPast(slot.value);
+                      return (
+                        <button
+                          key={slot.value}
+                          data-hour={slot.value}
+                          type="button"
+                          onClick={() => !isPast && handleHourSelect(slot.value)}
+                          disabled={isPast}
+                          className={cn(
+                            "h-12 min-w-[90px] rounded-full shadow-sm text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all",
+                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
+                            isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white",
+                            isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
+                          )}
+                        >{slot.display}</button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <button type="button" className={chipCls} onClick={() => setTimeFocus('hour')} aria-label="Change hour">{hourChip}</button>
+                )}
 
-      {/* ── MINUTE PICKER (UNCHANGED) ─────────────────────────────────────── */}
-      {selectedDates.length > 0 && selectedHour !== null && (
-        <Card className="border-reem-gold">
-          <CardContent className="pt-3 pb-3">
-            <div className={cn("flex gap-2 overflow-x-auto pb-1 scrollbar-hide", isTablet && "justify-center")}>
-              {QUARTER_SLOTS.map((slot) => {
-                const isSel  = selectedMinute === slot.value && selectedHour !== null;
-                const isPast = isTimeInPast(selectedHour!, slot.value);
-                return (
-                  <button
-                    key={slot.value}
-                    type="button"
-                    onClick={() => !isPast && handleMinuteSelect(slot.value)}
-                    disabled={isPast}
-                    className={cn(
-                      "h-12 min-w-[90px] rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 transition-all",
-                      !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
-                      isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white",
-                      isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
-                    )}
-                  >{slot.label}</button>
-                );
-              })}
-            </div>
-          </CardContent>
-        </Card>
-      )}
+                {selectedHour !== null && (timeFocus === 'minute' ? (
+                  <div className={cn("flex gap-2 overflow-x-auto pb-1 scrollbar-hide flex-1 min-w-0", isTablet && "justify-center")}>
+                    {QUARTER_SLOTS.map((slot) => {
+                      const isSel  = selectedMinute === slot.value;
+                      const isPast = isTimeInPast(selectedHour, slot.value);
+                      return (
+                        <button
+                          key={slot.value}
+                          type="button"
+                          onClick={() => !isPast && handleMinuteSelect(slot.value)}
+                          disabled={isPast}
+                          className={cn(
+                            "h-12 min-w-[72px] rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 transition-all",
+                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
+                            isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white",
+                            isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
+                          )}
+                        >{slot.label}</button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <button type="button" className={chipCls} onClick={() => setTimeFocus('minute')} aria-label="Change minutes">{minuteChip}</button>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        );
+      })()}
     </div>
   );
 }
