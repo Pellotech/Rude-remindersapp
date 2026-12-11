@@ -143,11 +143,14 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     const onMove = (e: TouchEvent) => {
       if (!lockedRef.current || typing() || dialogOpen()) return;
       const t = e.touches[0];
+      const adx = Math.abs(t.clientX - sx);
+      const ady = Math.abs(t.clientY - sy);
+      // on the date book / controls: any real sideways travel (either direction) kills the widget change for this whole swipe
+      if (strict && adx >= 22) { mode = "h"; acc = 0; }
       if (mode === "none") {
-        const dx = Math.abs(t.clientX - sx);
-        const dy = Math.abs(t.clientY - sy);
-        if (dx < 6 && dy < 6) return;
-        mode = dy > dx * (strict ? 2 : 1.2) ? "v" : "h";
+        const need = strict ? 16 : 6; // strict: wait for more travel so early finger jitter can't decide
+        if (adx < need && ady < need) return;
+        mode = ady > adx * (strict ? 2 : 1.2) ? "v" : "h";
       }
       if (mode !== "v") return; // sideways gestures belong to the slider, the book and the hour row
       const dy = ly - t.clientY; // >0 = finger moving up = next widget
@@ -160,7 +163,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       }
       e.preventDefault();
       acc += dy;
-      if (Math.abs(acc) >= SWIPE_PX) {
+      if (Math.abs(acc) >= (strict ? 90 : SWIPE_PX)) {
         step(acc > 0 ? 1 : -1);
         acc = 0;
       }
