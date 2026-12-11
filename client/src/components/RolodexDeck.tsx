@@ -24,6 +24,8 @@ interface RolodexDeckProps {
 /** Where the focused widget's centre sits, as a share of the visible height (0.5 = dead centre). */
 const FOCUS_RATIO = 0.4;
 const MAX_BLUR = 1.8;
+/** Smallest gap between the top of the screen and a focused widget (clears the notch / status bar). */
+const TOP_BUFFER = 76;
 
 export function RolodexDeck({ children, bottomInset = 120, names = [], topSlot }: RolodexDeckProps) {
   const items = Children.toArray(children);
@@ -63,10 +65,11 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], topSlot }
     const c = cardRefs.current[k];
     if (!c) return;
     const r = c.getBoundingClientRect();
-    const visible = window.innerHeight - insetRef.current;
-    let delta: number;
-    if (r.height > visible * 0.85) delta = r.top - 12; // taller than the screen: start at its top
-    else delta = r.top + r.height / 2 - focusY();
+    // Centre it on the focus line, but never so high that its first lines (the "what do you want
+    // to be reminded about" box) slide up under the status bar: keep a buffer above its top edge.
+    const centred = r.top + r.height / 2 - focusY();
+    const wouldTop = r.top - centred;
+    const delta = wouldTop < TOP_BUFFER ? r.top - TOP_BUFFER : centred;
     window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: smooth ? "smooth" : "auto" });
   }, []);
 
