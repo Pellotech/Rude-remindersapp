@@ -138,12 +138,14 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     // touch: one step per swipe, no momentum
     let sx = 0, sy = 0, ly = 0, acc = 0;
     let mode: "none" | "v" | "h" = "none";
+    let nativeOk = false; // finger started on something that scrolls/drags sideways by itself (hour row, slider, text box)
     let strict = false; // started on the date book / a control: needs a straighter swipe
     const onEnd = () => { touching = false; };
     const onStart = (e: TouchEvent) => {
       touching = true;
       const el = e.target as Element | null;
       strict = !!(el && el.closest && el.closest("[data-deck-control]"));
+      nativeOk = !!(el && el.closest && el.closest(".overflow-x-auto, input, textarea, select, [role=slider], [data-orientation]"));
       sx = e.touches[0].clientX;
       sy = ly = e.touches[0].clientY;
       acc = 0;
@@ -158,10 +160,11 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       if (strict && adx >= 22) { mode = "h"; acc = 0; }
       if (mode === "none") {
         const need = strict ? 16 : 6; // strict: wait for more travel so early finger jitter can't decide
-        if (adx < need && ady < need) return;
+        if (adx < need && ady < need) { if (!nativeOk && e.cancelable) e.preventDefault(); return; }
         mode = ady > adx * (strict ? 2 : 1.2) ? "v" : "h";
       }
-      if (mode !== "v") return; // sideways gestures belong to the slider, the book and the hour row
+      // sideways / undecided gestures: keep the phone from also scrolling the page up or down (that was the "creep")
+      if (mode !== "v") { if (!nativeOk && e.cancelable) e.preventDefault(); return; } // sideways gestures belong to the slider, the book and the hour row
       const dy = ly - t.clientY; // >0 = finger moving up = next widget
       ly = t.clientY;
       if (idxRef.current === 0 && t.clientY - sy > 12) {
