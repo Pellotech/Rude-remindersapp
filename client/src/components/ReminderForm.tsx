@@ -367,7 +367,7 @@ export default function ReminderForm({
 
   // Faint, smaller copy of the rudeness picture — fills the empty space under the short widgets (3 and 4)
   const filler = (
-    <div aria-hidden="true" className="rolodex-top-slot" style={{ height: "clamp(90px, 14vh, 140px)", opacity: 0.3, pointerEvents: "none" }}>
+    <div aria-hidden="true" className="rolodex-top-slot" style={{ height: "clamp(90px, 14vh, 140px)", opacity: 0.3, pointerEvents: "none", borderRadius: 36, overflow: "hidden", WebkitMaskImage: "radial-gradient(ellipse 70% 72% at 50% 50%, #000 62%, transparent 100%)", maskImage: "radial-gradient(ellipse 70% 72% at 50% 50%, #000 62%, transparent 100%)" }}>
       <RudenessCanvas level={externalRudenessLevel ?? 3} />
     </div>
   );

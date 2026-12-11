@@ -512,7 +512,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             {/* Right page: the chosen day; turns forward when you go to a later day */}
             <div style={{
               position: 'absolute', left: '52%', width: '42%', top: '7%', height: '86%',
-              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4,
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 4, paddingTop: isTablet ? 30 : 20,
               transformOrigin: 'left center', transformStyle: 'preserve-3d', backfaceVisibility: 'hidden',
               background: isExiting && direction.current === 'forward' ? 'linear-gradient(90deg, #e6d3a2, #f0e2b8)' : 'transparent',
               ...(isExiting && direction.current === 'forward'
@@ -529,37 +529,6 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               )}
 
               <div key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-              {/* Rubber stamp slot — always reserved above the number (so it can never fall off the page,
-                  whatever the text size) and overlaps the number's top a touch. Same slant as before. */}
-              <div style={{ height: isTablet ? 60 : 46, marginBottom: isTablet ? -16 : -12, display: 'flex', justifyContent: 'center', alignItems: 'flex-end', pointerEvents: 'none', position: 'relative', zIndex: 7 }}>
-              {isPageSelected(displayIdx) && (() => {
-                const locked = rudenessLevel < 3;
-                const w = isTablet ? 120 : 92;
-                return (
-                  <>
-                  <svg
-                    key={`stamp-${displayIdx}-${locked}`}
-                    width={w} height={w * 0.5} viewBox="0 0 90 45"
-                    style={{ display: 'block', pointerEvents: 'none', transformOrigin: 'center', animation: 'stampThump 0.28s cubic-bezier(.2,1.4,.4,1) both', ['--stamp-rot' as any]: '-9deg' }}
-                  >
-                    <rect x="2" y="2" width="86" height="41" rx="3" fill="none" stroke="#b3261e" strokeWidth="2.4" opacity="0.88" />
-                    <rect x="6.5" y="6.5" width="77" height="32" rx="2" fill="none" stroke="#b3261e" strokeWidth="0.9" opacity="0.88" />
-                    {locked ? (
-                      <>
-                        <text x="45" y="21" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#b3261e" letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">LOCKED</text>
-                        <text x="45" y="34" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#b3261e" letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">IN</text>
-                      </>
-                    ) : (
-                      <>
-                        <text x="45" y="21" textAnchor="middle" fontSize="11" fontWeight="500" fill="#b3261e" letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">LET&apos;S</text>
-                        <text x="45" y="34" textAnchor="middle" fontSize="11" fontWeight="500" fill="#b3261e" letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">GET IT</text>
-                      </>
-                    )}
-                  </svg>
-                  </>
-                );
-              })()}
-              </div>
                 <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
                 </div>
@@ -573,6 +542,51 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'MMM') : ''}
                 </div>
               </div>
+
+              {/* Rubber stamp — the date sits at the top of the page; the stamp lands below it, overlapping the
+                  bottom of the date a little. The spot changes from day to day (6 spots), like a real stamp. */}
+              {isPageSelected(displayIdx) && (() => {
+                const locked = rudenessLevel < 3;
+                const w = isTablet ? 120 : 92;
+                const dayN = getPageDate(displayIdx).getDate();
+                const k = isTablet ? 1.3 : 1;
+                // anchor 'flow' = right under the date (negative margin = overlaps the date), 'page' = placed on the page itself
+                const SPOTS = [
+                  { anchor: 'flow', mt: -16, dx: 0,   rot: -9 },
+                  { anchor: 'flow', mt: -8,  dx: -14, rot: 7 },
+                  { anchor: 'page', top: '50%', dx: 6, rot: -14 },
+                  { anchor: 'flow', mt: 6,   dx: 16,  rot: 10 },
+                  { anchor: 'flow', mt: -24, dx: 0,   rot: -5 },
+                  { anchor: 'page', bottom: '3%', dx: -10, rot: 8 },
+                ] as const;
+                const sp: any = SPOTS[dayN % SPOTS.length];
+                const box: React.CSSProperties = sp.anchor === 'flow'
+                  ? { position: 'relative', marginTop: sp.mt * k, left: sp.dx * k }
+                  : { position: 'absolute', left: sp.dx * k, right: -sp.dx * k, ...(sp.top ? { top: sp.top, marginTop: -(w * 0.25) } : { bottom: sp.bottom }) };
+                return (
+                  <div style={{ ...box, zIndex: 7, display: 'flex', justifyContent: 'center', pointerEvents: 'none', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}>
+                    <svg
+                      key={`stamp-${displayIdx}-${locked}`}
+                      width={w} height={w * 0.5} viewBox="0 0 90 45"
+                      style={{ display: 'block', pointerEvents: 'none', transformOrigin: 'center', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', animation: 'stampThump 0.28s cubic-bezier(.2,1.4,.4,1) both', ['--stamp-rot' as any]: `${sp.rot}deg` }}
+                    >
+                      <rect x="2" y="2" width="86" height="41" rx="3" fill="none" stroke="#b3261e" strokeWidth="2.4" opacity="0.88" />
+                      <rect x="6.5" y="6.5" width="77" height="32" rx="2" fill="none" stroke="#b3261e" strokeWidth="0.9" opacity="0.88" />
+                      {locked ? (
+                        <>
+                          <text x="45" y="21" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#b3261e" letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">LOCKED</text>
+                          <text x="45" y="34" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#b3261e" letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">IN</text>
+                        </>
+                      ) : (
+                        <>
+                          <text x="45" y="21" textAnchor="middle" fontSize="11" fontWeight="500" fill="#b3261e" letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">LET&apos;S</text>
+                          <text x="45" y="34" textAnchor="middle" fontSize="11" fontWeight="500" fill="#b3261e" letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">GET IT</text>
+                        </>
+                      )}
+                    </svg>
+                  </div>
+                );
+              })()}
             </div>
           </div>
           </div>
