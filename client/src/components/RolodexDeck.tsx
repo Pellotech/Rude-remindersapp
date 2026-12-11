@@ -1,4 +1,5 @@
 import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { tr } from "@/i18n";
 
 /**
@@ -88,19 +89,41 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   const exitingRef = useRef(false);
   const lastStep = useRef(0);
 
+  // ---- TEMPORARY on-screen debugger (hide with the x; remove once the creep is solved) ----
+  const dbgLines = useRef<string[]>([]);
+  const [, setTick] = useState(0);
+  const [dbgOn, setDbgOn] = useState(() => {
+    try { return localStorage.getItem("deckDebugOff") !== "1"; } catch { return true; }
+  });
+  const dbgOnRef = useRef(dbgOn);
+  dbgOnRef.current = dbgOn;
+  const raf = useRef(0);
+  const log = useCallback((m: string) => {
+    if (!dbgOnRef.current) return;
+    const t = new Date();
+    const stamp = `${String(t.getMinutes()).padStart(2, "0")}:${String(t.getSeconds()).padStart(2, "0")}.${String(t.getMilliseconds()).padStart(3, "0")}`;
+    dbgLines.current.push(`${stamp} ${m}`);
+    if (dbgLines.current.length > 400) dbgLines.current.splice(0, 100);
+    if (!raf.current) raf.current = requestAnimationFrame(() => { raf.current = 0; setTick((x) => x + 1); });
+  }, []);
+  const st = useRef({ moves: 0, prevented: 0, minY: 0, maxY: 0, steps: 0, dx: 0, dy: 0, scrolls: 0, skip: "", mode: "-" });
+
   const step = useCallback(
     (dir: 1 | -1) => {
       if (Date.now() - lastStep.current < COOLDOWN) return;
       lastStep.current = Date.now();
+      st.current.steps++;
+      log(`STEP ${dir > 0 ? "+1" : "-1"}`);
       setIndex((cur) => Math.max(0, Math.min(count - 1, cur + dir)));
     },
-    [count],
+    [count, log],
   );
 
   const exitMode = useCallback(() => {
     const t = trackRef.current;
     if (!t) return;
     exitingRef.current = true;
+    log("EXIT swipe-down on widget 1");
     const docTop = t.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: Math.max(0, docTop - lockTopRef.current - 300), behavior: "smooth" });
     setTimeout(() => (exitingRef.current = false), 900);
@@ -117,6 +140,12 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     let touching = false;
     const onScroll = () => {
       const off = offset();
+      if (touching) {
+        const y = window.scrollY;
+        st.current.minY = Math.min(st.current.minY, y);
+        st.current.maxY = Math.max(st.current.maxY, y);
+        if (st.current.scrolls++ < 8) log(`SCROLL y=${y.toFixed(1)} off=${off.toFixed(1)} clampBelow=${off < LOCK_Y}`);
+      }
       // a sideways swipe that drifts a little up/down must not drag the page out of scroll mode
       if (touching && lockedRef.current && !exitingRef.current && off < LOCK_Y) {
         const t0 = trackRef.current;
@@ -125,6 +154,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       }
       const nowLocked = off > 2;
       if (nowLocked !== lockedRef.current) {
+        log(`${nowLocked ? "LOCK" : "UNLOCK"} off=${Math.round(off)} y=${Math.round(window.scrollY)}`);
         lockedRef.current = nowLocked;
         setLocked(nowLocked);
         if (!nowLocked) setIndex(0);
@@ -140,7 +170,13 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     let mode: "none" | "v" | "h" = "none";
     let nativeOk = false; // finger started on something that scrolls/drags sideways by itself (hour row, slider, text box)
     let strict = false; // started on the date book / a control: needs a straighter swipe
-    const onEnd = () => { touching = false; };
+    const onEnd = () => {
+      if (touching) {
+        const q = st.current;
+        log(`END mode=${q.mode} moves=${q.moves} prevented=${q.prevented} dx=${Math.round(q.dx)} dy=${Math.round(q.dy)} pageMoved=${(q.maxY - q.minY).toFixed(1)}px steps=${q.steps}${q.skip ? " SKIP:" + q.skip : ""}`);
+      }
+      touching = false;
+    };
     const onStart = (e: TouchEvent) => {
       touching = true;
       const el = e.target as Element | null;
@@ -150,30 +186,42 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       sy = ly = e.touches[0].clientY;
       acc = 0;
       mode = "none";
+      st.current = { moves: 0, prevented: 0, minY: window.scrollY, maxY: window.scrollY, steps: 0, dx: 0, dy: 0, scrolls: 0, skip: "", mode: "-" };
+      const cls = el && (el as HTMLElement).className && typeof (el as HTMLElement).className === "string" ? (el as HTMLElement).className.split(" ")[0].slice(0, 18) : "";
+      log(`START <${el?.tagName?.toLowerCase()}${cls ? "." + cls : ""}> strict=${strict} native=${nativeOk} locked=${lockedRef.current} idx=${idxRef.current} y=${window.scrollY.toFixed(1)} off=${offset().toFixed(1)}`);
     };
+    const pd = (e: TouchEvent) => { st.current.prevented++; e.preventDefault(); };
     const onMove = (e: TouchEvent) => {
-      if (!lockedRef.current || typing() || dialogOpen()) return;
+      if (!lockedRef.current || typing() || dialogOpen()) {
+        if (!st.current.skip) st.current.skip = `locked=${lockedRef.current} typing=${typing()} dialog=${dialogOpen()}`;
+        return;
+      }
+      st.current.moves++;
       const t = e.touches[0];
       const adx = Math.abs(t.clientX - sx);
       const ady = Math.abs(t.clientY - sy);
+      st.current.dx = t.clientX - sx;
+      st.current.dy = t.clientY - sy;
       // on the date book / controls: any real sideways travel (either direction) kills the widget change for this whole swipe
-      if (strict && adx >= 22) { mode = "h"; acc = 0; }
+      if (strict && adx >= 22 && mode !== "h") { mode = "h"; acc = 0; st.current.mode = "h(drift)"; log(`DRIFT cancel dx=${Math.round(t.clientX - sx)} dy=${Math.round(t.clientY - sy)}`); }
       if (mode === "none") {
         const need = strict ? 16 : 6; // strict: wait for more travel so early finger jitter can't decide
-        if (adx < need && ady < need) { if (!nativeOk && e.cancelable) e.preventDefault(); return; }
+        if (adx < need && ady < need) { if (!nativeOk && e.cancelable) pd(e); return; }
         mode = ady > adx * (strict ? 2 : 1.2) ? "v" : "h";
+        st.current.mode = mode;
+        log(`MODE ${mode} dx=${Math.round(t.clientX - sx)} dy=${Math.round(t.clientY - sy)}`);
       }
       // sideways / undecided gestures: keep the phone from also scrolling the page up or down (that was the "creep")
-      if (mode !== "v") { if (!nativeOk && e.cancelable) e.preventDefault(); return; } // sideways gestures belong to the slider, the book and the hour row
+      if (mode !== "v") { if (!nativeOk && e.cancelable) pd(e); return; } // sideways gestures belong to the slider, the book and the hour row
       const dy = ly - t.clientY; // >0 = finger moving up = next widget
       ly = t.clientY;
       if (idxRef.current === 0 && t.clientY - sy > 12) {
         // pulling down on the first widget: leave scroll mode and go back up the main page
-        e.preventDefault();
+        pd(e);
         if (!exitingRef.current) exitMode();
         return;
       }
-      e.preventDefault();
+      pd(e);
       acc += dy;
       if (Math.abs(acc) >= (strict ? 90 : SWIPE_PX)) {
         step(acc > 0 ? 1 : -1);
@@ -213,7 +261,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       document.removeEventListener("wheel", onWheel);
       if (wt) clearTimeout(wt);
     };
-  }, [step, exitMode]);
+  }, [step, exitMode, log]);
 
   // jump to a widget from the fan
   const go = (k: number) => {
@@ -230,8 +278,35 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   // before the lock the widget sits at the top; once locked it settles a little above the middle
   const marginTop = locked ? Math.max(0, Math.round((bodyH - cardH) * FOCUS_RATIO)) : 0;
 
+
+  const bodyEl = typeof document !== "undefined" ? stageRef.current?.querySelector(".rolodex-body") as HTMLElement | null : null;
+  const dbgPanel =
+    dbgOn && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            style={{ position: "fixed", left: 4, right: 4, bottom: 4, zIndex: 99999, background: "rgba(0,0,0,.82)", color: "#9dfc9d", font: "10px/1.25 ui-monospace,Menlo,monospace", padding: "4px 6px", borderRadius: 6, pointerEvents: "none", maxHeight: "34vh", overflow: "hidden" }}
+          >
+            <div style={{ color: "#fff" }}>
+              DECK locked={String(locked)} idx={index} y={Math.round(window.scrollY)} off={Math.round(offset())} bodyScroll={bodyEl ? bodyEl.scrollTop : "-"}
+            </div>
+            {dbgLines.current.slice(-9).map((l, i) => (
+              <div key={i} style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{l}</div>
+            ))}
+            <div style={{ position: "absolute", top: 2, right: 4, display: "flex", gap: 10, pointerEvents: "auto" }}>
+              <span
+                style={{ color: "#fff", padding: "2px 6px", background: "#2a6", borderRadius: 4 }}
+                onClick={() => { try { navigator.clipboard.writeText(dbgLines.current.join("\n")); log("COPIED log"); } catch {} }}
+              >copy</span>
+              <span style={{ color: "#fff", padding: "2px 6px", background: "#a33", borderRadius: 4 }} onClick={() => { try { localStorage.setItem("deckDebugOff", "1"); } catch {} setDbgOn(false); }}>x</span>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <div ref={trackRef} style={{ height: stageH + LOCK_EXTRA }}>
+      {dbgPanel}
       <div ref={probeRef} aria-hidden="true" style={{ position: "absolute", visibility: "hidden", height: "env(safe-area-inset-top, 0px)", width: 0 }} />
       <div ref={stageRef} className="rolodex-stage" style={{ height: stageH, top: lockTop, touchAction: locked ? "pan-x" : undefined }}>
         <div className={`rolodex-title${locked ? " on" : ""}`} style={{ height: TITLE_H }}>
