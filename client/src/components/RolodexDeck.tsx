@@ -114,8 +114,15 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     const dialogOpen = () => !!document.querySelector("[role=dialog], [role=alertdialog]");
 
     // lock state follows the page position; while locked the page is held in place
+    let touching = false;
     const onScroll = () => {
       const off = offset();
+      // a sideways swipe that drifts a little up/down must not drag the page out of scroll mode
+      if (touching && lockedRef.current && !exitingRef.current && off < LOCK_Y) {
+        const t0 = trackRef.current;
+        if (t0) window.scrollTo(0, t0.getBoundingClientRect().top + window.scrollY - lockTopRef.current + LOCK_Y);
+        return;
+      }
       const nowLocked = off > 2;
       if (nowLocked !== lockedRef.current) {
         lockedRef.current = nowLocked;
@@ -132,7 +139,9 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     let sx = 0, sy = 0, ly = 0, acc = 0;
     let mode: "none" | "v" | "h" = "none";
     let strict = false; // started on the date book / a control: needs a straighter swipe
+    const onEnd = () => { touching = false; };
     const onStart = (e: TouchEvent) => {
+      touching = true;
       const el = e.target as Element | null;
       strict = !!(el && el.closest && el.closest("[data-deck-control]"));
       sx = e.touches[0].clientX;
@@ -189,11 +198,15 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("touchstart", onStart, { passive: true });
     document.addEventListener("touchmove", onMove, { passive: false });
+    document.addEventListener("touchend", onEnd, { passive: true });
+    document.addEventListener("touchcancel", onEnd, { passive: true });
     document.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("touchstart", onStart);
       document.removeEventListener("touchmove", onMove);
+      document.removeEventListener("touchend", onEnd);
+      document.removeEventListener("touchcancel", onEnd);
       document.removeEventListener("wheel", onWheel);
       if (wt) clearTimeout(wt);
     };
@@ -217,7 +230,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   return (
     <div ref={trackRef} style={{ height: stageH + LOCK_EXTRA }}>
       <div ref={probeRef} aria-hidden="true" style={{ position: "absolute", visibility: "hidden", height: "env(safe-area-inset-top, 0px)", width: 0 }} />
-      <div ref={stageRef} className="rolodex-stage" style={{ height: stageH, top: lockTop }}>
+      <div ref={stageRef} className="rolodex-stage" style={{ height: stageH, top: lockTop, touchAction: locked ? "pan-x" : undefined }}>
         <div className={`rolodex-title${locked ? " on" : ""}`} style={{ height: TITLE_H }}>
           {lockedTitle}
         </div>
