@@ -4,8 +4,8 @@ import { tr } from "@/i18n";
 /**
  * RolodexDeck — a vertical stack of floating widgets (the Create screen).
  *
- * The focused widget sits in the middle; its neighbours peek above and below,
- * smaller, faded and blurred. Behaviour comes from the approved demo:
+ * The focused widget sits in front; the next ones are tucked behind it below and the ones
+ * already passed are tucked behind it above, smaller and blurred (a fanned deck of cards). Behaviour comes from the approved demo:
  *  - small touches never move the deck
  *  - on controls (slider, book, hours, tabs) a swipe must be long and clearly vertical
  *  - elsewhere a short swipe starts the move; the card follows the finger at 40%
@@ -37,6 +37,8 @@ export function RolodexDeck({ children, initialIndex = 1, bottomInset = 120, nam
   const [index, setIndex] = useState(Math.min(initialIndex, count - 1));
   const [stageHeight, setStageHeight] = useState(560);
   const [focusTop, setFocusTop] = useState(0);
+  // Tallest widget + the tucked cards: the stage never gets shorter than this, so nothing is cut off.
+  const [needed, setNeeded] = useState(0);
   const dragRef = useRef(0);
   const lastStepRef = useRef(0);
   const startRef = useRef<{ x: number; y: number; t: number; onControl: boolean; engaged: boolean; id: number } | null>(null);
@@ -61,46 +63,66 @@ export function RolodexDeck({ children, initialIndex = 1, bottomInset = 120, nam
     };
   }, [measureStage]);
 
-  // ---- layout: focused card centred, neighbours spread out to fill the screen ----
+  // ---- layout: a cascading deck ----
+  // The focused widget sits in front at full size. Widgets below it are tucked behind it in
+  // steps (blurred, a little smaller); widgets already scrolled past are tucked behind it
+  // above, also blurred. The first widget has nothing above it, so the rudeness art is clear.
   const layout = useCallback(() => {
     const stage = stageRef.current;
     const focus = cardRefs.current[index];
     if (!stage || !focus) return;
     const H = stage.clientHeight;
     const hf = focus.offsetHeight;
-    const room = Math.max(0, (H - hf) / 2 - 34);
-    const PEEK = Math.max(46, room * 0.58);
-    const PEEK2 = Math.max(22, room * 0.38);
-    const top = Math.max(PEEK + 8, (H - hf) / 2) + dragRef.current;
+    const STEP = 16;
+    const above = Math.min(index, 2) * STEP;
+    const below = Math.min(count - 1 - index, 2) * STEP;
+    const top =
+      (index === 0
+        ? Math.max(8, H - hf - below - 10)
+        : above + Math.max(10, (H - above - below - hf) / 2)) + dragRef.current;
     setFocusTop(Math.round(top - dragRef.current));
+    const tallest = Math.max(...cardRefs.current.map((c) => c?.offsetHeight ?? 0));
+    setNeeded(tallest + STEP * 4 + 28);
     cardRefs.current.forEach((c, k) => {
       if (!c) return;
       const d = k - index;
       const h = c.offsetHeight;
       const far = Math.abs(d);
-      const s = far === 0 ? 1 : far === 1 ? 0.92 : 0.84;
-      const o = far === 0 ? 1 : far === 1 ? 0.6 : far === 2 ? 0.3 : 0;
-      const blur = far === 0 ? 0 : far === 1 ? 1.2 : 2;
-      const reach = PEEK + (far >= 2 ? PEEK2 : 0);
+      const s = far === 0 ? 1 : 1 - 0.035 * far;
+      const o = far === 0 ? 1 : far === 1 ? 0.8 : far === 2 ? 0.5 : 0;
+      const blur = far === 0 ? 0 : 1.6 + far * 0.7;
       let y: number;
+      let clip = "none";
       if (d === 0) y = top;
-      else if (d < 0) y = top - reach - (h * (1 - s)) / 2;
-      else y = top + hf + reach - h + (h * (1 - s)) / 2;
+      else if (d < 0) {
+        const vTop = top - STEP * far;
+        y = vTop - (h * (1 - s)) / 2;
+        const vBottom = vTop + h * s;
+        const over = vBottom - (top + hf - 8);
+        if (over > 0) clip = `inset(0 0 ${Math.ceil(over / s)}px 0 round 24px)`;
+      } else {
+        const vBottom = top + hf + STEP * far;
+        y = vBottom - h + (h * (1 - s)) / 2;
+        const vTop = vBottom - h * s;
+        const over = top + 8 - vTop;
+        if (over > 0) clip = `inset(${Math.ceil(over / s)}px 0 0 0 round 24px)`;
+      }
       c.style.transform = `translate(-50%, ${y}px) scale(${s})`;
       c.style.opacity = String(o);
       c.style.zIndex = String(30 - far * 10);
       c.style.filter = blur ? `blur(${blur}px)` : "none";
+      c.style.clipPath = clip;
       c.classList.toggle("is-focus", d === 0);
       c.setAttribute("aria-hidden", d === 0 ? "false" : "true");
       // keeps keyboard focus and screen readers out of the faded widgets
       if (d === 0) c.removeAttribute("inert");
       else c.setAttribute("inert", "");
     });
-  }, [index]);
+  }, [index, count]);
 
   useLayoutEffect(() => {
     layout();
-  }, [layout, stageHeight, count]);
+  }, [layout, stageHeight, needed, count]);
 
   // Re-layout when any widget changes height (Quick Reminder opening, summary bubble, etc.)
   useEffect(() => {
@@ -175,7 +197,7 @@ export function RolodexDeck({ children, initialIndex = 1, bottomInset = 120, nam
     <div
       ref={stageRef}
       className={`rolodex-stage${dragging ? " dragging" : ""}`}
-      style={{ height: stageHeight }}
+      style={{ height: Math.max(stageHeight, needed) }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
