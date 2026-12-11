@@ -529,25 +529,14 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               )}
 
               <div key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
-                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
-                </div>
-                <div style={{
-                  fontSize: isTablet ? 20 : 13,
-                  color: '#3d2010',
-                }}>
-                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'EEEE') : ''}
-                </div>
-                <div style={{ fontSize: isTablet ? 16 : 11, fontWeight: 600, color: '#8a5a1a' }}>
-                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'MMM') : ''}
-                </div>
-
-              {/* Rubber stamp when a day is selected */}
+              {/* Rubber stamp slot — always reserved above the number (so it can never fall off the page,
+                  whatever the text size) and overlaps the number's top a touch. Same slant as before. */}
+              <div style={{ height: isTablet ? 60 : 46, marginBottom: isTablet ? -16 : -12, display: 'flex', justifyContent: 'center', alignItems: 'flex-end', pointerEvents: 'none', position: 'relative', zIndex: 7 }}>
               {isPageSelected(displayIdx) && (() => {
                 const locked = rudenessLevel < 3;
                 const w = isTablet ? 120 : 92;
                 return (
-                  <div style={{ position: 'absolute', top: '100%', left: -10, right: -10, marginTop: -2, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
+                  <>
                   <svg
                     key={`stamp-${displayIdx}-${locked}`}
                     width={w} height={w * 0.5} viewBox="0 0 90 45"
@@ -567,9 +556,22 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                       </>
                     )}
                   </svg>
-                  </div>
+                  </>
                 );
               })()}
+              </div>
+                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
+                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
+                </div>
+                <div style={{
+                  fontSize: isTablet ? 20 : 13,
+                  color: '#3d2010',
+                }}>
+                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'EEEE') : ''}
+                </div>
+                <div style={{ fontSize: isTablet ? 16 : 11, fontWeight: 600, color: '#8a5a1a' }}>
+                  {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'MMM') : ''}
+                </div>
               </div>
             </div>
           </div>

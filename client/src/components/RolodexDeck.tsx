@@ -27,6 +27,8 @@ interface RolodexDeckProps {
   lockedTitle?: ReactNode;
 }
 
+// Flip to true to bring back the on-screen swipe debugger (also has the ads:on/off layout switch).
+const DECK_DEBUG = false;
 const TITLE_H = 32; // pinned greeting strip
 const FOCUS_RATIO = 0.42; // where the focused widget sits in the space (0.5 = dead centre)
 const LOCK_EXTRA = 120; // page scroll the locked stage can absorb
@@ -94,6 +96,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   const dbgLines = useRef<string[]>([]);
   const [, setTick] = useState(0);
   const [dbgOn, setDbgOn] = useState(() => {
+    if (!DECK_DEBUG) return false;
     try { return localStorage.getItem("deckDebugOff") !== "1"; } catch { return true; }
   });
   const [copied, setCopied] = useState(false);
