@@ -28,6 +28,23 @@ export const helpCategories: HelpCategory[] = [
     description: "Learn the basics of Rude Box Reminders",
     articles: [
       {
+        id: "find-your-way",
+        title: "Finding Your Way Around",
+        icon: "Compass",
+        keywords: ["tabs", "main page", "reminder bank", "stats bank", "settings", "tour", "where", "navigate", "layout", "swipe"],
+        steps: [
+          "Main page: where you make reminders. Swipe down through the widgets, flip the date book left and right to pick a day",
+          "Reminder Bank: every upcoming and past reminder in one place, with search and a tick or cross to log how you did",
+          "Stats Bank: your journey chart, level, streaks and completion rate",
+          "Settings: your account, notifications, text size and time zone, language, billing and help",
+          "Want Reem to show you? Tap Take the App Tour or Tour of Settings at the top of Help"
+        ],
+        faqs: [
+          { question: "Where did Create, Manage and Analytics go?", answer: "They were renamed. Create is now the Main page, Manage is the Reminder Bank and Analytics is the Stats Bank. Everything works the same." },
+          { question: "Can I replay Reem's tour?", answer: "Yes. Open Settings, then Help and Support, and tap Take the App Tour or Tour of Settings." }
+        ]
+      },
+      {
         id: "create-account",
         title: "Creating an Account",
         icon: "UserPlus",
@@ -258,7 +275,7 @@ export const helpCategories: HelpCategory[] = [
   },
   {
     id: "manage-reminders",
-    title: "Manage Reminders",
+    title: "Reminder Bank",
     icon: "ListTodo",
     description: "View, edit, and organize your reminders",
     articles: [
