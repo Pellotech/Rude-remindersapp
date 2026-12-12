@@ -75,10 +75,17 @@ export function RudenessSlider({
     onChange(newLevel);
   };
 
-  // Regular text size: labels stay exactly as they were. Larger sizes: labels never break mid-word, the text shrinks to fit its column instead.
-  const labelWords = RUDENESS_LABELS.map((i) => tr(`rudeness.l${i.level}`));
-  const longest = Math.max(...labelWords.flatMap((w) => String(w).split(/\s+/).map((x) => x.length)), 4);
-  const labelFont = textSize === "normal" ? undefined : `max(7px, min(0.75rem, calc((100cqw - 28px) / 4 / ${(longest * 0.66).toFixed(2)})))`;
+  // Unselected words: as big as 12px, shrunk only as much as needed so neighbouring words never touch (any language).
+  // Words never break mid-word. Width of a word is estimated at about 0.56em per letter; the tightest neighbouring
+  // pair decides, because columns are centred under the five stops.
+  const words = RUDENESS_LABELS.map((i) => String(tr(`rudeness.l${i.level}`)));
+  const em = words.map((w) => Math.max(...w.split(/\s+/).map((x) => x.length), 3) * 0.56);
+  const pairEm = Math.max(...em.slice(1).map((e, i) => (e + em[i]) / 2));
+  const labelFont = `max(7px, min(0.75rem, calc((100cqw - 28px) / 4 / ${pairEm.toFixed(2)})))`;
+  // The chosen level pops, a little more at each larger text size.
+  const pop = { normal: { disc: 44, inner: 34, emoji: 24, pill: 12 }, large: { disc: 50, inner: 39, emoji: 28, pill: 13 }, xlarge: { disc: 56, inner: 44, emoji: 32, pill: 14 } }[textSize] ?? { disc: 44, inner: 34, emoji: 24, pill: 12 };
+  const popInk = value === 5 ? "#FFFFFF" : "#111827";
+  const lighter = `color-mix(in srgb, ${color} 45%, white)`;
 
   return (
     <div
@@ -99,35 +106,50 @@ export function RudenessSlider({
           className="rudeness-slider"
         />
 
-        {/* Emoji labels: each column is centred exactly under its stop on the slider.
-            The thumb is 28px wide, so its centre runs from 14px to (width - 14px). This grid is sized so its
-            five column centres land on those five points, and long names wrap inside their column instead of
-            pushing things sideways (bigger text, other languages). */}
+        {/* Labels: each column is centred exactly under its stop on the slider (the thumb is 28px wide, so its centre
+            runs from 14px to width - 14px; this grid is sized so its five column centres land on those points).
+            The chosen level gets a coloured disc around its smiley (lighter ring, white outline) and its word in a
+            coloured pill on a line of its own, so it never runs into its neighbours. */}
         <div style={{ containerType: "inline-size", width: "100%" }}>
         <div
-          className="mt-3 text-xs text-reem-charcoal dark:text-reem-concrete-text"
+          className="mt-3 text-reem-charcoal dark:text-reem-concrete-text"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
+            alignItems: "start",
+            minHeight: pop.disc + pop.pill * 2 + 14,
             width: "calc((100% - 28px) * 1.25)",
             marginLeft: "calc(14px - (100% - 28px) * 0.125)",
           }}
         >
           {RUDENESS_LABELS.map((item) => {
             const isSelected = value === item.level;
+            const word = tr(`rudeness.l${item.level}`);
             return (
-              <div key={item.level} className="flex flex-col items-center text-center transition-all">
-                <span className={`mb-1 transition-all duration-200 ${isSelected ? "text-3xl" : "text-lg"}`}>
-                  {item.emoji}
-                </span>
-                <span className={isSelected ? "font-bold" : ""} style={textSize === "normal" ? undefined : { whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15 }}>
-                  {tr(`rudeness.l${item.level}`)}
-                </span>
+              <div key={item.level} className="flex flex-col items-center text-center" style={{ transition: "all .2s" }}>
+                {isSelected ? (
+                  <>
+                    <div style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", background: color, border: "3px solid #fff", boxShadow: "0 2px 8px rgba(0,0,0,.28)", display: "flex", alignItems: "center", justifyContent: "center", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
+                      <div style={{ width: pop.inner, height: pop.inner, borderRadius: "50%", background: lighter, display: "flex", alignItems: "center", justifyContent: "center", fontSize: pop.emoji, lineHeight: 1 }}>
+                        {item.emoji}
+                      </div>
+                    </div>
+                    <span style={{ marginTop: 6, background: color, color: popInk, border: "2px solid #fff", borderRadius: 999, padding: "1px 9px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.25)", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
+                      {word}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="mb-1" style={{ fontSize: 18, lineHeight: "26px", height: 26 }}>{item.emoji}</span>
+                    <span style={{ whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15 }}>{word}</span>
+                  </>
+                )}
               </div>
             );
           })}
         </div>
         </div>
+        <style>{`@keyframes rudePop{from{opacity:.4;transform:scale(.7)}to{opacity:1;transform:none}}`}</style>
       </div>
     </div>
   );
