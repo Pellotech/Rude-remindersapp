@@ -73,8 +73,6 @@ const STEPS: Step[] = [
   { pose: "Rudy_confident_arms_crossed", line: "Hi, I'm Reem, and I'm so glad you're here. Give me a minute and I'll show you around. Hands off, though. I've got this." },
   { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(5),
     line: "Slide this to pick how rude I get. Gentle and encouraging, or the kind your mother warned you about. Your call, and you can change it any time." },
-  { pose: "Rudy_pushing", target: '[data-tour="slider"]', act: async () => { await sleep(1500); window.dispatchEvent(new CustomEvent("rr-deck-go", { detail: 1 })); },
-    line: "Swipe up for the next widget. Up, with your thumb. Watch me." },
   { pose: "Rudy_standing_arms_crossed_sideways", at: "above", target: '[data-tour="title"]', act: typeReminder,
     line: "Tell me what you need a nudge about. I'll type something your cat would care about." },
   { pose: "Rudy_leaning", at: "below", target: '[data-tour="date"]', act: pickDate,
