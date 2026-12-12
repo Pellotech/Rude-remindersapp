@@ -493,7 +493,9 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   // The "turn me off" hint is said just once or twice in total, not every visit
   const [offHint, setOffHint] = useState(false);
   const offHintRef = useRef(false);
-  const talkMs = () => TALK_MS + (offHintRef.current ? HINT_EXTRA_MS : 0);
+  const lineLenRef = useRef(0);
+  // 4 seconds, plus a second or two more for longer lines, plus a little more on the one or two hint visits
+  const talkMs = () => TALK_MS + (lineLenRef.current > 110 ? 2000 : lineLenRef.current > 60 ? 1000 : 0) + (offHintRef.current ? HINT_EXTRA_MS : 0);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const lastFreeShowRef = useRef(0);
   const onNudgeHandledRef = useRef(onNudgeHandled);
@@ -523,6 +525,7 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
       offHintRef.current = show;
       setOffHint(show);
     }
+    lineLenRef.current = text.length;
     setLine(text);
     setPose(image);
     setWithPremium(premiumButton);
