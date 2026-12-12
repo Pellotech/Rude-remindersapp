@@ -181,7 +181,9 @@
   "reem": {
     "teaser": "Reem'in senin hakkında gerçekten ne düşündüğünü öğren..",
     "goPremium": "🔥 Premium'a geç",
-    "offHint": "Ortaya çıkmamı istemiyor musun? X'e dokun veya Ayarlar > Options'tan beni kapat."
+    "offHint": "Ortaya çıkmamı istemiyor musun? X'e dokun veya Ayarlar > Options'tan beni kapat.",
+    "tapHint": "Bana dokun, yumruk selamı verip çekip gideyim.",
+    "bump": "Yumruk! Sonra görüşürüz."
   },
   "reemLines": {
     "idle": {

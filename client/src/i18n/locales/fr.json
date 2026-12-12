@@ -182,7 +182,9 @@
   "reem": {
     "teaser": "Découvre ce que Reem pense vraiment de toi..",
     "goPremium": "🔥 Passer à Premium",
-    "offHint": "Vous ne voulez pas que j'apparaisse ? Touchez la X, ou désactivez-moi dans Réglages > Options."
+    "offHint": "Vous ne voulez pas que j'apparaisse ? Touchez la X, ou désactivez-moi dans Réglages > Options.",
+    "tapHint": "Touchez-moi et je vous fais un check avant de partir.",
+    "bump": "Check ! À plus tard."
   },
   "reemLines": {
     "idle": {

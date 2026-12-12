@@ -182,7 +182,9 @@
   "reem": {
     "teaser": "Descubra o que a Reem realmente pensa de você..",
     "goPremium": "🔥 Seja Premium",
-    "offHint": "Não quer que eu apareça? Toque no X ou me desligue em Configurações > Options."
+    "offHint": "Não quer que eu apareça? Toque no X ou me desligue em Configurações > Options.",
+    "tapHint": "Toque em mim e eu bato o punho e saio.",
+    "bump": "Toca aqui! Até logo."
   },
   "reemLines": {
     "idle": {

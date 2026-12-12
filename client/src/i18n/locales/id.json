@@ -181,7 +181,9 @@
   "reem": {
     "teaser": "Cari tahu apa yang sebenarnya Reem pikirkan tentangmu..",
     "goPremium": "🔥 Ambil Premium",
-    "offHint": "Tidak mau aku muncul? Ketuk X, atau matikan aku di Pengaturan > Options."
+    "offHint": "Tidak mau aku muncul? Ketuk X, atau matikan aku di Pengaturan > Options.",
+    "tapHint": "Ketuk aku, aku akan tos tinju lalu pergi.",
+    "bump": "Tos! Sampai nanti."
   },
   "reemLines": {
     "idle": {

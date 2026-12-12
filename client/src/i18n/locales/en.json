@@ -182,7 +182,9 @@
   "reem": {
     "teaser": "Find out what Reem really has to say about you..",
     "goPremium": "🔥 Go Premium",
-    "offHint": "Don't want me popping in? Tap the X, or switch me off in Settings > Options."
+    "offHint": "Don't want me popping in? Tap the X, or switch me off in Settings > Options.",
+    "tapHint": "Tap me and I'll fist bump you and move along.",
+    "bump": "Bump! See you later."
   },
   "reemLines": {
     "idle": {

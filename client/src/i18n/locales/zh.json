@@ -181,7 +181,9 @@
   "reem": {
     "teaser": "看看 Reem 对你的真实评价..",
     "goPremium": "🔥 开通高级版",
-    "offHint": "不想让我弹出来？点击 X，或在 设置 > Options 中关闭。"
+    "offHint": "不想让我弹出来？点击 X，或在 设置 > Options 中关闭。",
+    "tapHint": "点我一下，我会碰个拳然后走开。",
+    "bump": "碰拳！回头见。"
   },
   "reemLines": {
     "idle": {

@@ -182,7 +182,9 @@
   "reem": {
     "teaser": "Finde heraus, was Reem wirklich über dich denkt..",
     "goPremium": "🔥 Premium holen",
-    "offHint": "Soll ich nicht mehr auftauchen? Tippe auf das X oder schalte mich unter Einstellungen > Options aus."
+    "offHint": "Soll ich nicht mehr auftauchen? Tippe auf das X oder schalte mich unter Einstellungen > Options aus.",
+    "tapHint": "Tipp mich an, ich gebe dir einen Faustgruß und ziehe weiter.",
+    "bump": "Fist Bump! Bis später."
   },
   "reemLines": {
     "idle": {

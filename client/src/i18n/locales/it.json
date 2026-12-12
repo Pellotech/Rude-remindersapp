@@ -182,7 +182,9 @@
   "reem": {
     "teaser": "Scopri cosa pensa davvero Reem di te..",
     "goPremium": "🔥 Passa a Premium",
-    "offHint": "Non vuoi che compaia? Tocca la X o disattivami in Impostazioni > Options."
+    "offHint": "Non vuoi che compaia? Tocca la X o disattivami in Impostazioni > Options.",
+    "tapHint": "Toccami e ti do un pugno-saluto, poi mi levo di torno.",
+    "bump": "Pugno! A dopo."
   },
   "reemLines": {
     "idle": {

@@ -446,7 +446,7 @@ type Stage = "hidden" | "walkIn" | "talking" | "walkOut";
 
 const WALK_IN_MS = 700;
 const WALK_OUT_MS = 550;
-const TALK_MS = 2750; // walk in 0.7s + talk + walk out 0.55s = about 4 seconds on screen
+const TALK_MS = 4000; // Reem talks for 4 seconds
 const HINT_EXTRA_MS = 1500; // a little longer only on the one or two times the "turn me off" hint shows
 // Free users: walk in for page activity at most this often (taps on Reem always work)
 const FREE_EVENT_COOLDOWN_MS = 60_000;
@@ -554,6 +554,16 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   useEffect(() => () => clearTimers(), []);
 
   // ─── Tapping the sitting Reem always brings him in ─────────────────────────
+  // Tap Reem while he's on screen: fist bump, then he heads off
+  const bumpAndLeave = () => {
+    clearTimers();
+    setPose(RUDY_IMAGES.fistBumpStandingSmirk);
+    setLine(tr("reem.bump"));
+    setWithPremium(false);
+    setOffHint(false);
+    later(leave, 900);
+  };
+
   const handlePerchTap = () => {
     popIn(
       isPremium ? "You gave me a fist bump, now let's get things done." : getRudyLine("idle", niceMode),
@@ -593,15 +603,15 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
         src={walking ? WALK_IMAGE : pose}
         alt="Reem"
         className={`reem-pop-figure${stage === "walkOut" ? " reem-pop-flip" : ""}`}
-        onClick={() => stage === "talking" && handlePerchTap()}
+        onClick={() => stage === "talking" && bumpAndLeave()}
         draggable={false}
       />
       {stage === "talking" && (
-        <div className="reem-pop-bubble" style={{ borderColor: edge }} onClick={leave} role="status">
+        <div className="reem-pop-bubble" style={{ borderColor: edge }} onClick={() => bumpAndLeave()} role="status">
           <span className="reem-pop-tail" style={{ borderRightColor: edge }} />
           <span className="reem-pop-tail-inner" />
           <p className="reem-pop-line" dir="auto">{line}</p>
-          {offHint && <p className="reem-pop-hint" dir="auto">{tr("reem.offHint")}</p>}
+          {offHint && <p className="reem-pop-hint" dir="auto">{tr("reem.tapHint")} {tr("reem.offHint")}</p>}
           {withPremium && (
             <>
               <p className="reem-pop-teaser">{tr("reem.teaser")}</p>

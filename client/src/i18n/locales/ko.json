@@ -181,7 +181,9 @@
   "reem": {
     "teaser": "Reem이 당신을 진짜 어떻게 생각하는지 알아보세요..",
     "goPremium": "🔥 프리미엄 시작",
-    "offHint": "제가 나타나는 게 싫으신가요? X를 누르거나 설정 > Options에서 끌 수 있어요."
+    "offHint": "제가 나타나는 게 싫으신가요? X를 누르거나 설정 > Options에서 끌 수 있어요.",
+    "tapHint": "나를 탭하면 주먹 인사하고 갈게요.",
+    "bump": "주먹 인사! 또 봐요."
   },
   "reemLines": {
     "idle": {
