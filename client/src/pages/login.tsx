@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { getPlatformInfo } from "@/utils/platformDetection";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -240,7 +241,7 @@ export default function LoginPage() {
   if (showVerificationScreen) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-reem-gold p-4 pt-safe" style={{ paddingBottom: 'calc(max(env(safe-area-inset-bottom), 16px) + 96px)' }}>
-      <div aria-hidden="true" className="login-roses" />
+      <div aria-hidden="true" className={getPlatformInfo().isAndroid ? "login-roses login-roses-android" : "login-roses"} />
         <div className="relative z-10 w-full max-w-md space-y-6">
           <AppHeader className="mb-4" />
           <Card className="bg-white border border-reem-line rounded-[24px] shadow-[var(--rr-card-shadow)]">
@@ -278,7 +279,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-reem-gold p-4 pt-safe" style={{ paddingBottom: 'calc(max(env(safe-area-inset-bottom), 16px) + 96px)' }}>
-      <div aria-hidden="true" className="login-roses" />
+      <div aria-hidden="true" className={getPlatformInfo().isAndroid ? "login-roses login-roses-android" : "login-roses"} />
       <div className="relative z-10 w-full max-w-md space-y-6">
         {/* Header */}
         <AppHeader className="mb-4" />

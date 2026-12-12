@@ -521,3 +521,4 @@ html.dark .swipe-hint { color: #fff; }
 .login-roses { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: url('/login-roses-phone.webp') left center / cover no-repeat; }
 @media (min-width: 700px) { .login-roses { background-image: url('/login-roses-tablet.webp'); } }
 html.dark .login-roses { filter: grayscale(1); opacity: .55; }
+@media (max-width: 699px) { .login-roses-android { background-image: url('/login-roses-android.webp'); } }
