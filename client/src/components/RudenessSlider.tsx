@@ -84,7 +84,6 @@ export function RudenessSlider({
   const labelFont = `max(7px, min(0.75rem, calc((100cqw - 28px) / 4 / ${pairEm.toFixed(2)})))`;
   // The chosen level pops, a little more at each larger text size.
   const pop = { normal: { disc: 44, inner: 34, emoji: 24, pill: 12 }, large: { disc: 50, inner: 39, emoji: 28, pill: 13 }, xlarge: { disc: 56, inner: 44, emoji: 32, pill: 14 } }[textSize] ?? { disc: 44, inner: 34, emoji: 24, pill: 12 };
-  const popInk = value === 5 ? "#FFFFFF" : "#111827";
   const lighter = `color-mix(in srgb, ${color} 45%, white)`;
 
   return (
@@ -137,7 +136,7 @@ export function RudenessSlider({
                         {item.emoji}
                       </div>
                     </div>
-                    <span style={{ marginTop: -6, background: color, color: popInk, border: "2px solid #fff", borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 3px 8px rgba(0,0,0,.35)" }}>
+                    <span style={{ marginTop: -6, background: "#fff", color: "#111827", border: "1px solid rgba(0,0,0,.08)", borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.22)" }}>
                       {word}
                     </span>
                   </div>
