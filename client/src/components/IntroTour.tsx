@@ -74,7 +74,7 @@ const STEPS: Step[] = [
   { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(5),
     line: "Slide this to set how rude I get. Gentle, or the kind your mother warned you about." },
   { pose: "Rudy_pushing", target: '[data-tour="slider"]', act: async () => { await sleep(1500); window.dispatchEvent(new CustomEvent("rr-deck-go", { detail: 1 })); },
-    line: "Swipe down for the next widget. Down. With your thumb. Watch." },
+    line: "Swipe up for the next widget. Up. With your thumb. Watch." },
   { pose: "Rudy_standing_arms_crossed_sideways", at: "above", target: '[data-tour="title"]', act: typeReminder,
     line: "Tell me what to nag you about. I'll type something your cat would care about." },
   { pose: "Rudy_leaning", at: "below", target: '[data-tour="date"]', act: pickDate,
@@ -84,7 +84,7 @@ const STEPS: Step[] = [
   { pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Create it",
     line: "Now hit Create. Go on, I'll wait. Not for long." },
   { pose: "Rudy_smirk_content",
-    line: "There. Was that so hard? Your cat says thank you. Everything's back how you left it. Now go nag yourself." },
+    line: "We motivate you to do the stuff you don't want to do. We're kind of obsessed." },
 ];
 
 interface IntroTourProps { isOpen: boolean; onClose: () => void }
@@ -151,7 +151,19 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
     return () => cancelAnimationFrame(raf);
   }, [isOpen, step]);
 
-  if (!isOpen || hidden || typeof document === "undefined") return null;
+  if (!isOpen || typeof document === "undefined") return null;
+  // while the pretend reminder is showing, keep a clear Finish button on top of it
+  if (hidden) {
+    return createPortal(
+      <button
+        onClick={() => notif?.closeNotification?.()}
+        style={{ position: "fixed", left: 24, right: 24, bottom: "calc(env(safe-area-inset-bottom) + 18px)", zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 16, fontWeight: 700, color: "#fff", background: palette.gold, border: "none", borderRadius: 14, padding: "14px 22px", boxShadow: "0 6px 18px rgba(0,0,0,.35)" }}
+      >
+        Finish <ArrowRight size={18} />
+      </button>,
+      document.body,
+    );
+  }
 
   const s = STEPS[step];
   const last = step === STEPS.length - 1;

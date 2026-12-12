@@ -33,7 +33,7 @@ export const helpCategories: HelpCategory[] = [
         icon: "Compass",
         keywords: ["tabs", "main page", "reminder bank", "stats bank", "settings", "tour", "where", "navigate", "layout", "swipe"],
         steps: [
-          "Main page: where you make reminders. Swipe down through the widgets, flip the date book left and right to pick a day",
+          "Main page: where you make reminders. Swipe up through the widgets, flip the date book left and right to pick a day",
           "Reminder Bank: every upcoming and past reminder in one place, with search and a tick or cross to log how you did",
           "Stats Bank: your journey chart, level, streaks and completion rate",
           "Settings: your account, options (alerts, voice, Reem), text size and time zone, language, billing and help",

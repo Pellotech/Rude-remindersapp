@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+import { getTextSize, TEXT_SIZE_EVENT, type TextSize } from "@/lib/textSize";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
@@ -55,6 +56,12 @@ export function RudenessSlider({
   className,
 }: RudenessSliderProps) {
   const previousLevelRef = useRef<number>(value);
+  const [textSize, setTextSize] = useState<TextSize>(() => getTextSize());
+  useEffect(() => {
+    const h = (e: Event) => setTextSize((e as CustomEvent).detail);
+    window.addEventListener(TEXT_SIZE_EVENT, h);
+    return () => window.removeEventListener(TEXT_SIZE_EVENT, h);
+  }, []);
   const color = RUDENESS_COLORS[value] || palette.sky;
 
   const handleValueChange = (values: number[]) => {
@@ -68,10 +75,10 @@ export function RudenessSlider({
     onChange(newLevel);
   };
 
-  // Labels never break mid-word: the text shrinks to fit its column instead (any language, any text size).
+  // Regular text size: labels stay exactly as they were. Larger sizes: labels never break mid-word, the text shrinks to fit its column instead.
   const labelWords = RUDENESS_LABELS.map((i) => tr(`rudeness.l${i.level}`));
   const longest = Math.max(...labelWords.flatMap((w) => String(w).split(/\s+/).map((x) => x.length)), 4);
-  const labelFont = `max(7px, min(0.75rem, calc((100cqw - 28px) / 4 / ${(longest * 0.66).toFixed(2)})))`;
+  const labelFont = textSize === "normal" ? undefined : `max(7px, min(0.75rem, calc((100cqw - 28px) / 4 / ${(longest * 0.66).toFixed(2)})))`;
 
   return (
     <div
@@ -113,7 +120,7 @@ export function RudenessSlider({
                 <span className={`mb-1 transition-all duration-200 ${isSelected ? "text-3xl" : "text-lg"}`}>
                   {item.emoji}
                 </span>
-                <span className={isSelected ? "font-bold" : ""} style={{ whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15 }}>
+                <span className={isSelected ? "font-bold" : ""} style={textSize === "normal" ? undefined : { whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15 }}>
                   {tr(`rudeness.l${item.level}`)}
                 </span>
               </div>
