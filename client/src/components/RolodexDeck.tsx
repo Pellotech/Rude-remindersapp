@@ -107,6 +107,13 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   // Each widget's hint goes away for good once the user has swiped up from that widget.
   const readSeen = (): number[] => { try { return JSON.parse(localStorage.getItem("swipeHintSeen") || "[]"); } catch { return []; } };
   const [seenHints, setSeenHints] = useState<number[]>(readSeen);
+  // the tour hides the hint while it runs; redraw when it ends so the hint comes back
+  const [, setTourTick] = useState(0);
+  useEffect(() => {
+    const h = () => setTourTick((n) => n + 1);
+    window.addEventListener("rr-tour-end", h);
+    return () => window.removeEventListener("rr-tour-end", h);
+  }, []);
   const indexRef = useRef(0);
   indexRef.current = index;
   const hintAllowed = () => isEarlySession(SWIPE_HINT_SESSIONS) && swipeHintMsLeft() > 0;

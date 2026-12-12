@@ -114,7 +114,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
       q('[data-tour="book-clear"]:not([disabled])')?.click();
       if (s) void moveSlider(s.level);
       window.scrollTo({ top: 0, behavior: "smooth" });
-      setTimeout(() => { (window as any).__rrTour = false; }, 2500);
+      setTimeout(() => { (window as any).__rrTour = false; window.dispatchEvent(new CustomEvent("rr-tour-end")); }, 2500);
     };
   }, [isOpen]);
 
