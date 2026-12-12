@@ -163,7 +163,7 @@ function Scene({ step, created }: { step: number; created: boolean }) {
           <div style={{ fontSize: 13, lineHeight: 1.35 }}>
             <div style={{ fontSize: 11, opacity: 0.65, marginBottom: 2 }}>Rude Box Reminders · now</div>
             <b>Buy food for your cat</b>
-            <div style={{ marginTop: 2 }}>Fluffy has stared at that empty bowl for 40 minutes. Judgment is free. Cat food isn't.</div>
+            <div style={{ marginTop: 2 }}>I know pet food ain't cheap, but the price of snuggles is going up as we speak. You better hurry.</div>
           </div>
         </div>
       )}
