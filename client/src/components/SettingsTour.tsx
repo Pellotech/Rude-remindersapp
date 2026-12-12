@@ -13,37 +13,37 @@ const POSE = (f: string) => `/rudy/${f}_transparent.png`;
 type Row = { key: string; title: string; icon: React.ReactNode; line: string; pose: string; iosOnly?: boolean };
 const ALL_ROWS: Row[] = [
   { key: "personal", title: "Personal information", icon: <User size={18} />, pose: "Rudy_punching_forward",
-    line: "Your name, nickname and password live here. So does Delete Account, but I'd take that personally." },
+    line: "Your name, nickname and password live here. So does Delete Account, but please don't. I'd take it personally." },
   { key: "notifications", title: "Options", icon: <Bell size={18} />, pose: "Rudy_walking",
-    line: "Push, email and voice alerts, how rude I start out, which voice reads to you, and Nice Reem Mode for the fragile. Most of what you can tweak lives here." },
+    line: "Push, email and voice alerts, how rude I start out, which voice reads to you, and Nice Reem Mode for when you need a gentler me. Most of what you can tweak lives here." },
   { key: "display", title: "Text size and time zone", icon: <Type size={18} />, pose: "Rudy_sitting_upright",
-    line: "Make the letters bigger and set your time zone, so I nag you at the right hour and not in the middle of the night." },
+    line: "Make the letters bigger and set your time zone, so I nudge you at the right hour and not at 3am." },
   { key: "language", title: "Language", icon: <Globe size={18} />, pose: "Rudy_smirk_content",
-    line: "Pick a language and I'll insult you in it. Or let your phone decide." },
+    line: "Pick a language and I'll cheer you on, or roast you, in it. Or let your phone decide." },
   { key: "siri", title: "Siri shortcuts", icon: <Mic size={18} />, pose: "Rudy_mischief_smirk", iosOnly: true,
-    line: "Make reminders by talking to Siri. Three setup steps. Lazy people love this one." },
+    line: "Make reminders by talking to Siri. Three quick setup steps. Lazy people love this one, and I mean that kindly." },
   { key: "billing", title: "Payment and billing", icon: <CreditCard size={18} />, pose: "Rudy_leaning",
     line: "Your plan, when it renews, how to manage or cancel it, and the legal fine print nobody reads." },
   { key: "help", title: "Help and support", icon: <LifeBuoy size={18} />, pose: "Rudy_idle_smile",
-    line: "Stuck? Answers, bug reports, feature ideas, and a replay of my tour. Yes, I know you'll want it." },
+    line: "Stuck? Answers, bug reports, feature ideas, and a replay of my tour. I'm always happy to do it again." },
 ];
 
-interface Props { isOpen: boolean; onClose: () => void }
+interface Props { isOpen: boolean; onClose: () => void; skipAsk?: boolean }
 
-export function SettingsTour({ isOpen, onClose }: Props) {
+export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
   const rows = ALL_ROWS.filter((r) => !r.iosOnly || getPlatformInfo().isIOS);
   // step -1 = the question, 0..rows.length-1 = the rows, rows.length = the sign-off
   const [step, setStep] = useState(-1);
-  useEffect(() => { if (isOpen) setStep(-1); }, [isOpen]);
+  useEffect(() => { if (isOpen) setStep(skipAsk ? 0 : -1); }, [isOpen, skipAsk]);
   if (!isOpen || typeof document === "undefined") return null;
 
   const end = rows.length;
   const asking = step === -1;
   const done = step === end;
   const line = asking
-    ? "Settings. Riveting, I know. Want me to walk you through it, or can you handle a short list all by yourself?"
+    ? "Settings, the grown-up part. Want a quick walk-through, or are you happy to explore on your own?"
     : done
-    ? "That's the lot. Go on, nag yourself. I've got better things to do. Not really, but go."
+    ? "That's the lot. You've got this. Now go get things done. I'll be right here, nagging with love."
     : rows[step].line;
   const pose = asking ? "Rudy_confident_arms_crossed" : done ? "Rudy_thumbs_up_smile" : rows[step].pose;
 

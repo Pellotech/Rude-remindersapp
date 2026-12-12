@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { ChevronLeft, ChevronRight, User, Bell, CreditCard, Mic, Shield, LifeBuoy, Type, Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -43,9 +44,20 @@ export default function SettingsLanding() {
     maxShows: 1,
   });
 
+  // Arriving from the end of the Main page tour ("Show me Settings"): open straight into the walk-through
+  const [fromTour, setFromTour] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tour") === "1");
+
   return (
     <div className="min-h-screen bg-black">
-      <SettingsTour isOpen={showIntro} onClose={closeIntro} />
+      <SettingsTour
+        isOpen={showIntro || fromTour}
+        skipAsk={fromTour}
+        onClose={() => {
+          setFromTour(false);
+          closeIntro();
+          try { window.history.replaceState(null, "", window.location.pathname); } catch {}
+        }}
+      />
       <div className="max-w-lg mx-auto">
         <div className="sticky top-0 z-10 bg-black/95 backdrop-blur-sm border-b border-ui-separator safe-area-header">
           <div className="flex items-center px-4 py-3">

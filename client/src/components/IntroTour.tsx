@@ -68,28 +68,30 @@ const deckIndexOf = (el: Element) => {
   return c ? Array.from(document.querySelectorAll(".rolodex-card")).indexOf(c) : -1;
 };
 
-type Step = { line: string; pose: string; at?: "above" | "below"; target?: string; act?: () => Promise<void> | void; next?: string };
+type Step = { line: string; pose: string; at?: "above" | "below"; target?: string; act?: () => Promise<void> | void; next?: string; ask?: boolean };
 const STEPS: Step[] = [
-  { pose: "Rudy_confident_arms_crossed", line: "Oh good, you showed up. I'm Reem. I'll take over for a minute. Hands off, I've got this." },
+  { pose: "Rudy_confident_arms_crossed", line: "Hi, I'm Reem, and I'm so glad you're here. Give me a minute and I'll show you around. Hands off, though. I've got this." },
   { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(5),
-    line: "Slide this to set how rude I get. Gentle, or the kind your mother warned you about." },
+    line: "Slide this to pick how rude I get. Gentle and encouraging, or the kind your mother warned you about. Your call, and you can change it any time." },
   { pose: "Rudy_pushing", target: '[data-tour="slider"]', act: async () => { await sleep(1500); window.dispatchEvent(new CustomEvent("rr-deck-go", { detail: 1 })); },
-    line: "Swipe up for the next widget. Up. With your thumb. Watch." },
+    line: "Swipe up for the next widget. Up, with your thumb. Watch me." },
   { pose: "Rudy_standing_arms_crossed_sideways", at: "above", target: '[data-tour="title"]', act: typeReminder,
-    line: "Tell me what to nag you about. I'll type something your cat would care about." },
+    line: "Tell me what you need a nudge about. I'll type something your cat would care about." },
   { pose: "Rudy_leaning", at: "below", target: '[data-tour="date"]', act: pickDate,
-    line: "Now pick a day and time in the date book. Flip, tap Select. A stamp lands when you're locked in." },
+    line: "Now pick a day and time in the date book. Flip, tap Select, and a stamp lands when you're locked in. Satisfying, right?" },
   { pose: "Rudy_sitting_bench", at: "below", target: '[data-tour="extras"]',
-    line: "Voice, photos and quotes live here. Add a photo and I'll wave it at you when it's time." },
+    line: "Voice, photos and quotes live here. Add a photo and I'll show it to you when it's time. A little motivation never hurt." },
   { pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Create it",
-    line: "Now hit Create. Go on, I'll wait. Not for long." },
+    line: "Now hit Create. Go on, you've got this. I'll wait. Not for long." },
   { pose: "Rudy_smirk_content",
-    line: "We motivate you to do the stuff you don't want to do. We're kind of obsessed." },
+    line: "We motivate you to do the stuff you don't want to do. We're kind of obsessed. And honestly, we're rooting for you." },
+  { pose: "Rudy_idle_smile", ask: true,
+    line: "Do you want to continue on to the Settings part, or is that too much for your attention to handle? I know you have to go on to another boring app soon." },
 ];
 
-interface IntroTourProps { isOpen: boolean; onClose: () => void }
+interface IntroTourProps { isOpen: boolean; onClose: () => void; onSettings?: () => void }
 
-export function IntroTour({ isOpen, onClose }: IntroTourProps) {
+export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   const [step, setStep] = useState(0);
   const [hidden, setHidden] = useState(false);
   const [hole, setHole] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
@@ -177,14 +179,14 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
     notif?.showNotification?.(fake);
     for (let i = 0; i < 20 && !document.querySelector("[role=dialog]"); i++) await sleep(150);
     while (document.querySelector("[role=dialog]")) await sleep(250);
-    setStep(STEPS.length - 1);
+    setStep(STEPS.length - 2);
     setHidden(false);
   };
   // walk out like the side Reem (flipped, same speed), then really close
-  const finish = () => { setStage("walkOut"); setTimeout(onClose, 550); };
+  const finish = (after?: () => void) => { setStage("walkOut"); setTimeout(() => { onClose(); after?.(); }, 550); };
   const next = () => {
     if (last) finish();
-    else if (step === STEPS.length - 2) void showPopup();
+    else if (step === STEPS.length - 3) void showPopup();
     else setStep(step + 1);
   };
   const back = () => { if (step > 0) setStep(step - 1); };
@@ -223,7 +225,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
             <div key={i} style={{ height: 6, width: i === step ? 22 : 8, borderRadius: 3, background: i === step ? palette.gold : i < step ? palette.green : "rgba(255,255,255,.45)", transition: "all .25s" }} />
           ))}
         </div>
-        <button onClick={finish} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: "#fff", background: "rgba(0,0,0,.45)", border: "none", borderRadius: 14, padding: "6px 12px" }}>
+        <button onClick={() => finish()} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: "#fff", background: "rgba(0,0,0,.45)", border: "none", borderRadius: 14, padding: "6px 12px" }}>
           Cancel tour <X size={16} />
         </button>
       </div>
@@ -247,8 +249,17 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
 
       {/* Back / Next, down where the thumb is */}
       <div style={{ position: "fixed", left: 16, right: 16, bottom: "calc(env(safe-area-inset-bottom) + 18px)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <button onClick={back} style={{ ...ghost, visibility: step > 0 && stage === "talking" ? "visible" : "hidden" }}>Back</button>
-        <button onClick={next} style={primary}>{last ? "Finish" : s.next || "Next"} <ArrowRight size={16} /></button>
+        {s.ask ? (
+          <>
+            <button onClick={() => finish()} style={ghost}>Maybe later</button>
+            <button onClick={() => finish(onSettings)} style={primary}>Show me Settings <ArrowRight size={16} /></button>
+          </>
+        ) : (
+          <>
+            <button onClick={back} style={{ ...ghost, visibility: step > 0 && stage === "talking" ? "visible" : "hidden" }}>Back</button>
+            <button onClick={next} style={primary}>{s.next || "Next"} <ArrowRight size={16} /></button>
+          </>
+        )}
       </div>
     </div>,
     document.body,

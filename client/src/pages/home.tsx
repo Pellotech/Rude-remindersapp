@@ -369,6 +369,7 @@ export default function Home({ isPremium }: HomeProps) {
           closeIntro();
           try { window.history.replaceState(null, "", window.location.pathname); } catch {}
         }}
+        onSettings={() => setLocation("/settings?tour=1")}
       />
 
       {/* Premium-only: motivational popup */}
