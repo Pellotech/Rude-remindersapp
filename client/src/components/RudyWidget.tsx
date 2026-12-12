@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import { isEarlySession } from "@/lib/sessionHints";
 import { createPortal } from "react-dom";
 import { tr, trList } from "@/i18n";
 import { useQuery } from "@tanstack/react-query";
@@ -447,8 +446,8 @@ type Stage = "hidden" | "walkIn" | "talking" | "walkOut";
 
 const WALK_IN_MS = 700;
 const WALK_OUT_MS = 550;
-const TALK_MS = 7000;
-const HINT_EXTRA_MS = 3500; // a little longer to read while the "turn me off" hint is showing
+const TALK_MS = 2750; // walk in 0.7s + talk + walk out 0.55s = about 4 seconds on screen
+const HINT_EXTRA_MS = 1500; // a little longer only on the one or two times the "turn me off" hint shows
 // Free users: walk in for page activity at most this often (taps on Reem always work)
 const FREE_EVENT_COOLDOWN_MS = 60_000;
 
@@ -491,8 +490,10 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   const [line, setLine] = useState("");
   const [pose, setPose] = useState<string>(RUDY_IMAGES.idle);
   const [withPremium, setWithPremium] = useState(false);
-  const [offHint] = useState(() => isEarlySession());
-  const talkMs = TALK_MS + (offHint ? HINT_EXTRA_MS : 0);
+  // The "turn me off" hint is said just once or twice in total, not every visit
+  const [offHint, setOffHint] = useState(false);
+  const offHintRef = useRef(false);
+  const talkMs = () => TALK_MS + (offHintRef.current ? HINT_EXTRA_MS : 0);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const lastFreeShowRef = useRef(0);
   const onNudgeHandledRef = useRef(onNudgeHandled);
@@ -514,17 +515,25 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   /** Bring Reem in (or, if he's already out, just change what he says). */
   const popIn = (text: string, image: string, premiumButton: boolean) => {
     if (typeof window !== "undefined" && (window as any).__rrTour) return; // the guided tour has the stage
+    if (stageRef.current === "hidden") {
+      let shown = 0;
+      try { shown = parseInt(localStorage.getItem("reemOffHintShown") || "0", 10) || 0; } catch {}
+      const show = shown < 2;
+      if (show) { try { localStorage.setItem("reemOffHintShown", String(shown + 1)); } catch {} }
+      offHintRef.current = show;
+      setOffHint(show);
+    }
     setLine(text);
     setPose(image);
     setWithPremium(premiumButton);
     clearTimers();
     if (stageRef.current === "talking" || stageRef.current === "walkIn") {
-      if (stageRef.current === "talking") later(leave, talkMs);
-      else later(() => { go("talking"); later(leave, talkMs); }, WALK_IN_MS);
+      if (stageRef.current === "talking") later(leave, talkMs());
+      else later(() => { go("talking"); later(leave, talkMs()); }, WALK_IN_MS);
       return;
     }
     go("walkIn");
-    later(() => { go("talking"); later(leave, talkMs); }, reducedMotion ? 50 : WALK_IN_MS);
+    later(() => { go("talking"); later(leave, talkMs()); }, reducedMotion ? 50 : WALK_IN_MS);
   };
 
   // ─── Something happened on the page ────────────────────────────────────────
@@ -571,6 +580,14 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   );
 
   const popInLayer = visible && typeof document !== 'undefined' ? createPortal(
+    <>
+    {/* X in the corner of the screen (not on the speech bubble): turns the side Reem off */}
+    <button
+      type="button"
+      className="reem-pop-x"
+      aria-label="Turn off Reem pop-ins"
+      onClick={() => { try { localStorage.setItem('reem_pop_in', 'false'); } catch {} leave(); }}
+    >×</button>
     <div className={`reem-pop reem-pop-${stage}`} dir="ltr" data-testid="reem-pop">
       <img
         src={walking ? WALK_IMAGE : pose}
@@ -583,12 +600,6 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
         <div className="reem-pop-bubble" style={{ borderColor: edge }} onClick={leave} role="status">
           <span className="reem-pop-tail" style={{ borderRightColor: edge }} />
           <span className="reem-pop-tail-inner" />
-          <button
-            type="button"
-            className="reem-pop-x"
-            aria-label="Turn off Reem pop-ins"
-            onClick={(e) => { e.stopPropagation(); try { localStorage.setItem('reem_pop_in', 'false'); } catch {} leave(); }}
-          >×</button>
           <p className="reem-pop-line" dir="auto">{line}</p>
           {offHint && <p className="reem-pop-hint" dir="auto">{tr("reem.offHint")}</p>}
           {withPremium && (
@@ -605,7 +616,8 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
           )}
         </div>
       )}
-    </div>,
+    </div>
+    </>,
     document.body,
   ) : null;
 
