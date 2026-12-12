@@ -126,7 +126,7 @@ export const helpCategories: HelpCategory[] = [
         icon: "Calendar",
         keywords: ["time", "date", "schedule", "when", "single", "day", "hour", "minute", "calendar", "book"],
         steps: [
-          "In the Create tab, find the brown book — that's your week ahead",
+          "On the Main page, find the brown book — that's your week ahead",
           "Swipe or tap → to open the cover and flip through the next 7 days",
           "Tap 'Select this day' on the page you want — the date turns red and Reem scribbles a smiley",
           "Pick an hour from the hour row, then :00, :15, :30 or :45",
@@ -159,7 +159,7 @@ export const helpCategories: HelpCategory[] = [
         icon: "Zap",
         keywords: ["quick", "10s", "5m", "15m", "30m", "fast", "shortcut", "now", "hurry", "test", "seconds", "minutes"],
         steps: [
-          "Type what you want to be reminded about at the top of the Create tab",
+          "Type what you want to be reminded about at the top of the Main page",
           "Scroll down to the Quick Reminder bar (red ⚡ icon) under the Create Reminder button and tap it — it opens like a drawer",
           "Tap 10s, 5m, 15m or 30m — the reminder fires that long from right now",
           "No need to open the book or pick a date — Quick Reminders always work from the current time",
@@ -268,7 +268,7 @@ export const helpCategories: HelpCategory[] = [
         icon: "Layers",
         keywords: ["active", "overdue", "completed", "tab", "filter", "status", "manage", "upcoming", "past", "open", "reopen"],
         steps: [
-          "Go to the Manage tab on the home screen",
+          "Go to the Reminder Bank tab on the home screen",
           "Upcoming: reminders that haven't fired yet",
           "Past: reminders you haven't logged yet, plus anything you logged in the last 24 hours",
           "Tap any unlogged Past reminder to reopen the full reminder — message, photos, voice and the Got it done / Didn't do it buttons",
@@ -306,7 +306,7 @@ export const helpCategories: HelpCategory[] = [
           "'Didn't do it.' logs it as not accomplished",
           "'Let you know later' just closes the popup — nothing is logged yet",
           "A reminder dismissed with 'Let you know later' shows up under Manage → Past so you can log it whenever you're ready",
-          "Every log feeds your completion graph in the Analytics tab",
+          "Every log feeds your completion graph in the Stats Bank tab",
           "Logging is permanent — it stays on the graph even if you delete the reminder"
         ],
         faqs: [
@@ -338,7 +338,7 @@ export const helpCategories: HelpCategory[] = [
         icon: "Search",
         keywords: ["filter", "search", "find", "sort"],
         steps: [
-          "Use the search bar at the top of the Manage tab to find reminders by title or content",
+          "Use the search bar at the top of the Reminder Bank tab to find reminders by title or content",
           "Switch between Upcoming and Past tabs to filter by status",
           "Results update instantly as you type",
           "Clear search to see all reminders in the current tab"
@@ -351,7 +351,7 @@ export const helpCategories: HelpCategory[] = [
   },
   {
     id: "analytics",
-    title: "Analytics & Graph",
+    title: "Stats Bank & Graph",
     icon: "TrendingUp",
     description: "Track your habit-building progress",
     articles: [
@@ -361,7 +361,7 @@ export const helpCategories: HelpCategory[] = [
         icon: "BarChart2",
         keywords: ["graph", "analytics", "chart", "completion", "stats", "progress", "history"],
         steps: [
-          "Go to the Analytics tab on the home screen",
+          "Go to the Stats Bank tab on the home screen",
           "The bar chart shows days you completed vs missed reminders",
           "Green bars = completions, red bars = misses",
           "Switch views: Week (last 7 days) · 10 Weeks · Year",
@@ -379,7 +379,7 @@ export const helpCategories: HelpCategory[] = [
         icon: "Calendar",
         keywords: ["week", "year", "ten weeks", "10 weeks", "view", "toggle", "graph"],
         steps: [
-          "In the Analytics tab, find the view switcher above the graph",
+          "In the Stats Bank tab, find the view switcher above the graph",
           "Week: shows each day of the last 7 days individually",
           "10 Weeks: shows weekly totals for the past 10 weeks — good for spotting trends",
           "Year: shows monthly totals across the past 12 months",
@@ -460,7 +460,7 @@ export const helpCategories: HelpCategory[] = [
           "Free: 15 reminders a month (10 a month after your first 6 months), Scarlett voice, 1 photo per reminder, standard messages",
           "Premium: 120 reminders a month and all 4 voices (Scarlett, Will, Gerald, Karen)",
           "Premium: AI-written messages with extra variations, personalised quotes and up to 5 photos",
-          "Premium: your full Analytics graph and Reem's live reactions",
+          "Premium: your full Stats Bank graph and Reem's live reactions",
           "Monthly limits reset on the 1st of each month"
         ],
         faqs: [

@@ -241,7 +241,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
         )}
 
 
-        {/* One-time Rudy tooltip — only on first Manage tab visit */}
+        {/* One-time Rudy tooltip — only on first Reminder Bank tab visit */}
         {tab === 'past' && showRudyTooltip && (
           <div style={{
             background: 'white',
