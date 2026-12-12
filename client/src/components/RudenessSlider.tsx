@@ -84,7 +84,6 @@ export function RudenessSlider({
   const labelFont = `max(7px, min(0.75rem, calc((100cqw - 28px) / 4 / ${pairEm.toFixed(2)})))`;
   // The chosen level pops, a little more at each larger text size.
   const pop = { normal: { disc: 44, inner: 34, emoji: 24, pill: 12 }, large: { disc: 50, inner: 39, emoji: 28, pill: 13 }, xlarge: { disc: 56, inner: 44, emoji: 32, pill: 14 } }[textSize] ?? { disc: 44, inner: 34, emoji: 24, pill: 12 };
-  const lighter = `color-mix(in srgb, ${color} 45%, white)`;
 
   return (
     <div
@@ -130,13 +129,11 @@ export function RudenessSlider({
                 <span className="mb-1" style={{ fontSize: 18, lineHeight: "26px", height: 26, visibility: isSelected ? "hidden" : "visible" }}>{item.emoji}</span>
                 <span style={{ whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15, visibility: isSelected ? "hidden" : "visible" }}>{word}</span>
                 {isSelected && (
-                  <div style={{ position: "absolute", top: -4, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", pointerEvents: "none", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
-                    <div style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", background: color, border: "3px solid #fff", boxShadow: "0 4px 10px rgba(0,0,0,.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <div style={{ width: pop.inner, height: pop.inner, borderRadius: "50%", background: lighter, display: "flex", alignItems: "center", justifyContent: "center", fontSize: pop.emoji, lineHeight: 1 }}>
-                        {item.emoji}
-                      </div>
+                  <div style={{ position: "absolute", top: -4, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", pointerEvents: "none", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
+                    <div className="bg-[#FAEFD2] dark:bg-[#6B6B6B] flex items-center justify-center" style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", border: "1.5px solid #fff", boxShadow: "0 3px 8px rgba(0,0,0,.28), inset 0 1px 3px rgba(0,0,0,.12)", fontSize: pop.emoji, lineHeight: 1 }}>
+                      {item.emoji}
                     </div>
-                    <span style={{ marginTop: -6, background: "#fff", color: "#111827", border: "1px solid rgba(0,0,0,.08)", borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.22)" }}>
+                    <span className="bg-[#FAEFD2] dark:bg-[#6B6B6B] text-[#111827] dark:text-white" style={{ marginTop: -6, border: "1.5px solid #fff", borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.25), inset 0 1px 2px rgba(0,0,0,.1)" }}>
                       {word}
                     </span>
                   </div>
@@ -146,7 +143,7 @@ export function RudenessSlider({
           })}
         </div>
         </div>
-        <style>{`@keyframes rudePop{from{opacity:.4;transform:scale(.7)}to{opacity:1;transform:none}}`}</style>
+        <style>{`@keyframes rudePop{from{opacity:.4;transform:scale(.7)}to{opacity:1;transform:scale(1)}}`}</style>
       </div>
     </div>
   );
