@@ -84,7 +84,7 @@ const STEPS: Step[] = [
   { pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Create it",
     line: "Now hit Create. Go on, you've got this. I'll wait. Not for long." },
   { pose: "Rudy_smirk_content",
-    line: "We motivate you to do the stuff you don't want to do. We're kind of obsessed. And honestly, we're rooting for you." },
+    line: "We motivate you to do the stuff you want to do and don't want to do. We're kind of obsessed." },
   { pose: "Rudy_idle_smile", ask: true,
     line: "Do you want to continue on to the Settings part, or is that too much for your attention to handle? I know you have to go on to another boring app soon." },
 ];

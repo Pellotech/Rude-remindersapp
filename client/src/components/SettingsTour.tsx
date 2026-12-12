@@ -43,7 +43,7 @@ export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
   const line = asking
     ? "Settings, the grown-up part. Want a quick walk-through, or are you happy to explore on your own?"
     : done
-    ? "That's the lot. We're pushing you to your best, but not pushing you into a locker. Now go get things done."
+    ? "That's the lot. We're pushing you to your best, but not pushing you into a locker. We motivate you to do the stuff you want to do and don't want to do. We're kind of obsessed."
     : rows[step].line;
   const pose = asking ? "Rudy_confident_arms_crossed" : done ? "Rudy_thumbs_up_smile" : rows[step].pose;
 
