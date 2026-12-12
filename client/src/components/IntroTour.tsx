@@ -1,611 +1,226 @@
 import { useState, useEffect } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle } from "lucide-react";
-import { getPlatformInfo } from "@/utils/platformDetection";
-import logoImage from "@assets/reems_logo_trimmed.png";
-
+import { createPortal } from "react-dom";
+import { ArrowRight, X } from "lucide-react";
 import { palette } from "@/lib/theme";
+
+/**
+ * IntroTour — Reem's guided tour. Plays on a dummy copy of the screens, so nothing is saved
+ * and no real reminder or notification is created. This version covers the Create tab (8 steps);
+ * Reminder Bank, Stats Bank and Settings stops get added after it.
+ */
 const RUDY_BASE = "/rudy/";
-const RUDY_ARMS_CROSSED = `${RUDY_BASE}Rudy_confident_arms_crossed_transparent.png`;
-const RUDY_POINTING = `${RUDY_BASE}Rudy_punching_forward_transparent.png`;
-const RUDY_SITTING = `${RUDY_BASE}Rudy_sitting_upright_transparent.png`;
-const RUDY_THUMBS_UP = `${RUDY_BASE}Rudy_thumbs_up_smile_transparent.png`;
-const RUDY_SMIRK = `${RUDY_BASE}Rudy_smirk_content_transparent.png`;
+const REEM_POSES = [
+  "Rudy_confident_arms_crossed_transparent.png", // 0 intro
+  "Rudy_punching_forward_transparent.png",       // 1 date book
+  "Rudy_walking_transparent.png",                // 2 swipe down
+  "Rudy_sitting_upright_transparent.png",        // 3 typing
+  "Rudy_smirk_content_transparent.png",          // 4 date + time
+  "Rudy_mischief_smirk_transparent.png",         // 5 rudeness
+  "Rudy_idle_smile_transparent.png",             // 6 photo
+  "Rudy_thumbs_up_smile_transparent.png",        // 7 create
+].map((f) => `${RUDY_BASE}${f}`);
+
+const LINES = [
+  "Oh good, you showed up. I'm Reem. I'll show you around once. After that, you're on your own.",
+  "This is the date book. Pick the day you want nagging. Flip the pages left and right. It's not hard.",
+  "Swipe down to reach the next widget. Down. With your thumb. Yes, that one.",
+  "Tell me what to nag you about. Watch, I'll type something your cat would care about.",
+  "Pick a day, then a time. Tomorrow at 6. A stamp lands once you're locked in. Satisfying, isn't it?",
+  "Slide this to set how rude I get. Gentle, or the kind your mother warned you about.",
+  "Add a photo if you like. I'll wave it at you when it's time. Proof you had a plan.",
+  "Now hit Create. Go on, I'll wait. Not for long.",
+];
+const DONE_LINE = "There. Was that so hard? Your cat says thank you. Next stop: the Reminder Bank.";
+const TOTAL = LINES.length;
+const REMINDER_TEXT = "Buy food for your cat";
 
 interface IntroTourProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function IntroTour({ isOpen, onClose }: IntroTourProps) {
-  const [currentStep, setCurrentStep] = useState(0);
-  const { isAndroid, isIOS } = getPlatformInfo();
+const card: React.CSSProperties = {
+  background: "#fff",
+  borderRadius: 16,
+  padding: "12px 14px",
+  border: `1.5px solid ${palette.lineLight}`,
+  marginBottom: 10,
+  fontSize: 14,
+  color: palette.ink,
+  transition: "opacity .25s, box-shadow .25s, border-color .25s",
+};
+const hl: React.CSSProperties = { borderColor: palette.redDeep, boxShadow: "0 0 0 4px rgba(183,13,13,.14)" };
+const dim: React.CSSProperties = { opacity: 0.35 };
+const chip = (on: boolean): React.CSSProperties => ({
+  display: "inline-block", padding: "5px 11px", borderRadius: 10, fontSize: 13, marginRight: 6, marginTop: 6,
+  background: on ? palette.ink : palette.sand, color: on ? "#fff" : palette.textSoft, transition: "all .25s",
+});
 
-  const totalSlides = 8;
-
-  const nextStep = () => {
-    if (currentStep < totalSlides - 1) {
-      setCurrentStep(currentStep + 1);
-    } else {
-      onClose();
-    }
-  };
-
-  const prevStep = () => {
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-    }
-  };
-
-  const skipTour = () => {
-    onClose();
-  };
+function Scene({ step, created }: { step: number; created: boolean }) {
+  const [typed, setTyped] = useState(0);
+  const [pickDay, setPickDay] = useState(false);
+  const [pickHour, setPickHour] = useState(false);
+  const [level, setLevel] = useState(20);
 
   useEffect(() => {
-    if (isOpen) setCurrentStep(0);
+    setTyped(0); setPickDay(false); setPickHour(false); setLevel(20);
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    if (step === 3) {
+      for (let n = 1; n <= REMINDER_TEXT.length; n++) timers.push(setTimeout(() => setTyped(n), 500 + n * 70));
+    }
+    if (step === 4) {
+      timers.push(setTimeout(() => setPickDay(true), 700));
+      timers.push(setTimeout(() => setPickHour(true), 1500));
+    }
+    if (step === 5) timers.push(setTimeout(() => setLevel(72), 500));
+    return () => timers.forEach(clearTimeout);
+  }, [step]);
+
+  const dateBook = (
+    <div style={{ ...card, ...(step === 1 ? hl : step === 4 ? hl : dim) }}>
+      <b>Date book</b>
+      <div style={{ marginTop: 6, fontSize: 12, color: palette.textMuted }}>Mon 8 · Tue 9 · Wed 10</div>
+      {step === 4 && (
+        <div>
+          <span style={chip(pickDay)}>Tomorrow</span>
+          <span style={chip(pickHour)}>6 PM</span>
+          {pickHour && (
+            <span style={{ display: "inline-block", marginLeft: 8, border: `2px solid ${palette.redDeep}`, color: palette.redDeep, borderRadius: 6, padding: "1px 7px", fontSize: 12, transform: "rotate(-8deg)", fontFamily: "Georgia, serif" }}>
+              LET'S GET IT
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+
+  if (step === 0) return <><div style={{ ...card, ...dim }}>Rudeness slider</div><div style={{ ...card, ...dim }}>Date book</div><div style={{ ...card, ...dim }}>Photo and voice</div></>;
+  if (step === 1 || step === 4) return dateBook;
+  if (step === 2)
+    return (
+      <>
+        <div style={{ ...card, ...dim }}>Date book</div>
+        <div style={{ ...card, ...hl }}><b>Next widget</b><div style={{ marginTop: 6, fontSize: 12, color: palette.textMuted }}>Everything lives in this stack</div></div>
+        <div style={{ textAlign: "center", fontSize: 28, color: palette.redDeep, animation: "tourBob 1s ease-in-out infinite" }}>↓</div>
+      </>
+    );
+  if (step === 3)
+    return (
+      <div style={{ ...card, ...hl }}>
+        <b>What should I nag you about?</b>
+        <div style={{ marginTop: 8, background: palette.creamLight, borderRadius: 10, padding: "9px 10px", minHeight: 38 }}>
+          {REMINDER_TEXT.slice(0, typed)}{typed < REMINDER_TEXT.length ? "|" : ""}
+        </div>
+      </div>
+    );
+  if (step === 5)
+    return (
+      <div style={{ ...card, ...hl }}>
+        <b>How rude am I?</b>
+        <div style={{ marginTop: 12, height: 8, background: palette.sand, borderRadius: 4 }}>
+          <div style={{ width: `${level}%`, height: 8, background: palette.redDeep, borderRadius: 4, transition: "width 1.2s ease-out" }} />
+        </div>
+        <div style={{ marginTop: 6, fontSize: 12, color: palette.textMuted }}>{level > 60 ? "Pretty rude" : "Polite. Boring."}</div>
+      </div>
+    );
+  if (step === 6)
+    return (
+      <div style={{ ...card, ...hl }}>
+        <b>Add a photo</b>
+        <div style={{ marginTop: 8, display: "flex", gap: 10, alignItems: "center" }}>
+          <div style={{ width: 52, height: 52, borderRadius: 10, background: palette.gold, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", textAlign: "center" }}>cat food</div>
+          <span style={{ fontSize: 13, color: palette.textSoft }}>attached</span>
+        </div>
+      </div>
+    );
+  return (
+    <>
+      <div style={card}>
+        <b>{REMINDER_TEXT}</b>
+        <div style={{ fontSize: 12, color: palette.textMuted, marginTop: 2 }}>Tomorrow · 6 PM · Pretty rude</div>
+      </div>
+      <div style={{ textAlign: "center" }}>
+        <span style={{ display: "inline-block", background: palette.navy, color: "#fff", borderRadius: 12, padding: "10px 34px", fontWeight: 700, fontSize: 15, ...(created ? {} : { boxShadow: "0 0 0 4px rgba(27,42,94,.2)" }) }}>
+          Create Reminder
+        </span>
+      </div>
+      {created && (
+        <div style={{ marginTop: 14, background: palette.ink, color: "#fff", borderRadius: 14, padding: "10px 12px", fontSize: 13, animation: "tourPop .35s ease-out" }}>
+          <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 2 }}>Rude Box Reminders · now</div>
+          Buy food for your cat. Fluffy is staring at the empty bowl.
+        </div>
+      )}
+    </>
+  );
+}
+
+export function IntroTour({ isOpen, onClose }: IntroTourProps) {
+  const [step, setStep] = useState(0);
+  const [created, setCreated] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) { setStep(0); setCreated(false); }
   }, [isOpen]);
 
-  const dialogMaxHeight = isAndroid
-    ? 'calc(100vh - 220px)'
-    : isIOS
-    ? 'calc(100vh - 140px)'
-    : '85vh';
+  if (!isOpen || typeof document === "undefined") return null;
 
-  const renderSlide = () => {
-    switch (currentStep) {
-      case 0:
-        return (
-          <div className="text-center">
-            <img src={logoImage} alt="Rude Box Reminders" style={{ width: 52, height: 'auto', margin: '0 auto 12px' }} />
-            <div style={{ position: 'relative', display: 'inline-block', marginBottom: 8 }}>
-              <div style={{
-                background: 'white',
-                border: `1.5px solid ${palette.ink}`,
-                borderRadius: 12,
-                padding: '8px 14px',
-                color: palette.redDeep,
-                fontWeight: 700,
-                fontSize: 14,
-                marginBottom: 10,
-                display: 'inline-block',
-              }}>
-                You said you'd do it. So do it.
-              </div>
-            </div>
-            <img
-              key={`rudy-${currentStep}`}
-              src={RUDY_ARMS_CROSSED}
-              alt="Rudy"
-              style={{
-                width: 140,
-                height: 'auto',
-                margin: '0 auto 16px',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                animation: 'rudyEntrance 0.5s ease-out',
-              }}
-            />
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: palette.ink, marginBottom: 8 }}>
-              Meet Rudy. Your new accountability partner.
-            </h2>
-            <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5 }}>
-              He doesn't sugarcoat. He doesn't let you off the hook. Rude Box Reminders delivers blunt, funny, AI-generated reminders that actually get you moving.
-            </p>
-          </div>
-        );
-
-      case 1:
-        return (
-          <div className="text-center">
-            <img
-              key={`rudy-${currentStep}`}
-              src={RUDY_POINTING}
-              alt="Rudy"
-              style={{
-                width: 110,
-                height: 'auto',
-                margin: '0 auto 12px',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                animation: 'rudyEntrance 0.5s ease-out',
-              }}
-            />
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: palette.ink, marginBottom: 6 }}>
-              Choose your weapon
-            </h2>
-            <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5, marginBottom: 14 }}>
-              Pick how hard Rudy comes at you. Dial up or down any time.
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, textAlign: 'left' }}>
-              {[
-                { bg: palette.sky, color: palette.ink, text: '🤗 Sympathy — Long day? Even 10 minutes of your workout counts. I believe in you.' },
-                { bg: palette.green, color: '#ffffff', text: '🙂 Motivational — Time to get moving, you\'ve got this!' },
-                { bg: palette.yellow, color: palette.ink, text: '😏 Sarcastic — Oh wow, still haven\'t done it. Shocking.' },
-                { bg: palette.orange, color: '#ffffff', text: '😠 Harsh — Stop making excuses and just do it.' },
-                { bg: palette.redDeep, color: '#ffffff', text: '🤬 Savage — You absolute couch potato. Get. Up. Now.' },
-              ].map((pill, i) => (
-                <div
-                  key={i}
-                  style={{
-                    background: pill.bg,
-                    color: pill.color,
-                    borderRadius: 12,
-                    padding: '8px 14px',
-                    fontSize: 13,
-                    fontWeight: 600,
-                  }}
-                >
-                  {pill.text}
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-
-      case 2:
-        return (
-          <div className="text-center">
-            <img
-              key={`rudy-${currentStep}`}
-              src={RUDY_SITTING}
-              alt="Rudy"
-              style={{
-                width: 110,
-                height: 'auto',
-                margin: '0 auto 12px',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                animation: 'rudyEntrance 0.5s ease-out',
-              }}
-            />
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: palette.ink, marginBottom: 6 }}>
-              Hey first-timer 👋
-            </h2>
-            <p style={{ fontSize: 13, color: palette.textSoft, lineHeight: 1.4, marginBottom: 12 }}>
-              Here's how to set your first reminder:
-            </p>
-            <div style={{ textAlign: 'left' }}>
-              {[
-                'Write what you want to be reminded about in the box below',
-                'Flip through the book — pick a date, an hour, and a quarter-minute',
-                'Choose your rudeness level — Sympathy to Savage',
-                'Add some spice: a picture, a voice character, a quote, and more',
-                'Hit Create Reminder… and watch out 🔥',
-              ].map((step, i) => (
-                <div
-                  key={i}
-                  style={{
-                    background: palette.cream,
-                    border: `1.5px solid ${palette.gold}`,
-                    borderRadius: 12,
-                    padding: '10px 14px',
-                    marginBottom: 8,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 12,
-                  }}
-                >
-                  <div style={{
-                    background: palette.gold,
-                    color: palette.ink,
-                    width: 24,
-                    height: 24,
-                    borderRadius: '50%',
-                    fontWeight: 700,
-                    fontSize: 13,
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}>
-                    {i + 1}
-                  </div>
-                  <span style={{ fontSize: 13, color: palette.ink, fontWeight: 500 }}>{step}</span>
-                </div>
-              ))}
-            </div>
-            <p style={{ fontSize: 14, color: palette.textSoft, marginTop: 12 }}>
-              That's it. Rudy handles the rest.
-            </p>
-          </div>
-        );
-
-      case 3:
-        return (
-          <div className="text-center">
-            <img
-              key={`rudy-${currentStep}`}
-              src={RUDY_THUMBS_UP}
-              alt="Rudy"
-              style={{
-                width: 110,
-                height: 'auto',
-                margin: '0 auto 12px',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                animation: 'rudyEntrance 0.5s ease-out',
-              }}
-            />
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: palette.ink, marginBottom: 8 }}>
-              Your reminders, all in one place
-            </h2>
-            <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5, marginBottom: 12 }}>
-              When a reminder fires, tap 'Got it done', 'Let you know later', or 'Didn't do it'. Everything you log feeds your habit streak — the rest waits for you in Manage → Past.
-            </p>
-            <div style={{
-              background: 'white',
-              border: `1.5px solid ${palette.gold}`,
-              borderRadius: 14,
-              padding: '12px 16px',
-              textAlign: 'left',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 0' }}>
-                <span style={{ fontSize: 14, color: palette.ink, fontWeight: 500 }}>🏋️ Gym session</span>
-                <span style={{ fontSize: 11, color: palette.textMuted }}>Today 7:00 AM</span>
-                <button style={{
-                  background: palette.green,
-                  color: 'white',
-                  borderRadius: 20,
-                  fontSize: 11,
-                  padding: '4px 10px',
-                  border: 'none',
-                  fontWeight: 600,
-                }}>Got it done 👊</button>
-              </div>
-              <div style={{ height: 1, background: palette.sand }} />
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 0' }}>
-                <span style={{ fontSize: 14, color: palette.ink, fontWeight: 500 }}>💊 Take vitamins</span>
-                <span style={{ fontSize: 11, color: palette.textMuted }}>Today 9:00 AM</span>
-                <button style={{
-                  background: palette.yellow,
-                  color: palette.ink,
-                  borderRadius: 20,
-                  fontSize: 11,
-                  padding: '4px 10px',
-                  border: 'none',
-                  fontWeight: 600,
-                }}>Didn't do it.</button>
-              </div>
-            </div>
-          </div>
-        );
-
-      case 4:
-        return (
-          <div className="text-center">
-            <img
-              key={`rudy-${currentStep}`}
-              src={RUDY_SMIRK}
-              alt="Rudy"
-              style={{
-                width: 100,
-                height: 'auto',
-                margin: '0 auto 12px',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                animation: 'rudyEntrance 0.5s ease-out',
-              }}
-            />
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: palette.ink, marginBottom: 8 }}>
-              Rate the roast
-            </h2>
-            <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5, marginBottom: 14 }}>
-              Every reminder card asks one quick question: did it actually land?
-            </p>
-            <div style={{
-              background: palette.cream,
-              border: `1.5px solid ${palette.gold}`,
-              borderRadius: 12,
-              padding: '14px 16px',
-            }}>
-              <p style={{ fontSize: 12, color: palette.textMuted, marginBottom: 10 }}>
-                Let us know did
-              </p>
-              <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
-                <span style={{
-                  background: palette.green,
-                  color: 'white',
-                  borderRadius: 20,
-                  fontSize: 13,
-                  padding: '6px 14px',
-                  fontWeight: 600,
-                }}>It Hit 🎯</span>
-                <span style={{ fontSize: 13, color: palette.textMuted, alignSelf: 'center' }}>or</span>
-                <span style={{
-                  background: 'white',
-                  border: `1px solid ${palette.gold}`,
-                  color: palette.navy,
-                  borderRadius: 20,
-                  fontSize: 13,
-                  padding: '6px 14px',
-                  fontWeight: 600,
-                }}>Nahh 😒</span>
-              </div>
-            </div>
-            <p style={{ fontSize: 13, color: palette.uiLabel2, marginTop: 12 }}>
-              One tap, no follow-up questions. It locks in instantly.
-            </p>
-          </div>
-        );
-
-      case 5: {
-        const aboveHeights = [20, 30, 0, 40, 25, 0, 35];
-        const belowHeights = [0, 0, 15, 0, 0, 20, 0];
-        return (
-          <div className="text-center">
-            <img
-              key={`rudy-${currentStep}`}
-              src={RUDY_SITTING}
-              alt="Rudy"
-              style={{
-                width: 110,
-                height: 'auto',
-                margin: '0 auto 12px',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                animation: 'rudyEntrance 0.5s ease-out',
-              }}
-            />
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: palette.ink, marginBottom: 8 }}>
-              Watch yourself actually change
-            </h2>
-            <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5, marginBottom: 12 }}>
-              Science says 66 days builds a real habit (Phillippa Lally, UCL). The Stats Bank tab tracks every completion and miss.
-            </p>
-            <div style={{
-              background: palette.cream,
-              border: `1.5px solid ${palette.gold}`,
-              borderRadius: 12,
-              padding: '10px 16px',
-              fontSize: 13,
-              color: palette.brown,
-              fontWeight: 600,
-              textAlign: 'center',
-              marginBottom: 10,
-            }}>
-              Day 1 → Day 66 → Automatic
-            </div>
-            <div style={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              height: 60,
-              gap: 4,
-              marginTop: 8,
-              borderBottom: `2px solid ${palette.text}`,
-            }}>
-              {aboveHeights.map((above, i) => (
-                <div key={i} style={{
-                  flex: 1,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'flex-end',
-                  height: '100%',
-                }}>
-                  {above > 0 ? (
-                    <div style={{
-                      background: palette.red,
-                      borderRadius: '3px 3px 0 0',
-                      height: above,
-                      width: '100%',
-                    }} />
-                  ) : null}
-                </div>
-              ))}
-            </div>
-            <div style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: 4,
-            }}>
-              {belowHeights.map((below, i) => (
-                <div key={i} style={{ flex: 1 }}>
-                  {below > 0 ? (
-                    <div style={{
-                      background: palette.textFaint,
-                      borderRadius: '0 0 3px 3px',
-                      height: below,
-                      width: '100%',
-                    }} />
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      }
-
-      case 6:
-        return (
-          <div className="text-center">
-            <img
-              key={`rudy-${currentStep}`}
-              src={RUDY_THUMBS_UP}
-              alt="Rudy"
-              style={{
-                width: 110,
-                height: 'auto',
-                margin: '0 auto 12px',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                animation: 'rudyEntrance 0.5s ease-out',
-              }}
-            />
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: palette.ink, marginBottom: 8 }}>
-              Make it yours
-            </h2>
-            <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5, marginBottom: 12 }}>
-              Settings has more than the rudeness dial. Worth a look:
-            </p>
-            <div style={{
-              background: 'white',
-              border: `1.5px solid ${palette.gold}`,
-              borderRadius: 14,
-              padding: '4px 16px',
-              textAlign: 'left',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0' }}>
-                <span style={{ fontSize: 18 }}>🔤</span>
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: palette.ink }}>Text Size</div>
-                  <div style={{ fontSize: 11, color: palette.textMuted }}>Regular, Large, or full-on Billboard — the whole app</div>
-                </div>
-              </div>
-              <div style={{ height: 1, background: palette.sand }} />
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0' }}>
-                <span style={{ fontSize: 18 }}>🎈</span>
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: palette.ink }}>Floating Rudy</div>
-                  <div style={{ fontSize: 11, color: palette.textMuted }}>Pin him to the top while you scroll</div>
-                </div>
-              </div>
-              <div style={{ height: 1, background: palette.sand }} />
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0' }}>
-                <span style={{ fontSize: 18 }}>😇</span>
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: palette.ink }}>Nice Rudy Banner</div>
-                  <div style={{ fontSize: 11, color: palette.textMuted }}>Switch his floating comments to encouraging-only</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-
-      case 7:
-        return (
-          <div className="text-center">
-            <img
-              key={`rudy-${currentStep}`}
-              src={RUDY_ARMS_CROSSED}
-              alt="Rudy"
-              style={{
-                width: 110,
-                height: 'auto',
-                margin: '0 auto 12px',
-                display: 'block',
-                mixBlendMode: 'multiply',
-                animation: 'rudyEntrance 0.5s ease-out',
-              }}
-            />
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: palette.ink, marginBottom: 8 }}>
-              Make it personal
-            </h2>
-            <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5, marginBottom: 12 }}>
-              Premium unlocks photo attachments and motivational quotes added to every reminder.
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'row', gap: 10, marginTop: 12 }}>
-              <div style={{
-                background: palette.cream,
-                border: `1.5px solid ${palette.gold}`,
-                borderRadius: 12,
-                padding: 14,
-                flex: 1,
-                textAlign: 'center',
-              }}>
-                <div style={{ fontSize: 26 }}>📷</div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: palette.ink, marginTop: 4 }}>Photo Attachments</div>
-                <div style={{ fontSize: 11, color: palette.textMuted, marginTop: 4 }}>Attach a photo to make it impossible to ignore</div>
-              </div>
-              <div style={{
-                background: palette.cream,
-                border: `1.5px solid ${palette.gold}`,
-                borderRadius: 12,
-                padding: 14,
-                flex: 1,
-                textAlign: 'center',
-              }}>
-                <div style={{ fontSize: 26 }}>💬</div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: palette.ink, marginTop: 4 }}>Motivational Quotes</div>
-                <div style={{ fontSize: 11, color: palette.textMuted, marginTop: 4 }}>Words from history's greatest minds</div>
-              </div>
-            </div>
-            <p style={{ color: palette.uiLabel2, fontSize: 13, textAlign: 'center', marginTop: 10 }}>
-              Start free. Upgrade when you're ready.
-            </p>
-          </div>
-        );
-
-      default:
-        return null;
-    }
+  const last = step === TOTAL - 1;
+  const next = () => {
+    if (!last) setStep(step + 1);
+    else if (!created) setCreated(true);
+    else onClose();
   };
+  const back = () => { if (step > 0) { setStep(step - 1); setCreated(false); } };
+  const line = last && created ? DONE_LINE : LINES[step];
+  const btn = last ? (created ? "Finish" : "Create it") : "Next";
 
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent
-        className="max-w-md p-0 overflow-hidden flex flex-col bg-white border-2 border-reem-gold rounded-[16px]"
-        style={{ maxHeight: dialogMaxHeight }}
-      >
-        <style>{`
-          @keyframes rudyEntrance {
-            from { opacity: 0; transform: translateY(20px); }
-            to   { opacity: 1; transform: translateY(0); }
-          }
-        `}</style>
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Reem's tour"
+      style={{
+        position: "fixed", inset: 0, zIndex: 10000, background: palette.creamLight, display: "flex", flexDirection: "column",
+        paddingTop: "calc(env(safe-area-inset-top) + 10px)", paddingBottom: "calc(env(safe-area-inset-bottom) + 14px)",
+      }}
+    >
+      <style>{`@keyframes tourBob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}@keyframes tourPop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}`}</style>
 
-        <DialogHeader className="sr-only">
-          <DialogTitle>Welcome to Rude Box Reminders</DialogTitle>
-          <DialogDescription>
-            A short tour of how to create reminders, set rudeness levels, and track your habit progress.
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="flex-1 overflow-y-auto px-5 py-5">
-          {/* Progress dots */}
-          <div className="flex items-center justify-center gap-1.5 mb-5">
-            {Array.from({ length: totalSlides }).map((_, index) => (
-              <div
-                key={index}
-                className="h-1.5 rounded-full transition-all"
-                style={{
-                  width: index === currentStep ? 24 : 8,
-                  background: index === currentStep ? palette.gold : index < currentStep ? palette.green : palette.lineLight,
-                }}
-              />
-            ))}
-          </div>
-
-          {renderSlide()}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px 6px" }}>
+        <div style={{ display: "flex", gap: 5 }}>
+          {Array.from({ length: TOTAL }).map((_, i) => (
+            <div key={i} style={{ height: 6, width: i === step ? 22 : 8, borderRadius: 3, background: i === step ? palette.gold : i < step ? palette.green : palette.lineLight, transition: "all .25s" }} />
+          ))}
         </div>
+        <button onClick={onClose} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: palette.textMuted, background: "none", border: "none", padding: "6px 4px" }}>
+          Cancel tour <X size={16} />
+        </button>
+      </div>
 
-        <DialogFooter className="flex flex-row items-center justify-between p-3 border-t border-reem-sand bg-white">
-          <Button variant="ghost" onClick={skipTour} size="sm" className="text-reem-text-muted">
-            Skip
-          </Button>
-          <div className="flex gap-2">
-            {currentStep > 0 && (
-              <Button variant="outline" onClick={prevStep} size="sm" className="border-reem-gold text-reem-brown">
-                Back
-              </Button>
-            )}
-            <Button
-              onClick={nextStep}
-              size="sm"
-              className="flex items-center gap-2 bg-reem-gold hover:bg-[#b08d52] text-white font-semibold"
-            >
-              {currentStep === totalSlides - 1 ? (
-                <>
-                  <CheckCircle className="h-4 w-4" />
-                  Get Started
-                </>
-              ) : (
-                <>
-                  Next
-                  <ArrowRight className="h-4 w-4" />
-                </>
-              )}
-            </Button>
+      <div style={{ padding: "0 16px 6px", fontSize: 12, color: palette.textFaint }}>Create tab · demo only, nothing is saved</div>
+
+      <div style={{ flex: 1, overflowY: "auto", padding: "4px 16px" }}>
+        <Scene step={step} created={created} />
+      </div>
+
+      <div style={{ padding: "8px 16px 0" }}>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
+          <img key={step} src={REEM_POSES[step]} alt="Reem" style={{ width: 84, height: "auto", flexShrink: 0, mixBlendMode: "multiply", animation: "rudyEntrance 0.4s ease-out" }} />
+          <div style={{ background: "#fff", border: `1.5px solid ${palette.ink}`, borderRadius: 14, padding: "10px 12px", fontSize: 15, lineHeight: 1.4, color: palette.ink, marginBottom: 8 }}>
+            {line}
           </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 6 }}>
+          <button onClick={back} style={{ visibility: step > 0 ? "visible" : "hidden", fontSize: 15, color: palette.brown, background: "none", border: `1.5px solid ${palette.gold}`, borderRadius: 10, padding: "9px 18px" }}>
+            Back
+          </button>
+          <button onClick={next} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 15, fontWeight: 700, color: "#fff", background: palette.gold, border: "none", borderRadius: 10, padding: "10px 22px" }}>
+            {btn} <ArrowRight size={16} />
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
   );
 }
 
