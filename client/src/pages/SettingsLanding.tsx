@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ChevronLeft, ChevronRight, User, Bell, CreditCard, Mic, Shield, LifeBuoy, Type, Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/useAuth";
-import { SettingsIntro } from "@/components/SettingsIntro";
+import { SettingsTour } from "@/components/SettingsTour";
 import { useIntroTour } from "@/components/IntroTour";
 import { getPlatformInfo } from "@/utils/platformDetection";
 
@@ -45,7 +45,7 @@ export default function SettingsLanding() {
 
   return (
     <div className="min-h-screen bg-black">
-      <SettingsIntro isOpen={showIntro} onClose={closeIntro} />
+      <SettingsTour isOpen={showIntro} onClose={closeIntro} />
       <div className="max-w-lg mx-auto">
         <div className="sticky top-0 z-10 bg-black/95 backdrop-blur-sm border-b border-ui-separator safe-area-header">
           <div className="flex items-center px-4 py-3">
