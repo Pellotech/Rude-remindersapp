@@ -68,20 +68,20 @@ const deckIndexOf = (el: Element) => {
   return c ? Array.from(document.querySelectorAll(".rolodex-card")).indexOf(c) : -1;
 };
 
-type Step = { line: string; pose: string; target?: string; act?: () => Promise<void> | void; next?: string };
+type Step = { line: string; pose: string; at?: "above" | "below"; target?: string; act?: () => Promise<void> | void; next?: string };
 const STEPS: Step[] = [
   { pose: "Rudy_confident_arms_crossed", line: "Oh good, you showed up. I'm Reem. I'll take over for a minute. Hands off, I've got this." },
-  { pose: "Rudy_punching_forward", target: '[data-tour="slider"]', act: () => moveSlider(5),
+  { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(5),
     line: "Slide this to set how rude I get. Gentle, or the kind your mother warned you about." },
-  { pose: "Rudy_walking", target: '[data-tour="slider"]', act: async () => { await sleep(1500); window.dispatchEvent(new CustomEvent("rr-deck-go", { detail: 1 })); },
+  { pose: "Rudy_pushing", target: '[data-tour="slider"]', act: async () => { await sleep(1500); window.dispatchEvent(new CustomEvent("rr-deck-go", { detail: 1 })); },
     line: "Swipe down for the next widget. Down. With your thumb. Watch." },
-  { pose: "Rudy_sitting_upright", target: '[data-tour="title"]', act: typeReminder,
+  { pose: "Rudy_standing_arms_crossed_sideways", at: "above", target: '[data-tour="title"]', act: typeReminder,
     line: "Tell me what to nag you about. I'll type something your cat would care about." },
-  { pose: "Rudy_smirk_content", target: '[data-tour="date"]', act: pickDate,
+  { pose: "Rudy_leaning", at: "below", target: '[data-tour="date"]', act: pickDate,
     line: "Now pick a day and time in the date book. Flip, tap Select. A stamp lands when you're locked in." },
-  { pose: "Rudy_idle_smile", target: '[data-tour="extras"]',
+  { pose: "Rudy_sitting_bench", at: "below", target: '[data-tour="extras"]',
     line: "Voice, photos and quotes live here. Add a photo and I'll wave it at you when it's time." },
-  { pose: "Rudy_thumbs_up_smile", target: '[data-tour="create"]', next: "Create it",
+  { pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Create it",
     line: "Now hit Create. Go on, I'll wait. Not for long." },
   { pose: "Rudy_smirk_content",
     line: "There. Was that so hard? Your cat says thank you. Everything's back how you left it. Now go nag yourself." },
@@ -178,6 +178,17 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
   const back = () => { if (step > 0) setStep(step - 1); };
 
   const edge = RUDENESS_COLORS[sliderLevel()] || "#111";
+  // Where Reem stands: beside the thing he's describing (above or below it), or the usual top-left spot
+  const FIG = 150;
+  const vh = window.innerHeight;
+  let popTop: number | undefined;
+  if (hole && s.at) {
+    const below = hole.y + hole.h + 8;
+    const above = hole.y - FIG - 8;
+    if (s.at === "below" && below + FIG < vh - 96) popTop = below;
+    else if (above > 70) popTop = above;
+    else if (below + FIG < vh - 96) popTop = below;
+  }
   const primary: React.CSSProperties = { display: "flex", alignItems: "center", gap: 6, fontSize: 15, fontWeight: 700, color: "#fff", background: palette.gold, border: "none", borderRadius: 10, padding: "10px 22px" };
   const ghost: React.CSSProperties = { fontSize: 15, color: palette.brown, background: "#fff", border: `1.5px solid ${palette.gold}`, borderRadius: 10, padding: "9px 18px" };
 
@@ -206,7 +217,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
       </div>
 
       {/* Reem: the same walk-in, figure and speech bubble as the side Reem (see .reem-pop in index.css) */}
-      <div className={`reem-pop reem-pop-${stage}`} dir="ltr" style={{ pointerEvents: "none" }}>
+      <div className={`reem-pop reem-pop-${stage}`} dir="ltr" style={{ pointerEvents: "none", ...(popTop !== undefined && stage === "talking" ? { top: popTop } : {}), transition: "top .55s cubic-bezier(.3,.8,.3,1)" }}>
         <img
           src={stage === "talking" ? POSE(s.pose) : POSE("Rudy_walking")}
           alt="Reem"
