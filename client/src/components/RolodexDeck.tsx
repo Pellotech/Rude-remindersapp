@@ -1,5 +1,5 @@
 import { ChevronUp } from "lucide-react";
-import { isEarlySession, SWIPE_HINT_SESSIONS } from "@/lib/sessionHints";
+import { isEarlySession, SWIPE_HINT_SESSIONS, SESSION_EVENT, swipeHintMsLeft } from "@/lib/sessionHints";
 import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { tr } from "@/i18n";
@@ -102,14 +102,29 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     try { return localStorage.getItem("deckDebugOff") !== "1"; } catch { return true; }
   });
   const [copied, setCopied] = useState(false);
-  // "Swipe up for more widgets": shown on every widget (except the last) for the first 2 times the app is used
-  const [hintOn] = useState(() => isEarlySession(SWIPE_HINT_SESSIONS));
-  const [atTop, setAtTop] = useState(true);
+  // "Swipe up for more widgets": shown on every widget (except the last) for the first 2 sessions,
+  // and only for the first 2 minutes of each of those sessions.
+  // Each widget's hint goes away for good once the user has swiped up from that widget.
+  const readSeen = (): number[] => { try { return JSON.parse(localStorage.getItem("swipeHintSeen") || "[]"); } catch { return []; } };
+  const [seenHints, setSeenHints] = useState<number[]>(readSeen);
+  const indexRef = useRef(0);
+  indexRef.current = index;
+  const hintAllowed = () => isEarlySession(SWIPE_HINT_SESSIONS) && swipeHintMsLeft() > 0;
+  const [hintOn, setHintOn] = useState(hintAllowed);
   useEffect(() => {
-    const h = () => setAtTop(window.scrollY < 60);
-    h();
-    window.addEventListener("scroll", h, { passive: true });
-    return () => window.removeEventListener("scroll", h);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const arm = () => {
+      if (timer) clearTimeout(timer);
+      const on = hintAllowed();
+      setHintOn(on);
+      if (on) timer = setTimeout(() => setHintOn(false), swipeHintMsLeft());
+    };
+    arm();
+    window.addEventListener(SESSION_EVENT, arm);
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener(SESSION_EVENT, arm);
+    };
   }, []);
   const dbgOnRef = useRef(dbgOn);
   dbgOnRef.current = dbgOn;
@@ -130,6 +145,15 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
       lastStep.current = Date.now();
       st.current.steps++;
       log(`STEP ${dir > 0 ? "+1" : "-1"}`);
+      if (dir > 0) {
+        const from = indexRef.current;
+        setSeenHints((prev) => {
+          if (prev.includes(from)) return prev;
+          const next = [...prev, from];
+          try { localStorage.setItem("swipeHintSeen", JSON.stringify(next)); } catch { /* ignore */ }
+          return next;
+        });
+      }
       setIndex((cur) => Math.max(0, Math.min(count - 1, cur + dir)));
     },
     [count, log],
@@ -375,7 +399,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   return (
     <div ref={trackRef} style={{ height: stageH + LOCK_EXTRA }}>
       {dbgPanel}
-      {hintOn && index < count - 1 && (index > 0 ? locked : atTop) && !(typeof window !== "undefined" && (window as any).__rrTour) && (
+      {hintOn && index < count - 1 && !seenHints.includes(index) && !(typeof window !== "undefined" && (window as any).__rrTour) && (
         <div className="swipe-hint" aria-hidden="true" style={{ bottom: `calc(env(safe-area-inset-bottom) + ${Math.max(20, bottomInset - 60)}px)` }}>
           <span className="swipe-hint-chev"><ChevronUp size={26} strokeWidth={3} /></span>
           <span className="swipe-hint-text">{tr("rolodex.swipeHint")}</span>

@@ -20,12 +20,12 @@ function Toggle({ checked, onChange }: ToggleProps) {
     <button
       type="button"
       onClick={() => onChange(!checked)}
-      className={`relative w-[51px] h-[31px] rounded-full transition-colors ${
+      className={`relative shrink-0 grow-0 basis-[51px] w-[51px] min-w-[51px] h-[31px] min-h-[31px] rounded-full transition-colors ${
         checked ? 'bg-[#34C759]' : 'bg-[#39393D]'
       }`}
     >
       <div 
-        className={`absolute top-[2px] w-[27px] h-[27px] bg-white rounded-full shadow transition-transform ${
+        className={`absolute top-[2px] left-0 w-[27px] h-[27px] bg-white rounded-full shadow transition-transform ${
           checked ? 'translate-x-[22px]' : 'translate-x-[2px]'
         }`}
       />
@@ -205,15 +205,15 @@ export default function Notifications() {
                   <option value="karen-nag">Karen (Premium)</option>
                 </select>
               </div>
-              <div className="px-4 py-3 flex items-center justify-between">
-                <div>
+              <div className="px-4 py-3 flex items-center justify-between gap-4">
+                <div className="min-w-0 flex-1">
                   <p className="text-white text-body-lg">Nice Reem Mode</p>
                   <p className="text-ui-label-2 text-note mt-0.5">Reem only says encouraging things — no roasts</p>
                 </div>
                 <Toggle checked={!!currentSettings.niceMode} onChange={(v) => updateSetting("niceMode", v)} />
               </div>
-              <div className="px-4 py-3 flex items-center justify-between">
-                <div>
+              <div className="px-4 py-3 flex items-center justify-between gap-4">
+                <div className="min-w-0 flex-1">
                   <p className="text-white text-body-lg">Reem Walks In</p>
                   <p className="text-ui-label-2 text-note mt-0.5">Reem walks in from the side to react when you tap things. Off: he stays sitting on the banner (tap him to talk).</p>
                 </div>
