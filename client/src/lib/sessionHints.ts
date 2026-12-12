@@ -18,4 +18,5 @@ export function appSessionCount(): number {
   }
 }
 
-export const isEarlySession = () => appSessionCount() <= HINT_SESSIONS;
+export const SWIPE_HINT_SESSIONS = 2; // the swipe-up hint on the Main page widgets
+export const isEarlySession = (max: number = HINT_SESSIONS) => appSessionCount() <= max;

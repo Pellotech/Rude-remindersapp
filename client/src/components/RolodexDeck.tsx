@@ -1,5 +1,5 @@
 import { ChevronUp } from "lucide-react";
-import { isEarlySession } from "@/lib/sessionHints";
+import { isEarlySession, SWIPE_HINT_SESSIONS } from "@/lib/sessionHints";
 import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { tr } from "@/i18n";
@@ -102,14 +102,9 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     try { return localStorage.getItem("deckDebugOff") !== "1"; } catch { return true; }
   });
   const [copied, setCopied] = useState(false);
-  // "Swipe up for more widgets": shown for the first few sessions, until the person has moved to another widget
-  const [hintOn, setHintOn] = useState(() => {
-    try { return isEarlySession() && localStorage.getItem("swipeHintDone") !== "1"; } catch { return false; }
-  });
+  // "Swipe up for more widgets": shown on every widget (except the last) for the first 2 times the app is used
+  const [hintOn] = useState(() => isEarlySession(SWIPE_HINT_SESSIONS));
   const [atTop, setAtTop] = useState(true);
-  useEffect(() => {
-    if (index > 0 && hintOn) { try { localStorage.setItem("swipeHintDone", "1"); } catch {} setHintOn(false); }
-  }, [index, hintOn]);
   useEffect(() => {
     const h = () => setAtTop(window.scrollY < 60);
     h();
@@ -380,7 +375,7 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   return (
     <div ref={trackRef} style={{ height: stageH + LOCK_EXTRA }}>
       {dbgPanel}
-      {hintOn && index === 0 && atTop && !(typeof window !== "undefined" && (window as any).__rrTour) && (
+      {hintOn && index < count - 1 && (index > 0 ? locked : atTop) && !(typeof window !== "undefined" && (window as any).__rrTour) && (
         <div className="swipe-hint" aria-hidden="true" style={{ bottom: `calc(env(safe-area-inset-bottom) + ${Math.max(20, bottomInset - 60)}px)` }}>
           <span className="swipe-hint-chev"><ChevronUp size={26} strokeWidth={3} /></span>
           <span className="swipe-hint-text">{tr("rolodex.swipeHint")}</span>
