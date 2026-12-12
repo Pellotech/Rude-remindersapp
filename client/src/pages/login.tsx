@@ -284,56 +284,23 @@ export default function LoginPage() {
         {/* Header */}
         <AppHeader className="mb-4" />
 
-        {/* Rudy speech bubble banner */}
-        <div style={{
-          background: '#C9853A',
-          borderRadius: 16,
-          padding: '14px 16px 14px 4px',
-          display: 'flex',
-          alignItems: 'flex-start',
-          gap: 2,
-          marginBottom: 20,
-        }}>
+        {/* Reem: same look as the side Reem who walks in (white bubble, dark outline, tail), giving a thumbs up */}
+        <div className="login-reem" dir="ltr">
           <img
-            src="/rudy/Rudy_confident_arms_crossed_transparent.png"
-            alt="Rudy"
-            style={{
-              width: 88,
-              height: 88,
-              objectFit: 'contain',
-              flexShrink: 0,
-            }}
+            src="/rudy/Rudy_thumbs_up_smile_transparent.png"
+            alt="Reem"
+            className="login-reem-figure"
+            draggable={false}
           />
-          <div style={{
-            background: 'white',
-            borderRadius: '0 14px 14px 14px',
-            padding: '10px 14px',
-            position: 'relative',
-            flex: 1,
-          }}>
-            <div style={{
-              position: 'absolute',
-              left: -8,
-              top: 10,
-              width: 0,
-              height: 0,
-              borderTop: '8px solid transparent',
-              borderBottom: '8px solid transparent',
-              borderRight: '8px solid white',
-            }} />
-            <p style={{
-              margin: 0,
-              fontSize: 14,
-              fontWeight: 500,
-              color: palette.ink,
-              lineHeight: 1.4,
-            }}>
-              Oi! You get <span style={{ color: palette.redDeep, fontWeight: 700 }}>15 free reminders/month</span>, zero card needed. Or go <span style={{ color: palette.redDeep, fontWeight: 700 }}>PREMIUM</span> = mind blowing reminders. Pick your poison.
+          <div className="reem-pop-bubble login-reem-bubble">
+            <span className="reem-pop-tail" />
+            <span className="reem-pop-tail-inner" />
+            <p className="reem-pop-line" style={{ fontStyle: 'normal', fontWeight: 500 }}>
+              Oi! <span style={{ color: palette.redDeep, fontWeight: 700 }}>15 free reminders a month</span>, no card needed. Or go <span style={{ color: palette.redDeep, fontWeight: 700 }}>PREMIUM</span> for the mind-blowing stuff.
             </p>
           </div>
         </div>
 
-        {/* Login/Register Form */}
         <Card className="bg-white border border-reem-line rounded-[24px] shadow-[var(--rr-card-shadow)]">
           <CardContent className="pt-6">
             <h2 className="text-base font-semibold text-reem-ink text-center">

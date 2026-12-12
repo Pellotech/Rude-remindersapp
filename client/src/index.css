@@ -522,3 +522,11 @@ html.dark .swipe-hint { color: #fff; }
 @media (min-width: 700px) { .login-roses { background-image: url('/login-roses-tablet.webp'); } }
 html.dark .login-roses { filter: grayscale(1); opacity: .55; }
 @media (max-width: 699px) { .login-roses-android { background-image: url('/login-roses-android.webp'); } }
+
+/* Login screen: Reem with a thumbs up and a short line, in the same style as the side Reem who walks in */
+.login-reem { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 20px; }
+.login-reem-figure { height: 120px; width: auto; flex-shrink: 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,.28)); transform-origin: 50% 90%; animation: loginThumbs 2.6s ease-in-out .3s 2, loginBob 3.2s ease-in-out 5.5s infinite; user-select: none; }
+.login-reem-bubble { flex: 1; max-width: none; margin-top: 10px; cursor: default; animation-delay: .15s; }
+@keyframes loginThumbs { 0%,100% { transform: none; } 12% { transform: rotate(-7deg) scale(1.07); } 24% { transform: rotate(3deg) scale(1.02); } 36% { transform: rotate(-7deg) scale(1.07); } 50% { transform: none; } }
+@keyframes loginBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .login-reem-figure { animation: none; } }
