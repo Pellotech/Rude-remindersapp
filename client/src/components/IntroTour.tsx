@@ -93,6 +93,8 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   const [step, setStep] = useState(0);
   const [hidden, setHidden] = useState(false);
   const [hole, setHole] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  // slide the highlight between steps, but not while the page itself is moving (it would trail behind)
+  const [glide, setGlide] = useState(true);
   // Reem's stage, same as the side Reem: he walks in, talks, and walks back out
   const [stage, setStage] = useState<"walkIn" | "talking" | "walkOut">("walkIn");
   const saved = useRef<{ title: string; level: number } | null>(null);
@@ -136,10 +138,18 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   useEffect(() => {
     if (!isOpen) return;
     let raf = 0;
+    let prevEl: Element | null = null;
+    let prevTop = 0;
     const tick = () => {
       const sel = STEPS[step].target;
       const el = sel ? q(sel) : null;
       const r = el ? el.getBoundingClientRect() : null;
+      if (r && el) {
+        const moving = el === prevEl && Math.abs(r.top - prevTop) > 1.5;
+        setGlide(!moving);
+        prevTop = r.top;
+      }
+      prevEl = el;
       setHole((prev) => {
         if (!r || r.width < 4) return prev === null ? prev : null;
         const nx = { x: r.left - 8, y: r.top - 8, w: r.width + 16, h: r.height + 16 };
@@ -210,7 +220,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
 
       {/* dim everything except the part Reem is talking about; touches stop here */}
       {hole ? (
-        <div style={{ position: "fixed", left: hole.x, top: hole.y, width: hole.w, height: hole.h, borderRadius: 18, border: `2px solid ${palette.gold}`, boxShadow: "0 0 0 100vmax rgba(0,0,0,.62)", transition: "all .35s ease", pointerEvents: "none" }} />
+        <div style={{ position: "fixed", left: hole.x, top: hole.y, width: hole.w, height: hole.h, borderRadius: 18, border: `2px solid ${palette.gold}`, boxShadow: "0 0 0 100vmax rgba(0,0,0,.62)", transition: glide ? "all .35s ease" : "none", pointerEvents: "none" }} />
       ) : (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.62)", pointerEvents: "none" }} />
       )}
