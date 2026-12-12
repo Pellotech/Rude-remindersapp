@@ -81,7 +81,10 @@ export function RudenessSlider({
   const words = RUDENESS_LABELS.map((i) => String(tr(`rudeness.l${i.level}`)));
   const em = words.map((w) => Math.max(...w.split(/\s+/).map((x) => x.length), 3) * 0.56);
   const pairEm = Math.max(...em.slice(1).map((e, i) => (e + em[i]) / 2));
-  const labelFont = `max(7px, min(0.75rem, calc((100cqw - 28px) / 4 / ${pairEm.toFixed(2)})))`;
+  // The app-wide text size multiplies every font, so the unselected words are divided by that same multiplier:
+  // they look exactly as they do at regular size at every setting. Only the chosen badge grows.
+  const sizeScale = { normal: 1, large: 1.15, xlarge: 1.3 }[textSize] ?? 1;
+  const labelFont = `calc(max(7px, min(12px, calc((100cqw - 28px) / 4 / ${pairEm.toFixed(2)}))) / ${sizeScale})`;
   // The chosen level pops, a little more at each larger text size.
   const pop = { normal: { disc: 44, inner: 34, emoji: 24, pill: 12 }, large: { disc: 50, inner: 39, emoji: 28, pill: 13 }, xlarge: { disc: 56, inner: 44, emoji: 32, pill: 14 } }[textSize] ?? { disc: 44, inner: 34, emoji: 24, pill: 12 };
 
