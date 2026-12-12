@@ -117,7 +117,7 @@ export function RudenessSlider({
             display: "grid",
             gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
             alignItems: "start",
-            minHeight: pop.disc + pop.pill * 2 + 14,
+            minHeight: pop.disc + pop.pill * 1.6 - 10,
             width: "calc((100% - 28px) * 1.25)",
             marginLeft: "calc(14px - (100% - 28px) * 0.125)",
           }}
@@ -126,23 +126,21 @@ export function RudenessSlider({
             const isSelected = value === item.level;
             const word = tr(`rudeness.l${item.level}`);
             return (
-              <div key={item.level} className="flex flex-col items-center text-center" style={{ transition: "all .2s" }}>
-                {isSelected ? (
-                  <>
-                    <div style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", background: color, border: "3px solid #fff", boxShadow: "0 2px 8px rgba(0,0,0,.28)", display: "flex", alignItems: "center", justifyContent: "center", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
+              <div key={item.level} className="relative flex flex-col items-center text-center" style={{ zIndex: isSelected ? 10 : 0 }}>
+                {/* Normal label stays in the layout (hidden under the badge when chosen) so nothing shifts. */}
+                <span className="mb-1" style={{ fontSize: 18, lineHeight: "26px", height: 26, visibility: isSelected ? "hidden" : "visible" }}>{item.emoji}</span>
+                <span style={{ whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15, visibility: isSelected ? "hidden" : "visible" }}>{word}</span>
+                {isSelected && (
+                  <div style={{ position: "absolute", top: -4, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", pointerEvents: "none", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
+                    <div style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", background: color, border: "3px solid #fff", boxShadow: "0 4px 10px rgba(0,0,0,.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <div style={{ width: pop.inner, height: pop.inner, borderRadius: "50%", background: lighter, display: "flex", alignItems: "center", justifyContent: "center", fontSize: pop.emoji, lineHeight: 1 }}>
                         {item.emoji}
                       </div>
                     </div>
-                    <span style={{ marginTop: 6, background: color, color: popInk, border: "2px solid #fff", borderRadius: 999, padding: "1px 9px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.25)", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
+                    <span style={{ marginTop: -6, background: color, color: popInk, border: "2px solid #fff", borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 3px 8px rgba(0,0,0,.35)" }}>
                       {word}
                     </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="mb-1" style={{ fontSize: 18, lineHeight: "26px", height: 26 }}>{item.emoji}</span>
-                    <span style={{ whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15 }}>{word}</span>
-                  </>
+                  </div>
                 )}
               </div>
             );
