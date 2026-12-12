@@ -356,6 +356,8 @@ input::-webkit-contacts-auto-fill-button {
    13px on Large, 13.5px on Billboard) and the three home tabs grow a bit too. */
 html[data-text-size="large"] .reem-tight-labels { font-size: 0.72rem; }
 html[data-text-size="xlarge"] .reem-tight-labels { font-size: 0.65rem; }
+/* Tabs: icon above the label, and long names ("Reminder Bank") wrap to two lines instead of being cut off */
+html .reem-tight-tab { flex-direction: column; gap: 0.15rem; white-space: normal; line-height: 1.1; font-size: 0.8rem; padding-left: 0.25rem; padding-right: 0.25rem; text-overflow: clip; }
 html[data-text-size="large"] .reem-tight-tab { font-size: 0.8rem; }
 html[data-text-size="xlarge"] .reem-tight-tab { font-size: 0.76rem; gap: 0.25rem; padding-left: 0.5rem; padding-right: 0.5rem; }
 
