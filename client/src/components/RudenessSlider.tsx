@@ -87,23 +87,27 @@ export function RudenessSlider({
           className="rudeness-slider"
         />
 
-        {/* Emoji labels */}
-        <div className="reem-tight-labels flex justify-between mt-3 text-xs text-reem-charcoal dark:text-reem-concrete-text">
+        {/* Emoji labels: each column is centred exactly under its stop on the slider.
+            The thumb is 28px wide, so its centre runs from 14px to (width - 14px). This grid is sized so its
+            five column centres land on those five points, and long names wrap inside their column instead of
+            pushing things sideways (bigger text, other languages). */}
+        <div
+          className="reem-tight-labels mt-3 text-xs text-reem-charcoal dark:text-reem-concrete-text"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
+            width: "calc((100% - 28px) * 1.25)",
+            marginLeft: "calc(14px - (100% - 28px) * 0.125)",
+          }}
+        >
           {RUDENESS_LABELS.map((item) => {
             const isSelected = value === item.level;
             return (
-              <div
-                key={item.level}
-                className="flex flex-col items-center transition-all"
-              >
-                <span
-                  className={`mb-1 transition-all duration-200 ${
-                    isSelected ? "text-3xl" : "text-lg"
-                  }`}
-                >
+              <div key={item.level} className="flex flex-col items-center text-center transition-all">
+                <span className={`mb-1 transition-all duration-200 ${isSelected ? "text-3xl" : "text-lg"}`}>
                   {item.emoji}
                 </span>
-                <span className={isSelected ? "font-bold" : ""}>
+                <span className={isSelected ? "font-bold" : ""} style={{ overflowWrap: "anywhere", lineHeight: 1.15, padding: "0 1px" }}>
                   {tr(`rudeness.l${item.level}`)}
                 </span>
               </div>

@@ -76,7 +76,7 @@ export function FeatureTabs({
               if (opening) onVoiceTap?.();
             }}
           className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold transition-all focus:outline-none ${
-            activeFeatureTab === 'voice' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#22509F]'
+            activeFeatureTab === 'voice' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#5E5E5E]'
           }`}
         >
           <Volume2 className="h-5 w-5" />
@@ -93,7 +93,7 @@ export function FeatureTabs({
               else { gateAttachments(() => { setActiveFeatureTab('photo'); onPhotoTap?.(); }); }
             }}
             className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold border-l border-r border-reem-gold-dark dark:border-reem-concrete-widget transition-all relative focus:outline-none ${
-              activeFeatureTab === 'photo' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#22509F]'
+              activeFeatureTab === 'photo' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#5E5E5E]'
             }`}
           >
             <Camera className="h-5 w-5" />
@@ -112,7 +112,7 @@ export function FeatureTabs({
               else { gateQuotes(() => { setActiveFeatureTab('quotes'); onQuotesTap?.(); }); }
             }}
             className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold transition-all relative focus:outline-none ${
-              activeFeatureTab === 'quotes' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#22509F]'
+              activeFeatureTab === 'quotes' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#5E5E5E]'
             }`}
           >
             <Quote className="h-5 w-5" />

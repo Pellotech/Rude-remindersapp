@@ -118,6 +118,20 @@ html.dark {
 }
 html.dark body { background-color: var(--reem-concrete-wall); }
 
+/* Concrete Grey: the gold accents turn grey too (c5c6c7, darker 808080) */
+html.dark .border-reem-gold, html.dark .focus\:border-reem-gold:focus, html.dark .focus-visible\:border-reem-gold:focus-visible { border-color: #C5C6C7; }
+html.dark .text-reem-gold { color: #C5C6C7; }
+html.dark .bg-reem-gold, html.dark .hover\:bg-reem-gold:hover { background-color: #C5C6C7; }
+html.dark .hover\:bg-reem-gold-dark:hover { background-color: #808080; }
+html.dark .border-reem-gold-dark, html.dark .hover\:border-reem-gold-dark:hover { border-color: #808080; }
+html.dark .focus\:ring-reem-gold:focus { --tw-ring-color: #C5C6C7; }
+html.dark .border-reem-gold\/30 { border-color: rgba(197,198,199,.3); }
+html.dark .border-reem-gold\/40 { border-color: rgba(197,198,199,.4); }
+html.dark .border-reem-gold\/50 { border-color: rgba(197,198,199,.5); }
+html.dark .bg-reem-gold\/10, html.dark .hover\:bg-reem-gold\/10:hover { background-color: rgba(197,198,199,.1); }
+html.dark .bg-reem-gold\/15 { background-color: rgba(197,198,199,.15); }
+
+
 /* Smooth fade when the backdrop switches (added for ~0.8s by useBackdropTheme). */
 html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
   transition: background-color 0.7s ease, color 0.7s ease, border-color 0.7s ease, fill 0.7s ease !important;
@@ -356,8 +370,8 @@ input::-webkit-contacts-auto-fill-button {
    13px on Large, 13.5px on Billboard) and the three home tabs grow a bit too. */
 html[data-text-size="large"] .reem-tight-labels { font-size: 0.72rem; }
 html[data-text-size="xlarge"] .reem-tight-labels { font-size: 0.65rem; }
-/* Tabs: icon above the label, and long names ("Reminder Bank") wrap to two lines instead of being cut off */
-html .reem-tight-tab { flex-direction: column; gap: 0.15rem; white-space: normal; line-height: 1.1; font-size: 0.8rem; padding-left: 0.25rem; padding-right: 0.25rem; text-overflow: clip; }
+/* Tabs: text only, one line like before; a long name ("Reminder Bank") wraps to two lines on narrow phones instead of being cut off */
+html .reem-tight-tab { white-space: normal; line-height: 1.1; padding-left: 0.25rem; padding-right: 0.25rem; text-overflow: clip; }
 html[data-text-size="large"] .reem-tight-tab { font-size: 0.8rem; }
 html[data-text-size="xlarge"] .reem-tight-tab { font-size: 0.76rem; gap: 0.25rem; padding-left: 0.5rem; padding-right: 0.5rem; }
 
@@ -485,7 +499,7 @@ html.dark .rolodex-title { color: #fff; }
 }
 .rolodex-fan button.on { background: #A07840; border-color: transparent; }
 html.dark .rolodex-fan button { background: rgba(247, 248, 250, .18); border-color: rgba(247, 248, 250, .4); }
-html.dark .rolodex-fan button.on { background: #2B65CF; }
+html.dark .rolodex-fan button.on { background: #555555; }
 @media (prefers-reduced-motion: reduce) { .rolodex-card, .rolodex-card.is-focus { transition: none; animation: none; } }
 /* Rudeness canvas — sits at the top of the first widget */
 .rolodex-top-slot { display: flex; align-items: flex-end; justify-content: center; }

@@ -54,12 +54,12 @@ export const palette = {
 
   // ── Concrete Grey (the optional dark main screen; was "Zero Dark Thirty") ─
   concreteWall: "#25292E",   // page background: darkest grey-black
-  concreteWidget: "#0E254A", // cards / widgets: deep navy blue
-  concreteEdge: "#1B4184",   // widget borders, Voice/Photo/Quotes buttons
+  concreteWidget: "#808080", // cards / widgets: mid grey
+  concreteEdge: "#4A4A4A",   // widget borders, Voice/Photo/Quotes buttons
   concreteLight: "#CCCCCC",  // top banner, writing areas, Quick Reminder
-  concreteOcean: "#2B65CF",  // Create Reminder button, selected tab
-  concreteText: "#F7F8FA",   // text on widgets
-  concreteMuted: "#979DA4",  // secondary text on widgets
+  concreteOcean: "#555555",  // Create Reminder button, selected tab
+  concreteText: "#FFFFFF",   // text on widgets
+  concreteMuted: "#E5E7EB",  // secondary text on widgets
 } as const;
 
 export type PaletteName = keyof typeof palette;

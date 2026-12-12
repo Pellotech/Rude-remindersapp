@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Bell, TrendingUp, Target } from "lucide-react";
+
 import Navigation from "@/components/Navigation";
 import ReminderForm from "@/components/ReminderForm";
 import RemindersList from "@/components/RemindersList";
@@ -399,15 +399,6 @@ export default function Home({ isPremium }: HomeProps) {
           className={isPremium ? undefined : "mb-3 sm:mb-4"}
         />
 
-        {/* Rudeness slider — page-level, sits right below Rudy.
-            On the Create tab it moves into the rolodex as the first widget instead. */}
-        {activeTab !== "create" && (
-          <RudenessSlider
-            value={badgeRudenessLevel}
-            onChange={setBadgeRudenessLevel}
-          />
-        )}
-
         {/* Main Content Tabs */}
         <Tabs
           value={activeTab}
@@ -428,21 +419,18 @@ export default function Home({ isPremium }: HomeProps) {
               value="create"
               className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
             >
-              <Bell className="h-4 w-4" />
               {tr("home.create")}
             </TabsTrigger>
             <TabsTrigger
               value="manage"
               className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
             >
-              <Target className="h-4 w-4" />
               {tr("home.manage")}
             </TabsTrigger>
             <TabsTrigger
               value="analytics"
               className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
             >
-              <TrendingUp className="h-4 w-4" />
               {tr("home.analytics")}
             </TabsTrigger>
           </TabsList>
