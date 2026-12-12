@@ -35,8 +35,8 @@
     "tomorrowIsANewChance": "Tomorrow is a new chance. This reminder clears in 24 hours.",
     "failedToLogReminder": "Failed to log reminder",
     "create": "Create",
-    "analytics": "Analytics",
-    "manage": "Manage",
+    "analytics": "Stats Bank",
+    "manage": "Reminder Bank",
     "rewardEarned": "Reward Earned! 🎁",
     "youVeEarned3Extra": "You've earned 3 extra reminders this month! Watch more ads for additional rewards.",
     "rewardEarned2": "Reward Earned! 🔊",
@@ -159,9 +159,9 @@
     "completions": "Completions",
     "youReCrushingItKeep": "You're crushing it — keep that line climbing! 🔥",
     "reemsRudeReminders": "Rude Box Reminders",
-    "analyticsLocked": "Analytics Locked",
-    "reemsRudeRemindersIsThe": "Rude Box Reminders is the first of its kind habit-building app. These analytics show you exactly how consistent you're being — streaks, completion rates, and your best days. Because what gets measured, gets done.",
-    "unlockAnalytics": "Unlock Analytics"
+    "analyticsLocked": "Stats Bank Locked",
+    "reemsRudeRemindersIsThe": "Rude Box Reminders is the first of its kind habit-building app. This Stats Bank shows you exactly how consistent you're being — streaks, completion rates, and your best days. Because what gets measured, gets done.",
+    "unlockAnalytics": "Unlock Stats Bank"
   },
   "rudeness": {
     "title": "Rudeness Level",

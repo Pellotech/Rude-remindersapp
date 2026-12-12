@@ -269,7 +269,7 @@ const RUDY_LINES = {
   manageLoad: {
     rude: [
       "Here's your history. Tell the truth. I'm watching.",
-      "Manage tab. Where excuses go to die.",
+      "Reminder Bank. Where excuses go to die.",
       "All your reminders. All your choices. Own them.",
     ],
     positive: [

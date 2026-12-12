@@ -358,7 +358,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
               Watch yourself actually change
             </h2>
             <p style={{ fontSize: 14, color: palette.textSoft, lineHeight: 1.5, marginBottom: 12 }}>
-              Science says 66 days builds a real habit (Phillippa Lally, UCL). The Analytics tab tracks every completion and miss.
+              Science says 66 days builds a real habit (Phillippa Lally, UCL). The Stats Bank tab tracks every completion and miss.
             </p>
             <div style={{
               background: palette.cream,
