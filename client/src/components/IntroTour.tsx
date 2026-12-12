@@ -214,7 +214,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
         </button>
       </div>
 
-      <div style={{ padding: "0 16px 6px", fontSize: 12, color: palette.textFaint }}>Create tab</div>
+      <div style={{ padding: "0 16px 6px", fontSize: 12, color: palette.textFaint }}>Demo</div>
 
       <div style={{ flex: 1, overflowY: "auto", padding: "4px 16px" }}>
         <Scene step={step} created={created} />
