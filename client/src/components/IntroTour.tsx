@@ -145,9 +145,26 @@ function Scene({ step, created }: { step: number; created: boolean }) {
         </span>
       </div>
       {created && (
-        <div style={{ marginTop: 14, background: palette.ink, color: "#fff", borderRadius: 14, padding: "10px 12px", fontSize: 13, animation: "tourPop .35s ease-out" }}>
-          <div style={{ fontSize: 11, opacity: 0.7, marginBottom: 2 }}>Rude Box Reminders · now</div>
-          Buy food for your cat. Fluffy is staring at the empty bowl.
+        <div style={{ marginTop: 14, background: palette.ink, color: "#fff", borderRadius: 16, padding: 10, display: "flex", gap: 10, alignItems: "center", animation: "tourPop .35s ease-out" }}>
+          <svg width="64" height="64" viewBox="0 0 64 64" style={{ flexShrink: 0, borderRadius: 12, background: "#F5EDE0" }} aria-label="Cat staring at an empty bowl">
+            <polygon points="16,26 18,10 28,20" fill="#E0A458" />
+            <polygon points="48,26 46,10 36,20" fill="#E0A458" />
+            <ellipse cx="32" cy="30" rx="17" ry="15" fill="#E0A458" />
+            <ellipse cx="25.5" cy="28" rx="3" ry="3.6" fill="#fff" />
+            <ellipse cx="38.5" cy="28" rx="3" ry="3.6" fill="#fff" />
+            <ellipse cx="25.5" cy="28.5" rx="1.3" ry="2.6" fill="#111827" />
+            <ellipse cx="38.5" cy="28.5" rx="1.3" ry="2.6" fill="#111827" />
+            <polygon points="30,34 34,34 32,37" fill="#C53B3B" />
+            <line x1="14" y1="33" x2="24" y2="35" stroke="#111827" strokeWidth="1" />
+            <line x1="50" y1="33" x2="40" y2="35" stroke="#111827" strokeWidth="1" />
+            <path d="M12 52 h40 l-5 8 h-30 z" fill="#B8904F" />
+            <ellipse cx="32" cy="52" rx="20" ry="3" fill="#6B3410" />
+          </svg>
+          <div style={{ fontSize: 13, lineHeight: 1.35 }}>
+            <div style={{ fontSize: 11, opacity: 0.65, marginBottom: 2 }}>Rude Box Reminders · now</div>
+            <b>Buy food for your cat</b>
+            <div style={{ marginTop: 2 }}>Fluffy has stared at that empty bowl for 40 minutes. Judgment is free. Cat food isn't.</div>
+          </div>
         </div>
       )}
     </>
@@ -197,7 +214,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
         </button>
       </div>
 
-      <div style={{ padding: "0 16px 6px", fontSize: 12, color: palette.textFaint }}>Create tab · demo only, nothing is saved</div>
+      <div style={{ padding: "0 16px 6px", fontSize: 12, color: palette.textFaint }}>Create tab</div>
 
       <div style={{ flex: 1, overflowY: "auto", padding: "4px 16px" }}>
         <Scene step={step} created={created} />
