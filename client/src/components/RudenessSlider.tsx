@@ -130,10 +130,10 @@ export function RudenessSlider({
                 <span style={{ whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15, visibility: isSelected ? "hidden" : "visible" }}>{word}</span>
                 {isSelected && (
                   <div style={{ position: "absolute", top: -4, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", pointerEvents: "none", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
-                    <div className="bg-[#FAEFD2] dark:bg-[#6B6B6B] flex items-center justify-center" style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", border: "1.5px solid #fff", boxShadow: "0 3px 8px rgba(0,0,0,.28), inset 0 1px 3px rgba(0,0,0,.12)", fontSize: pop.emoji, lineHeight: 1 }}>
+                    <div className="bg-[#FAEFD2] dark:bg-[#6B6B6B] flex items-center justify-center" style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", boxShadow: "0 3px 8px rgba(0,0,0,.28), inset 0 1px 3px rgba(0,0,0,.12)", fontSize: pop.emoji, lineHeight: 1 }}>
                       {item.emoji}
                     </div>
-                    <span className="bg-[#FAEFD2] dark:bg-[#6B6B6B] text-[#111827] dark:text-white" style={{ marginTop: -6, border: "1.5px solid #fff", borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.25), inset 0 1px 2px rgba(0,0,0,.1)" }}>
+                    <span className="bg-[#FAEFD2] dark:bg-[#6B6B6B] text-[#111827] dark:text-white" style={{ marginTop: -6, borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.25), inset 0 1px 2px rgba(0,0,0,.1)" }}>
                       {word}
                     </span>
                   </div>
