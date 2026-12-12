@@ -1,3 +1,5 @@
+import { ChevronUp } from "lucide-react";
+import { isEarlySession } from "@/lib/sessionHints";
 import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { tr } from "@/i18n";
@@ -100,6 +102,20 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     try { return localStorage.getItem("deckDebugOff") !== "1"; } catch { return true; }
   });
   const [copied, setCopied] = useState(false);
+  // "Swipe up for more widgets": shown for the first few sessions, until the person has moved to another widget
+  const [hintOn, setHintOn] = useState(() => {
+    try { return isEarlySession() && localStorage.getItem("swipeHintDone") !== "1"; } catch { return false; }
+  });
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    if (index > 0 && hintOn) { try { localStorage.setItem("swipeHintDone", "1"); } catch {} setHintOn(false); }
+  }, [index, hintOn]);
+  useEffect(() => {
+    const h = () => setAtTop(window.scrollY < 60);
+    h();
+    window.addEventListener("scroll", h, { passive: true });
+    return () => window.removeEventListener("scroll", h);
+  }, []);
   const dbgOnRef = useRef(dbgOn);
   dbgOnRef.current = dbgOn;
   const raf = useRef(0);
@@ -364,6 +380,12 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   return (
     <div ref={trackRef} style={{ height: stageH + LOCK_EXTRA }}>
       {dbgPanel}
+      {hintOn && index === 0 && atTop && !(typeof window !== "undefined" && (window as any).__rrTour) && (
+        <div className="swipe-hint" aria-hidden="true" style={{ bottom: `calc(env(safe-area-inset-bottom) + ${Math.max(20, bottomInset - 60)}px)` }}>
+          <span className="swipe-hint-chev"><ChevronUp size={26} strokeWidth={3} /></span>
+          <span className="swipe-hint-text">{tr("rolodex.swipeHint")}</span>
+        </div>
+      )}
       <div ref={probeRef} aria-hidden="true" style={{ position: "absolute", visibility: "hidden", height: "env(safe-area-inset-top, 0px)", width: 0 }} />
       <div ref={stageRef} className="rolodex-stage" style={{ height: stageH, top: lockTop, touchAction: locked ? "pan-x" : undefined }}>
         <div className={`rolodex-title${locked ? " on" : ""}`} style={{ height: TITLE_H }}>

@@ -180,7 +180,8 @@
   },
   "reem": {
     "teaser": "看看 Reem 对你的真实评价..",
-    "goPremium": "🔥 开通高级版"
+    "goPremium": "🔥 开通高级版",
+    "offHint": "不想让我弹出来？点击 X，或在 设置 > Options 中关闭。"
   },
   "reemLines": {
     "idle": {
@@ -484,5 +485,8 @@
         "下滑不能定义你。你接下来做什么才能。"
       ]
     }
+  },
+  "rolodex": {
+    "swipeHint": "向上滑动查看更多小组件"
   }
 }

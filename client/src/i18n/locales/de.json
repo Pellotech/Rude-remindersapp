@@ -181,7 +181,8 @@
   },
   "reem": {
     "teaser": "Finde heraus, was Reem wirklich über dich denkt..",
-    "goPremium": "🔥 Premium holen"
+    "goPremium": "🔥 Premium holen",
+    "offHint": "Soll ich nicht mehr auftauchen? Tippe auf das X oder schalte mich unter Einstellungen > Options aus."
   },
   "reemLines": {
     "idle": {
@@ -485,5 +486,8 @@
         "Der Einbruch definiert dich nicht. Was du als Nächstes tust, schon."
       ]
     }
+  },
+  "rolodex": {
+    "swipeHint": "Nach oben wischen für weitere Widgets"
   }
 }

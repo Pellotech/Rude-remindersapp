@@ -180,7 +180,8 @@
   },
   "reem": {
     "teaser": "Cari tahu apa yang sebenarnya Reem pikirkan tentangmu..",
-    "goPremium": "🔥 Ambil Premium"
+    "goPremium": "🔥 Ambil Premium",
+    "offHint": "Tidak mau aku muncul? Ketuk X, atau matikan aku di Pengaturan > Options."
   },
   "reemLines": {
     "idle": {
@@ -484,5 +485,8 @@
         "Penurunan tidak mendefinisikanmu. Yang kamu lakukan selanjutnya yang menentukan."
       ]
     }
+  },
+  "rolodex": {
+    "swipeHint": "Geser ke atas untuk widget lainnya"
   }
 }

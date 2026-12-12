@@ -181,7 +181,8 @@
   },
   "reem": {
     "teaser": "Descubra o que a Reem realmente pensa de você..",
-    "goPremium": "🔥 Seja Premium"
+    "goPremium": "🔥 Seja Premium",
+    "offHint": "Não quer que eu apareça? Toque no X ou me desligue em Configurações > Options."
   },
   "reemLines": {
     "idle": {
@@ -485,5 +486,8 @@
         "A queda não define você. O que você faz depois define."
       ]
     }
+  },
+  "rolodex": {
+    "swipeHint": "Deslize para cima para ver mais widgets"
   }
 }

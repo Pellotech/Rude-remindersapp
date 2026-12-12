@@ -180,7 +180,8 @@
   },
   "reem": {
     "teaser": "Reem'in senin hakkında gerçekten ne düşündüğünü öğren..",
-    "goPremium": "🔥 Premium'a geç"
+    "goPremium": "🔥 Premium'a geç",
+    "offHint": "Ortaya çıkmamı istemiyor musun? X'e dokun veya Ayarlar > Options'tan beni kapat."
   },
   "reemLines": {
     "idle": {
@@ -484,5 +485,8 @@
         "Düşüş seni tanımlamaz. Sonra ne yaptığın tanımlar."
       ]
     }
+  },
+  "rolodex": {
+    "swipeHint": "Daha fazla widget için yukarı kaydırın"
   }
 }

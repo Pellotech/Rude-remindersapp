@@ -181,7 +181,8 @@
   },
   "reem": {
     "teaser": "Find out what Reem really has to say about you..",
-    "goPremium": "🔥 Go Premium"
+    "goPremium": "🔥 Go Premium",
+    "offHint": "Don't want me popping in? Tap the X, or switch me off in Settings > Options."
   },
   "reemLines": {
     "idle": {
@@ -487,6 +488,7 @@
     }
   },
   "rolodex": {
-    "widgets": "Widgets"
+    "widgets": "Widgets",
+    "swipeHint": "Swipe up for more widgets"
   }
 }
