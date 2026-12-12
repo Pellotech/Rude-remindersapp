@@ -118,9 +118,8 @@ html.dark {
 }
 html.dark body { background-color: var(--reem-concrete-wall); }
 
-/* Concrete Grey: the gold accents turn grey too (c5c6c7, darker 808080) */
+/* Concrete Grey: gold borders, tabs and buttons turn grey (c5c6c7, darker 808080). Icons and their tiles keep their gold. */
 html.dark .border-reem-gold, html.dark .focus\:border-reem-gold:focus, html.dark .focus-visible\:border-reem-gold:focus-visible { border-color: #C5C6C7; }
-html.dark .text-reem-gold { color: #C5C6C7; }
 html.dark .bg-reem-gold, html.dark .hover\:bg-reem-gold:hover { background-color: #C5C6C7; }
 html.dark .hover\:bg-reem-gold-dark:hover { background-color: #808080; }
 html.dark .border-reem-gold-dark, html.dark .hover\:border-reem-gold-dark:hover { border-color: #808080; }
@@ -128,8 +127,6 @@ html.dark .focus\:ring-reem-gold:focus { --tw-ring-color: #C5C6C7; }
 html.dark .border-reem-gold\/30 { border-color: rgba(197,198,199,.3); }
 html.dark .border-reem-gold\/40 { border-color: rgba(197,198,199,.4); }
 html.dark .border-reem-gold\/50 { border-color: rgba(197,198,199,.5); }
-html.dark .bg-reem-gold\/10, html.dark .hover\:bg-reem-gold\/10:hover { background-color: rgba(197,198,199,.1); }
-html.dark .bg-reem-gold\/15 { background-color: rgba(197,198,199,.15); }
 
 
 /* Smooth fade when the backdrop switches (added for ~0.8s by useBackdropTheme). */
