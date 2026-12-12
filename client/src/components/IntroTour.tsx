@@ -184,7 +184,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
         paddingTop: "calc(env(safe-area-inset-top) + 10px)", paddingBottom: "calc(env(safe-area-inset-bottom) + 14px)",
       }}
     >
-      <style>{`@keyframes tourBob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}@keyframes tourPop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}`}</style>
+      <style>{`@keyframes tourBob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}@keyframes rudyEntrance{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}@keyframes tourPop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}`}</style>
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px 6px" }}>
         <div style={{ display: "flex", gap: 5 }}>
