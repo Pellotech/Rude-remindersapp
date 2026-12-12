@@ -655,6 +655,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         {/* Centre button */}
         <button
           type="button"
+          data-tour="book-select"
           onClick={handleSelectBtn}
           style={{
             flex: 6, height: isTablet ? 48 : 36, borderRadius: 20, cursor: 'pointer',
@@ -693,6 +694,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         {/* → */}
         <button
           type="button"
+          data-tour="book-next"
           onClick={() => { direction.current = 'forward'; navigate(Math.min(7, currentIdx + 1)); }}
           disabled={currentIdx === 7}
           style={{
@@ -714,6 +716,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         {/* Clear button — left */}
         <button
           type="button"
+          data-tour="book-clear"
           onClick={handleClear}
           disabled={selectedDates.length === 0}
           style={{

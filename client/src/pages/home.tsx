@@ -356,11 +356,20 @@ export default function Home({ isPremium }: HomeProps) {
   };
 
   const { showIntro, closeIntro } = useIntroTour();
+  // Help -> "Take the App Tour" sends people here with ?tour=1
+  const [tourReplay, setTourReplay] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tour") === "1");
   const createTooltip = useCreateTooltip();
 
   return (
     <div className="min-h-screen bg-[linear-gradient(to_bottom,#F2DFC0_0%,theme(colors.reem.cream)_320px,theme(colors.reem.cream)_100%)] dark:bg-none dark:bg-reem-concrete-wall">
-      <IntroTour isOpen={showIntro} onClose={closeIntro} />
+      <IntroTour
+        isOpen={showIntro || tourReplay}
+        onClose={() => {
+          setTourReplay(false);
+          closeIntro();
+          try { window.history.replaceState(null, "", window.location.pathname); } catch {}
+        }}
+      />
 
       {/* Premium-only: motivational popup */}
       {isPremium && (

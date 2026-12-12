@@ -4,12 +4,11 @@
  * Content lives in lib/helpContent.ts — edit that file to update articles.
  */
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ChevronLeft, ChevronRight, ChevronDown, Home, Search, Compass, Mail, Bug, X, ExternalLink } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import { Capacitor } from "@capacitor/core";
 import { helpCategories, searchHelp, type HelpArticle, type HelpCategory } from "@/lib/helpContent";
-import { IntroTour } from "@/components/IntroTour";
 import { SettingsTour } from "@/components/SettingsTour";
 import { getPlatformInfo } from "@/utils/platformDetection";
 
@@ -101,7 +100,7 @@ export default function HelpPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<HelpCategory | null>(null);
   const [article, setArticle] = useState<HelpArticle | null>(null);
-  const [tourOpen, setTourOpen] = useState(false);
+  const [, setLocation] = useLocation();
   const [settingsTourOpen, setSettingsTourOpen] = useState(false);
   const [appVersion, setAppVersion] = useState<string>("");
 
@@ -124,7 +123,6 @@ export default function HelpPage() {
 
   return (
     <div className="min-h-screen bg-black">
-      <IntroTour isOpen={tourOpen} onClose={() => setTourOpen(false)} />
       <SettingsTour isOpen={settingsTourOpen} onClose={() => setSettingsTourOpen(false)} />
       <div className="max-w-lg mx-auto">
         <div className="sticky top-0 z-10 bg-black/95 backdrop-blur-sm border-b border-ui-separator safe-area-header">
@@ -186,7 +184,7 @@ export default function HelpPage() {
               ) : (
                 <>
                   <Section title="Tours with Reem">
-                    <Row icon={<Compass className="h-4 w-4" />} title="Take the App Tour" subtitle="Main page, Reminder Bank and Stats Bank" onClick={() => setTourOpen(true)} accent testId="button-start-tour" />
+                    <Row icon={<Compass className="h-4 w-4" />} title="Take the App Tour" subtitle="Main page, Reminder Bank and Stats Bank" onClick={() => setLocation("/?tour=1")} accent testId="button-start-tour" />
                     <Divider />
                     <Row icon={<Icon name="Settings" className="h-4 w-4" />} title="Tour of Settings" subtitle="What every option does" onClick={() => setSettingsTourOpen(true)} accent testId="button-start-settings-tour" />
                   </Section>

@@ -509,6 +509,7 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
 
   /** Bring Reem in (or, if he's already out, just change what he says). */
   const popIn = (text: string, image: string, premiumButton: boolean) => {
+    if (typeof window !== "undefined" && (window as any).__rrTour) return; // the guided tour has the stage
     setLine(text);
     setPose(image);
     setWithPremium(premiumButton);

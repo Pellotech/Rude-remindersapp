@@ -97,7 +97,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   }, [showNotification, queryClient, toast]);
 
   useEffect(() => {
-    if (showRichNotification && currentReminder && currentReminder.rudeMessage) {
+    if (showRichNotification && currentReminder && currentReminder.rudeMessage && currentReminder.id !== '__tour__') {
       if (autoPlayedRef.current === currentReminder.id) {
         console.log(`🎙️ [TTS-DIAG] Auto-play skipped — already played for reminder ${currentReminder.id}`);
         return;
@@ -133,7 +133,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   };
 
   const handleCompleteReminder = async () => {
-    if (!currentReminder) return;
+    if (!currentReminder || currentReminder.id === '__tour__') return;
 
     try {
       await apiRequest(`/api/reminders/${currentReminder.id}/complete`, { method: 'PATCH' });

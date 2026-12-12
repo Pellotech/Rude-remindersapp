@@ -386,7 +386,7 @@ export default function ReminderForm({
               <div className="rolodex-top-slot" style={{ height: "clamp(120px, 19vh, 190px)" }}>
                 <RudenessCanvas level={externalRudenessLevel ?? 3} />
               </div>
-              <div className={widgetClass}>{rudenessSlot}</div>
+              <div className={widgetClass} data-tour="slider">{rudenessSlot}</div>
             </div>
           ) : null}
 
@@ -396,7 +396,7 @@ export default function ReminderForm({
               control={form.control}
               name="originalMessage"
               render={({ field }) => (
-                <FormItem>
+                <FormItem data-tour="title">
                   <FormLabel className="dark:text-white">{tr("form.whatDoYouNeedTo")}</FormLabel>
                   <FormControl>
                     <Input
@@ -411,7 +411,7 @@ export default function ReminderForm({
             />
 
             {/* Select Date Section */}
-            <FormItem data-deck-control>
+            <FormItem data-deck-control data-tour="date">
               <FormControl>
                 <BookDatePicker
                   rudenessLevel={rudenessLevel}
@@ -483,7 +483,7 @@ export default function ReminderForm({
           {/* Widget 3 — Voice / Photo / Quotes */}
           {!isSimplifiedInterface ? (
             <div className="space-y-3">
-            <div className={widgetClass} data-deck-control>
+            <div className={widgetClass} data-deck-control data-tour="extras">
               <FeatureTabs
                 form={form}
                 voiceCharacters={voiceCharacters as any[]}
@@ -510,6 +510,7 @@ export default function ReminderForm({
           <div className={`${widgetClass} space-y-3`}>
             <Button
               ref={createButtonRef}
+              data-tour="create"
               type="submit"
               className="w-full bg-reem-navy hover:bg-[#152347] border-2 border-[#F5B942] dark:bg-reem-concrete-ocean dark:hover:bg-[#2457B8] dark:border-reem-concrete-ocean text-white font-semibold py-8 px-6 text-lg disabled:opacity-100 disabled:cursor-default"
               style={{

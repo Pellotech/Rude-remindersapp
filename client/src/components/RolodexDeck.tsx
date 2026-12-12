@@ -314,6 +314,14 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
     setIndex(Math.max(0, Math.min(count - 1, k)));
   };
 
+  // Reem's tour moves the deck with this event (detail = widget number)
+  useEffect(() => {
+    const h = (e: Event) => go(Number((e as CustomEvent).detail) || 0);
+    window.addEventListener("rr-deck-go", h);
+    return () => window.removeEventListener("rr-deck-go", h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [count, lockTop]);
+
   const bodyH = stageH - TITLE_H;
   // before the lock the widget sits at the top; once locked it settles a little above the middle
   const marginTop = locked ? Math.max(0, Math.round((bodyH - cardH) * FOCUS_RATIO)) : 0;
