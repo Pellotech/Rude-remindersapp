@@ -36,7 +36,7 @@ export const helpCategories: HelpCategory[] = [
           "Main page: where you make reminders. Swipe down through the widgets, flip the date book left and right to pick a day",
           "Reminder Bank: every upcoming and past reminder in one place, with search and a tick or cross to log how you did",
           "Stats Bank: your journey chart, level, streaks and completion rate",
-          "Settings: your account, notifications, text size and time zone, language, billing and help",
+          "Settings: your account, options (alerts, voice, Reem), text size and time zone, language, billing and help",
           "Want Reem to show you? Tap Take the App Tour or Tour of Settings at the top of Help"
         ],
         faqs: [
@@ -87,13 +87,13 @@ export const helpCategories: HelpCategory[] = [
           "Reem lives at the top of your home screen and reacts to what you do — creating, finishing or skipping reminders",
           "The top bubble shows Reem's rotating one-liners; the bottom bubble (Premium) reacts to your actions",
           "Scroll down and Reem glides along with you — tap Reem or the ✕ to send him back to his spot",
-          "Settings → Notifications → Floating Reem turns the follow-along off completely",
-          "Settings → Notifications → Nice Reem Mode makes Reem say only encouraging things",
+          "Settings → Options → Floating Reem turns the follow-along off completely",
+          "Settings → Options → Nice Reem Mode makes Reem say only encouraging things",
           "Every time you create a reminder, Reem shoves the Create Reminder button off the screen — it pops right back"
         ],
         faqs: [
-          { question: "Can I stop Reem following me when I scroll?", answer: "Yes — tap Reem or the ✕ to tuck him away until you scroll back up, or turn off Floating Reem in Settings → Notifications." },
-          { question: "Reem is too mean. Can I calm him down?", answer: "Turn on Nice Reem Mode in Settings → Notifications, or slide your reminders down to 🤗 Sympathy." }
+          { question: "Can I stop Reem following me when I scroll?", answer: "Yes — tap Reem or the ✕ to tuck him away until you scroll back up, or turn off Floating Reem in Settings → Options." },
+          { question: "Reem is too mean. Can I calm him down?", answer: "Turn on Nice Reem Mode in Settings → Options, or slide your reminders down to 🤗 Sympathy." }
         ]
       },
       {
@@ -549,7 +549,7 @@ export const helpCategories: HelpCategory[] = [
           "iPhone: Settings → Notifications → Rude Box Reminders → Allow Notifications ON",
           "Android: Settings → Apps → Rude Box Reminders → Notifications ON",
           "Check that Do Not Disturb / Focus modes allow our app",
-          "In-app: Settings → Notifications → make sure they're enabled",
+          "In-app: Settings → Options → make sure they're enabled",
           "Try creating a test reminder using the +10s Quick Reminder button"
         ],
         faqs: [

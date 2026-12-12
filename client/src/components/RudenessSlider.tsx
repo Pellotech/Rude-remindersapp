@@ -68,6 +68,11 @@ export function RudenessSlider({
     onChange(newLevel);
   };
 
+  // Labels never break mid-word: the text shrinks to fit its column instead (any language, any text size).
+  const labelWords = RUDENESS_LABELS.map((i) => tr(`rudeness.l${i.level}`));
+  const longest = Math.max(...labelWords.flatMap((w) => String(w).split(/\s+/).map((x) => x.length)), 4);
+  const labelFont = `max(7px, min(0.75rem, calc((100cqw - 28px) / 4 / ${(longest * 0.66).toFixed(2)})))`;
+
   return (
     <div
       className={cn("-mt-1", className)}
@@ -91,8 +96,9 @@ export function RudenessSlider({
             The thumb is 28px wide, so its centre runs from 14px to (width - 14px). This grid is sized so its
             five column centres land on those five points, and long names wrap inside their column instead of
             pushing things sideways (bigger text, other languages). */}
+        <div style={{ containerType: "inline-size", width: "100%" }}>
         <div
-          className="reem-tight-labels mt-3 text-xs text-reem-charcoal dark:text-reem-concrete-text"
+          className="mt-3 text-xs text-reem-charcoal dark:text-reem-concrete-text"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
@@ -107,12 +113,13 @@ export function RudenessSlider({
                 <span className={`mb-1 transition-all duration-200 ${isSelected ? "text-3xl" : "text-lg"}`}>
                   {item.emoji}
                 </span>
-                <span className={isSelected ? "font-bold" : ""} style={{ overflowWrap: "anywhere", lineHeight: 1.15, padding: "0 1px" }}>
+                <span className={isSelected ? "font-bold" : ""} style={{ whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15 }}>
                   {tr(`rudeness.l${item.level}`)}
                 </span>
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </div>

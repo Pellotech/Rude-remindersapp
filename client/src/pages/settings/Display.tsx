@@ -148,7 +148,7 @@ export default function Display() {
         <div className="py-6 px-4 space-y-8" style={{ paddingBottom: isAndroid ? 120 : isIOS ? 80 : 24 }}>
           <Section
             title="Text Size"
-            footer="Makes the words bigger everywhere in the app, including your reminders. It changes straight away. You can also change this in Settings → Notifications."
+            footer="Makes the words bigger everywhere in the app, including your reminders. It changes straight away. You can also change this in Settings → Options."
           >
             <div className="px-4 py-3">
               <TextSizeTiles value={textSize} onChange={chooseTextSize} />

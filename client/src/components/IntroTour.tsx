@@ -27,7 +27,7 @@ const CAT_SVG =
   '<path d="M12 52 h40 l-5 8 h-30 z" fill="#B8904F"/><ellipse cx="32" cy="52" rx="20" ry="3" fill="#6B3410"/></svg>';
 const CAT_URI = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(CAT_SVG)}`;
 const REMINDER_TEXT = "Buy food for your cat";
-const CAT_LINE = "I know pet food ain't cheap, but the price of snuggles is going up as we speak. You better hurry.";
+const CAT_LINE = "Your cat Mittens has been staring at this empty bowl for 40 minutes. I know pet food ain't cheap, but the price of snuggles is going up as we speak. You better hurry.";
 
 // ── driving the real screen ───────────────────────────────────────────────────
 function setInputValue(el: HTMLInputElement, v: string) {

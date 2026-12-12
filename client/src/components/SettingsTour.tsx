@@ -14,8 +14,8 @@ type Row = { key: string; title: string; icon: React.ReactNode; line: string; po
 const ALL_ROWS: Row[] = [
   { key: "personal", title: "Personal information", icon: <User size={18} />, pose: "Rudy_punching_forward",
     line: "Your name, nickname and password live here. So does Delete Account, but I'd take that personally." },
-  { key: "notifications", title: "Notifications", icon: <Bell size={18} />, pose: "Rudy_walking",
-    line: "Push, email and voice alerts. Set how rude I start out and which voice reads to you. Nice Reem Mode is in here too, for the fragile." },
+  { key: "notifications", title: "Options", icon: <Bell size={18} />, pose: "Rudy_walking",
+    line: "Push, email and voice alerts, how rude I start out, which voice reads to you, and Nice Reem Mode for the fragile. Most of what you can tweak lives here." },
   { key: "display", title: "Text size and time zone", icon: <Type size={18} />, pose: "Rudy_sitting_upright",
     line: "Make the letters bigger and set your time zone, so I nag you at the right hour and not in the middle of the night." },
   { key: "language", title: "Language", icon: <Globe size={18} />, pose: "Rudy_smirk_content",

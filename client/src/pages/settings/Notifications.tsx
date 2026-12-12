@@ -142,7 +142,7 @@ export default function Notifications() {
               <Home className="h-5 w-5" />
             </button>
           </div>
-          <h1 className="text-title-lg font-bold text-white px-4">Notifications</h1>
+          <h1 className="text-title-lg font-bold text-white px-4">Options</h1>
           <p className="text-note text-ui-label-2 px-4 pb-2">Changes save automatically.</p>
         </div>
 
