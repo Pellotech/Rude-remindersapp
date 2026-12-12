@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { ArrowRight, X } from "lucide-react";
 import { palette } from "@/lib/theme";
 import { useNotificationContext } from "@/components/NotificationProvider";
+import { RUDENESS_COLORS } from "@/components/RudenessSlider";
 
 /**
  * IntroTour — Reem takes over the REAL Main page. He walks in from the side, the rest of the screen
@@ -69,21 +70,21 @@ const deckIndexOf = (el: Element) => {
 
 type Step = { line: string; pose: string; target?: string; act?: () => Promise<void> | void; next?: string };
 const STEPS: Step[] = [
-  { pose: "Rudy_confident_arms_crossed", line: "Oh good, you showed up. I'm Reem. I'll take over for a minute and show you around. Hands off, I've got this." },
+  { pose: "Rudy_confident_arms_crossed", line: "Oh good, you showed up. I'm Reem. I'll take over for a minute. Hands off, I've got this." },
   { pose: "Rudy_punching_forward", target: '[data-tour="slider"]', act: () => moveSlider(5),
-    line: "This is the first widget. Slide it to set how rude I get. Gentle, or the kind your mother warned you about." },
+    line: "Slide this to set how rude I get. Gentle, or the kind your mother warned you about." },
   { pose: "Rudy_walking", target: '[data-tour="slider"]', act: async () => { await sleep(1500); window.dispatchEvent(new CustomEvent("rr-deck-go", { detail: 1 })); },
-    line: "Swipe down to reach the next widget. Down. With your thumb. Yes, that one. Watch." },
+    line: "Swipe down for the next widget. Down. With your thumb. Watch." },
   { pose: "Rudy_sitting_upright", target: '[data-tour="title"]', act: typeReminder,
-    line: "Tell me what to nag you about. Watch, I'll type something your cat would care about." },
+    line: "Tell me what to nag you about. I'll type something your cat would care about." },
   { pose: "Rudy_smirk_content", target: '[data-tour="date"]', act: pickDate,
-    line: "Then pick a day and a time with the date book. Flip the pages, tap Select. A stamp lands once you're locked in." },
+    line: "Now pick a day and time in the date book. Flip, tap Select. A stamp lands when you're locked in." },
   { pose: "Rudy_idle_smile", target: '[data-tour="extras"]',
-    line: "Voice, photos and quotes live here. Add a photo if you like. I'll wave it at you when it's time." },
+    line: "Voice, photos and quotes live here. Add a photo and I'll wave it at you when it's time." },
   { pose: "Rudy_thumbs_up_smile", target: '[data-tour="create"]', next: "Create it",
     line: "Now hit Create. Go on, I'll wait. Not for long." },
   { pose: "Rudy_smirk_content",
-    line: "There. Was that so hard? Your cat says thank you. Everything's back how you left it. More stops are coming, so go on, nag yourself." },
+    line: "There. Was that so hard? Your cat says thank you. Everything's back how you left it. Now go nag yourself." },
 ];
 
 interface IntroTourProps { isOpen: boolean; onClose: () => void }
@@ -92,7 +93,8 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
   const [step, setStep] = useState(0);
   const [hidden, setHidden] = useState(false);
   const [hole, setHole] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const [walked, setWalked] = useState(false);
+  // Reem's stage, same as the side Reem: he walks in, talks, and walks back out
+  const [stage, setStage] = useState<"walkIn" | "talking" | "walkOut">("walkIn");
   const saved = useRef<{ title: string; level: number } | null>(null);
   const notif = useNotificationContext() as any;
 
@@ -100,10 +102,10 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
   useEffect(() => {
     if (!isOpen) return;
     (window as any).__rrTour = true;
-    setStep(0); setHidden(false); setWalked(false);
+    setStep(0); setHidden(false); setStage("walkIn");
     saved.current = { title: titleInput()?.value || "", level: sliderLevel() };
     window.scrollTo({ top: 0 });
-    const t = setTimeout(() => setWalked(true), 80);
+    const t = setTimeout(() => setStage("talking"), 700);
     return () => {
       clearTimeout(t);
       const s = saved.current;
@@ -166,14 +168,16 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
     setStep(STEPS.length - 1);
     setHidden(false);
   };
+  // walk out like the side Reem (flipped, same speed), then really close
+  const finish = () => { setStage("walkOut"); setTimeout(onClose, 550); };
   const next = () => {
-    if (last) onClose();
+    if (last) finish();
     else if (step === STEPS.length - 2) void showPopup();
     else setStep(step + 1);
   };
   const back = () => { if (step > 0) setStep(step - 1); };
 
-  const panelOnTop = hole ? hole.y + hole.h / 2 > window.innerHeight * 0.52 : false;
+  const edge = RUDENESS_COLORS[sliderLevel()] || "#111";
   const primary: React.CSSProperties = { display: "flex", alignItems: "center", gap: 6, fontSize: 15, fontWeight: 700, color: "#fff", background: palette.gold, border: "none", borderRadius: 10, padding: "10px 22px" };
   const ghost: React.CSSProperties = { fontSize: 15, color: palette.brown, background: "#fff", border: `1.5px solid ${palette.gold}`, borderRadius: 10, padding: "9px 18px" };
 
@@ -190,29 +194,38 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
       <div style={{ position: "fixed", inset: 0 }} />
 
       {/* top: progress and Cancel tour */}
-      <div style={{ position: "fixed", left: 0, right: 0, top: 0, paddingTop: "calc(env(safe-area-inset-top) + 8px)", padding: "calc(env(safe-area-inset-top) + 8px) 16px 0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div style={{ position: "fixed", left: 0, right: 0, top: 0, padding: "calc(env(safe-area-inset-top) + 8px) 16px 0", display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 2 }}>
         <div style={{ display: "flex", gap: 5 }}>
           {STEPS.map((_, i) => (
             <div key={i} style={{ height: 6, width: i === step ? 22 : 8, borderRadius: 3, background: i === step ? palette.gold : i < step ? palette.green : "rgba(255,255,255,.45)", transition: "all .25s" }} />
           ))}
         </div>
-        <button onClick={onClose} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: "#fff", background: "rgba(0,0,0,.45)", border: "none", borderRadius: 14, padding: "6px 12px" }}>
+        <button onClick={finish} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: "#fff", background: "rgba(0,0,0,.45)", border: "none", borderRadius: 14, padding: "6px 12px" }}>
           Cancel tour <X size={16} />
         </button>
       </div>
 
-      {/* Reem walks in from the side and talks */}
-      <div style={{ position: "fixed", left: 12, right: 12, ...(panelOnTop ? { top: "calc(env(safe-area-inset-top) + 52px)" } : { bottom: "calc(env(safe-area-inset-bottom) + 14px)" }) }}>
-        <div style={{ display: "flex", alignItems: "flex-end", gap: 6 }}>
-          <img key={s.pose} src={POSE(s.pose)} alt="Reem" style={{ width: 86, height: "auto", flexShrink: 0, transform: walked ? "none" : "translateX(-140%)", transition: "transform .55s cubic-bezier(.2,.9,.3,1)", filter: "drop-shadow(0 4px 8px rgba(0,0,0,.35))" }} />
-          <div style={{ background: "#fff", border: `1.5px solid ${palette.ink}`, borderRadius: 14, padding: "10px 12px", fontSize: 15, lineHeight: 1.4, color: palette.ink, marginBottom: 6, opacity: walked ? 1 : 0, transition: "opacity .3s .35s" }}>
-            {s.line}
+      {/* Reem: the same walk-in, figure and speech bubble as the side Reem (see .reem-pop in index.css) */}
+      <div className={`reem-pop reem-pop-${stage}`} dir="ltr" style={{ pointerEvents: "none" }}>
+        <img
+          src={stage === "talking" ? POSE(s.pose) : POSE("Rudy_walking")}
+          alt="Reem"
+          className={`reem-pop-figure${stage === "walkOut" ? " reem-pop-flip" : ""}`}
+          draggable={false}
+        />
+        {stage === "talking" && (
+          <div className="reem-pop-bubble" style={{ borderColor: edge, cursor: "default" }} role="status">
+            <span className="reem-pop-tail" style={{ borderRightColor: edge }} />
+            <span className="reem-pop-tail-inner" />
+            <p className="reem-pop-line">{s.line}</p>
           </div>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 6 }}>
-          <button onClick={back} style={{ ...ghost, visibility: step > 0 ? "visible" : "hidden" }}>Back</button>
-          <button onClick={next} style={primary}>{last ? "Finish" : s.next || "Next"} <ArrowRight size={16} /></button>
-        </div>
+        )}
+      </div>
+
+      {/* Back / Next, down where the thumb is */}
+      <div style={{ position: "fixed", left: 16, right: 16, bottom: "calc(env(safe-area-inset-bottom) + 18px)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <button onClick={back} style={{ ...ghost, visibility: step > 0 && stage === "talking" ? "visible" : "hidden" }}>Back</button>
+        <button onClick={next} style={primary}>{last ? "Finish" : s.next || "Next"} <ArrowRight size={16} /></button>
       </div>
     </div>,
     document.body,
