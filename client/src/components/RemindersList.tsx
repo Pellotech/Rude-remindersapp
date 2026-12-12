@@ -370,10 +370,10 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                         </div>
 
                         {/* Right: action buttons */}
-                        <div className="flex items-center gap-0.5 flex-shrink-0">
+                        <div className="flex items-center gap-1.5 flex-shrink-0">
                           {/* Share — all past reminders, status-specific text for logged ones */}
                           {isPast && (
-                            <div className="[&_svg]:hidden">
+                            <div className="[&_svg]:hidden [&_button]:!h-9 [&_button]:!px-3.5 [&_button]:!text-[13px] [&_button]:!rounded-xl">
                               <ShareButton
                                 reminder={reminder}
                                 message={isLogged ? shareMessage : undefined}
@@ -387,8 +387,8 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                             <>
                               <button
                                 type="button"
-                                style={{ border: `2.5px solid ${palette.green}`, borderRadius: '50%', padding: '3px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                                className="h-7 w-7 hover:bg-green-50 transition-colors text-base leading-none"
+                                style={{ border: `2px solid ${palette.green}`, borderRadius: '12px', background: '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                className="h-9 w-9 active:scale-95 hover:bg-green-100 transition-all text-xl leading-none"
                                 onClick={(e) => {
                                   const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                                   setEmojiToast({ reminderId: reminder.id, type: 'did', x: rect.left + rect.width / 2, y: rect.top });
@@ -403,8 +403,8 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                               </button>
                               <button
                                 type="button"
-                                style={{ border: `2.5px solid ${palette.red}`, borderRadius: '50%', padding: '3px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                                className="h-7 w-7 hover:bg-red-50 transition-colors text-base leading-none"
+                                style={{ border: `2px solid ${palette.red}`, borderRadius: '12px', background: '#FEF2F2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                className="h-9 w-9 active:scale-95 hover:bg-red-100 transition-all text-xl leading-none"
                                 onClick={(e) => {
                                   const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                                   setEmojiToast({ reminderId: reminder.id, type: 'didnt', x: rect.left + rect.width / 2, y: rect.top });

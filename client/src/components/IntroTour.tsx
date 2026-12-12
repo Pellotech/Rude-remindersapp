@@ -279,7 +279,7 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
 
       <div style={{ padding: "0 16px 6px", fontSize: 12, color: palette.textFaint }}>Demo</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 4, padding: "0 16px 6px" }}>
-        {["Create", "Reminder Bank", "Stats Bank"].map((t, i) => (
+        {["Main page", "Reminder Bank", "Stats Bank"].map((t, i) => (
           <div key={t} style={{ textAlign: "center", fontSize: 13, padding: "7px 2px", borderRadius: 10, background: i === tabIdx ? "#fff" : palette.sand, color: i === tabIdx ? palette.ink : palette.textMuted, fontWeight: i === tabIdx ? 700 : 400, border: i === tabIdx ? `1.5px solid ${palette.gold}` : "1.5px solid transparent", transition: "all .25s" }}>
             {t}
           </div>
