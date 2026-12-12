@@ -5,8 +5,8 @@ import { palette } from "@/lib/theme";
 
 /**
  * IntroTour — Reem's guided tour. Plays on a dummy copy of the screens, so nothing is saved
- * and no real reminder or notification is created. This version covers the Create tab (8 steps);
- * Reminder Bank, Stats Bank and Settings stops get added after it.
+ * and no real reminder or notification is created. Covers Create (8 steps), Reminder Bank (2) and Stats Bank (2);
+ * Settings stops get added after.
  */
 const RUDY_BASE = "/rudy/";
 const REEM_POSES = [
@@ -18,6 +18,10 @@ const REEM_POSES = [
   "Rudy_mischief_smirk_transparent.png",         // 5 rudeness
   "Rudy_idle_smile_transparent.png",             // 6 photo
   "Rudy_thumbs_up_smile_transparent.png",        // 7 create
+  "Rudy_leaning_transparent.png",                // 8 reminder bank
+  "Rudy_standing_arms_crossed_sideways_transparent.png", // 9 did it / missed
+  "Rudy_relaxing_leaning_transparent.png",       // 10 stats journey
+  "big_fist_bump_standing_transparent.png",      // 11 levels + tiles
 ].map((f) => `${RUDY_BASE}${f}`);
 
 const LINES = [
@@ -29,6 +33,10 @@ const LINES = [
   "Slide this to set how rude I get. Gentle, or the kind your mother warned you about.",
   "Add a photo if you like. I'll wave it at you when it's time. Proof you had a plan.",
   "Now hit Create. Go on, I'll wait. Not for long.",
+  "Welcome to the Reminder Bank. Everything you've promised lives here, upcoming and past. Search it when you forget what you swore to do.",
+  "Did it? Tap the tick. Skipped it? Tap the cross. Be honest, I'll know. Logged ones clear after 24 hours.",
+  "This is the Stats Bank. Your journey in a chart: this week, 10 weeks, this year. Numbers don't lie. Unlike you.",
+  "Start as a Rookie. Hit 66 days and you're a Champion. Streaks, best day, completion rate. All here, all judging you.",
 ];
 const DONE_LINE = "There. Was that so hard? Your cat says thank you. Next stop: the Reminder Bank.";
 const TOTAL = LINES.length;
@@ -94,6 +102,60 @@ function Scene({ step, created }: { step: number; created: boolean }) {
     </div>
   );
 
+  if (step === 8)
+    return (
+      <>
+        <div style={{ ...card, ...hl, padding: "9px 12px", color: palette.textMuted }}>🔍 Search reminders</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: palette.textSoft, margin: "4px 2px" }}>Upcoming (1)</div>
+        <div style={card}><b>{REMINDER_TEXT}</b><div style={{ fontSize: 12, color: palette.textMuted, marginTop: 2 }}>Tomorrow · 6 PM</div></div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: palette.textSoft, margin: "4px 2px" }}>Past (1)</div>
+        <div style={{ ...card, ...dim }}><b>Call your mother</b><div style={{ fontSize: 12, color: palette.textMuted, marginTop: 2 }}>Yesterday · 5 PM</div></div>
+      </>
+    );
+  if (step === 9)
+    return (
+      <>
+        <div style={{ fontSize: 12, fontWeight: 700, color: palette.textSoft, margin: "4px 2px" }}>Past (1)</div>
+        <div style={{ ...card, ...hl }}>
+          <b>Call your mother</b>
+          <div style={{ fontSize: 12, color: palette.textMuted, marginTop: 2 }}>Yesterday · 5 PM</div>
+          <div style={{ display: "flex", gap: 10, marginTop: 10, alignItems: "center" }}>
+            <span style={{ background: palette.green, color: "#fff", borderRadius: 10, padding: "6px 16px", fontWeight: 700 }}>✓ Did it</span>
+            <span style={{ background: palette.redDeep, color: "#fff", borderRadius: 10, padding: "6px 16px", fontWeight: 700 }}>✗ Missed</span>
+            <span style={{ marginLeft: "auto", fontSize: 12, color: palette.textMuted }}>🗑</span>
+          </div>
+        </div>
+      </>
+    );
+  if (step === 10)
+    return (
+      <div style={{ ...card, ...hl }}>
+        <b style={{ color: palette.gold }}>My Journey</b>
+        <div style={{ display: "flex", gap: 6, marginTop: 8 }}>
+          <span style={chip(true)}>This Week</span><span style={chip(false)}>10 Weeks</span><span style={chip(false)}>This Year</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 90, marginTop: 14 }}>
+          {[30, 55, 40, 75, 60, 90, 70].map((h, i) => (
+            <div key={i} style={{ flex: 1, height: `${h}%`, background: i === 5 ? palette.redDeep : palette.gold, borderRadius: 4 }} />
+          ))}
+        </div>
+      </div>
+    );
+  if (step === 11)
+    return (
+      <>
+        <div style={{ ...card, ...hl }}>
+          <b>🌱 Rookie</b>
+          <div style={{ marginTop: 8, height: 8, background: palette.sand, borderRadius: 4 }}><div style={{ width: "35%", height: 8, background: palette.green, borderRadius: 4 }} /></div>
+          <div style={{ fontSize: 12, color: palette.textMuted, marginTop: 6 }}>Next: 💪 Getting There at 7 days. Top: 🏆 Champion at 66.</div>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+          {[["Completion rate", "82%"], ["Current streak", "5"], ["Best day", "Tue"], ["Total done", "23"]].map(([l, v]) => (
+            <div key={l} style={{ ...card, marginBottom: 0, ...hl }}><div style={{ fontSize: 11, color: palette.textMuted }}>{l}</div><b style={{ fontSize: 18 }}>{v}</b></div>
+          ))}
+        </div>
+      </>
+    );
   if (step === 0) return <><div style={{ ...card, ...dim }}>Rudeness slider</div><div style={{ ...card, ...dim }}>Date book</div><div style={{ ...card, ...dim }}>Photo and voice</div></>;
   if (step === 1 || step === 4) return dateBook;
   if (step === 2)
@@ -183,13 +245,14 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
 
   const last = step === TOTAL - 1;
   const next = () => {
-    if (!last) setStep(step + 1);
-    else if (!created) setCreated(true);
+    if (step === 7 && !created) setCreated(true);
+    else if (!last) setStep(step + 1);
     else onClose();
   };
   const back = () => { if (step > 0) { setStep(step - 1); setCreated(false); } };
-  const line = last && created ? DONE_LINE : LINES[step];
-  const btn = last ? (created ? "Finish" : "Create it") : "Next";
+  const line = step === 7 && created ? DONE_LINE : LINES[step];
+  const btn = last ? "Finish" : step === 7 && !created ? "Create it" : "Next";
+  const tabIdx = step < 8 ? 0 : step < 10 ? 1 : 2;
 
   return createPortal(
     <div
@@ -215,6 +278,13 @@ export function IntroTour({ isOpen, onClose }: IntroTourProps) {
       </div>
 
       <div style={{ padding: "0 16px 6px", fontSize: 12, color: palette.textFaint }}>Demo</div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 4, padding: "0 16px 6px" }}>
+        {["Create", "Reminder Bank", "Stats Bank"].map((t, i) => (
+          <div key={t} style={{ textAlign: "center", fontSize: 13, padding: "7px 2px", borderRadius: 10, background: i === tabIdx ? "#fff" : palette.sand, color: i === tabIdx ? palette.ink : palette.textMuted, fontWeight: i === tabIdx ? 700 : 400, border: i === tabIdx ? `1.5px solid ${palette.gold}` : "1.5px solid transparent", transition: "all .25s" }}>
+            {t}
+          </div>
+        ))}
+      </div>
 
       <div style={{ flex: 1, overflowY: "auto", padding: "4px 16px" }}>
         <Scene step={step} created={created} />
