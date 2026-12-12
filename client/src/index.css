@@ -515,3 +515,9 @@ html.dark .rolodex-fan button.on { background: #555555; }
 html.dark .swipe-hint-text { background: rgba(85,85,85,.92); color: #fff; }
 html.dark .swipe-hint { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .swipe-hint-chev { animation: none; } }
+
+/* Login screen: rose art over the cream, behind the white login and social sign-in cards.
+   Files go in client/public (login-roses-phone.webp, login-roses-tablet.webp); if they are missing the plain cream shows. */
+.login-roses { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: url('/login-roses-phone.webp') left center / cover no-repeat; }
+@media (min-width: 700px) { .login-roses { background-image: url('/login-roses-tablet.webp'); } }
+html.dark .login-roses { filter: grayscale(1); opacity: .55; }
