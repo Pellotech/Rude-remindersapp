@@ -551,6 +551,12 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                   </div>
                 </div>
               )}
+              {/* Several days picked: a sticky note on the left page, on the days they chose, says the hour is shared */}
+              {selectedDates.length > 1 && isPageSelected(displayIdx) && (
+                <div className="rr-sticky" style={{ ['--sn-fs' as any]: isTablet ? '15px' : '10.5px' }}>
+                  <span style={{ position: 'relative' }}>{tr("book.sameTime")}</span>
+                </div>
+              )}
             </div>
 
             {/* Right page: the chosen day; turns forward when you go to a later day */}
@@ -570,16 +576,6 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                   background: '#FEF9C3', color: palette.brown, fontSize: 9, fontWeight: 600,
                   padding: '2px 8px', borderRadius: 20, whiteSpace: 'nowrap',
                 }}>{tr("book.today")}</div>
-              )}
-
-              {/* Several days picked: one time for all of them */}
-              {selectedDates.length > 1 && (
-                <div style={{
-                  position: 'absolute', bottom: 4, left: '50%', transform: 'translateX(-50%)', zIndex: 8,
-                  background: '#FEF9C3', color: palette.brown, fontSize: 9, fontWeight: 600, lineHeight: 1.2,
-                  padding: '2px 8px', borderRadius: 20, maxWidth: '92%', textAlign: 'center',
-                  boxShadow: '0 1px 2px rgba(0,0,0,.25)',
-                }}>{tr("book.sameTime")}</div>
               )}
 
               <div ref={contentRef} key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
@@ -807,7 +803,6 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         return (
           <Card className="border-reem-gold rr-time-reveal">
             <CardContent className="pt-3 pb-3">
-              {selectedDates.length > 1 && <p className="rr-same-time">{tr("book.sameTime")}</p>}
               <div className="flex gap-2 items-stretch">
                 <div className={cn("flex flex-col min-w-0", hourOpen ? "flex-1" : "flex-shrink-0")}>
                 <span className="rr-time-label">{tr("book.hour")}</span>

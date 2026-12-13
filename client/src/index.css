@@ -179,8 +179,6 @@ html.dark { --cg-summary-muted: #4A4A4A; }
 .rr-time-divider { background: #E3D6B8; }
 html.dark .rr-time-divider { background: var(--cg-edge); }
 
-.rr-same-time { font-size: 11px; font-weight: 600; line-height: 1.25; color: #6b4a1f; background: #FDF3E3; border-radius: 999px; padding: 4px 10px; margin: 0 0 8px; display: inline-block; }
-
 /* Tiny "Hour" / "Minutes" captions above the time chips in the date picker */
 .rr-time-label { font-size: 10px; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4A4A; margin: 0 0 3px 4px; white-space: nowrap; }
 
@@ -582,3 +580,20 @@ html.dark .login-roses { filter: grayscale(1); opacity: .55; }
 @keyframes loginThumbs { 0%,100% { transform: none; } 12% { transform: rotate(-7deg) scale(1.07); } 24% { transform: rotate(3deg) scale(1.02); } 36% { transform: rotate(-7deg) scale(1.07); } 50% { transform: none; } }
 @keyframes loginBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .login-reem-figure { animation: none; } }
+
+/* Sticky note on the book's left page: square at normal size, grows with the text size and long translations */
+.rr-sticky {
+  position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%) rotate(-4deg);
+  font-size: var(--sn-fs, 10.5px); width: 7em; min-height: 7em; max-width: 96%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 1.1em 0.7em 0.7em; color: #000; font-weight: 700; line-height: 1.12; z-index: 4; pointer-events: none;
+  font-family: "Bradley Hand", "Marker Felt", "Segoe Print", "Comic Sans MS", cursive;
+  background: linear-gradient(180deg, #F5E293 0%, #EFD579 100%);
+  box-shadow: 0 4px 6px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.45);
+  overflow-wrap: break-word; hyphens: manual;
+}
+.rr-sticky::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 0.9em; background: rgba(255,255,255,.22); }
+.rr-sticky::after { content: ""; position: absolute; right: 0; bottom: 0; width: 1.2em; height: 1.2em;
+  background: linear-gradient(315deg, #E7D9A8 50%, rgba(0,0,0,.14) 50%); }
+html[data-text-size="large"] .rr-sticky { font-size: calc(var(--sn-fs, 10.5px) * 1.15); }
+html[data-text-size="xlarge"] .rr-sticky { font-size: calc(var(--sn-fs, 10.5px) * 1.3); }
