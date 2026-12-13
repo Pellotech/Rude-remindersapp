@@ -76,7 +76,7 @@ export function FeatureTabs({
               if (opening) onVoiceTap?.();
             }}
           className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold transition-all focus:outline-none ${
-            activeFeatureTab === 'voice' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#5E5E5E]'
+            activeFeatureTab === 'voice' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-black dark:hover:bg-[#5E5E5E]'
           }`}
         >
           <Volume2 className="h-5 w-5" />
@@ -93,12 +93,12 @@ export function FeatureTabs({
               else { gateAttachments(() => { setActiveFeatureTab('photo'); onPhotoTap?.(); }); }
             }}
             className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold border-l border-r border-reem-gold-dark dark:border-reem-concrete-widget transition-all relative focus:outline-none ${
-              activeFeatureTab === 'photo' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#5E5E5E]'
+              activeFeatureTab === 'photo' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-black dark:hover:bg-[#5E5E5E]'
             }`}
           >
             <Camera className="h-5 w-5" />
             {tr("features.photo")}{selectedAttachments.length > 0 ? ` (${selectedAttachments.length})` : ''}
-            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-reem-charcoal/50 dark:text-white/60" />}
+            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-reem-charcoal/50 dark:text-black/60" />}
             <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'photo' ? 'bg-reem-charcoal dark:bg-white' : 'bg-transparent'}`} />
           </button>
         )}
@@ -112,12 +112,12 @@ export function FeatureTabs({
               else { gateQuotes(() => { setActiveFeatureTab('quotes'); onQuotesTap?.(); }); }
             }}
             className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold transition-all relative focus:outline-none ${
-              activeFeatureTab === 'quotes' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-white dark:hover:bg-[#5E5E5E]'
+              activeFeatureTab === 'quotes' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-black dark:hover:bg-[#5E5E5E]'
             }`}
           >
             <Quote className="h-5 w-5" />
             {tr("features.quotes")}
-            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-reem-charcoal/50 dark:text-white/60" />}
+            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-reem-charcoal/50 dark:text-black/60" />}
             <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'quotes' ? 'bg-reem-charcoal dark:bg-white' : 'bg-transparent'}`} />
           </button>
         )}
@@ -156,7 +156,7 @@ export function FeatureTabs({
                     return (
                       <SelectItem key={character.id} value={character.id}>
                         <span className="flex items-center gap-2 text-body-sm text-reem-charcoal">
-                          <span className="w-4 text-center text-xs">{isLocked ? '🔒' : isSelected ? '✓' : ''}</span>
+                          <span className="w-4 text-center text-xs">{isLocked ? '🔒' : ''}</span>
                           <span>{character.name}</span>
                         </span>
                       </SelectItem>
