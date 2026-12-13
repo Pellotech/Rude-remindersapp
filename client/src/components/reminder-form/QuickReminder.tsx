@@ -45,7 +45,7 @@ export function QuickReminder({ onPick }: { onPick: (option: (typeof QUICK_TIMES
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="quick-drawer">
-        <div className="mt-2 p-4 bg-reem-cream rounded-lg border border-reem-cream">
+        <div className="mt-2 p-4 bg-reem-cream rounded-lg border border-reem-cream cg-menu">
         <div className="grid grid-cols-4 gap-2">
           {QUICK_TIMES.map((option) => (
             <Button
@@ -53,7 +53,7 @@ export function QuickReminder({ onPick }: { onPick: (option: (typeof QUICK_TIMES
               type="button"
               variant="outline"
               size="sm"
-              className="flex items-center justify-center p-2 h-10 bg-white hover:bg-reem-cream border border-reem-gold hover:border-reem-gold-dark text-reem-charcoal font-semibold text-sm rounded-lg"
+              className="flex items-center justify-center p-2 h-10 bg-white hover:bg-reem-cream border border-reem-gold hover:border-reem-gold-dark text-reem-charcoal font-semibold text-sm rounded-lg cg-chip"
               onClick={() => onPick(option)}
             >
               {tr(`quick.t.${option.shortLabel}`)}

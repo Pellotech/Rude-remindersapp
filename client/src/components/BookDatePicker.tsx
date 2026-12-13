@@ -812,7 +812,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                           disabled={isPast}
                           className={cn(
                             "h-12 min-w-[90px] rounded-full shadow-sm text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all",
-                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink dark:hover:bg-[#2457B8] dark:hover:text-white dark:active:bg-[#2457B8] dark:active:text-white",
+                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink cg-press-blue",
                             isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white",
                             isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
                           )}
@@ -837,7 +837,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                           disabled={isPast}
                           className={cn(
                             "h-12 min-w-[72px] rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 transition-all",
-                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink dark:hover:bg-[#2457B8] dark:hover:text-white dark:active:bg-[#2457B8] dark:active:text-white",
+                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink cg-press-blue",
                             isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white",
                             isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
                           )}
