@@ -483,7 +483,16 @@ export default function ReminderForm({
           {/* Widget 3 — Voice / Photo / Quotes */}
           {!isSimplifiedInterface ? (
             <div className="space-y-3">
-            <div className={widgetClass} data-deck-control data-tour="extras">
+            <div className={`${widgetClass} space-y-3`} data-deck-control data-tour="extras">
+              {scheduleValid && (
+                <ScheduleSummary
+                  form={form}
+                  selectedVoice={selectedVoice}
+                  voiceCharacters={voiceCharacters as any[]}
+                  attachmentsCount={selectedAttachments.length}
+                  selectedCategory={selectedCategory}
+                />
+              )}
               <FeatureTabs
                 form={form}
                 voiceCharacters={voiceCharacters as any[]}
@@ -508,6 +517,15 @@ export default function ReminderForm({
           {/* Widget 4 — Create Reminder + Quick Reminder */}
           <div className="space-y-3">
           <div className={`${widgetClass} space-y-3`}>
+            {scheduleValid && (
+              <ScheduleSummary
+                form={form}
+                selectedVoice={selectedVoice}
+                voiceCharacters={voiceCharacters as any[]}
+                attachmentsCount={selectedAttachments.length}
+                selectedCategory={selectedCategory}
+              />
+            )}
             <Button
               ref={createButtonRef}
               data-tour="create"

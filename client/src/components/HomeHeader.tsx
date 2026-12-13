@@ -67,6 +67,7 @@ export function HomeHeader({
       onNudgeHandled={onNudgeHandled}
       onPremiumPress={onPremiumPress}
       borderColor={badgeColor}
+      rudenessLevel={rudenessLevel}
     />
   );
 
