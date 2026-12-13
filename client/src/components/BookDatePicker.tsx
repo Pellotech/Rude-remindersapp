@@ -675,6 +675,9 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             ),
           }}
           onMouseEnter={e => {
+            // Touch screens fake a hover on tap, which left the button gold when the book opened
+            if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) return;
+            if (displayIdx !== 0 && currentDisplaySelected) return;
             (e.currentTarget as HTMLButtonElement).style.background = palette.gold;
             (e.currentTarget as HTMLButtonElement).style.color = '#fff';
           }}
