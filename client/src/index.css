@@ -159,9 +159,8 @@ html.dark .cg-chip:hover { background-color: var(--cg-menu-hover); color: var(--
 html.dark .cg-selected-blue, html.dark .cg-selected-blue:hover { background-color: var(--cg-press); color: var(--cg-press-text); }
 
 /* The schedule summary bar (date, level, voice...) shown at the top of widgets 2, 3 and 4.
-   Regular text size keeps its size; Large and Billboard get more room, and the icons can wrap. */
-html[data-text-size="large"] .rr-summary { padding-top: 0.8rem; padding-bottom: 0.8rem; min-height: 3.4rem; }
-html[data-text-size="xlarge"] .rr-summary { padding-top: 1rem; padding-bottom: 1rem; min-height: 4rem; }
+   It grows only as far as its own text and icons need (they wrap onto a second line if they must). */
+.rr-summary { line-height: 1.35; }
 html.dark .rr-summary-right { color: var(--cg-summary-muted); }
 html.dark { --cg-summary-muted: #4A4A4A; }
 
