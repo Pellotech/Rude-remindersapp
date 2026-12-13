@@ -164,6 +164,17 @@ html.dark .cg-selected-blue, html.dark .cg-selected-blue:hover { background-colo
 html.dark .rr-summary-right { color: var(--cg-summary-muted); }
 html.dark { --cg-summary-muted: #4A4A4A; }
 
+/* Date picker time row: the hours reveal themselves, then the minutes slide in while the chosen hour shrinks into the corner */
+@keyframes rrTimeReveal { from { opacity: 0; transform: translateY(-10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes rrChipIn { from { opacity: 0; transform: translateY(6px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes rrChipSqueeze { from { transform: scale(1.3); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@keyframes rrMinutesIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+.rr-time-reveal { animation: rrTimeReveal 0.32s cubic-bezier(.2, .8, .2, 1) both; }
+.rr-chip-in { animation: rrChipIn 0.26s cubic-bezier(.2, .8, .2, 1) both; }
+.rr-chip-squeeze { animation: rrChipSqueeze 0.3s cubic-bezier(.2, .8, .2, 1) both; transform-origin: left center; }
+.rr-minutes-in { animation: rrMinutesIn 0.3s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .rr-time-reveal, .rr-chip-in, .rr-chip-squeeze, .rr-minutes-in { animation: none; } }
+
 /* Tiny "Hour" / "Minutes" captions above the time chips in the date picker */
 .rr-time-label { font-size: 10px; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4A4A; margin: 0 0 3px 4px; white-space: nowrap; }
 

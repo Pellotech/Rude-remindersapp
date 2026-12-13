@@ -793,16 +793,16 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           ? (slots.find((x) => x.value === selectedHour)?.display ?? '').replace(':00 ', ' ')
           : '';
         const minuteChip = QUARTER_SLOTS.find((x) => x.value === selectedMinute)?.label ?? ':00';
-        const chipCls = "h-12 px-4 rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 bg-reem-red-deep text-white hover:bg-[#a83030] cg-selected-blue";
+        const chipCls = "rr-chip-squeeze h-11 px-3 rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 bg-reem-red-deep text-white hover:bg-[#a83030] cg-selected-blue";
         return (
-          <Card className="border-reem-gold">
+          <Card className="border-reem-gold rr-time-reveal">
             <CardContent className="pt-3 pb-3">
               <div className="flex gap-2 items-stretch">
                 <div className={cn("flex flex-col min-w-0", hourOpen ? "flex-1" : "flex-shrink-0")}>
                 <span className="rr-time-label">{tr("book.hour")}</span>
                 {hourOpen ? (
                   <div ref={hourRowRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide min-w-0">
-                    {slots.map((slot) => {
+                    {slots.map((slot, si) => {
                       const isSel  = selectedHour === slot.value;
                       const isPast = isTimeInPast(slot.value);
                       return (
@@ -812,8 +812,9 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                           type="button"
                           onClick={() => !isPast && handleHourSelect(slot.value)}
                           disabled={isPast}
+                          style={{ animationDelay: `${Math.min(si, 8) * 28}ms` }}
                           className={cn(
-                            "h-12 min-w-[90px] rounded-full shadow-sm text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all",
+                            "rr-chip-in h-12 min-w-[90px] rounded-full shadow-sm text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all",
                             !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
                             isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white cg-selected-blue",
                             isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
@@ -830,7 +831,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 {selectedHour !== null && <div aria-hidden="true" className="rr-time-divider self-stretch w-[2px] rounded-full flex-shrink-0 mx-0.5 bg-[#CFCFCF]" />}
 
                 {selectedHour !== null && (
-                <div className={cn("flex flex-col min-w-0", timeFocus === 'minute' ? "flex-1" : "flex-shrink-0")}>
+                <div className={cn("rr-minutes-in flex flex-col min-w-0", timeFocus === 'minute' ? "flex-1" : "flex-shrink-0")}>
                 <span className="rr-time-label">{tr("book.minutes")}</span>
                 {timeFocus === 'minute' ? (
                   <div className={cn("flex gap-2 overflow-x-auto pb-1 scrollbar-hide min-w-0", isTablet && "justify-center")}>
