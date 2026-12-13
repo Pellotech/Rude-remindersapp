@@ -75,6 +75,7 @@
     "quickReminderSetFor": "Erinnerung um {{time}} (in {{when}})"
   },
   "schedule": {
+    "daysAt": "{{count}} Tage um {{time}}",
     "lv": "🔔 St.",
     "voice": "Stimme",
     "daysSelected": "{{count}} Tage gewählt",
@@ -110,6 +111,7 @@
     }
   },
   "book": {
+    "sameTime": "Gleiche Uhrzeit für alle Tage",
     "hour": "Stunde",
     "minutes": "Minuten",
     "yourWeekAhead": "deine Woche",

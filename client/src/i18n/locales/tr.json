@@ -75,6 +75,7 @@
     "quickReminderSetFor": "Hatırlatıcı {{time}} için ({{when}} sonra)"
   },
   "schedule": {
+    "daysAt": "{{count}} gün, saat {{time}}",
     "lv": "🔔 Sv.",
     "voice": "Ses",
     "daysSelected": "{{count}} gün seçildi"
@@ -109,6 +110,7 @@
     }
   },
   "book": {
+    "sameTime": "Tüm günler için aynı saat",
     "hour": "Saat",
     "minutes": "Dakika",
     "yourWeekAhead": "önündeki hafta",

@@ -75,6 +75,7 @@
     "quickReminderSetFor": "Promemoria alle {{time}} (tra {{when}})"
   },
   "schedule": {
+    "daysAt": "{{count}} giorni alle {{time}}",
     "lv": "🔔 Liv.",
     "voice": "Voce",
     "daysSelected": "{{count}} giorni selezionati",
@@ -110,6 +111,7 @@
     }
   },
   "book": {
+    "sameTime": "Stesso orario per tutti i giorni",
     "hour": "Ora",
     "minutes": "Minuti",
     "yourWeekAhead": "la tua settimana",

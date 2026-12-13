@@ -75,6 +75,7 @@
     "quickReminderSetFor": "یاد دہانی {{time}} پر ({{when}} بعد)"
   },
   "schedule": {
+    "daysAt": "{{count}} دن، {{time}} بجے",
     "lv": "🔔 درجہ",
     "voice": "آواز",
     "daysSelected": "{{count}} دن منتخب"
@@ -109,6 +110,7 @@
     }
   },
   "book": {
+    "sameTime": "تمام دنوں کے لیے ایک ہی وقت",
     "hour": "گھنٹہ",
     "minutes": "منٹ",
     "yourWeekAhead": "آپ کا آنے والا ہفتہ",

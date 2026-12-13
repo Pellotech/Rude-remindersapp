@@ -75,6 +75,7 @@
     "quickReminderSetFor": "{{time}}에 알림 ({{when}} 후)"
   },
   "schedule": {
+    "daysAt": "{{count}}일, {{time}}",
     "lv": "🔔 단계",
     "voice": "음성",
     "daysSelected": "{{count}}일 선택됨"
@@ -109,6 +110,7 @@
     }
   },
   "book": {
+    "sameTime": "모든 날 같은 시간",
     "hour": "시",
     "minutes": "분",
     "yourWeekAhead": "다가오는 한 주",

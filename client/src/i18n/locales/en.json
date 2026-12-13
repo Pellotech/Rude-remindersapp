@@ -75,6 +75,7 @@
     "quickReminderSetFor": "Reminder set for {{time}} ({{when}} from now)"
   },
   "schedule": {
+    "daysAt": "{{count}} days at {{time}}",
     "lv": "🔔 Lv.",
     "voice": "Voice",
     "daysSelected": "{{count}} days selected",
@@ -110,6 +111,7 @@
     }
   },
   "book": {
+    "sameTime": "Same time for all days",
     "hour": "Hour",
     "minutes": "Minutes",
     "yourWeekAhead": "your week ahead",

@@ -75,6 +75,7 @@
     "quickReminderSetFor": "تم ضبط التذكير على {{time}} (بعد {{when}})"
   },
   "schedule": {
+    "daysAt": "{{count}} أيام في {{time}}",
     "lv": "🔔 مستوى",
     "voice": "الصوت",
     "daysSelected": "تم اختيار {{count}} أيام",
@@ -110,6 +111,7 @@
     }
   },
   "book": {
+    "sameTime": "نفس الوقت لجميع الأيام",
     "hour": "الساعة",
     "minutes": "الدقائق",
     "yourWeekAhead": "أسبوعك القادم",

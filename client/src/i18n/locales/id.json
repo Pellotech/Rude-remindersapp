@@ -75,6 +75,7 @@
     "quickReminderSetFor": "Pengingat pukul {{time}} ({{when}} lagi)"
   },
   "schedule": {
+    "daysAt": "{{count}} hari pukul {{time}}",
     "lv": "🔔 Lv.",
     "voice": "Suara",
     "daysSelected": "{{count}} hari dipilih"
@@ -109,6 +110,7 @@
     }
   },
   "book": {
+    "sameTime": "Jam yang sama untuk semua hari",
     "hour": "Jam",
     "minutes": "Menit",
     "yourWeekAhead": "minggu depanmu",

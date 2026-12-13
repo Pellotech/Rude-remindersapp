@@ -75,6 +75,7 @@
     "quickReminderSetFor": "提醒时间 {{time}}（{{when}}后）"
   },
   "schedule": {
+    "daysAt": "{{count}} 天，{{time}}",
     "lv": "🔔 级别",
     "voice": "语音",
     "daysSelected": "已选 {{count}} 天"
@@ -109,6 +110,7 @@
     }
   },
   "book": {
+    "sameTime": "所有日期使用同一时间",
     "hour": "小时",
     "minutes": "分钟",
     "yourWeekAhead": "你的一周",

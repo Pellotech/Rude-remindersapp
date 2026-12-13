@@ -75,6 +75,7 @@
     "quickReminderSetFor": "Напоминание на {{time}} (через {{when}})"
   },
   "schedule": {
+    "daysAt": "Дней: {{count}}, в {{time}}",
     "lv": "🔔 Ур.",
     "voice": "Голос",
     "daysSelected": "Выбрано дней: {{count}}"
@@ -109,6 +110,7 @@
     }
   },
   "book": {
+    "sameTime": "Одно время для всех дней",
     "hour": "Час",
     "minutes": "Минуты",
     "yourWeekAhead": "ваша неделя",

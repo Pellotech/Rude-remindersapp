@@ -75,6 +75,7 @@
     "quickReminderSetFor": "रिमाइंडर {{time}} पर ({{when}} बाद)"
   },
   "schedule": {
+    "daysAt": "{{count}} दिन, {{time}} बजे",
     "lv": "🔔 स्तर",
     "voice": "आवाज़",
     "daysSelected": "{{count}} दिन चुने गए",
@@ -110,6 +111,7 @@
     }
   },
   "book": {
+    "sameTime": "सभी दिनों के लिए एक ही समय",
     "hour": "घंटा",
     "minutes": "मिनट",
     "yourWeekAhead": "आपका आने वाला हफ़्ता",

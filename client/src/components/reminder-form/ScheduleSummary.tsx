@@ -13,18 +13,23 @@ export function ScheduleSummary({ form, selectedVoice, voiceCharacters, attachme
   selectedCategory: string;
 }) {
   return (
-    <div className="flex items-center justify-between px-3 py-2.5 bg-reem-cream rounded-lg border border-reem-gold">
+    <div className="rr-summary flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5 bg-reem-cream rounded-lg border border-reem-gold cg-menu">
       {/* Left: time or day count */}
       <span className="text-sm font-medium text-reem-ink">
         {form.watch("isMultiDay")
-          ? tr("schedule.daysSelected", { count: form.watch("selectedDays")?.length || 0 })
+          ? (form.watch("scheduledFor")
+              ? tr("schedule.daysAt", {
+                  count: form.watch("selectedDays")?.length || 0,
+                  time: formatDate(toZoned(formValueToInstant(form.watch("scheduledFor") || "")), "h:mm a"),
+                })
+              : tr("schedule.daysSelected", { count: form.watch("selectedDays")?.length || 0 }))
           : form.watch("scheduledFor")
             ? formatDate(toZoned(formValueToInstant(form.watch("scheduledFor") || "")), "EEE, MMM d • h:mm a")
             : ""}
       </span>
 
       {/* Right: compact icon indicators */}
-      <div className="flex items-center gap-2 text-reem-gold">
+      <div className="rr-summary-right flex flex-wrap items-center gap-x-2 gap-y-0.5 text-reem-gold">
         <span className="text-xs font-medium">{tr("schedule.lv")}{form.watch("rudenessLevel")}</span>
 
         {selectedVoice && selectedVoice !== "default" && (

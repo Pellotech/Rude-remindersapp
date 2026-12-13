@@ -75,6 +75,7 @@
     "quickReminderSetFor": "{{time}} にリマインド（{{when}}後）"
   },
   "schedule": {
+    "daysAt": "{{count}} 日間・{{time}}",
     "lv": "🔔 Lv.",
     "voice": "音声",
     "daysSelected": "{{count}} 日選択中"
@@ -109,6 +110,7 @@
     }
   },
   "book": {
+    "sameTime": "すべての日で同じ時刻",
     "hour": "時",
     "minutes": "分",
     "yourWeekAhead": "これからの一週間",

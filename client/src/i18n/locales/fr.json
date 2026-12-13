@@ -75,6 +75,7 @@
     "quickReminderSetFor": "Rappel prévu à {{time}} (dans {{when}})"
   },
   "schedule": {
+    "daysAt": "{{count}} jours à {{time}}",
     "lv": "🔔 Niv.",
     "voice": "Voix",
     "daysSelected": "{{count}} jours sélectionnés",
@@ -110,6 +111,7 @@
     }
   },
   "book": {
+    "sameTime": "Même heure tous les jours",
     "hour": "Heure",
     "minutes": "Minutes",
     "yourWeekAhead": "votre semaine",

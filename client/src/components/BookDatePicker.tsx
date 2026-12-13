@@ -572,6 +572,16 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 }}>{tr("book.today")}</div>
               )}
 
+              {/* Several days picked: one time for all of them */}
+              {selectedDates.length > 1 && (
+                <div style={{
+                  position: 'absolute', bottom: 4, left: '50%', transform: 'translateX(-50%)', zIndex: 8,
+                  background: '#FEF9C3', color: palette.brown, fontSize: 9, fontWeight: 600, lineHeight: 1.2,
+                  padding: '2px 8px', borderRadius: 20, maxWidth: '92%', textAlign: 'center',
+                  boxShadow: '0 1px 2px rgba(0,0,0,.25)',
+                }}>{tr("book.sameTime")}</div>
+              )}
+
               <div ref={contentRef} key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
                 <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
@@ -797,6 +807,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         return (
           <Card className="border-reem-gold rr-time-reveal">
             <CardContent className="pt-3 pb-3">
+              {selectedDates.length > 1 && <p className="rr-same-time">{tr("book.sameTime")}</p>}
               <div className="flex gap-2 items-stretch">
                 <div className={cn("flex flex-col min-w-0", hourOpen ? "flex-1" : "flex-shrink-0")}>
                 <span className="rr-time-label">{tr("book.hour")}</span>
