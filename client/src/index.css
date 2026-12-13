@@ -175,6 +175,9 @@ html.dark { --cg-summary-muted: #4A4A4A; }
 .rr-minutes-in { animation: rrMinutesIn 0.3s cubic-bezier(.2, .8, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .rr-time-reveal, .rr-chip-in, .rr-chip-squeeze, .rr-minutes-in { animation: none; } }
 
+.rr-time-divider { background: #E3D6B8; }
+html.dark .rr-time-divider { background: var(--cg-edge); }
+
 /* Tiny "Hour" / "Minutes" captions above the time chips in the date picker */
 .rr-time-label { font-size: 10px; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4A4A; margin: 0 0 3px 4px; white-space: nowrap; }
 

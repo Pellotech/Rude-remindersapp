@@ -793,7 +793,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           ? (slots.find((x) => x.value === selectedHour)?.display ?? '').replace(':00 ', ' ')
           : '';
         const minuteChip = QUARTER_SLOTS.find((x) => x.value === selectedMinute)?.label ?? ':00';
-        const chipCls = "rr-chip-squeeze h-11 px-3 rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 bg-reem-red-deep text-white hover:bg-[#a83030] cg-selected-blue";
+        const chipCls = "rr-chip-squeeze h-10 px-2.5 rounded-full shadow-sm text-[13px] font-bold whitespace-nowrap flex-shrink-0 bg-reem-red-deep text-white hover:bg-[#a83030] cg-selected-blue";
         return (
           <Card className="border-reem-gold rr-time-reveal">
             <CardContent className="pt-3 pb-3">
@@ -828,7 +828,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 )}
                 </div>
 
-                {selectedHour !== null && <div aria-hidden="true" className="rr-time-divider self-stretch w-[2px] rounded-full flex-shrink-0 mx-0.5 bg-[#CFCFCF]" />}
+                {selectedHour !== null && <div aria-hidden="true" className="rr-time-divider self-stretch w-[2px] rounded-full flex-shrink-0 mx-0.5" />}
 
                 {selectedHour !== null && (
                 <div className={cn("rr-minutes-in flex flex-col min-w-0", timeFocus === 'minute' ? "flex-1" : "flex-shrink-0")}>
