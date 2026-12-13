@@ -190,7 +190,7 @@ export function FeatureTabs({
                     type="button"
                     onClick={handlePhotoAttachment}
                     disabled={isFreePlan && selectedAttachments.length >= 1}
-                    className="w-full h-16 rounded-xl border-2 border-dashed border-reem-gold bg-reem-cream-deep flex items-center justify-center gap-2 text-xs text-reem-gold font-medium hover:bg-[#EDE0CF] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                    className="w-full h-16 rounded-xl border-2 border-dashed border-reem-gold bg-reem-cream-deep dark:bg-reem-concrete-light dark:border-reem-concrete-edge flex items-center justify-center gap-2 text-xs text-reem-gold dark:text-black font-medium hover:bg-[#EDE0CF] dark:hover:bg-[#B3B3B3] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                   >
                     <Camera className="h-4 w-4" />
                     {tr("features.tapToAddPhoto")}

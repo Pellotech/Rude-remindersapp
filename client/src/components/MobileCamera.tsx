@@ -418,7 +418,7 @@ export function MobileCamera({ onPhotoCaptured, maxFiles = 5, currentCount = 0, 
             }
           }}
           disabled={isCapturing || currentCount >= maxFiles}
-          className="flex-1"
+          className="flex-1 dark:bg-reem-concrete-light dark:border-reem-concrete-edge dark:text-black dark:hover:bg-[#B3B3B3] dark:hover:text-black"
           data-testid="button-camera"
         >
           <CameraIcon className="mr-2 h-4 w-4" />
@@ -437,7 +437,7 @@ export function MobileCamera({ onPhotoCaptured, maxFiles = 5, currentCount = 0, 
             }
           }}
           disabled={isCapturing || currentCount >= maxFiles}
-          className="flex-1"
+          className="flex-1 dark:bg-reem-concrete-light dark:border-reem-concrete-edge dark:text-black dark:hover:bg-[#B3B3B3] dark:hover:text-black"
           data-testid="button-gallery"
         >
           <Image className="mr-2 h-4 w-4" />
