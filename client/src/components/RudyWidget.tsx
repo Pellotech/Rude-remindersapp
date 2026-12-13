@@ -563,18 +563,18 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   const bumpAndLeave = () => {
     clearTimers();
     // Harsh and Savage: he mostly yells, then storms off.
-    // It cycles: yell, a different yell, then a fist bump, and round again.
+    // It cycles: four different yells, then a fist bump, and round again.
     let step = -1;
     if ((rudenessLevel ?? 0) >= 4 && !niceMode) {
       try {
         const n = parseInt(localStorage.getItem("reemTouchCount") || "0", 10) || 0;
         localStorage.setItem("reemTouchCount", String(n + 1));
-        step = n % 3;
+        step = n % 5;
       } catch { step = 0; }
     }
-    const savage = step === 0 || step === 1;
+    const savage = step >= 0 && step <= 3;
     setPose(savage ? RUDY_IMAGES.creating : RUDY_IMAGES.fistBumpStandingSmirk);
-    setLine(savage ? tr(step === 0 ? "reem.touch1" : "reem.touch2") : tr("reem.bump"));
+    setLine(savage ? tr(`reem.touch${step + 1}`) : tr("reem.bump"));
     setWithPremium(false);
     setOffHint(false);
     later(leave, savage ? 1500 : 900);

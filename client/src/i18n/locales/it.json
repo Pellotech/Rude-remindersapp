@@ -191,6 +191,8 @@
     "bump": "Pugno! A dopo.",
     "touch1": "EHI! Non toccarmi!",
     "touch2": "Togli le tue sporche zampe da me!",
+    "touch3": "EHI! Togli le tue zampe unte da me!",
+    "touch4": "Non ho dato il consenso a essere toccato lì!",
     "premiumTap": "Mi hai dato un pugno amichevole, ora mettiamoci al lavoro."
   },
   "reemLines": {
