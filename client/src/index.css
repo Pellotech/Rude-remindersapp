@@ -138,7 +138,7 @@ html.dark .bg-reem-gold\/15 { background-color: rgba(197,198,199,.15); }
      cg-menu-item  a row inside a menu (highlight when focused)
      cg-light-btn  a light-grey button with black writing (photo buttons)
      cg-chip       a small button sitting on a menu (Quick Reminder 2m/5m...)
-     cg-press-blue any button that turns blue while pressed (date picker times)
+     cg-selected-blue a chosen button that stays blue (date picker hour and minute)
    Change a colour below and every control using the class changes with it. */
 html.dark {
   --cg-menu-bg: #CCCCCC;
@@ -148,6 +148,7 @@ html.dark {
   --cg-chip-bg: #E5E7EB;
   --cg-press: #2457B8;
   --cg-press-text: #FFFFFF;
+  --cg-stamp: var(--cg-press); /* the LOCKED IN / LET'S GET IT stamp on the date book */
 }
 html.dark .cg-menu { background-color: var(--cg-menu-bg); border-color: var(--cg-menu-border); color: var(--cg-menu-text); }
 html.dark .cg-menu-item:focus, html.dark .cg-menu-item[data-highlighted] { background-color: var(--cg-menu-hover); color: var(--cg-menu-text); }
@@ -155,7 +156,14 @@ html.dark .cg-light-btn { background-color: var(--cg-menu-bg); border-color: var
 html.dark .cg-light-btn:hover { background-color: var(--cg-menu-hover); color: var(--cg-menu-text); }
 html.dark .cg-chip { background-color: var(--cg-chip-bg); border-color: var(--cg-menu-border); color: var(--cg-menu-text); }
 html.dark .cg-chip:hover { background-color: var(--cg-menu-hover); color: var(--cg-menu-text); }
-html.dark .cg-press-blue:hover, html.dark .cg-press-blue:active, html.dark .cg-chip:active, html.dark .cg-light-btn:active { background-color: var(--cg-press); color: var(--cg-press-text); }
+html.dark .cg-selected-blue, html.dark .cg-selected-blue:hover { background-color: var(--cg-press); color: var(--cg-press-text); }
+
+/* The schedule summary bar (date, level, voice...) shown at the top of widgets 2, 3 and 4.
+   Regular text size keeps its size; Large and Billboard get more room, and the icons can wrap. */
+html[data-text-size="large"] .rr-summary { padding-top: 0.8rem; padding-bottom: 0.8rem; min-height: 3.4rem; }
+html[data-text-size="xlarge"] .rr-summary { padding-top: 1rem; padding-bottom: 1rem; min-height: 4rem; }
+html.dark .rr-summary-right { color: var(--cg-summary-muted); }
+html.dark { --cg-summary-muted: #4A4A4A; }
 
 /* Smooth fade when the backdrop switches (added for ~0.8s by useBackdropTheme). */
 html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {

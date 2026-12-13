@@ -603,17 +603,17 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                       width={w} height={w * 0.5} viewBox="0 0 90 45"
                       style={{ display: 'block', pointerEvents: 'none', transformOrigin: 'center', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', animation: 'stampThump 0.28s cubic-bezier(.2,1.4,.4,1) both', ['--stamp-rot' as any]: `${sp.rot}deg` }}
                     >
-                      <rect x="2" y="2" width="86" height="41" rx="3" fill="none" stroke="#b3261e" strokeWidth="2.4" opacity="0.88" />
-                      <rect x="6.5" y="6.5" width="77" height="32" rx="2" fill="none" stroke="#b3261e" strokeWidth="0.9" opacity="0.88" />
+                      <rect x="2" y="2" width="86" height="41" rx="3" fill="none" style={{ stroke: "var(--cg-stamp, #b3261e)" }} strokeWidth="2.4" opacity="0.88" />
+                      <rect x="6.5" y="6.5" width="77" height="32" rx="2" fill="none" style={{ stroke: "var(--cg-stamp, #b3261e)" }} strokeWidth="0.9" opacity="0.88" />
                       {locked ? (
                         <>
-                          <text x="45" y="21" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#b3261e" letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">LOCKED</text>
-                          <text x="45" y="34" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#b3261e" letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">IN</text>
+                          <text x="45" y="21" textAnchor="middle" fontSize="11.5" fontWeight="500" style={{ fill: "var(--cg-stamp, #b3261e)" }} letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">LOCKED</text>
+                          <text x="45" y="34" textAnchor="middle" fontSize="11.5" fontWeight="500" style={{ fill: "var(--cg-stamp, #b3261e)" }} letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">IN</text>
                         </>
                       ) : (
                         <>
-                          <text x="45" y="21" textAnchor="middle" fontSize="11" fontWeight="500" fill="#b3261e" letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">LET&apos;S</text>
-                          <text x="45" y="34" textAnchor="middle" fontSize="11" fontWeight="500" fill="#b3261e" letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">GET IT</text>
+                          <text x="45" y="21" textAnchor="middle" fontSize="11" fontWeight="500" style={{ fill: "var(--cg-stamp, #b3261e)" }} letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">LET&apos;S</text>
+                          <text x="45" y="34" textAnchor="middle" fontSize="11" fontWeight="500" style={{ fill: "var(--cg-stamp, #b3261e)" }} letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">GET IT</text>
                         </>
                       )}
                     </svg>
@@ -793,7 +793,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           ? (slots.find((x) => x.value === selectedHour)?.display ?? '').replace(':00 ', ' ')
           : '';
         const minuteChip = QUARTER_SLOTS.find((x) => x.value === selectedMinute)?.label ?? ':00';
-        const chipCls = "h-12 px-4 rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 bg-reem-red-deep text-white hover:bg-[#a83030]";
+        const chipCls = "h-12 px-4 rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 bg-reem-red-deep text-white hover:bg-[#a83030] cg-selected-blue";
         return (
           <Card className="border-reem-gold">
             <CardContent className="pt-3 pb-3">
@@ -812,8 +812,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                           disabled={isPast}
                           className={cn(
                             "h-12 min-w-[90px] rounded-full shadow-sm text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all",
-                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink cg-press-blue",
-                            isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white",
+                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
+                            isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white cg-selected-blue",
                             isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
                           )}
                         >{slot.display}</button>
@@ -837,8 +837,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                           disabled={isPast}
                           className={cn(
                             "h-12 min-w-[72px] rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 transition-all",
-                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink cg-press-blue",
-                            isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white",
+                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
+                            isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white cg-selected-blue",
                             isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
                           )}
                         >{slot.label}</button>
