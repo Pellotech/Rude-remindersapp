@@ -192,8 +192,13 @@
     "touch1": "HEY! Don't touch me!",
     "touch2": "Get your filthy mittens off me!",
     "touch3": "HEY! Get your greasy paws off of me!",
-    "touch4": "I did not consent to being touched there!",
+    "touch4": "Do I look like a stress ball to you?!",
     "premiumTap": "You gave me a fist bump, now let's get things done."
+  },
+  "reemTap": {
+    "l1": ["You're doing better than you think.", "Be kind to yourself today, okay?", "I'm cheering for you. Always.", "Small steps still count. Proud of you.", "Thanks for checking in. You've got this."],
+    "l2": ["Fist bump! Now go crush it.", "That's the energy! Keep it rolling.", "Boom! One step closer.", "You tap, I hype. Let's go!", "Champions check in. Now get to work!"],
+    "l3": ["Excuse you!", "Excuse me, was I in the way?", "Oh, a tap. How original.", "Yes? Can I help you?", "Careful, I bruise like a peach."]
   },
   "reemLines": {
     "idle": {

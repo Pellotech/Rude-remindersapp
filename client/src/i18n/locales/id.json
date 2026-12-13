@@ -191,8 +191,13 @@
     "touch1": "HEI! Jangan sentuh aku!",
     "touch2": "Singkirkan tangan kotormu dariku!",
     "touch3": "HEI! Singkirkan tangan berminyakmu dariku!",
-    "touch4": "Aku tidak setuju disentuh di situ!",
+    "touch4": "Memangnya aku bola antistres?!",
     "premiumTap": "Kamu sudah tos tinju denganku, sekarang ayo selesaikan tugasmu."
+  },
+  "reemTap": {
+    "l1": ["Kamu lebih hebat dari yang kamu kira.", "Hari ini baik-baiklah pada dirimu, oke?", "Aku mendukungmu. Selalu.", "Langkah kecil tetap berarti. Aku bangga padamu.", "Makasih sudah mampir. Kamu pasti bisa."],
+    "l2": ["Tos tinju! Sekarang taklukkan harimu.", "Itu dia semangatnya! Terus lanjutkan.", "Bum! Selangkah lebih dekat.", "Kamu tekan, aku semangati. Ayo!", "Juara selalu hadir. Sekarang kerja!"],
+    "l3": ["Permisi, ya!", "Maaf, aku menghalangi?", "Oh, ditoel. Orisinal sekali.", "Ya? Ada yang bisa kubantu?", "Hati-hati, aku gampang memar kayak buah persik."]
   },
   "reemLines": {
     "idle": {

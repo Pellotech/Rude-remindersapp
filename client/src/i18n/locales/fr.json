@@ -192,8 +192,13 @@
     "touch1": "HÉ ! Ne me touche pas !",
     "touch2": "Retire tes sales pattes de moi !",
     "touch3": "HÉ ! Enlève tes pattes graisseuses de moi !",
-    "touch4": "Je n'ai pas consenti à ce qu'on me touche là !",
+    "touch4": "J'ai l'air d'une balle anti-stress ou quoi ?!",
     "premiumTap": "Tu m'as fait un check, maintenant on s'y met."
+  },
+  "reemTap": {
+    "l1": ["Tu t'en sors mieux que tu ne le penses.", "Sois gentil avec toi aujourd'hui, d'accord ?", "Je t'encourage. Toujours.", "Les petits pas comptent aussi. Je suis fier de toi.", "Merci d'être passé. Tu vas y arriver."],
+    "l2": ["Check ! Maintenant, va tout déchirer.", "Voilà l'énergie ! Continue comme ça.", "Boum ! Un pas de plus.", "Tu touches, je t'encourage. C'est parti !", "Les champions passent dire bonjour. Au boulot !"],
+    "l3": ["Non mais dis donc !", "Pardon, je te gênais ?", "Oh, une petite tape. Quelle originalité.", "Oui ? Je peux t'aider ?", "Doucement, je marque comme une pêche."]
   },
   "reemLines": {
     "idle": {

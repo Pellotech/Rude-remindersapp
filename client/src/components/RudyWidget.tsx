@@ -573,11 +573,23 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
       } catch { step = 0; }
     }
     const savage = step >= 0 && step <= 3;
+    // Gentler levels (and Nice Mode): a fist bump with a line that fits the level, cycling through 5
+    let bumpLine = tr("reem.bump");
+    if (!savage) {
+      const lvl = rudenessLevel ?? 2;
+      const set = niceMode ? (lvl <= 1 ? 1 : 2) : Math.min(3, Math.max(1, lvl));
+      const pool = trList(`reemTap.l${set}`);
+      if (pool.length) {
+        let n = 0;
+        try { n = parseInt(localStorage.getItem("reemTapCount") || "0", 10) || 0; localStorage.setItem("reemTapCount", String(n + 1)); } catch {}
+        bumpLine = pool[n % pool.length];
+      }
+    }
     setPose(savage ? RUDY_IMAGES.creating : RUDY_IMAGES.fistBumpStandingSmirk);
-    setLine(savage ? tr(`reem.touch${step + 1}`) : tr("reem.bump"));
+    setLine(savage ? tr(`reem.touch${step + 1}`) : bumpLine);
     setWithPremium(false);
     setOffHint(false);
-    later(leave, savage ? 1500 : 900);
+    later(leave, savage || bumpLine.length > 20 ? 1500 : 900);
   };
 
   const handlePerchTap = () => {

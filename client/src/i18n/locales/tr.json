@@ -191,8 +191,13 @@
     "touch1": "HEY! Bana dokunma!",
     "touch2": "Pis ellerini üstümden çek!",
     "touch3": "HEY! Yağlı patilerini üstümden çek!",
-    "touch4": "Oramdan dokunulmasına izin vermedim!",
+    "touch4": "Sana stres topu gibi mi görünüyorum?!",
     "premiumTap": "Yumruk selamı verdin, şimdi işlere bakalım."
+  },
+  "reemTap": {
+    "l1": ["Sandığından daha iyi gidiyorsun.", "Bugün kendine iyi davran, tamam mı?", "Seni destekliyorum. Her zaman.", "Küçük adımlar da sayılır. Seninle gurur duyuyorum.", "Uğradığın için sağ ol. Başarabilirsin."],
+    "l2": ["Yumruk selamı! Şimdi git ve döktür.", "İşte enerji bu! Böyle devam.", "Bum! Bir adım daha yakın.", "Sen dokun, ben gaz vereyim. Hadi!", "Şampiyonlar yoklama verir. Şimdi işe koyul!"],
+    "l3": ["Pardon, pardon!", "Affedersin, yolunda mıydım?", "Ah, bir dokunuş. Ne kadar orijinal.", "Evet? Yardımcı olabilir miyim?", "Dikkat, şeftali gibi çabuk morarırım."]
   },
   "reemLines": {
     "idle": {

@@ -192,8 +192,13 @@
     "touch1": "¡OYE! ¡No me toques!",
     "touch2": "¡Quítame tus asquerosas manazas de encima!",
     "touch3": "¡OYE! ¡Quítame tus manos grasientas de encima!",
-    "touch4": "¡No di mi consentimiento para que me tocaras ahí!",
+    "touch4": "¿¡Acaso parezco una pelota antiestrés!?",
     "premiumTap": "Me chocaste el puño, ahora a hacer cosas."
+  },
+  "reemTap": {
+    "l1": ["Lo estás haciendo mejor de lo que crees.", "Sé amable contigo hoy, ¿vale?", "Te estoy animando. Siempre.", "Los pasos pequeños también cuentan. Estoy orgulloso de ti.", "Gracias por pasar. Tú puedes."],
+    "l2": ["¡Choca ese puño! Ahora ve a arrasar.", "¡Esa es la energía! Sigue así.", "¡Bum! Un paso más cerca.", "Tú tocas, yo te animo. ¡Vamos!", "Los campeones se reportan. ¡Ahora a trabajar!"],
+    "l3": ["¡Perdona, tú!", "Disculpa, ¿estaba en tu camino?", "Oh, un toque. Qué original.", "¿Sí? ¿Te ayudo en algo?", "Cuidado, me salen moratones como a un melocotón."]
   },
   "reemLines": {
     "idle": {

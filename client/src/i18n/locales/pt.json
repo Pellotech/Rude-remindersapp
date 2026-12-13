@@ -192,8 +192,13 @@
     "touch1": "EI! Não me toque!",
     "touch2": "Tire essas suas mãos nojentas de mim!",
     "touch3": "EI! Tire essas suas patas gordurosas de mim!",
-    "touch4": "Eu não consenti em ser tocado ali!",
+    "touch4": "Eu pareço uma bolinha antiestresse pra você?!",
     "premiumTap": "Você me deu um soquinho, agora vamos resolver as coisas."
+  },
+  "reemTap": {
+    "l1": ["Você está indo melhor do que pensa.", "Seja gentil consigo hoje, tá?", "Estou torcendo por você. Sempre.", "Passos pequenos também contam. Tenho orgulho de você.", "Valeu por passar aqui. Você consegue."],
+    "l2": ["Soquinho! Agora vai arrasar.", "Essa é a energia! Continua assim.", "Bum! Um passo mais perto.", "Você toca, eu animo. Bora!", "Campeões dão sinal de vida. Agora ao trabalho!"],
+    "l3": ["Com licença, hein!", "Com licença, eu estava no caminho?", "Ah, um toque. Que original.", "Sim? Posso ajudar?", "Cuidado, eu fico roxo igual pêssego."]
   },
   "reemLines": {
     "idle": {

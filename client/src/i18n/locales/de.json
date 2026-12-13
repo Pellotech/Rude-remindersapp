@@ -192,8 +192,13 @@
     "touch1": "HEY! Fass mich nicht an!",
     "touch2": "Nimm deine dreckigen Pfoten von mir!",
     "touch3": "HEY! Nimm deine fettigen Pfoten von mir!",
-    "touch4": "Ich habe nicht zugestimmt, dass man mich da anfasst!",
+    "touch4": "Seh ich aus wie ein Stressball?!",
     "premiumTap": "Du hast mir einen Fistbump gegeben, jetzt wird gearbeitet."
+  },
+  "reemTap": {
+    "l1": ["Du machst das besser, als du denkst.", "Sei heute nett zu dir, okay?", "Ich feuere dich an. Immer.", "Kleine Schritte zählen auch. Ich bin stolz auf dich.", "Danke, dass du vorbeischaust. Du schaffst das."],
+    "l2": ["Fistbump! Jetzt leg los.", "Das ist die Energie! Bleib dran.", "Bumm! Einen Schritt näher.", "Du tippst, ich feuere an. Los geht's!", "Champions melden sich. Jetzt ab an die Arbeit!"],
+    "l3": ["Na hör mal!", "Entschuldigung, stand ich im Weg?", "Oh, ein Antippen. Wie originell.", "Ja? Kann ich helfen?", "Vorsicht, ich kriege schnell blaue Flecken."]
   },
   "reemLines": {
     "idle": {
