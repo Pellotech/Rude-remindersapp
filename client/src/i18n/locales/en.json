@@ -111,7 +111,7 @@
     }
   },
   "book": {
-    "sameTime": "Same time for all days",
+    "sameTime": "Same hour for multiple days",
     "hour": "Hour",
     "minutes": "Minutes",
     "yourWeekAhead": "your week ahead",
@@ -188,7 +188,10 @@
     "goPremium": "🔥 Go Premium",
     "offHint": "Don't want me popping in? Tap the X, or switch me off in Settings > Options.",
     "tapHint": "Tap me and I'll fist bump you and move along.",
-    "bump": "Fist bump! See you later."
+    "bump": "Fist bump! See you later.",
+    "touch1": "HEY! Don't touch me!",
+    "touch2": "Get your filthy mittens off me!",
+    "premiumTap": "You gave me a fist bump, now let's get things done."
   },
   "reemLines": {
     "idle": {

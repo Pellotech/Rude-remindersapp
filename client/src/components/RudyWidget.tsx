@@ -440,6 +440,8 @@ export interface RudyWidgetProps {
   onPremiumPress?: () => void;
   /** Colour of the bubble edge (follows the rudeness level). */
   borderColor?: string;
+  /** 1 to 5; on 4 (Harsh) and 5 (Savage) he shouts when he is touched. */
+  rudenessLevel?: number;
 }
 
 type Stage = "hidden" | "walkIn" | "talking" | "walkOut";
@@ -465,7 +467,7 @@ const popInEnabled = () => {
  *    and start 32px below the banner — HomeHeader handles this)
  *  - the pop-in: a fixed overlay on the left of the screen (portal to <body>)
  */
-export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPremium = false, onPremiumPress, borderColor }: RudyWidgetProps) {
+export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPremium = false, onPremiumPress, borderColor, rudenessLevel }: RudyWidgetProps) {
 
   // ─── Nice Mode ─────────────────────────────────────────────────────────────
   const [niceMode, setNiceMode] = useState(() => localStorage.getItem('rudy_nice_mode') === 'true');
@@ -560,16 +562,27 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   // Tap Reem while he's on screen: fist bump, then he heads off
   const bumpAndLeave = () => {
     clearTimers();
-    setPose(RUDY_IMAGES.fistBumpStandingSmirk);
-    setLine(tr("reem.bump"));
+    // Harsh and Savage: he mostly yells, then storms off.
+    // It cycles: yell, a different yell, then a fist bump, and round again.
+    let step = -1;
+    if ((rudenessLevel ?? 0) >= 4 && !niceMode) {
+      try {
+        const n = parseInt(localStorage.getItem("reemTouchCount") || "0", 10) || 0;
+        localStorage.setItem("reemTouchCount", String(n + 1));
+        step = n % 3;
+      } catch { step = 0; }
+    }
+    const savage = step === 0 || step === 1;
+    setPose(savage ? RUDY_IMAGES.creating : RUDY_IMAGES.fistBumpStandingSmirk);
+    setLine(savage ? tr(step === 0 ? "reem.touch1" : "reem.touch2") : tr("reem.bump"));
     setWithPremium(false);
     setOffHint(false);
-    later(leave, 900);
+    later(leave, savage ? 1500 : 900);
   };
 
   const handlePerchTap = () => {
     popIn(
-      isPremium ? "You gave me a fist bump, now let's get things done." : getRudyLine("idle", niceMode),
+      isPremium ? tr("reem.premiumTap") : getRudyLine("idle", niceMode),
       isPremium ? RUDY_IMAGES.fistBumpStandingSmirk : RUDY_IMAGES.idle,
       !isPremium,
     );

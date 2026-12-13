@@ -111,7 +111,7 @@
     }
   },
   "book": {
-    "sameTime": "Même heure tous les jours",
+    "sameTime": "Même heure pour plusieurs jours",
     "hour": "Heure",
     "minutes": "Minutes",
     "yourWeekAhead": "votre semaine",
@@ -188,7 +188,10 @@
     "goPremium": "🔥 Passer à Premium",
     "offHint": "Vous ne voulez pas que j'apparaisse ? Touchez la X, ou désactivez-moi dans Réglages > Options.",
     "tapHint": "Touchez-moi et je vous fais un check avant de partir.",
-    "bump": "Check ! À plus tard."
+    "bump": "Check ! À plus tard.",
+    "touch1": "HÉ ! Ne me touche pas !",
+    "touch2": "Retire tes sales pattes de moi !",
+    "premiumTap": "Tu m'as fait un check, maintenant on s'y met."
   },
   "reemLines": {
     "idle": {

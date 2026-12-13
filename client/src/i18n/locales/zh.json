@@ -110,7 +110,7 @@
     }
   },
   "book": {
-    "sameTime": "所有日期使用同一时间",
+    "sameTime": "多个日期使用同一时间",
     "hour": "小时",
     "minutes": "分钟",
     "yourWeekAhead": "你的一周",
@@ -187,7 +187,10 @@
     "goPremium": "🔥 开通高级版",
     "offHint": "不想让我弹出来？点击 X，或在 设置 > Options 中关闭。",
     "tapHint": "点我一下，我会碰个拳然后走开。",
-    "bump": "碰拳！回头见。"
+    "bump": "碰拳！回头见。",
+    "touch1": "喂！别碰我！",
+    "touch2": "把你的脏手拿开！",
+    "premiumTap": "碰过拳了，现在该干正事了。"
   },
   "reemLines": {
     "idle": {

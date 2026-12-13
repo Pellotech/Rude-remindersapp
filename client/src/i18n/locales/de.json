@@ -111,7 +111,7 @@
     }
   },
   "book": {
-    "sameTime": "Gleiche Uhrzeit für alle Tage",
+    "sameTime": "Gleiche Uhrzeit für mehrere Tage",
     "hour": "Stunde",
     "minutes": "Minuten",
     "yourWeekAhead": "deine Woche",
@@ -188,7 +188,10 @@
     "goPremium": "🔥 Premium holen",
     "offHint": "Soll ich nicht mehr auftauchen? Tippe auf das X oder schalte mich unter Einstellungen > Options aus.",
     "tapHint": "Tipp mich an, ich gebe dir einen Faustgruß und ziehe weiter.",
-    "bump": "Fist Bump! Bis später."
+    "bump": "Fist Bump! Bis später.",
+    "touch1": "HEY! Fass mich nicht an!",
+    "touch2": "Nimm deine dreckigen Pfoten von mir!",
+    "premiumTap": "Du hast mir einen Fistbump gegeben, jetzt wird gearbeitet."
   },
   "reemLines": {
     "idle": {

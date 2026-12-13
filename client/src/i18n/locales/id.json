@@ -110,7 +110,7 @@
     }
   },
   "book": {
-    "sameTime": "Jam yang sama untuk semua hari",
+    "sameTime": "Jam yang sama untuk beberapa hari",
     "hour": "Jam",
     "minutes": "Menit",
     "yourWeekAhead": "minggu depanmu",
@@ -187,7 +187,10 @@
     "goPremium": "🔥 Ambil Premium",
     "offHint": "Tidak mau aku muncul? Ketuk X, atau matikan aku di Pengaturan > Options.",
     "tapHint": "Ketuk aku, aku akan tos tinju lalu pergi.",
-    "bump": "Tos! Sampai nanti."
+    "bump": "Tos! Sampai nanti.",
+    "touch1": "HEI! Jangan sentuh aku!",
+    "touch2": "Singkirkan tangan kotormu dariku!",
+    "premiumTap": "Kamu sudah tos tinju denganku, sekarang ayo selesaikan tugasmu."
   },
   "reemLines": {
     "idle": {

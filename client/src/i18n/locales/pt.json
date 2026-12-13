@@ -111,7 +111,7 @@
     }
   },
   "book": {
-    "sameTime": "Mesma hora para todos os dias",
+    "sameTime": "Mesma hora para vários dias",
     "hour": "Hora",
     "minutes": "Minutos",
     "yourWeekAhead": "sua semana",
@@ -188,7 +188,10 @@
     "goPremium": "🔥 Seja Premium",
     "offHint": "Não quer que eu apareça? Toque no X ou me desligue em Configurações > Options.",
     "tapHint": "Toque em mim e eu bato o punho e saio.",
-    "bump": "Toca aqui! Até logo."
+    "bump": "Toca aqui! Até logo.",
+    "touch1": "EI! Não me toque!",
+    "touch2": "Tire essas suas mãos nojentas de mim!",
+    "premiumTap": "Você me deu um soquinho, agora vamos resolver as coisas."
   },
   "reemLines": {
     "idle": {

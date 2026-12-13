@@ -110,7 +110,7 @@
     }
   },
   "book": {
-    "sameTime": "Tüm günler için aynı saat",
+    "sameTime": "Birden fazla gün için aynı saat",
     "hour": "Saat",
     "minutes": "Dakika",
     "yourWeekAhead": "önündeki hafta",
@@ -187,7 +187,10 @@
     "goPremium": "🔥 Premium'a geç",
     "offHint": "Ortaya çıkmamı istemiyor musun? X'e dokun veya Ayarlar > Options'tan beni kapat.",
     "tapHint": "Bana dokun, yumruk selamı verip çekip gideyim.",
-    "bump": "Yumruk! Sonra görüşürüz."
+    "bump": "Yumruk! Sonra görüşürüz.",
+    "touch1": "HEY! Bana dokunma!",
+    "touch2": "Pis ellerini üstümden çek!",
+    "premiumTap": "Yumruk selamı verdin, şimdi işlere bakalım."
   },
   "reemLines": {
     "idle": {
