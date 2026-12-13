@@ -48,6 +48,12 @@ export function RolodexDeck({ children, bottomInset = 120, names = [], lockedTit
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [index, setIndex] = useState(0);
   const [locked, setLocked] = useState(false);
+
+  // Tell the page which widget is in focus, so Reem's pop-in can stand higher on widgets 1 and 2
+  useEffect(() => {
+    document.documentElement.setAttribute("data-deck-index", String(index));
+    return () => document.documentElement.removeAttribute("data-deck-index");
+  }, [index]);
   const [lockTop, setLockTop] = useState(8);
   const [stageH, setStageH] = useState(600);
   const [cardH, setCardH] = useState(0);
