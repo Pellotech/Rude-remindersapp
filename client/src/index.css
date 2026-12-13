@@ -584,9 +584,9 @@ html.dark .login-roses { filter: grayscale(1); opacity: .55; }
 /* Sticky note on the book's left page: square at normal size, grows with the text size and long translations */
 .rr-sticky {
   position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%) rotate(-4deg);
-  font-size: var(--sn-fs, 10.5px); width: 7em; min-height: 7em; max-width: 96%; box-sizing: border-box;
+  font-size: var(--sn-fs, 13px); width: var(--sn-w, 5.65em); min-height: var(--sn-w, 5.65em); max-width: 96%; box-sizing: border-box;
   display: flex; align-items: center; justify-content: center; text-align: center;
-  padding: 1.1em 0.7em 0.7em; color: #000; font-weight: 700; line-height: 1.12; z-index: 4; pointer-events: none;
+  padding: 1em 0.4em 0.5em; color: #000; font-weight: 700; line-height: 1.1; z-index: 4; pointer-events: none;
   font-family: "Bradley Hand", "Marker Felt", "Segoe Print", "Comic Sans MS", cursive;
   background: linear-gradient(180deg, #F5E293 0%, #EFD579 100%);
   box-shadow: 0 4px 6px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.45);
@@ -595,5 +595,5 @@ html.dark .login-roses { filter: grayscale(1); opacity: .55; }
 .rr-sticky::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 0.9em; background: rgba(255,255,255,.22); }
 .rr-sticky::after { content: ""; position: absolute; right: 0; bottom: 0; width: 1.2em; height: 1.2em;
   background: linear-gradient(315deg, #E7D9A8 50%, rgba(0,0,0,.14) 50%); }
-html[data-text-size="large"] .rr-sticky { font-size: calc(var(--sn-fs, 10.5px) * 1.15); }
-html[data-text-size="xlarge"] .rr-sticky { font-size: calc(var(--sn-fs, 10.5px) * 1.3); }
+html[data-text-size="large"] .rr-sticky { font-size: calc(var(--sn-fs, 13px) * 1.15); }
+html[data-text-size="xlarge"] .rr-sticky { font-size: calc(var(--sn-fs, 13px) * 1.3); }

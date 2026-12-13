@@ -553,7 +553,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               )}
               {/* Several days picked: a sticky note on the left page, on the days they chose, says the hour is shared */}
               {selectedDates.length > 1 && isPageSelected(displayIdx) && (
-                <div className="rr-sticky" style={{ ['--sn-fs' as any]: isTablet ? '15px' : '10.5px' }}>
+                <div className="rr-sticky" style={{ ['--sn-fs' as any]: isTablet ? '18px' : '13px', ['--sn-w' as any]: isTablet ? '6.2em' : '5.65em' }}>
                   <span style={{ position: 'relative' }}>{tr("book.sameTime")}</span>
                 </div>
               )}
