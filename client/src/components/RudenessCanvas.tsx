@@ -58,8 +58,9 @@ export function RudenessCanvas({ level }: RudenessCanvasProps) {
         const active = s.level === level;
         const color = RUDENESS_COLORS[s.level];
         const fade = active
-          ? `opacity ${S.fadeInMs}ms ease-out ${S.fadeInDelayMs}ms, filter ${S.fadeInMs}ms ease-out ${S.fadeInDelayMs}ms, transform ${S.fadeInMs + 200}ms ease-out ${S.fadeInDelayMs}ms`
-          : `opacity ${S.fadeOutMs}ms ease-in, filter ${S.fadeOutMs}ms ease-in, transform ${S.fadeOutMs}ms ease-in`;
+          ? `opacity ${S.fadeInMs}ms ease-out ${S.fadeInDelayMs}ms, filter ${S.fadeInMs}ms ease-out ${S.fadeInDelayMs}ms, transform ${S.fadeInMs + 200}ms ease-out ${S.fadeInDelayMs}ms, visibility 0s`
+          // after the fade-out, switch the picture fully off (visibility) so its blurred layers aren't kept alive
+          : `opacity ${S.fadeOutMs}ms ease-in, filter ${S.fadeOutMs}ms ease-in, transform ${S.fadeOutMs}ms ease-in, visibility 0s linear ${S.fadeOutMs}ms`;
         return (
           <div
             key={s.level}
@@ -67,6 +68,7 @@ export function RudenessCanvas({ level }: RudenessCanvasProps) {
             style={{
               display: missing[s.level] ? "none" : undefined,
               opacity: active ? 1 : 0,
+              visibility: active ? "visible" : "hidden",
               filter: active ? "blur(0px)" : `blur(${S.mistBlurPx}px)`,
               transform: active ? "scale(1)" : "scale(1.04)",
               transition: fade,
