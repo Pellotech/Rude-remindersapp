@@ -461,8 +461,8 @@ html[data-text-size="xlarge"] .reem-tight-tab { font-size: 0.76rem; gap: 0.25rem
 .reem-pop {
   position: fixed;
   left: 0;
-  /* Option C: 120px below the phone's status bar (clock/battery), in the upper part of the screen */
-  top: calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 120px);
+  /* 75px below the phone's status bar (clock/battery) on every screen; widgets 1 and 2 use 35px (below) */
+  top: calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 75px);
   z-index: 70;
   display: flex;
   align-items: flex-start;
