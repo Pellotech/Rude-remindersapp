@@ -148,6 +148,7 @@ html.dark {
   --cg-chip-bg: #E5E7EB;
   --cg-press: #2457B8;
   --cg-press-text: #FFFFFF;
+  --cg-select-on: #C9A063; /* the date book's Deselect button while a page is chosen (the gold the arrows turn when tapped) */
   --cg-stamp: var(--cg-press); /* the LOCKED IN / LET'S GET IT stamp on the date book */
 }
 html.dark .cg-menu { background-color: var(--cg-menu-bg); border-color: var(--cg-menu-border); color: var(--cg-menu-text); }

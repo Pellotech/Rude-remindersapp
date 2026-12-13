@@ -664,7 +664,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             ...(displayIdx === 0
               ? { background: palette.cream, color: palette.ink, border: `1.5px solid ${palette.gold}` }
               : currentDisplaySelected
-                ? { background: palette.navy, color: '#ffffff', border: `1.5px solid ${palette.gold}` }
+                ? { background: `var(--cg-select-on, ${palette.navy})`, color: '#ffffff', border: `1.5px solid ${palette.gold}` }
                 : { background: palette.cream, color: palette.ink, border: `1.5px solid ${palette.gold}` }
             ),
           }}
@@ -675,7 +675,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           onMouseLeave={e => {
             const btn = e.currentTarget as HTMLButtonElement;
             if (displayIdx !== 0 && currentDisplaySelected) {
-              btn.style.background = palette.navy;
+              btn.style.background = `var(--cg-select-on, ${palette.navy})`;
               btn.style.color = '#ffffff';
             } else {
               btn.style.background = palette.cream;
