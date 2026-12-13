@@ -27,9 +27,9 @@ const toastVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-reem-cream border-2 border-reem-red text-black",
+        default: "bg-reem-cream border-2 border-reem-red text-black dark:bg-reem-concrete-widget dark:border-reem-concrete-edge dark:text-white",
         destructive:
-          "destructive group border-2 border-reem-gold bg-[#da7f7f] text-black",
+          "destructive group border-2 border-reem-gold bg-[#da7f7f] text-black dark:border-reem-concrete-edge",
       },
     },
     defaultVariants: {
