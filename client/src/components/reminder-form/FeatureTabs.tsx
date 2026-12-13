@@ -126,7 +126,7 @@ export function FeatureTabs({
 
       {/* Content panel — only shown when a tab is active */}
       {activeFeatureTab && (
-        <div className="mt-2 border border-reem-gold rounded-xl bg-white px-3 pt-3 pb-4 space-y-3">
+        <div className="mt-2 border border-reem-gold rounded-xl bg-white px-3 pt-3 pb-4 space-y-3 cg-menu">
 
           {/* Voice panel */}
           {activeFeatureTab === 'voice' && (
@@ -144,7 +144,7 @@ export function FeatureTabs({
                   }
                 }}
               >
-                <SelectTrigger className="w-full text-body-sm h-10 bg-reem-cream-deep border-reem-gold rounded-lg text-reem-charcoal">
+                <SelectTrigger className="w-full text-body-sm h-10 bg-reem-cream-deep border-reem-gold rounded-lg text-reem-charcoal cg-chip">
                   <SelectValue placeholder={tr("features.selectVoice")}>
                     {voiceCharacters.find((v: any) => v.id === form.watch("voiceCharacter"))?.name || tr("features.selectVoice")}
                   </SelectValue>
@@ -216,7 +216,7 @@ export function FeatureTabs({
             <div className="space-y-3">
               <p className="text-note font-semibold text-reem-charcoal uppercase tracking-wide">{tr("features.motivationStyle")}</p>
               <Select value={selectedCategory} onValueChange={onCategorySelect}>
-                <SelectTrigger className="w-full text-body-sm h-10 bg-reem-cream-deep border-reem-gold rounded-lg text-reem-charcoal">
+                <SelectTrigger className="w-full text-body-sm h-10 bg-reem-cream-deep border-reem-gold rounded-lg text-reem-charcoal cg-chip">
                   <SelectValue placeholder={tr("features.chooseAMotivationStyle")} />
                 </SelectTrigger>
                 <SelectContent>
