@@ -459,7 +459,7 @@ export function MobileCamera({ onPhotoCaptured, maxFiles = 5, currentCount = 0, 
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={openSettings} className="gap-2">
+            <AlertDialogAction onClick={openSettings} className="gap-2 cg-press-btn">
               <Settings className="h-4 w-4" />
               Open Settings
             </AlertDialogAction>
