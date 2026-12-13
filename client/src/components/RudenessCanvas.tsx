@@ -75,12 +75,12 @@ export function RudenessCanvas({ level }: RudenessCanvasProps) {
             }}
           >
             {s.kind === "cutout" && (
-              // light tint of the slider colour, edges heavily blurred
+              // light tint of the slider colour. The gradient fades to nothing by itself, so no blur filter is
+              // needed (a big blur layer drew stripes in scroll mode on the phone).
               <div
-                className="absolute inset-[6%]"
+                className="absolute inset-[1%]"
                 style={{
-                  background: `radial-gradient(ellipse at 50% 55%, color-mix(in srgb, ${color} ${S.tintStrength}%, white) 0%, color-mix(in srgb, ${color} ${Math.round(S.tintStrength / 2)}%, white) 55%, transparent 100%)`,
-                  filter: `blur(${S.tintBlurPx}px)`,
+                  background: `radial-gradient(ellipse closest-side at 50% 55%, color-mix(in srgb, ${color} ${S.tintStrength}%, white) 0%, color-mix(in srgb, ${color} ${Math.round(S.tintStrength * 0.8)}%, white) 25%, color-mix(in srgb, ${color} ${Math.round(S.tintStrength / 2)}%, white) 55%, color-mix(in srgb, ${color} ${Math.round(S.tintStrength / 4)}%, white) 80%, transparent 100%)`,
                   opacity: 0.85,
                 }}
               />
