@@ -109,6 +109,8 @@
     }
   },
   "book": {
+    "hour": "گھنٹہ",
+    "minutes": "منٹ",
     "yourWeekAhead": "آپ کا آنے والا ہفتہ",
     "swipeToOpen": "کھولنے کے لیے سوائپ کریں",
     "today": "آج",

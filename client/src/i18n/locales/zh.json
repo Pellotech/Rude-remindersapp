@@ -109,6 +109,8 @@
     }
   },
   "book": {
+    "hour": "小时",
+    "minutes": "分钟",
     "yourWeekAhead": "你的一周",
     "swipeToOpen": "滑动打开",
     "today": "今天",

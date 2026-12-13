@@ -109,6 +109,8 @@
     }
   },
   "book": {
+    "hour": "Jam",
+    "minutes": "Menit",
     "yourWeekAhead": "minggu depanmu",
     "swipeToOpen": "geser untuk membuka",
     "today": "Hari ini",

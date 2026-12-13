@@ -110,6 +110,8 @@
     }
   },
   "book": {
+    "hour": "Ora",
+    "minutes": "Minuti",
     "yourWeekAhead": "la tua settimana",
     "swipeToOpen": "scorri per aprire",
     "today": "Oggi",

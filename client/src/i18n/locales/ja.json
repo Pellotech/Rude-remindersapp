@@ -109,6 +109,8 @@
     }
   },
   "book": {
+    "hour": "時",
+    "minutes": "分",
     "yourWeekAhead": "これからの一週間",
     "swipeToOpen": "スワイプで開く",
     "today": "今日",

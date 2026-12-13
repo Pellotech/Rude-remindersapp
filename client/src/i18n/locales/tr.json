@@ -109,6 +109,8 @@
     }
   },
   "book": {
+    "hour": "Saat",
+    "minutes": "Dakika",
     "yourWeekAhead": "önündeki hafta",
     "swipeToOpen": "açmak için kaydır",
     "today": "Bugün",

@@ -110,6 +110,8 @@
     }
   },
   "book": {
+    "hour": "الساعة",
+    "minutes": "الدقائق",
     "yourWeekAhead": "أسبوعك القادم",
     "swipeToOpen": "اسحب للفتح",
     "today": "اليوم",

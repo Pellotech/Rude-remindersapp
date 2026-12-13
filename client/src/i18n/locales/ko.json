@@ -109,6 +109,8 @@
     }
   },
   "book": {
+    "hour": "시",
+    "minutes": "분",
     "yourWeekAhead": "다가오는 한 주",
     "swipeToOpen": "밀어서 열기",
     "today": "오늘",

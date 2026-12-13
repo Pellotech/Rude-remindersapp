@@ -797,9 +797,11 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         return (
           <Card className="border-reem-gold">
             <CardContent className="pt-3 pb-3">
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-2 items-stretch">
+                <div className={cn("flex flex-col min-w-0", hourOpen ? "flex-1" : "flex-shrink-0")}>
+                <span className="rr-time-label">{tr("book.hour")}</span>
                 {hourOpen ? (
-                  <div ref={hourRowRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide flex-1 min-w-0">
+                  <div ref={hourRowRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide min-w-0">
                     {slots.map((slot) => {
                       const isSel  = selectedHour === slot.value;
                       const isPast = isTimeInPast(slot.value);
@@ -823,9 +825,15 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 ) : (
                   <button type="button" className={chipCls} onClick={() => setTimeFocus('hour')} aria-label="Change hour">{hourChip}</button>
                 )}
+                </div>
 
-                {selectedHour !== null && (timeFocus === 'minute' ? (
-                  <div className={cn("flex gap-2 overflow-x-auto pb-1 scrollbar-hide flex-1 min-w-0", isTablet && "justify-center")}>
+                {selectedHour !== null && <div aria-hidden="true" className="rr-time-divider self-stretch w-[2px] rounded-full flex-shrink-0 mx-0.5 bg-[#CFCFCF]" />}
+
+                {selectedHour !== null && (
+                <div className={cn("flex flex-col min-w-0", timeFocus === 'minute' ? "flex-1" : "flex-shrink-0")}>
+                <span className="rr-time-label">{tr("book.minutes")}</span>
+                {timeFocus === 'minute' ? (
+                  <div className={cn("flex gap-2 overflow-x-auto pb-1 scrollbar-hide min-w-0", isTablet && "justify-center")}>
                     {QUARTER_SLOTS.map((slot) => {
                       const isSel  = selectedMinute === slot.value;
                       const isPast = isTimeInPast(selectedHour, slot.value);
@@ -847,7 +855,9 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                   </div>
                 ) : (
                   <button type="button" className={chipCls} onClick={() => setTimeFocus('minute')} aria-label="Change minutes">{minuteChip}</button>
-                ))}
+                )}
+                </div>
+                )}
               </div>
             </CardContent>
           </Card>

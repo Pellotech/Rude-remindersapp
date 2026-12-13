@@ -165,6 +165,9 @@ html[data-text-size="xlarge"] .rr-summary { padding-top: 1rem; padding-bottom: 1
 html.dark .rr-summary-right { color: var(--cg-summary-muted); }
 html.dark { --cg-summary-muted: #4A4A4A; }
 
+/* Tiny "Hour" / "Minutes" captions above the time chips in the date picker */
+.rr-time-label { font-size: 10px; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4A4A; margin: 0 0 3px 4px; white-space: nowrap; }
+
 /* Smooth fade when the backdrop switches (added for ~0.8s by useBackdropTheme). */
 html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
   transition: background-color 0.7s ease, color 0.7s ease, border-color 0.7s ease, fill 0.7s ease !important;
