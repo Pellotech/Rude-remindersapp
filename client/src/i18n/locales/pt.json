@@ -179,7 +179,12 @@
     "firstReminder": "<b>Primeiro lembrete?</b> Escreva abaixo do que quer lembrar, abra o livro para escolher data, hora e minuto, ajuste a grosseria de Compreensivo a Selvagem e, se quiser, adicione foto, voz ou frase. Toque em <b>Criar lembrete</b> quando estiver pronto.",
     "dismiss": "Fechar dica"
   },
+  "notif": {
+    "scrollToLog": "Role para baixo para registrar"
+  },
   "share": {
+    "scrollMore": "Role para ver mais",
+    "close": "Fechar",
     "share": "Compartilhar",
     "sharing": "Compartilhando..."
   },

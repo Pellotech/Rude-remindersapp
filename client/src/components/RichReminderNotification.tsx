@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { ScrollHint } from "./ScrollHint";
+import { tr } from "@/i18n";
 import { toZoned } from "@/lib/timeZone";
 import { getTextSize, POPUP_MESSAGE_PX, TEXT_SIZE_EVENT, type TextSize } from "@/lib/textSize";
 import { Badge } from "@/components/ui/badge";
@@ -85,6 +87,7 @@ export function RichReminderNotification({
   showActionButtons = true
 }: RichReminderNotificationProps) {
   const [viewingImage, setViewingImage] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const { isAndroid, isIOS } = getPlatformInfo();
 
@@ -129,7 +132,7 @@ export function RichReminderNotification({
           />
         </div>
 
-        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
           {/* Rudy avatar */}
           <div className="flex justify-center">
             <div className="h-20 w-20 rounded-full overflow-hidden border-2 border-reem-gold bg-reem-cream p-1">
@@ -300,6 +303,8 @@ export function RichReminderNotification({
             </div>
           )}
         </div>
+        {/* More below (usually Large / Billboard text): point to the Got it done / Didn't do it buttons */}
+        <ScrollHint target={scrollRef} label={tr(showActionButtons ? "notif.scrollToLog" : "share.scrollMore")} />
       </DialogContent>
 
       {/* Full-size image viewer */}

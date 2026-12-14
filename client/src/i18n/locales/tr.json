@@ -178,7 +178,12 @@
     "firstReminder": "<b>İlk hatırlatıcın mı?</b> Aşağıya neyi hatırlatmamı istediğini yaz, tarih, saat ve dakikayı seçmek için kitabı aç, kabalığı Şefkatli'den Acımasız'a ayarla, istersen fotoğraf, ses ya da alıntı ekle. Hazır olunca <b>Hatırlatıcı oluştur</b>'a dokun.",
     "dismiss": "İpucunu kapat"
   },
+  "notif": {
+    "scrollToLog": "Kaydetmek için aşağı kaydır"
+  },
   "share": {
+    "scrollMore": "Daha fazlası için kaydır",
+    "close": "Kapat",
     "share": "Paylaş",
     "sharing": "Paylaşılıyor..."
   },

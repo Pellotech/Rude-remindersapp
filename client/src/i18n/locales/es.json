@@ -179,7 +179,12 @@
     "firstReminder": "<b>¿Tu primer recordatorio?</b> Escribe abajo qué quieres recordar, abre el libro para elegir fecha, hora y minuto, desliza la grosería de Compasivo a Salvaje y, si quieres, añade una foto, voz o frase. Toca <b>Crear recordatorio</b> cuando estés listo.",
     "dismiss": "Cerrar consejo"
   },
+  "notif": {
+    "scrollToLog": "Desliza hacia abajo para registrarlo"
+  },
   "share": {
+    "scrollMore": "Desliza para ver más",
+    "close": "Cerrar",
     "share": "Compartir",
     "sharing": "Compartiendo..."
   },

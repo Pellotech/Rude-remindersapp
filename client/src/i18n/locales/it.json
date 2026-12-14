@@ -179,7 +179,12 @@
     "firstReminder": "<b>Primo promemoria?</b> Scrivi qui sotto cosa vuoi ricordare, apri il libro per scegliere data, ora e minuto, regola la scortesia da Comprensivo a Spietato e, se vuoi, aggiungi una foto, una voce o una citazione. Tocca <b>Crea promemoria</b> quando sei pronto.",
     "dismiss": "Chiudi suggerimento"
   },
+  "notif": {
+    "scrollToLog": "Scorri giù per registrarlo"
+  },
   "share": {
+    "scrollMore": "Scorri per vedere altro",
+    "close": "Chiudi",
     "share": "Condividi",
     "sharing": "Condivisione..."
   },

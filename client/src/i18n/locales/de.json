@@ -179,7 +179,12 @@
     "firstReminder": "<b>Erste Erinnerung?</b> Schreib unten, woran du erinnert werden willst, öffne das Buch, um Datum, Stunde und Minute zu wählen, stell die Frechheit von Mitfühlend bis Gnadenlos ein und füge bei Bedarf ein Foto, eine Stimme oder ein Zitat hinzu. Tippe auf <b>Erinnerung erstellen</b>, wenn du so weit bist.",
     "dismiss": "Tipp schließen"
   },
+  "notif": {
+    "scrollToLog": "Nach unten scrollen zum Eintragen"
+  },
   "share": {
+    "scrollMore": "Scrollen für mehr",
+    "close": "Schließen",
     "share": "Teilen",
     "sharing": "Wird geteilt..."
   },

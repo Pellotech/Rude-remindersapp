@@ -179,7 +179,12 @@
     "firstReminder": "<b>Premier rappel ?</b> Écrivez ci-dessous ce que vous voulez vous rappeler, ouvrez le livre pour choisir la date, l'heure et la minute, réglez l'impolitesse de Compatissant à Sans pitié, puis ajoutez une photo, une voix ou une citation si vous voulez. Touchez <b>Créer le rappel</b> quand vous êtes prêt.",
     "dismiss": "Fermer l'astuce"
   },
+  "notif": {
+    "scrollToLog": "Fais défiler pour l'enregistrer"
+  },
   "share": {
+    "scrollMore": "Fais défiler pour voir plus",
+    "close": "Fermer",
     "share": "Partager",
     "sharing": "Partage..."
   },

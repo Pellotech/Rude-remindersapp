@@ -178,7 +178,12 @@
     "firstReminder": "<b>Pengingat pertama?</b> Tulis di bawah apa yang ingin diingatkan, buka buku untuk memilih tanggal, jam, dan menit, geser kekasaran dari Simpati sampai Sadis, lalu tambahkan foto, suara, atau kutipan jika mau. Ketuk <b>Buat pengingat</b> kalau sudah siap.",
     "dismiss": "Tutup tips"
   },
+  "notif": {
+    "scrollToLog": "Gulir ke bawah untuk mencatat"
+  },
   "share": {
+    "scrollMore": "Gulir untuk melihat lagi",
+    "close": "Tutup",
     "share": "Bagikan",
     "sharing": "Membagikan..."
   },

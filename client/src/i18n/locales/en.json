@@ -179,7 +179,12 @@
     "firstReminder": "<b>First reminder?</b> Type what you want to be reminded about below, open the book to pick a date, hour and minute, slide the rudeness from Sympathy to Savage, then add a photo, voice or quote if you want. Hit <b>Create Reminder</b> when you're ready.",
     "dismiss": "Dismiss tip"
   },
+  "notif": {
+    "scrollToLog": "Scroll down to log it"
+  },
   "share": {
+    "scrollMore": "Scroll for more",
+    "close": "Close",
     "share": "Share",
     "sharing": "Sharing..."
   },

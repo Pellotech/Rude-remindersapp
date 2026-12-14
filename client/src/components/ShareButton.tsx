@@ -3,7 +3,8 @@ import { toZoned } from "@/lib/timeZone";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Share2, Clock } from "lucide-react";
+import { Share2, Clock, X } from "lucide-react";
+import { ScrollHint } from "./ScrollHint";
 import { useToast } from "@/hooks/use-toast";
 import { Capacitor } from "@capacitor/core";
 import { getFullApiUrl } from "@/lib/queryClient";
@@ -67,6 +68,7 @@ export function ShareButton({
   const [isSharing, setIsSharing] = useState(false);
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const reminderTitle = reminder?.title || reminder?.originalMessage?.slice(0, 50) || title || "My Reminder";
   const originalMessage = reminder?.originalMessage || message || "";
@@ -154,6 +156,12 @@ export function ShareButton({
         useCORS: true,
         allowTaint: true,
         logging: false,
+        // The preview scrolls on Large / Billboard text: un-clip it in the copy so the whole card is captured
+        onclone: (doc) => {
+          doc.querySelectorAll<HTMLElement>("[data-share-scroll], [data-share-dialog]").forEach((el) => {
+            el.style.overflow = "visible"; el.style.maxHeight = "none"; el.style.height = "auto";
+          });
+        },
       });
       
       return canvas.toDataURL("image/png");
@@ -355,11 +363,27 @@ export function ShareButton({
       </Button>
 
       <Dialog open={showPreview} onOpenChange={setShowPreview}>
-        <DialogContent className="max-w-md mx-auto p-0 overflow-hidden bg-transparent border-0">
+        <DialogContent
+          data-share-dialog
+          className="max-w-md mx-auto p-0 overflow-hidden bg-transparent border-0 flex flex-col gap-0 [&>button:last-child]:hidden"
+          style={{ maxHeight: "calc(100dvh - max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) - max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px)) - 16px)" }}
+        >
           <DialogHeader className="sr-only">
             <DialogTitle>Share Preview</DialogTitle>
           </DialogHeader>
-          
+
+          {/* Big, always-reachable close button (the stock one sat under the status bar) */}
+          <button
+            type="button"
+            onClick={() => setShowPreview(false)}
+            className="rr-share-close"
+            aria-label={tr("share.close")}
+            data-testid="button-share-close"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
+          <div ref={scrollRef} data-share-scroll className="flex-1 min-h-0 overflow-y-auto">
           <div 
             ref={cardRef}
             className="rounded-2xl overflow-hidden"
@@ -471,8 +495,11 @@ export function ShareButton({
               </p>
             </div>
           </div>
-          
-          <div className="p-4 bg-reem-gold">
+          </div>
+
+          <ScrollHint target={scrollRef} label={tr("share.scrollMore")} bottom={84} />
+
+          <div className="p-4 bg-reem-gold shrink-0">
             <Button 
               onClick={handleShare} 
               disabled={isSharing || !imagesLoaded}
