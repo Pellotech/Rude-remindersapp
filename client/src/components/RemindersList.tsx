@@ -21,7 +21,7 @@ import { formatDate } from "@/i18n/dates";
 import RoseSpinner from "@/components/RoseSpinner";
 import { useNotificationContext } from "./NotificationProvider";
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 import { tr } from "@/i18n";
 const rudenessLevelColors = {
   1: "bg-reem-cream-light text-reem-gold border border-reem-gold",
@@ -182,17 +182,17 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
 
   if (isLoading) {
     return (
-      <Card className="border border-reem-gold bg-reem-cream dark:bg-reem-concrete-widget dark:border-reem-concrete-edge">
+      <Card className="border border-app-list-card-border bg-app-list-card-bg">
         <CardContent className="p-12 text-center">
           <RoseSpinner size={36} className="mx-auto mb-4" />
-          <p className="text-gray-500">{tr("manage.loadingYourReminders")}</p>
+          <p className="text-app-gray-500">{tr("manage.loadingYourReminders")}</p>
         </CardContent>
       </Card>
     );
   }
 
   return (
-    <Card className="border border-reem-gold bg-reem-cream dark:bg-reem-concrete-widget dark:border-reem-concrete-edge">
+    <Card className="border border-app-list-card-border bg-app-list-card-bg">
       <CardHeader className="pb-2 pt-3 px-3">
         {/* Tab switcher */}
         <div className="flex rounded-xl border-2 border-reem-gold overflow-hidden mb-2">
@@ -202,7 +202,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
             className={`flex-1 py-1.5 text-xs font-semibold transition-all ${
               tab === "past"
                 ? "bg-reem-gold text-reem-ink"
-                : "bg-white text-reem-ink hover:bg-reem-cream-light"
+                : "bg-app-white text-reem-ink hover:bg-reem-cream-light"
             }`}
           >
             {tr("manage.past", { count: past.length })}
@@ -213,7 +213,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
             className={`flex-1 py-1.5 text-xs font-semibold transition-all border-l border-reem-gold ${
               tab === "upcoming"
                 ? "bg-reem-gold text-reem-ink"
-                : "bg-white text-reem-ink hover:bg-reem-cream-light"
+                : "bg-app-white text-reem-ink hover:bg-reem-cream-light"
             }`}
           >
             {tr("manage.upcoming", { count: upcoming.length })}
@@ -226,7 +226,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
             placeholder={tr("manage.searchReminders")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-8 w-full bg-white border-2 border-reem-gold focus-visible:border-reem-gold h-8 text-xs dark:bg-reem-concrete-light dark:border-reem-concrete-light"
+            className="pl-8 w-full border-2 h-8 text-xs bg-app-search-bg border-app-search-border focus-visible:border-app-search-focus"
           />
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-reem-gold h-3.5 w-3.5" />
         </div>
@@ -235,7 +235,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
       <CardContent className="px-3 pb-3 pt-0">
         {/* Permanent instruction label — always visible on Past tab */}
         {tab === 'past' && (
-          <p style={{ fontSize: '12px', color: 'var(--cg-muted, #888)', fontStyle: 'italic', textAlign: 'left', marginBottom: '8px' }}>
+          <p style={{ fontSize: '12px', color: appColor('hintText'), fontStyle: 'italic', textAlign: 'left', marginBottom: '8px' }}>
             {tr("manage.tapAReminderToOpen")}
           </p>
         )}
@@ -244,12 +244,12 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
         {/* One-time Rudy tooltip — only on first Reminder Bank tab visit */}
         {tab === 'past' && showRudyTooltip && (
           <div style={{
-            background: 'white',
-            border: `2px solid ${palette.gold}`,
+            background: appColor('tipBg'),
+            border: `2px solid ${appColor('tipBorder')}`,
             borderRadius: '12px',
             padding: '10px 12px',
             fontSize: '11px',
-            color: '#333',
+            color: appColor('tipText'),
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
@@ -260,7 +260,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
             <span style={{ flex: 1 }}>{tr("manage.firstTimeHereTheEmoji")}</span>
             <button
               onClick={() => { localStorage.setItem('manage_tooltip_seen', 'true'); setShowRudyTooltip(false); }}
-              style={{ position: 'absolute', top: 6, right: 8, background: 'none', border: 'none', fontSize: '14px', cursor: 'pointer', color: '#999', lineHeight: 1 }}
+              style={{ position: 'absolute', top: 6, right: 8, background: 'none', border: 'none', fontSize: '14px', cursor: 'pointer', color: appColor('tipClose'), lineHeight: 1 }}
             >✕</button>
           </div>
         )}
@@ -268,7 +268,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
         {displayed.length === 0 ? (
           <div className="text-center py-8">
             <Clock className="h-8 w-8 text-reem-gold opacity-40 mx-auto mb-2" />
-            <p className="text-xs font-medium text-gray-500">
+            <p className="text-xs font-medium text-app-gray-500">
               {searchTerm
                 ? tr("manage.noMatchingReminders")
                 : tab === "upcoming"
@@ -341,29 +341,29 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                           (reminder.completed || (reminder as any).notAccomplished) && "opacity-60"
                         )}>
                           <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-                            <span className="text-sm font-semibold text-gray-900 truncate max-w-[160px]">
+                            <span className="text-sm font-semibold text-app-gray-900 truncate max-w-[160px]">
                               {reminder.title}
                             </span>
                             <Badge className={`${rudenessLevelColors[reminder.rudenessLevel as keyof typeof rudenessLevelColors]} text-tiny px-1.5 py-0 font-medium flex-shrink-0`}>
                               {tr(`rudeness.l${reminder.rudenessLevel}`)}
                             </Badge>
                             {reminder.completed && (
-                              <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 text-tiny px-1.5 py-0 flex-shrink-0">
+                              <Badge variant="outline" className="bg-app-green-50 text-app-green-700 border-app-green-200 text-tiny px-1.5 py-0 flex-shrink-0">
                                 {tr("manage.done")}
                               </Badge>
                             )}
                             {(reminder as any).notAccomplished && !reminder.completed && (
-                              <Badge variant="outline" className="bg-gray-100 text-gray-500 border-gray-300 text-tiny px-1.5 py-0 flex-shrink-0">
+                              <Badge variant="outline" className="bg-app-gray-100 text-app-gray-500 border-app-gray-300 text-tiny px-1.5 py-0 flex-shrink-0">
                                 {tr("manage.missed")}
                               </Badge>
                             )}
                           </div>
-                          <div className="flex items-center gap-1 text-caption-sm text-gray-400">
+                          <div className="flex items-center gap-1 text-caption-sm text-app-gray-400">
                             <Clock className="h-2.5 w-2.5 flex-shrink-0" />
                             <span>{formatShortDate(reminder.scheduledFor)}</span>
                           </div>
                           {isPast && isLogged && remainingMs > 0 && (
-                            <div className="text-tiny text-gray-400 italic mt-0.5">
+                            <div className="text-tiny text-app-gray-400 italic mt-0.5">
                               {tr("manage.clearsIn", { hours: hoursLeft, minutes: minutesLeft })}
                             </div>
                           )}
@@ -387,8 +387,8 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                             <>
                               <button
                                 type="button"
-                                style={{ border: `2px solid ${palette.green}`, borderRadius: '12px', background: '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                                className="h-9 w-9 active:scale-95 hover:bg-green-100 transition-all text-xl leading-none"
+                                style={{ border: `2px solid ${appColor('didItBorder')}`, borderRadius: '12px', background: appColor('didIt'), display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                className="h-9 w-9 active:scale-95 hover:bg-app-green-100 transition-all text-xl leading-none"
                                 onClick={(e) => {
                                   const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                                   setEmojiToast({ reminderId: reminder.id, type: 'did', x: rect.left + rect.width / 2, y: rect.top });
@@ -403,8 +403,8 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                               </button>
                               <button
                                 type="button"
-                                style={{ border: `2px solid ${palette.red}`, borderRadius: '12px', background: '#FEF2F2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                                className="h-9 w-9 active:scale-95 hover:bg-red-100 transition-all text-xl leading-none"
+                                style={{ border: `2px solid ${appColor('missedItBorder')}`, borderRadius: '12px', background: appColor('missedIt'), display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                className="h-9 w-9 active:scale-95 hover:bg-app-red-100 transition-all text-xl leading-none"
                                 onClick={(e) => {
                                   const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                                   setEmojiToast({ reminderId: reminder.id, type: 'didnt', x: rect.left + rect.width / 2, y: rect.top });
@@ -425,7 +425,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-7 w-7 p-0 text-gray-300 hover:text-gray-400 hover:bg-gray-50"
+                              className="h-7 w-7 p-0 text-app-gray-300 hover:text-app-gray-400 hover:bg-app-gray-50"
                               onClick={() => {
                                 if (isLogged && clearTime) {
                                   toast({
@@ -450,7 +450,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-7 w-7 p-0 text-reem-red hover:text-reem-red hover:bg-red-50"
+                              className="h-7 w-7 p-0 text-reem-red hover:text-reem-red hover:bg-app-red-50"
                               onClick={() => deleteReminderMutation.mutate(reminder.id)}
                               disabled={deleteReminderMutation.isPending}
                               title={tr("manage.deleteReminder")}

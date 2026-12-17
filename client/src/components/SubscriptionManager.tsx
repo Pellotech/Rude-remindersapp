@@ -155,9 +155,9 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
 
   const legalLinks = (
     <div className="flex gap-4 justify-center flex-wrap">
-      <button onClick={() => openLink(PRIVACY_URL)} className="text-caption-sm text-[#2563EB] underline">Privacy Policy</button>
-      <button onClick={() => openLink(TERMS_URL)} className="text-caption-sm text-[#2563EB] underline">Terms of Use</button>
-      <button onClick={() => openLink(EULA_URL)} className="text-caption-sm text-[#2563EB] underline">EULA</button>
+      <button onClick={() => openLink(PRIVACY_URL)} className="text-caption-sm text-app-blue-600 underline">Privacy Policy</button>
+      <button onClick={() => openLink(TERMS_URL)} className="text-caption-sm text-app-blue-600 underline">Terms of Use</button>
+      <button onClick={() => openLink(EULA_URL)} className="text-caption-sm text-app-blue-600 underline">EULA</button>
     </div>
   );
 
@@ -175,20 +175,20 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
       <button
         onClick={() => setSelectedPlan(plan)}
         disabled={busy}
-        className={`w-full p-4 rounded-[14px] border-2 transition-all flex items-center justify-between ${selected ? 'border-reem-red bg-[#FEF2F2]' : 'border-reem-line bg-white'}`}
+        className={`w-full p-4 rounded-[14px] border-2 transition-all flex items-center justify-between ${selected ? 'border-reem-red bg-app-red-50' : 'border-reem-line bg-app-white'}`}
         data-testid={`plan-${plan}`}
       >
         <div className="text-left">
           <div className="flex items-center gap-2">
             <span className="text-reem-ink font-semibold text-lg">{title}</span>
-            {badge && <span className="bg-reem-red text-white text-tiny px-2 py-0.5 rounded-full font-semibold">{badge}</span>}
+            {badge && <span className="bg-reem-red text-app-white text-tiny px-2 py-0.5 rounded-full font-semibold">{badge}</span>}
           </div>
           <div className="text-sm text-reem-text-muted">
             {price ? `${price} · ${period}, cancel anytime` : loadState === 'loading' ? 'Loading price...' : `${period}, cancel anytime`}
           </div>
         </div>
-        <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${selected ? 'border-reem-red bg-reem-red' : 'border-[#D1D5DB]'}`}>
-          {selected && <Check className="h-4 w-4 text-white" />}
+        <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${selected ? 'border-reem-red bg-reem-red' : 'border-app-gray-300'}`}>
+          {selected && <Check className="h-4 w-4 text-app-white" />}
         </div>
       </button>
     );
@@ -199,7 +199,7 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
     const selectedPrice = selectedPlan === 'yearly' ? yearlyPrice : monthlyPrice;
     const canBuy = isNative && loadState === 'ready' && !busy && !!(selectedPlan === 'yearly' ? packages.yearly : packages.monthly);
     return (
-      <div className="bg-white rounded-[24px] p-6 shadow-[var(--rr-card-shadow)] border-[3px] border-reem-gold">
+      <div className="bg-app-white rounded-[24px] p-6 shadow-[var(--rr-card-shadow)] border-[3px] border-reem-gold">
         <div className="text-center space-y-5">
           <img src={logoImage} alt="Rude Box Reminders" className="h-24 w-auto mx-auto" />
           <div>
@@ -241,7 +241,7 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
           <Button
             onClick={handlePurchase}
             disabled={!canBuy}
-            className="w-full bg-reem-red hover:bg-reem-red-dark disabled:bg-reem-red/40 text-white text-lg rounded-[14px] h-[52px]"
+            className="w-full bg-reem-red hover:bg-reem-red-dark disabled:bg-reem-red/40 text-app-white text-lg rounded-[14px] h-[52px]"
             size="lg"
             data-testid="button-continue-purchase"
           >
@@ -274,14 +274,14 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
   };
 
   const renderPremiumDashboard = () => (
-    <div className="bg-white rounded-[24px] p-8 shadow-[var(--rr-card-shadow)] border-[3px] border-reem-gold">
+    <div className="bg-app-white rounded-[24px] p-8 shadow-[var(--rr-card-shadow)] border-[3px] border-reem-gold">
       <div className="space-y-6">
         <div className="flex flex-col items-center text-center gap-3">
           <img src={logoImage} alt="Rude Box Reminders" className="h-24 w-auto" />
           <div>
             <h1 className="text-2xl font-bold text-reem-ink">Rude Box Reminders</h1>
             <div className="flex items-center justify-center gap-2 mt-1">
-              <span className="bg-reem-red text-white text-xs px-2 py-0.5 rounded-full font-semibold">Premium Active</span>
+              <span className="bg-reem-red text-app-white text-xs px-2 py-0.5 rounded-full font-semibold">Premium Active</span>
             </div>
           </div>
         </div>
@@ -293,7 +293,7 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
         )}
         <button
           onClick={handleManageSubscription}
-          className="w-full py-3 px-4 bg-white text-reem-red text-base font-medium rounded-[14px] border-2 border-reem-red hover:bg-[#FEF2F2] active:bg-reem-red active:text-white h-[48px]"
+          className="w-full py-3 px-4 bg-app-white text-reem-red text-base font-medium rounded-[14px] border-2 border-reem-red hover:bg-app-red-50 active:bg-reem-red active:text-app-white h-[48px]"
           data-testid="button-manage-subscription"
         >
           Manage Subscription
@@ -306,12 +306,12 @@ export default function SubscriptionManager({ user }: SubscriptionManagerProps) 
   );
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-app-black">
       <div className="max-w-lg mx-auto">
-        <div className="sticky top-0 z-10 bg-black backdrop-blur-sm safe-area-header">
+        <div className="sticky top-0 z-10 bg-app-black backdrop-blur-sm safe-area-header">
           <div className="flex items-center justify-between px-4 py-3">
             <Link href={isSubscribed ? "/settings" : "/"}>
-              <div className="flex items-center text-white cursor-pointer" data-testid="button-back">
+              <div className="flex items-center text-app-white cursor-pointer" data-testid="button-back">
                 <ChevronLeft className="h-5 w-5" />
                 <span className="text-body-lg font-medium">{isSubscribed ? 'Settings' : 'Back'}</span>
               </div>

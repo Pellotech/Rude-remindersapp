@@ -9,7 +9,7 @@ export default function Subscribe() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-app-black">
         <RoseLoader size={64} label="Loading..." />
       </div>
     );

@@ -23,14 +23,14 @@ export function AnalyticsLocked({ onUpgrade }: AnalyticsLockedProps) {
       {/* Blurred analytics preview */}
       <div className="blur-sm pointer-events-none select-none opacity-60 space-y-4">
         {/* Fake graph card */}
-        <div className="border border-reem-gold rounded-xl p-4 bg-white">
+        <div className="border border-reem-gold rounded-xl p-4 bg-app-white">
           <div className="flex items-center gap-2 mb-3">
             <TrendingUp className="h-4 w-4 text-reem-gold" />
-            <span className="text-sm font-semibold text-gray-900">{tr("analyticsLocked.completions")}</span>
+            <span className="text-sm font-semibold text-app-gray-900">{tr("analyticsLocked.completions")}</span>
           </div>
           <div className="flex rounded-xl border-2 border-reem-gold overflow-hidden mb-4">
             {["This Week", "This Year", "10 Weeks"].map((label, i) => (
-              <div key={label} className={`flex-1 py-1 text-center text-caption-sm font-semibold ${i === 0 ? "bg-reem-gold text-white" : "bg-white text-reem-gold"} ${i !== 0 ? "border-l border-reem-gold" : ""}`}>
+              <div key={label} className={`flex-1 py-1 text-center text-caption-sm font-semibold ${i === 0 ? "bg-reem-gold text-app-white" : "bg-app-white text-reem-gold"} ${i !== 0 ? "border-l border-reem-gold" : ""}`}>
                 {label}
               </div>
             ))}
@@ -40,7 +40,7 @@ export function AnalyticsLocked({ onUpgrade }: AnalyticsLockedProps) {
             {[3, -1, 4, -2, 5, 1, -1].map((v, i) => (
               <div key={i} className="flex-1 flex flex-col items-center justify-center gap-0.5">
                 {v > 0 && <div className="w-full rounded-sm bg-reem-red" style={{ height: `${v * 14}px` }} />}
-                <div className="w-full h-[2px] bg-gray-800" />
+                <div className="w-full h-[2px] bg-app-gray-800" />
                 {v < 0 && <div className="w-full rounded-sm bg-reem-text-faint" style={{ height: `${Math.abs(v) * 14}px` }} />}
               </div>
             ))}
@@ -48,7 +48,7 @@ export function AnalyticsLocked({ onUpgrade }: AnalyticsLockedProps) {
         </div>
         {/* Fake encouragement */}
         <div className="border border-reem-gold bg-reem-cream-light rounded-xl p-3 text-center">
-          <p className="text-sm text-gray-700 font-medium">{tr("analyticsLocked.youReCrushingItKeep")}</p>
+          <p className="text-sm text-app-gray-700 font-medium">{tr("analyticsLocked.youReCrushingItKeep")}</p>
         </div>
         {/* Fake stats grid */}
         <div className="grid grid-cols-2 gap-3">
@@ -60,10 +60,10 @@ export function AnalyticsLocked({ onUpgrade }: AnalyticsLockedProps) {
             ["Active", "4", "upcoming reminders"],
             ["Avg Rudeness", "3.6", "out of 5.0"],
           ].map(([label, value, sub]) => (
-            <div key={label} className="border border-reem-gold rounded-xl p-3 bg-white">
-              <p className="text-caption-sm text-gray-500 mb-1">{label}</p>
-              <p className="text-2xl font-bold text-gray-900">{value}</p>
-              <p className="text-tiny text-gray-400">{sub}</p>
+            <div key={label} className="border border-reem-gold rounded-xl p-3 bg-app-white">
+              <p className="text-caption-sm text-app-gray-500 mb-1">{label}</p>
+              <p className="text-2xl font-bold text-app-gray-900">{value}</p>
+              <p className="text-tiny text-app-gray-400">{sub}</p>
             </div>
           ))}
         </div>
@@ -71,13 +71,13 @@ export function AnalyticsLocked({ onUpgrade }: AnalyticsLockedProps) {
 
       {/* Upgrade overlay */}
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <div className="bg-white border-2 border-reem-gold rounded-2xl shadow-xl px-6 py-6 text-center max-w-xs mx-auto">
+        <div className="bg-app-white border-2 border-reem-gold rounded-2xl shadow-xl px-6 py-6 text-center max-w-xs mx-auto">
           <img src={rudeRemindersLogo} alt={tr("analyticsLocked.reemsRudeReminders")} className="w-12 h-12 mx-auto object-contain mb-3" />
-          <h3 className="font-bold text-gray-900 text-base mb-1">{tr("analyticsLocked.analyticsLocked")}</h3>
-          <p className="text-sm text-gray-500 mb-4">{tr("analyticsLocked.reemsRudeRemindersIsThe")}</p>
+          <h3 className="font-bold text-app-gray-900 text-base mb-1">{tr("analyticsLocked.analyticsLocked")}</h3>
+          <p className="text-sm text-app-gray-500 mb-4">{tr("analyticsLocked.reemsRudeRemindersIsThe")}</p>
           <button
             onClick={onUpgrade}
-            className="w-full bg-reem-red hover:bg-reem-red-dark text-white font-semibold py-2.5 px-6 rounded-full text-sm transition-colors"
+            className="w-full bg-reem-red hover:bg-reem-red-dark text-app-white font-semibold py-2.5 px-6 rounded-full text-sm transition-colors"
           >
             {tr("analyticsLocked.unlockAnalytics")}
           </button>

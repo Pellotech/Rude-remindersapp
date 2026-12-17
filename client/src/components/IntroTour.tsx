@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, X } from "lucide-react";
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 import { useNotificationContext } from "@/components/NotificationProvider";
 import { RUDENESS_COLORS } from "@/components/RudenessSlider";
 
@@ -104,6 +104,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   useEffect(() => {
     if (!isOpen) return;
     (window as any).__rrTour = true;
+    window.dispatchEvent(new CustomEvent("rr-tour-start")); // free users: the banner ad steps aside so it can't cover Next
     setStep(0); setHidden(false); setStage("walkIn");
     saved.current = { title: titleInput()?.value || "", level: sliderLevel() };
     window.scrollTo({ top: 0 });
@@ -167,7 +168,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
     return createPortal(
       <button
         onClick={() => notif?.closeNotification?.()}
-        style={{ position: "fixed", left: 24, right: 24, bottom: "calc(env(safe-area-inset-bottom) + 18px)", zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 16, fontWeight: 700, color: "#fff", background: palette.gold, border: "none", borderRadius: 14, padding: "14px 22px", boxShadow: "0 6px 18px rgba(0,0,0,.35)" }}
+        style={{ position: "fixed", left: 24, right: 24, bottom: "calc(env(safe-area-inset-bottom) + 18px)", zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 16, fontWeight: 700, color: appColor("tourButtonText"), background: appColor("tourButton"), border: "none", borderRadius: 14, padding: "14px 22px", boxShadow: "0 6px 18px rgba(0,0,0,.35)" }}
       >
         Finish <ArrowRight size={18} />
       </button>,
@@ -199,7 +200,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   };
   const back = () => { if (step > 0) setStep(step - 1); };
 
-  const edge = RUDENESS_COLORS[sliderLevel()] || "#111";
+  const edge = RUDENESS_COLORS[sliderLevel()] || appColor("reemCardEdge");
   // Where Reem stands: beside the thing he's describing (above or below it), or the usual top-left spot
   const FIG = 150;
   const vh = window.innerHeight;
@@ -211,8 +212,8 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
     else if (above > 70) popTop = above;
     else if (below + FIG < vh - 96) popTop = below;
   }
-  const primary: React.CSSProperties = { display: "flex", alignItems: "center", gap: 6, fontSize: 15, fontWeight: 700, color: "#fff", background: palette.gold, border: "none", borderRadius: 10, padding: "10px 22px" };
-  const ghost: React.CSSProperties = { fontSize: 15, color: palette.brown, background: "#fff", border: `1.5px solid ${palette.gold}`, borderRadius: 10, padding: "9px 18px" };
+  const primary: React.CSSProperties = { display: "flex", alignItems: "center", gap: 6, fontSize: 15, fontWeight: 700, color: appColor("tourButtonText"), background: appColor("tourButton"), border: "none", borderRadius: 10, padding: "10px 22px" };
+  const ghost: React.CSSProperties = { fontSize: 15, color: appColor("tourGhostText"), background: appColor("tourGhost"), border: `1.5px solid ${appColor("tourGhostBorder")}`, borderRadius: 10, padding: "9px 18px" };
 
   return createPortal(
     <div style={{ position: "fixed", inset: 0, zIndex: 10000, touchAction: "none", userSelect: "none" }} aria-label="Reem's tour">
@@ -233,7 +234,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
             <div key={i} style={{ height: 6, width: i === step ? 22 : 8, borderRadius: 3, background: i === step ? palette.gold : i < step ? palette.green : "rgba(255,255,255,.45)", transition: "all .25s" }} />
           ))}
         </div>
-        <button onClick={() => finish()} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: "#fff", background: "rgba(0,0,0,.45)", border: "none", borderRadius: 14, padding: "6px 12px" }}>
+        <button onClick={() => finish()} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: appColor("tourCancelText"), background: appColor("tourCancel"), border: "none", borderRadius: 14, padding: "6px 12px" }}>
           Cancel tour <X size={16} />
         </button>
       </div>

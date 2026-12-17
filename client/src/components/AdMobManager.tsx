@@ -35,7 +35,8 @@ export function AdMobManager({
   // Banner: free users only. Premium gets no ads (unless the owner's layout-preview switch is on).
   useEffect(() => {
     if (isInitialized && isAvailable) {
-      if (!isPremium || adPreviewOn()) showBanner(BannerAdPosition.BOTTOM_CENTER);
+      // Not while the guided tour is running: the banner would sit over the tour's Next button
+      if ((!isPremium || adPreviewOn()) && !(window as any).__rrTour) showBanner(BannerAdPosition.BOTTOM_CENTER);
       else removeBanner();
     }
 
@@ -49,6 +50,17 @@ export function AdMobManager({
     return () => {
       removeBanner();
     };
+  }, [isInitialized, isAvailable, isPremium]);
+
+  // Guided tour: take the banner down while it runs, put it back when it ends
+  useEffect(() => {
+    if (!isInitialized || !isAvailable || !(!isPremium || adPreviewOn())) return;
+    const onStart = () => { removeBanner(); };
+    const onEnd = () => { showBanner(BannerAdPosition.BOTTOM_CENTER); };
+    window.addEventListener("rr-tour-start", onStart);
+    window.addEventListener("rr-tour-end", onEnd);
+    return () => { window.removeEventListener("rr-tour-start", onStart); window.removeEventListener("rr-tour-end", onEnd); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isInitialized, isAvailable, isPremium]);
 
   // FREE users: a full-screen ad after every reminder they create (normal or Quick).
@@ -99,9 +111,9 @@ export function AdMobManager({
     <div className="space-y-4">
       {/* Banner Ad Controls (for testing) */}
       {process.env.NODE_ENV === 'development' && (
-        <Card className="bg-yellow-50 border-yellow-200">
+        <Card className="bg-app-yellow-50 border-app-yellow-200">
           <CardContent className="p-4">
-            <h3 className="text-sm font-semibold text-yellow-800 mb-2">
+            <h3 className="text-sm font-semibold text-app-yellow-800 mb-2">
               AdMob Controls (Development Only)
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -139,7 +151,7 @@ export function AdMobManager({
               )}
             </div>
             
-            <p className="text-xs text-yellow-700 mt-2">
+            <p className="text-xs text-app-yellow-700 mt-2">
               Status: {isInitialized ? 'Initialized' : 'Not initialized'} | 
               Banner: {isBannerVisible ? 'Visible' : 'Hidden'} |
               Reward Cooldown: {rewardCooldown}s

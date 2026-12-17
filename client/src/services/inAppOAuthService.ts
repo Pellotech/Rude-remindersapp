@@ -1,3 +1,4 @@
+import { appColors } from "@/lib/theme";
 import { Capacitor } from "@capacitor/core";
 import { Browser } from "@capacitor/browser";
 import { App, URLOpenListenerEvent } from "@capacitor/app";
@@ -120,7 +121,7 @@ class InAppOAuthService {
         await Browser.open({
           url,
           presentationStyle: "popover",
-          toolbarColor: "#000000",
+          toolbarColor: appColors.signInToolbar.cream,
         });
 
         browserFinishedHandle = await Browser.addListener("browserFinished", () => {

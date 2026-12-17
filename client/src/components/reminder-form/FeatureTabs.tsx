@@ -67,7 +67,7 @@ export function FeatureTabs({
             {tr("features.goPremium")}
           </div>
         )}
-      <div className="flex rounded-xl overflow-hidden border border-reem-gold dark:border-reem-concrete-edge">
+      <div className="flex rounded-xl overflow-hidden border app-feature-tabs">
         <button
           type="button"
           onClick={() => {
@@ -76,12 +76,12 @@ export function FeatureTabs({
               if (opening) onVoiceTap?.();
             }}
           className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold transition-all focus:outline-none ${
-            activeFeatureTab === 'voice' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-black dark:hover:bg-[#5E5E5E]'
+            activeFeatureTab === 'voice' ? 'app-feature-tab-on' : 'app-feature-tab'
           }`}
         >
           <Volume2 className="h-5 w-5" />
           {tr("features.voice")}
-          <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'voice' ? 'bg-reem-charcoal dark:bg-white' : 'bg-transparent'}`} />
+          <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'voice' ? 'app-feature-tab-bar' : 'bg-transparent'}`} />
         </button>
 
         {!isFeatureDisabled('MEDIA_ATTACHMENTS') && (
@@ -92,14 +92,14 @@ export function FeatureTabs({
               if (activeFeatureTab === 'photo') { setActiveFeatureTab(null); }
               else { gateAttachments(() => { setActiveFeatureTab('photo'); onPhotoTap?.(); }); }
             }}
-            className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold border-l border-r border-reem-gold-dark dark:border-reem-concrete-widget transition-all relative focus:outline-none ${
-              activeFeatureTab === 'photo' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-black dark:hover:bg-[#5E5E5E]'
+            className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold border-l border-r app-feature-tab-split transition-all relative focus:outline-none ${
+              activeFeatureTab === 'photo' ? 'app-feature-tab-on' : 'app-feature-tab'
             }`}
           >
             <Camera className="h-5 w-5" />
             {tr("features.photo")}{selectedAttachments.length > 0 ? ` (${selectedAttachments.length})` : ''}
-            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-reem-charcoal/50 dark:text-black/60" />}
-            <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'photo' ? 'bg-reem-charcoal dark:bg-white' : 'bg-transparent'}`} />
+            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-app-feature-tab-text/50" />}
+            <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'photo' ? 'app-feature-tab-bar' : 'bg-transparent'}`} />
           </button>
         )}
 
@@ -112,13 +112,13 @@ export function FeatureTabs({
               else { gateQuotes(() => { setActiveFeatureTab('quotes'); onQuotesTap?.(); }); }
             }}
             className={`flex-1 py-2.5 flex flex-col items-center gap-0.5 text-sm font-bold transition-all relative focus:outline-none ${
-              activeFeatureTab === 'quotes' ? 'bg-[#A07840] text-reem-charcoal dark:bg-reem-concrete-ocean dark:text-white' : 'bg-reem-gold text-reem-charcoal hover:bg-reem-gold-dark dark:bg-reem-concrete-edge dark:text-black dark:hover:bg-[#5E5E5E]'
+              activeFeatureTab === 'quotes' ? 'app-feature-tab-on' : 'app-feature-tab'
             }`}
           >
             <Quote className="h-5 w-5" />
             {tr("features.quotes")}
-            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-reem-charcoal/50 dark:text-black/60" />}
-            <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'quotes' ? 'bg-reem-charcoal dark:bg-white' : 'bg-transparent'}`} />
+            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-app-feature-tab-text/50" />}
+            <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'quotes' ? 'app-feature-tab-bar' : 'bg-transparent'}`} />
           </button>
         )}
       </div>
@@ -126,7 +126,7 @@ export function FeatureTabs({
 
       {/* Content panel — only shown when a tab is active */}
       {activeFeatureTab && (
-        <div className="mt-2 border border-reem-gold rounded-xl bg-white px-3 pt-3 pb-4 space-y-3 cg-menu">
+        <div className="mt-2 border rounded-xl px-3 pt-3 pb-4 space-y-3 app-panel">
 
           {/* Voice panel */}
           {activeFeatureTab === 'voice' && (
@@ -144,7 +144,7 @@ export function FeatureTabs({
                   }
                 }}
               >
-                <SelectTrigger className="w-full text-body-sm h-10 bg-reem-cream-deep border-reem-gold rounded-lg text-reem-charcoal cg-chip">
+                <SelectTrigger className="w-full text-body-sm h-10 rounded-lg app-field">
                   <SelectValue placeholder={tr("features.selectVoice")}>
                     {voiceCharacters.find((v: any) => v.id === form.watch("voiceCharacter"))?.name || tr("features.selectVoice")}
                   </SelectValue>
@@ -190,7 +190,7 @@ export function FeatureTabs({
                     type="button"
                     onClick={handlePhotoAttachment}
                     disabled={isFreePlan && selectedAttachments.length >= 1}
-                    className="w-full h-16 rounded-xl border-2 border-dashed border-reem-gold bg-reem-cream-deep cg-light-btn flex items-center justify-center gap-2 text-xs text-reem-gold font-medium hover:bg-[#EDE0CF] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                    className="w-full h-16 rounded-xl border-2 border-dashed app-upload flex items-center justify-center gap-2 text-xs font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                   >
                     <Camera className="h-4 w-4" />
                     {tr("features.tapToAddPhoto")}
@@ -201,7 +201,7 @@ export function FeatureTabs({
                 {selectedAttachments.map((attachment, index) => (
                   <div key={index} className="relative aspect-square">
                     <img src={getFullApiUrl(attachment)} alt={`Attachment ${index + 1}`} className="w-full h-full object-cover rounded-lg" />
-                    <button type="button" onClick={() => removeAttachment(index)} className="absolute -top-1.5 -right-1.5 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600">×</button>
+                    <button type="button" onClick={() => removeAttachment(index)} className="absolute -top-1.5 -right-1.5 bg-app-red-500 text-app-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-app-red-600">×</button>
                   </div>
                 ))}
                 {Array.from({ length: (isFreePlan ? 1 : 5) - selectedAttachments.length }).map((_, i) => (
@@ -216,7 +216,7 @@ export function FeatureTabs({
             <div className="space-y-3">
               <p className="text-note font-semibold text-reem-charcoal uppercase tracking-wide">{tr("features.motivationStyle")}</p>
               <Select value={selectedCategory} onValueChange={onCategorySelect}>
-                <SelectTrigger className="w-full text-body-sm h-10 bg-reem-cream-deep border-reem-gold rounded-lg text-reem-charcoal cg-chip">
+                <SelectTrigger className="w-full text-body-sm h-10 rounded-lg app-field">
                   <SelectValue placeholder={tr("features.chooseAMotivationStyle")} />
                 </SelectTrigger>
                 <SelectContent>

@@ -17,7 +17,7 @@ import { getFullApiUrl } from "@/lib/queryClient";
 import { getPlatformInfo } from "@/utils/platformDetection";
 import { getRudyAvatarSrc } from "@/lib/rudyAvatar";
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 import { quoteForDisplay } from "@/lib/utils";
 const isImagePath = (path: string): boolean => {
   if (!path) return false;
@@ -46,13 +46,13 @@ const getImageSrc = (attachment: string): string => {
 
 const getRudenessStyle = (level: number): { bg: string; color: string } => {
   const map: Record<number, { bg: string; color: string }> = {
-    1: { bg: palette.sky, color: '#ffffff' },
-    2: { bg: palette.green, color: '#ffffff' },
+    1: { bg: palette.sky, color: appColor('levelBadgeText') },
+    2: { bg: palette.green, color: appColor('levelBadgeText') },
     3: { bg: palette.yellow, color: palette.charcoal },
-    4: { bg: palette.orange, color: '#ffffff' },
-    5: { bg: palette.redDeep, color: '#ffffff' },
+    4: { bg: palette.orange, color: appColor('levelBadgeText') },
+    5: { bg: palette.redDeep, color: appColor('levelBadgeText') },
   };
-  return map[level] ?? { bg: palette.gold, color: '#ffffff' };
+  return map[level] ?? { bg: palette.gold, color: appColor('levelBadgeText') };
 };
 
 interface RichReminderNotificationProps {
@@ -116,7 +116,7 @@ export function RichReminderNotification({
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
-        className="max-w-md p-0 overflow-hidden flex flex-col bg-white border-[6px] border-reem-gold rounded-[16px]"
+        className="max-w-md p-0 overflow-hidden flex flex-col bg-app-white border-[6px] border-reem-gold rounded-[16px]"
         style={{ maxHeight: dialogMaxHeight }}
       >
         <DialogHeader className="sr-only">
@@ -124,11 +124,11 @@ export function RichReminderNotification({
         </DialogHeader>
 
         {/* Header bar */}
-        <div className="sticky top-0 z-10 bg-white border-b border-reem-gold/30 px-3 py-2 flex items-center justify-between">
+        <div className="sticky top-0 z-10 bg-app-white border-b border-reem-gold/30 px-3 py-2 flex items-center justify-between">
           <img src={logoImage} alt="Rude Box Reminders" className="h-12 w-auto" />
           <ShareButton
             reminder={reminder}
-            className="h-8 px-3 text-xs font-bold text-reem-gold bg-white border-2 border-reem-gold rounded-full hover:bg-reem-cream"
+            className="h-8 px-3 text-xs font-bold text-reem-gold bg-app-white border-2 border-reem-gold rounded-full hover:bg-reem-cream"
           />
         </div>
 
@@ -146,7 +146,7 @@ export function RichReminderNotification({
 
           {/* Title + badge */}
           <div className="text-center">
-            <h2 className="text-lg font-bold text-gray-900 leading-tight">{reminder.title}</h2>
+            <h2 className="text-lg font-bold text-app-gray-900 leading-tight">{reminder.title}</h2>
             <span
               className="inline-block mt-1 px-3.5 py-1 rounded-full text-note font-bold"
               style={{ background: rudenessStyle.bg, color: rudenessStyle.color }}
@@ -167,7 +167,7 @@ export function RichReminderNotification({
           {/* Response variations */}
           {reminder.responses && reminder.responses.length > 1 && (
             <div className="space-y-2">
-              <Label className="text-xs font-medium text-gray-500">Response Variations</Label>
+              <Label className="text-xs font-medium text-app-gray-500">Response Variations</Label>
               {reminder.responses.slice(0, 2).map((response: string, index: number) => (
                 <div key={index} className="p-2 rounded-xl bg-reem-cream">
                   <div className="flex items-start justify-between gap-2">
@@ -198,7 +198,7 @@ export function RichReminderNotification({
           {/* Voice note (from the creator): a player, not a thumbnail */}
           {(reminder.attachments || []).filter((a: string) => isAudioPath(a)).map((a: string, i: number) => (
             <div key={`voice-${i}`} className="rounded-lg border border-reem-gold bg-reem-cream p-2" data-testid={`voice-note-${i}`}>
-              <div className="text-xs font-medium text-gray-600 mb-1">Voice note</div>
+              <div className="text-xs font-medium text-app-gray-600 mb-1">Voice note</div>
               <audio controls preload="auto" src={getImageSrc(a)} className="w-full" />
             </div>
           ))}
@@ -206,7 +206,7 @@ export function RichReminderNotification({
           {/* Attachments */}
           {reminder.attachments && reminder.attachments.filter((a: string) => !isAudioPath(a)).length > 0 && (
             <div>
-              <Label className="text-xs font-medium text-gray-500">Attachments</Label>
+              <Label className="text-xs font-medium text-app-gray-500">Attachments</Label>
               <div className="mt-1 flex gap-1.5 overflow-x-auto">
                 {reminder.attachments.filter((a: string) => !isAudioPath(a)).slice(0, 4).map((attachment: string, index: number) => {
                   const isImage = isImagePath(attachment);
@@ -222,7 +222,7 @@ export function RichReminderNotification({
                         {isImage ? (
                           <img src={imageSrc} alt={`Attachment ${index + 1}`} className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-500">
+                          <div className="w-full h-full flex items-center justify-center bg-app-gray-100 text-app-gray-500">
                             <span className="text-lg">📁</span>
                           </div>
                         )}
@@ -237,7 +237,7 @@ export function RichReminderNotification({
           {/* Details collapsible */}
           <Collapsible open={detailsOpen} onOpenChange={setDetailsOpen}>
             <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="sm" className="w-full justify-between text-xs text-gray-500 h-7 px-2">
+              <Button variant="ghost" size="sm" className="w-full justify-between text-xs text-app-gray-500 h-7 px-2">
                 Details
                 <ChevronDown className={`h-3 w-3 transition-transform ${detailsOpen ? 'rotate-180' : ''}`} />
               </Button>
@@ -245,8 +245,8 @@ export function RichReminderNotification({
             <CollapsibleContent className="space-y-2 pt-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1">
-                  <Volume2 className="h-3 w-3 text-gray-400" />
-                  <span className="text-xs text-gray-600">
+                  <Volume2 className="h-3 w-3 text-app-gray-400" />
+                  <span className="text-xs text-app-gray-600">
                     {({
                       'default': 'Scarlett',
                       'confident-leader': 'Will',
@@ -262,15 +262,15 @@ export function RichReminderNotification({
                 )}
               </div>
               <div className="flex items-center gap-1">
-                <Clock className="h-3 w-3 text-gray-400" />
-                <span className="text-xs text-gray-600">
+                <Clock className="h-3 w-3 text-app-gray-400" />
+                <span className="text-xs text-app-gray-600">
                   {toZoned(reminder.scheduledFor).toLocaleString()}
                 </span>
               </div>
             </CollapsibleContent>
           </Collapsible>
 
-          <p className="text-caption-sm text-gray-400 text-right">
+          <p className="text-caption-sm text-app-gray-400 text-right">
             {toZoned(reminder.scheduledFor).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })} {' • '} {toZoned(reminder.scheduledFor).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
           </p>
 
@@ -280,7 +280,7 @@ export function RichReminderNotification({
               <div className="flex flex-col gap-2 w-1/2 mx-auto">
                 <Button
                   onClick={onComplete}
-                  className="w-full h-10 text-sm font-semibold bg-reem-green hover:bg-[#16a34a] text-white"
+                  className="w-full h-10 text-sm font-semibold bg-reem-green hover:bg-app-green-600 text-app-white"
                   data-testid="button-complete"
                 >
                   Got it done 👊
@@ -294,7 +294,7 @@ export function RichReminderNotification({
                 </Button>
                 <Button
                   onClick={onMissed}
-                  className="w-full h-9 text-sm font-semibold bg-yellow-400 hover:bg-yellow-500 text-gray-900"
+                  className="w-full h-9 text-sm font-semibold bg-app-yellow-400 hover:bg-app-yellow-500 text-app-gray-900"
                   data-testid="button-missed"
                 >
                   Didn't do it.
@@ -309,7 +309,7 @@ export function RichReminderNotification({
 
       {/* Full-size image viewer */}
       <Dialog open={!!viewingImage} onOpenChange={() => setViewingImage(null)}>
-        <DialogContent className="max-w-[95vw] max-h-[95vh] p-2 bg-black/95">
+        <DialogContent className="max-w-[95vw] max-h-[95vh] p-2 bg-app-black/95">
           <DialogHeader className="sr-only">
             <DialogTitle>Image Viewer</DialogTitle>
           </DialogHeader>
@@ -317,7 +317,7 @@ export function RichReminderNotification({
             variant="ghost"
             size="sm"
             onClick={() => setViewingImage(null)}
-            className="absolute top-2 right-2 z-10 text-white hover:bg-white/20"
+            className="absolute top-2 right-2 z-10 text-app-white hover:bg-app-white/20"
             data-testid="button-close-image"
           >
             <X className="h-6 w-6" />

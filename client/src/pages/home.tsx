@@ -361,7 +361,7 @@ export default function Home({ isPremium }: HomeProps) {
   const createTooltip = useCreateTooltip();
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(to_bottom,#F2DFC0_0%,theme(colors.reem.cream)_320px,theme(colors.reem.cream)_100%)] dark:bg-none dark:bg-reem-concrete-wall">
+    <div className="min-h-screen app-page">
       <IntroTour
         isOpen={showIntro || tourReplay}
         onClose={() => {
@@ -424,22 +424,22 @@ export default function Home({ isPremium }: HomeProps) {
             <CreateTooltip onDismiss={createTooltip.dismiss} />
           )}
 
-          <TabsList className="grid w-full grid-cols-3 overflow-x-auto flex-shrink-0 dark:bg-reem-concrete-widget dark:border dark:border-reem-concrete-edge">
+          <TabsList className="grid w-full grid-cols-3 overflow-x-auto flex-shrink-0 app-page-tabs">
             <TabsTrigger
               value="create"
-              className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
+              className="reem-tight-tab flex items-center gap-2 app-page-tab"
             >
               {tr("home.create")}
             </TabsTrigger>
             <TabsTrigger
               value="manage"
-              className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
+              className="reem-tight-tab flex items-center gap-2 app-page-tab"
             >
               {tr("home.manage")}
             </TabsTrigger>
             <TabsTrigger
               value="analytics"
-              className="reem-tight-tab flex items-center gap-2 data-[state=inactive]:bg-reem-cream dark:data-[state=inactive]:bg-reem-concrete-widget dark:data-[state=inactive]:text-reem-concrete-muted dark:data-[state=active]:bg-reem-concrete-ocean dark:data-[state=active]:text-white"
+              className="reem-tight-tab flex items-center gap-2 app-page-tab"
             >
               {tr("home.analytics")}
             </TabsTrigger>

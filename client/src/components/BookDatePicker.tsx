@@ -8,7 +8,7 @@ import bookCoverLogo from '@assets/rr-icon-blonde.png';
 import bookClosedImg from '@assets/book-closed.png';
 import bookOpenImg from '@assets/book-open.png';
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 import { tr } from "@/i18n";
 interface ScheduleResult {
   scheduledFor?: string;
@@ -425,8 +425,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
       {/* ── OUTER CREAM WRAPPER ───────────────────────────────────────── */}
       <div style={{
-        background: `var(--cg-light, ${palette.cream})`,
-        border: `1.5px solid var(--cg-light, ${palette.gold})`,
+        background: appColor('bookFrame'),
+        border: `1.5px solid ${appColor('bookFrameBorder')}`,
         borderRadius: 14,
         padding: '0 20px',
         display: 'flex',
@@ -609,17 +609,17 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                       width={w} height={w * 0.5} viewBox="0 0 90 45"
                       style={{ display: 'block', pointerEvents: 'none', transformOrigin: 'center', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', animation: 'stampThump 0.28s cubic-bezier(.2,1.4,.4,1) both', ['--stamp-rot' as any]: `${sp.rot}deg` }}
                     >
-                      <rect x="2" y="2" width="86" height="41" rx="3" fill="none" style={{ stroke: "var(--cg-stamp, #b3261e)" }} strokeWidth="2.4" opacity="0.88" />
-                      <rect x="6.5" y="6.5" width="77" height="32" rx="2" fill="none" style={{ stroke: "var(--cg-stamp, #b3261e)" }} strokeWidth="0.9" opacity="0.88" />
+                      <rect x="2" y="2" width="86" height="41" rx="3" fill="none" style={{ stroke: appColor("stamp") }} strokeWidth="2.4" opacity="0.88" />
+                      <rect x="6.5" y="6.5" width="77" height="32" rx="2" fill="none" style={{ stroke: appColor("stamp") }} strokeWidth="0.9" opacity="0.88" />
                       {locked ? (
                         <>
-                          <text x="45" y="21" textAnchor="middle" fontSize="11.5" fontWeight="500" style={{ fill: "var(--cg-stamp, #b3261e)" }} letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">LOCKED</text>
-                          <text x="45" y="34" textAnchor="middle" fontSize="11.5" fontWeight="500" style={{ fill: "var(--cg-stamp, #b3261e)" }} letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">IN</text>
+                          <text x="45" y="21" textAnchor="middle" fontSize="11.5" fontWeight="500" style={{ fill: appColor("stamp") }} letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">LOCKED</text>
+                          <text x="45" y="34" textAnchor="middle" fontSize="11.5" fontWeight="500" style={{ fill: appColor("stamp") }} letterSpacing="1.6" fontFamily="Georgia, serif" opacity="0.9">IN</text>
                         </>
                       ) : (
                         <>
-                          <text x="45" y="21" textAnchor="middle" fontSize="11" fontWeight="500" style={{ fill: "var(--cg-stamp, #b3261e)" }} letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">LET&apos;S</text>
-                          <text x="45" y="34" textAnchor="middle" fontSize="11" fontWeight="500" style={{ fill: "var(--cg-stamp, #b3261e)" }} letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">GET IT</text>
+                          <text x="45" y="21" textAnchor="middle" fontSize="11" fontWeight="500" style={{ fill: appColor("stamp") }} letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">LET&apos;S</text>
+                          <text x="45" y="34" textAnchor="middle" fontSize="11" fontWeight="500" style={{ fill: appColor("stamp") }} letterSpacing="1.2" fontFamily="Georgia, serif" opacity="0.9">GET IT</text>
                         </>
                       )}
                     </svg>
@@ -645,14 +645,14 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           disabled={currentIdx === 0}
           style={{
             width: isTablet ? 80 : 42, height: isTablet ? 48 : 36, flexShrink: 0,
-            background: palette.cream, border: `1.5px solid ${palette.gold}`,
-            borderRadius: 20, color: palette.ink, cursor: 'pointer',
+            background: appColor('bookButton'), border: `1.5px solid ${appColor('bookButtonBorder')}`,
+            borderRadius: 20, color: appColor('bookButtonText'), cursor: 'pointer',
             fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center',
             opacity: currentIdx === 0 ? 0.4 : 1,
             transition: 'background 0.15s, color 0.15s',
           }}
-          onMouseEnter={e => { if (currentIdx !== 0) { (e.currentTarget as HTMLButtonElement).style.background = palette.gold; (e.currentTarget as HTMLButtonElement).style.color = '#fff'; } }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = palette.cream; (e.currentTarget as HTMLButtonElement).style.color = palette.ink; }}
+          onMouseEnter={e => { if (currentIdx !== 0) { (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButtonHover'); (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonHoverText'); } }}
+          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButton'); (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonText'); }}
         >←</button>
 
         {/* Spacer (left) — shrinks Select button by ~25% total */}
@@ -668,27 +668,27 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             fontSize: isTablet ? 14 : 12, fontWeight: 500, padding: '0 8px',
             transition: 'background 0.15s, color 0.15s, border 0.15s',
             ...(displayIdx === 0
-              ? { background: palette.cream, color: palette.ink, border: `1.5px solid ${palette.gold}` }
+              ? { background: appColor('bookButton'), color: appColor('bookButtonText'), border: `1.5px solid ${appColor('bookButtonBorder')}` }
               : currentDisplaySelected
-                ? { background: `var(--cg-select-on, ${palette.navy})`, color: '#ffffff', border: `1.5px solid ${palette.gold}` }
-                : { background: palette.cream, color: palette.ink, border: `1.5px solid ${palette.gold}` }
+                ? { background: appColor('selectOn'), color: appColor('selectOnText'), border: `1.5px solid ${appColor('bookButtonBorder')}` }
+                : { background: appColor('bookButton'), color: appColor('bookButtonText'), border: `1.5px solid ${appColor('bookButtonBorder')}` }
             ),
           }}
           onMouseEnter={e => {
             // Touch screens fake a hover on tap, which left the button gold when the book opened
             if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) return;
             if (displayIdx !== 0 && currentDisplaySelected) return;
-            (e.currentTarget as HTMLButtonElement).style.background = palette.gold;
-            (e.currentTarget as HTMLButtonElement).style.color = '#fff';
+            (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButtonHover');
+            (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonHoverText');
           }}
           onMouseLeave={e => {
             const btn = e.currentTarget as HTMLButtonElement;
             if (displayIdx !== 0 && currentDisplaySelected) {
-              btn.style.background = `var(--cg-select-on, ${palette.navy})`;
-              btn.style.color = '#ffffff';
+              btn.style.background = appColor('selectOn');
+              btn.style.color = appColor('selectOnText');
             } else {
-              btn.style.background = palette.cream;
-              btn.style.color = palette.ink;
+              btn.style.background = appColor('bookButton');
+              btn.style.color = appColor('bookButtonText');
             }
           }}
         >
@@ -708,14 +708,14 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           disabled={currentIdx === 7}
           style={{
             width: isTablet ? 80 : 42, height: isTablet ? 48 : 36, flexShrink: 0,
-            background: palette.cream, border: `1.5px solid ${palette.gold}`,
-            borderRadius: 20, color: palette.ink, cursor: 'pointer',
+            background: appColor('bookButton'), border: `1.5px solid ${appColor('bookButtonBorder')}`,
+            borderRadius: 20, color: appColor('bookButtonText'), cursor: 'pointer',
             fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center',
             opacity: currentIdx === 7 ? 0.4 : 1,
             transition: 'background 0.15s, color 0.15s',
           }}
-          onMouseEnter={e => { if (currentIdx !== 7) { (e.currentTarget as HTMLButtonElement).style.background = palette.gold; (e.currentTarget as HTMLButtonElement).style.color = '#fff'; } }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = palette.cream; (e.currentTarget as HTMLButtonElement).style.color = palette.ink; }}
+          onMouseEnter={e => { if (currentIdx !== 7) { (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButtonHover'); (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonHoverText'); } }}
+          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButton'); (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonText'); }}
         >→</button>
       </div>
 
@@ -730,9 +730,9 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           disabled={selectedDates.length === 0}
           style={{
             minWidth: 46, height: 28, borderRadius: 20,
-            border: `1.5px solid ${palette.gold}`,
-            background: palette.cream,
-            color: palette.ink,
+            border: `1.5px solid ${appColor('bookButtonBorder')}`,
+            background: appColor('bookButton'),
+            color: appColor('bookButtonText'),
             fontSize: 11, fontWeight: 500,
             padding: '0 10px', flexShrink: 0, cursor: 'pointer',
             opacity: selectedDates.length > 0 ? 1 : 0.4,
@@ -750,10 +750,10 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             const isCurrent   = i === currentIdx;
             const isDotCover  = i === 0;
             const dotSelected = i > 0 && isPageSelected(i);
-            let bg = 'rgba(0,0,0,0.15)';
-            if (isDotCover)  bg = palette.brown;
-            if (dotSelected) bg = palette.redDeep;
-            if (isCurrent)   bg = palette.gold;
+            let bg = appColor('bookDot');
+            if (isDotCover)  bg = appColor('bookDotCover');
+            if (dotSelected) bg = appColor('bookDotPicked');
+            if (isCurrent)   bg = appColor('bookDotCurrent');
             return (
               <div key={i} style={{
                 height: 6,
@@ -780,9 +780,9 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               <span key={i} style={{
                 flex: '1 1 0', minWidth: 0,
                 textAlign: 'center',
-                background: '#ffffff',
-                color: '#000000',
-                border: `1.5px solid ${palette.cream}`,
+                background: appColor('dateChip'),
+                color: appColor('dateChipText'),
+                border: `1.5px solid ${appColor('dateChipBorder')}`,
                 fontSize: 10, borderRadius: 8, padding: '2px 0',
                 whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
               }}>
@@ -802,7 +802,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           ? (slots.find((x) => x.value === selectedHour)?.display ?? '').replace(':00 ', ' ')
           : '';
         const minuteChip = QUARTER_SLOTS.find((x) => x.value === selectedMinute)?.label ?? ':00';
-        const chipCls = "rr-chip-squeeze h-10 px-2.5 rounded-full shadow-sm text-[13px] font-bold whitespace-nowrap flex-shrink-0 bg-reem-red-deep text-white hover:bg-[#a83030] cg-selected-blue";
+        const chipCls = "rr-chip-squeeze h-10 px-2.5 rounded-full shadow-sm text-[13px] font-bold whitespace-nowrap flex-shrink-0 app-picked";
         return (
           <Card className="border-reem-gold rr-time-reveal">
             <CardContent className="pt-3 pb-3">
@@ -825,8 +825,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                           className={cn(
                             "rr-chip-in h-12 min-w-[90px] rounded-full shadow-sm text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all",
                             !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
-                            isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white cg-selected-blue",
-                            isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
+                            isSel  && "app-picked",
+                            isPast && "opacity-40 bg-app-gray-200 text-app-gray-400 cursor-not-allowed",
                           )}
                         >{slot.display}</button>
                       );
@@ -856,8 +856,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                           className={cn(
                             "h-12 min-w-[72px] rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 transition-all",
                             !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
-                            isSel  && "bg-reem-red-deep text-white hover:bg-[#a83030] hover:text-white cg-selected-blue",
-                            isPast && "opacity-40 bg-gray-200 text-gray-400 cursor-not-allowed",
+                            isSel  && "app-picked",
+                            isPast && "opacity-40 bg-app-gray-200 text-app-gray-400 cursor-not-allowed",
                           )}
                         >{slot.label}</button>
                       );

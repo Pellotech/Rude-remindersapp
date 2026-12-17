@@ -244,7 +244,7 @@ export default function LoginPage() {
       <div aria-hidden="true" className={getPlatformInfo().isAndroid ? "login-roses login-roses-android" : "login-roses"} />
         <div className="relative z-10 w-full max-w-md space-y-6">
           <AppHeader className="mb-4" />
-          <Card className="bg-white border border-reem-line rounded-[24px] shadow-[var(--rr-card-shadow)]">
+          <Card className="bg-app-white border border-reem-line rounded-[24px] shadow-[var(--rr-card-shadow)]">
             <CardContent className="pt-8 pb-8 text-center space-y-4">
               <div className="w-16 h-16 bg-reem-cream rounded-full flex items-center justify-center mx-auto">
                 <Mail className="h-8 w-8 text-reem-gold" />
@@ -259,7 +259,7 @@ export default function LoginPage() {
               <Button
                 onClick={handleResendVerification}
                 disabled={resendLoading}
-                className="w-full bg-reem-navy hover:bg-[#152347] text-white rounded-[14px] h-[48px]"
+                className="w-full bg-reem-navy hover:bg-app-navy-button-hover text-app-white rounded-[14px] h-[48px]"
               >
                 {resendLoading ? "Sending..." : "Resend Email"}
               </Button>
@@ -301,7 +301,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <Card className="bg-white border border-reem-line rounded-[24px] shadow-[var(--rr-card-shadow)]">
+        <Card className="bg-app-white border border-reem-line rounded-[24px] shadow-[var(--rr-card-shadow)]">
           <CardContent className="pt-6">
             <h2 className="text-base font-semibold text-reem-ink text-center">
               <span style={{ color: palette.redDeep }}>Go Big</span> or <span style={{ color: palette.redDeep }}>Go Free</span>
@@ -311,8 +311,8 @@ export default function LoginPage() {
             </p>
             <Tabs value={activeTab} onValueChange={setActiveTab}>
               <TabsList className="grid w-full grid-cols-2 bg-reem-paper rounded-[14px] p-1 border border-reem-line">
-                <TabsTrigger value="login" className="rounded-[12px] text-reem-text-muted data-[state=active]:bg-white data-[state=active]:text-reem-ink data-[state=active]:shadow-sm">Login</TabsTrigger>
-                <TabsTrigger value="register" className="rounded-[12px] text-reem-text-muted data-[state=active]:bg-white data-[state=active]:text-reem-ink data-[state=active]:shadow-sm">Register</TabsTrigger>
+                <TabsTrigger value="login" className="rounded-[12px] text-reem-text-muted data-[state=active]:bg-app-white data-[state=active]:text-reem-ink data-[state=active]:shadow-sm">Login</TabsTrigger>
+                <TabsTrigger value="register" className="rounded-[12px] text-reem-text-muted data-[state=active]:bg-app-white data-[state=active]:text-reem-ink data-[state=active]:shadow-sm">Register</TabsTrigger>
               </TabsList>
 
               <TabsContent value="login">
@@ -326,7 +326,7 @@ export default function LoginPage() {
                         placeholder="your@email.com"
                         value={loginForm.email}
                         onChange={(e) => setLoginForm(prev => ({ ...prev, email: e.target.value }))}
-                        className="pl-10 bg-white border-2 border-reem-line focus:border-reem-red rounded-[14px] text-reem-ink py-3"
+                        className="pl-10 bg-app-white border-2 border-reem-line focus:border-reem-red rounded-[14px] text-reem-ink py-3"
                         data-testid="input-login-email"
                         required
                       />
@@ -341,7 +341,7 @@ export default function LoginPage() {
                         placeholder="Enter password"
                         value={loginForm.password}
                         onChange={(e) => setLoginForm(prev => ({ ...prev, password: e.target.value }))}
-                        className="pl-10 pr-10 bg-white border-2 border-reem-line focus:border-reem-red rounded-[14px] text-reem-ink py-3"
+                        className="pl-10 pr-10 bg-app-white border-2 border-reem-line focus:border-reem-red rounded-[14px] text-reem-ink py-3"
                         data-testid="input-login-password"
                         required
                       />
@@ -365,7 +365,7 @@ export default function LoginPage() {
                       Forgot Password?
                     </button>
                   </div>
-                  <Button type="submit" className="w-full bg-white hover:bg-gray-50 text-reem-ink rounded-[14px] py-5 border-2 border-reem-line h-[48px] font-semibold" disabled={isLoading}>
+                  <Button type="submit" className="w-full bg-app-white hover:bg-app-gray-50 text-reem-ink rounded-[14px] py-5 border-2 border-reem-line h-[48px] font-semibold" disabled={isLoading}>
                     {isLoading ? "Logging in..." : "Login"}
                   </Button>
                 </form>
@@ -382,7 +382,7 @@ export default function LoginPage() {
                           placeholder="First"
                           value={registerForm.firstName}
                           onChange={(e) => setRegisterForm(prev => ({ ...prev, firstName: e.target.value }))}
-                          className="pl-10 bg-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
+                          className="pl-10 bg-app-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
                         />
                       </div>
                     </div>
@@ -394,7 +394,7 @@ export default function LoginPage() {
                           placeholder="Last"
                           value={registerForm.lastName}
                           onChange={(e) => setRegisterForm(prev => ({ ...prev, lastName: e.target.value }))}
-                          className="pl-10 bg-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
+                          className="pl-10 bg-app-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
                         />
                       </div>
                     </div>
@@ -408,7 +408,7 @@ export default function LoginPage() {
                         placeholder="your@email.com"
                         value={registerForm.email}
                         onChange={(e) => setRegisterForm(prev => ({ ...prev, email: e.target.value }))}
-                        className="pl-10 bg-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
+                        className="pl-10 bg-app-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
                         data-testid="input-register-email"
                         required
                       />
@@ -423,7 +423,7 @@ export default function LoginPage() {
                         placeholder="Min 8 characters"
                         value={registerForm.password}
                         onChange={(e) => setRegisterForm(prev => ({ ...prev, password: e.target.value }))}
-                        className="pl-10 pr-10 bg-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
+                        className="pl-10 pr-10 bg-app-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
                         data-testid="input-register-password"
                         required
                         minLength={8}
@@ -448,13 +448,13 @@ export default function LoginPage() {
                         placeholder="Confirm password"
                         value={registerForm.confirmPassword}
                         onChange={(e) => setRegisterForm(prev => ({ ...prev, confirmPassword: e.target.value }))}
-                        className="pl-10 bg-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
+                        className="pl-10 bg-app-white border-[rgba(0,0,0,0.08)] rounded-[12px] text-reem-ink"
                         data-testid="input-register-confirm-password"
                         required
                       />
                     </div>
                   </div>
-                  <Button type="submit" className="w-full bg-white hover:bg-gray-50 text-reem-ink rounded-[14px] py-5 border-2 border-reem-line h-[48px] font-semibold" disabled={isLoading}>
+                  <Button type="submit" className="w-full bg-app-white hover:bg-app-gray-50 text-reem-ink rounded-[14px] py-5 border-2 border-reem-line h-[48px] font-semibold" disabled={isLoading}>
                     {isLoading ? "Creating Account..." : "Create Account"}
                   </Button>
                 </form>
@@ -464,7 +464,7 @@ export default function LoginPage() {
         </Card>
 
         {/* Social Sign-In — separate card */}
-        <Card className="bg-white border border-reem-line rounded-[24px] shadow-[var(--rr-card-shadow)]">
+        <Card className="bg-app-white border border-reem-line rounded-[24px] shadow-[var(--rr-card-shadow)]">
           <CardContent className="pt-6 pb-6">
             <p className="text-xs font-medium text-reem-gold uppercase tracking-wide text-center mb-4">
               Or continue with
@@ -476,7 +476,7 @@ export default function LoginPage() {
                   onClick={handleAppleSignIn}
                   disabled={isLoading}
                   data-testid="button-apple-signin"
-                  className="w-full h-12 rounded-[12px] bg-black text-white font-semibold text-body flex items-center justify-center gap-2.5 disabled:opacity-60"
+                  className="w-full h-12 rounded-[12px] bg-app-black text-app-white font-semibold text-body flex items-center justify-center gap-2.5 disabled:opacity-60"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
                     <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
@@ -490,7 +490,7 @@ export default function LoginPage() {
                 onClick={handleGoogleSignIn}
                 disabled={isLoading}
                 data-testid="button-google-signin"
-                className="w-full h-12 rounded-[12px] bg-white text-reem-ink font-semibold text-body border-[1.5px] border-reem-line-light flex items-center justify-center gap-2.5 disabled:opacity-60"
+                className="w-full h-12 rounded-[12px] bg-app-white text-reem-ink font-semibold text-body border-[1.5px] border-reem-line-light flex items-center justify-center gap-2.5 disabled:opacity-60"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -507,7 +507,7 @@ export default function LoginPage() {
                 onClick={handleFacebookSignIn}
                 disabled={isLoading}
                 data-testid="button-facebook-signin"
-                className="w-full h-12 rounded-[12px] bg-[#1877F2] text-white font-semibold text-body flex items-center justify-center gap-2.5 disabled:opacity-60"
+                className="w-full h-12 rounded-[12px] bg-app-facebook-button text-app-white font-semibold text-body flex items-center justify-center gap-2.5 disabled:opacity-60"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />

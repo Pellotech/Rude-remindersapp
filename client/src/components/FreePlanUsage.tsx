@@ -31,15 +31,15 @@ export function FreePlanUsage({ used, limit, bonusReminders, onUpgrade }: FreePl
       className="container mx-auto px-4 md:px-[20%] max-w-7xl"
       style={{ paddingBottom: Capacitor.getPlatform() === 'android' ? '150px' : '80px' }}
     >
-      <Card className="bg-white border-reem-line rounded-[20px] shadow-[var(--rr-card-shadow)] dark:bg-reem-concrete-widget dark:border-reem-concrete-edge">
+      <Card className="bg-app-widget-bg border-app-usage-card-border rounded-[20px] shadow-[var(--rr-card-shadow)]">
         <CardContent className="pt-6">
           <div className="flex items-center justify-between">
             <div className="space-y-2">
-              <h3 className="font-semibold text-reem-ink dark:text-reem-concrete-text">{tr("usage.freePlanUsage")}</h3>
+              <h3 className="font-semibold text-app-title-text">{tr("usage.freePlanUsage")}</h3>
               <div className="flex items-center gap-4 text-sm">
                 <div className="flex items-center gap-2">
                   <Bell className="h-4 w-4 text-reem-red" />
-                  <span className="text-reem-text-muted dark:text-reem-concrete-muted">{tr("usage.remindersThisMonth", { used, limit })}</span>
+                  <span className="text-app-muted-text">{tr("usage.remindersThisMonth", { used, limit })}</span>
                   {bonusReminders > 0 && (
                     <span className="text-xs bg-reem-paper text-reem-ink px-2 py-1 rounded-full border border-reem-line">
                       {tr("usage.bonus", { count: bonusReminders })}
@@ -49,20 +49,20 @@ export function FreePlanUsage({ used, limit, bonusReminders, onUpgrade }: FreePl
               </div>
               {/* Progress bar for reminders */}
               <div className="w-48">
-                <div className="flex justify-between text-xs text-blue-600 dark:text-blue-300 mb-1">
+                <div className="flex justify-between text-xs text-app-usage-label mb-1">
                   <span>{tr("usage.remindersUsed")}</span>
                   <span>{pct}%</span>
                 </div>
-                <div className="w-full bg-blue-200 dark:bg-reem-concrete-edge rounded-full h-2">
+                <div className="w-full bg-app-usage-track rounded-full h-2">
                   <div
-                    className="bg-blue-600 dark:bg-reem-concrete-ocean h-2 rounded-full transition-all duration-300"
+                    className="bg-app-usage-fill h-2 rounded-full transition-all duration-300"
                     style={{ width: `${Math.min(pct, 100)}%` }}
                   />
                 </div>
               </div>
             </div>
             <Button
-              className="bg-red-600 hover:bg-red-700 text-white flex-shrink-0 text-sm font-semibold shadow-lg border-2 border-red-700 px-6"
+              className="bg-app-red-600 hover:bg-app-red-700 text-app-white flex-shrink-0 text-sm font-semibold shadow-lg border-2 border-app-red-700 px-6"
               onClick={onUpgrade}
             >
               <span className="whitespace-nowrap">{tr("usage.upgrade")}</span>

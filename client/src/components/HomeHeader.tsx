@@ -5,7 +5,7 @@ import RudyWidget, { RudyEventType } from "@/components/RudyWidget";
 import { RUDENESS_COLORS } from "@/components/RudenessSlider";
 import { cn } from "@/lib/utils";
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 import { tr } from "@/i18n";
 /**
  * HomeHeader — shared welcome header for the home pages.
@@ -56,7 +56,7 @@ export function HomeHeader({
   const { user } = useAuth();
 
   const badgeColor = RUDENESS_COLORS[rudenessLevel] ?? RUDENESS_COLORS[3];
-  const badgeTextColor = [1, 3].includes(rudenessLevel) ? palette.ink : '#FFFFFF';
+  const badgeTextColor = [1, 3].includes(rudenessLevel) ? palette.ink : appColor('levelBadgeText');
 
   // Reem: sits on the banner's bottom edge and walks in to react (see RudyWidget)
   const rudyWidget = (
@@ -75,7 +75,7 @@ export function HomeHeader({
     <div className={cn("relative pt-5 mb-4 sm:mb-6", className)}>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
         <div className="flex-1 min-w-0">
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-1 flex flex-wrap items-center gap-2">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-app-title-text mb-1 flex flex-wrap items-center gap-2">
             <span className="truncate">{tr("header.hey", { name: (user as any)?.nickname || (user as any)?.firstName || (user as any)?.username || tr("header.there") })}</span>
             <Badge
               className={isPremium ? "text-xs flex-shrink-0" : "text-xs flex-shrink-0 border-0"}

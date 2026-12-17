@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 import { Trans } from "react-i18next";
 import { tr } from "@/i18n";
 const STORAGE_KEY = 'create_form_tooltip_seen';
@@ -47,7 +47,7 @@ export function CreateTooltip({ onDismiss }: { onDismiss: () => void }) {
       borderRadius: '12px',
       padding: '10px 12px',
       fontSize: '11px',
-      color: 'var(--cg-text, #333)',
+      color: appColor('tooltipText'),
       display: 'flex',
       alignItems: 'flex-start',
       gap: '8px',
@@ -63,7 +63,7 @@ export function CreateTooltip({ onDismiss }: { onDismiss: () => void }) {
       </span>
       <button
         onClick={onDismiss}
-        style={{ position: 'absolute', top: 6, right: 8, background: 'none', border: 'none', fontSize: '14px', cursor: 'pointer', color: '#999', lineHeight: 1 }}
+        style={{ position: 'absolute', top: 6, right: 8, background: 'none', border: 'none', fontSize: '14px', cursor: 'pointer', color: appColor('tipClose'), lineHeight: 1 }}
         data-testid="button-dismiss-create-tooltip"
         aria-label={tr("tip.dismiss")}
       >✕</button>

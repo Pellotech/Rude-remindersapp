@@ -418,7 +418,7 @@ export function MobileCamera({ onPhotoCaptured, maxFiles = 5, currentCount = 0, 
             }
           }}
           disabled={isCapturing || currentCount >= maxFiles}
-          className="flex-1 cg-light-btn"
+          className="flex-1 app-light-btn"
           data-testid="button-camera"
         >
           <CameraIcon className="mr-2 h-4 w-4" />
@@ -437,7 +437,7 @@ export function MobileCamera({ onPhotoCaptured, maxFiles = 5, currentCount = 0, 
             }
           }}
           disabled={isCapturing || currentCount >= maxFiles}
-          className="flex-1 cg-light-btn"
+          className="flex-1 app-light-btn"
           data-testid="button-gallery"
         >
           <Image className="mr-2 h-4 w-4" />
@@ -459,7 +459,7 @@ export function MobileCamera({ onPhotoCaptured, maxFiles = 5, currentCount = 0, 
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={openSettings} className="gap-2 cg-press-btn">
+            <AlertDialogAction onClick={openSettings} className="gap-2">
               <Settings className="h-4 w-4" />
               Open Settings
             </AlertDialogAction>

@@ -182,23 +182,23 @@ export default function PremiumScreen({ isPremium, onViewSubscription, isAuthent
 
   if (isPremium) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-50">
+      <div className="min-h-screen bg-gradient-to-br from-app-green-50 to-app-emerald-50">
         <BackNavigation 
           customBackPath="/settings" 
           customBackLabel="Settings" 
           showMainPageButton={true}
         />
         <div className="flex items-center justify-center p-4 pt-8">
-          <Card className="w-full max-w-md shadow-2xl border-2 border-green-200">
+          <Card className="w-full max-w-md shadow-2xl border-2 border-app-green-200">
             <CardContent className="pt-12 pb-12">
               <div className="text-center space-y-6">
                 <div className="relative inline-block">
-                  <Crown className="h-20 w-20 mx-auto text-green-600" />
-                  <Sparkles className="h-6 w-6 absolute -top-2 -right-2 text-yellow-500" />
+                  <Crown className="h-20 w-20 mx-auto text-app-green-600" />
+                  <Sparkles className="h-6 w-6 absolute -top-2 -right-2 text-app-yellow-500" />
                 </div>
                 
                 <div>
-                  <h1 className="text-3xl font-bold text-green-700 mb-3">
+                  <h1 className="text-3xl font-bold text-app-green-700 mb-3">
                     Premium Active!
                   </h1>
                   <p className="text-muted-foreground text-lg">
@@ -226,7 +226,7 @@ export default function PremiumScreen({ isPremium, onViewSubscription, isAuthent
   }
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-app-black">
       <BackNavigation 
         customBackPath="/" 
         customBackLabel="Back" 
@@ -234,7 +234,7 @@ export default function PremiumScreen({ isPremium, onViewSubscription, isAuthent
       />
       <div className="flex items-center justify-center p-4 pt-8" style={{ paddingBottom: 'calc(max(env(safe-area-inset-bottom), 16px) + 96px)' }}>
         <div className="w-full max-w-md">
-          <div className="bg-white rounded-[24px] overflow-hidden p-8">
+          <div className="bg-app-white rounded-[24px] overflow-hidden p-8">
             <div className="text-center space-y-6">
               <div className="w-24 h-24 mx-auto bg-reem-paper rounded-full flex items-center justify-center">
                 <img src={logoImage} alt="Rude Box Reminders" className="h-16 w-auto" />
@@ -247,8 +247,8 @@ export default function PremiumScreen({ isPremium, onViewSubscription, isAuthent
               </div>
 
               {offeringsError && (
-                <div className="bg-[#FEF3C7] border border-[#F59E0B] rounded-[14px] p-4">
-                  <p className="text-sm text-[#92400E]">
+                <div className="bg-app-notice-bg border border-app-notice-border rounded-[14px] p-4">
+                  <p className="text-sm text-app-notice-text">
                     Please sign into a Sandbox App Store account to test purchases.
                   </p>
                 </div>
@@ -258,7 +258,7 @@ export default function PremiumScreen({ isPremium, onViewSubscription, isAuthent
                 <Button 
                   onClick={handleSubscribe}
                   disabled={loading}
-                  className="w-full bg-reem-red hover:bg-reem-red-dark text-white text-lg py-6 rounded-[14px] h-[52px]"
+                  className="w-full bg-reem-red hover:bg-reem-red-dark text-app-white text-lg py-6 rounded-[14px] h-[52px]"
                   size="lg"
                   data-testid="button-subscribe-now"
                 >

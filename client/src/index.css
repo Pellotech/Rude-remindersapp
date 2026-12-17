@@ -48,26 +48,26 @@
   --foreground: var(--reem-ink);
   --muted: var(--reem-paper);
   --muted-foreground: var(--reem-text-muted);
-  --popover: #FFFFFF;
+  --popover: rgb(var(--app-white));
   --popover-foreground: var(--reem-ink);
-  --card: #FFFFFF;
+  --card: rgb(var(--app-white));
   --card-foreground: var(--reem-ink);
   --border: var(--reem-line);
-  --input: #FFFFFF;
+  --input: rgb(var(--app-white));
   --primary: var(--reem-red);
-  --primary-foreground: #FFFFFF;
-  --secondary: #FFFFFF;
+  --primary-foreground: rgb(var(--app-white));
+  --secondary: rgb(var(--app-white));
   --secondary-foreground: var(--reem-red);
   --accent: var(--reem-red);
-  --accent-foreground: #FFFFFF;
-  --destructive: #DC2626;
-  --destructive-foreground: #FFFFFF;
+  --accent-foreground: rgb(var(--app-white));
+  --destructive: rgb(var(--app-red-600));
+  --destructive-foreground: rgb(var(--app-white));
   --ring: var(--reem-red);
   --radius: 1rem;
   
   /* Custom theme tokens */
   --rr-red: var(--reem-red);
-  --rr-red-light: #E85555;
+  --rr-red-light: rgb(var(--app-red-light));
   --rr-gold: var(--reem-gold);
   --rr-text-primary: var(--reem-ink);
   --rr-text-secondary: var(--reem-text-muted);
@@ -79,25 +79,25 @@
   --foreground: var(--reem-ink);
   --muted: var(--reem-paper);
   --muted-foreground: var(--reem-text-muted);
-  --popover: #FFFFFF;
+  --popover: rgb(var(--app-white));
   --popover-foreground: var(--reem-ink);
-  --card: #FFFFFF;
+  --card: rgb(var(--app-white));
   --card-foreground: var(--reem-ink);
   --border: var(--reem-line);
-  --input: #FFFFFF;
+  --input: rgb(var(--app-white));
   --primary: var(--reem-red);
-  --primary-foreground: #FFFFFF;
-  --secondary: #FFFFFF;
+  --primary-foreground: rgb(var(--app-white));
+  --secondary: rgb(var(--app-white));
   --secondary-foreground: var(--reem-red);
   --accent: var(--reem-red);
-  --accent-foreground: #FFFFFF;
-  --destructive: #DC2626;
-  --destructive-foreground: #FFFFFF;
+  --accent-foreground: rgb(var(--app-white));
+  --destructive: rgb(var(--app-red-600));
+  --destructive-foreground: rgb(var(--app-white));
   --ring: var(--reem-red);
   --radius: 1rem;
   
   --rr-red: var(--reem-red);
-  --rr-red-light: #E85555;
+  --rr-red-light: rgb(var(--app-red-light));
   --rr-gold: var(--reem-gold);
   --rr-text-primary: var(--reem-ink);
   --rr-text-secondary: var(--reem-text-muted);
@@ -116,58 +116,42 @@ html.dark {
   --cg-muted: var(--reem-concrete-muted);
   --cg-blend: normal; /* "multiply" turns Reem black on a dark card */
 }
-html.dark body { background-color: var(--reem-concrete-wall); }
+html.dark body { background-color: rgb(var(--app-page-bg)); }
 
 /* Concrete Grey: the gold accents turn grey (c5c6c7, darker 808080), icons included. The Rude Box logo is an image, so it keeps its own colours. */
-html.dark .border-reem-gold, html.dark .focus\:border-reem-gold:focus, html.dark .focus-visible\:border-reem-gold:focus-visible { border-color: #C5C6C7; }
-html.dark .text-reem-gold { color: #C5C6C7; }
-html.dark .bg-reem-gold, html.dark .hover\:bg-reem-gold:hover { background-color: #C5C6C7; }
-html.dark .hover\:bg-reem-gold-dark:hover { background-color: #808080; }
-html.dark .border-reem-gold-dark, html.dark .hover\:border-reem-gold-dark:hover { border-color: #808080; }
-html.dark .focus\:ring-reem-gold:focus { --tw-ring-color: #C5C6C7; }
-html.dark .border-reem-gold\/30 { border-color: rgba(197,198,199,.3); }
-html.dark .border-reem-gold\/40 { border-color: rgba(197,198,199,.4); }
-html.dark .border-reem-gold\/50 { border-color: rgba(197,198,199,.5); }
-html.dark .bg-reem-gold\/10, html.dark .hover\:bg-reem-gold\/10:hover { background-color: rgba(197,198,199,.1); }
-html.dark .bg-reem-gold\/15 { background-color: rgba(197,198,199,.15); }
+html.dark .border-reem-gold, html.dark .focus\:border-reem-gold:focus, html.dark .focus-visible\:border-reem-gold:focus-visible { border-color: rgb(var(--app-accent)); }
+html.dark .text-reem-gold { color: rgb(var(--app-accent)); }
+html.dark .bg-reem-gold, html.dark .hover\:bg-reem-gold:hover { background-color: rgb(var(--app-accent)); }
+html.dark .hover\:bg-reem-gold-dark:hover { background-color: rgb(var(--app-accent-dark)); }
+html.dark .border-reem-gold-dark, html.dark .hover\:border-reem-gold-dark:hover { border-color: rgb(var(--app-accent-dark)); }
+html.dark .focus\:ring-reem-gold:focus { --tw-ring-color: rgb(var(--app-accent)); }
+html.dark .border-reem-gold\/30 { border-color: rgb(var(--app-accent) / .3); }
+html.dark .border-reem-gold\/40 { border-color: rgb(var(--app-accent) / .4); }
+html.dark .border-reem-gold\/50 { border-color: rgb(var(--app-accent) / .5); }
+html.dark .bg-reem-gold\/10, html.dark .hover\:bg-reem-gold\/10:hover { background-color: rgb(var(--app-accent) / .1); }
+html.dark .bg-reem-gold\/15 { background-color: rgb(var(--app-accent) / .15); }
 
 
-/* ── Concrete Grey: shared look for controls ─────────────────────────────────
-   ONE place to restyle them. Components just add the class; nothing else needs touching.
-     cg-menu       a pop-up menu or drawer (dropdowns, Quick Reminder drawer)
-     cg-menu-item  a row inside a menu (highlight when focused)
-     cg-light-btn  a light-grey button with black writing (photo buttons)
-     cg-dialog-desc / cg-press-btn  pop-up dialog text, and its main (blue) button
-     cg-chip       a small button sitting on a menu (Quick Reminder 2m/5m...)
-     cg-selected-blue a chosen button that stays blue (date picker hour and minute)
-   Change a colour below and every control using the class changes with it. */
+/* Concrete Grey colour variables still read by inline styles (book picker, stamp…).
+   Their values come from the job table in client/src/lib/theme.ts. */
 html.dark {
-  --cg-menu-bg: #CCCCCC;
-  --cg-menu-border: #4A4A4A;
-  --cg-menu-text: #000000;
-  --cg-menu-hover: #B3B3B3;
-  --cg-chip-bg: #E5E7EB;
-  --cg-press: #2457B8;
-  --cg-press-text: #FFFFFF;
-  --cg-select-on: #C9A063; /* the date book's Deselect button while a page is chosen (the gold the arrows turn when tapped) */
-  --cg-stamp: var(--cg-press); /* the LOCKED IN / LET'S GET IT stamp on the date book */
+  /* Values now come from the job table in client/src/lib/theme.ts (appColors, grey column) */
+  --cg-menu-bg: rgb(var(--app-menu-bg));
+  --cg-menu-border: rgb(var(--app-menu-border));
+  --cg-menu-text: rgb(var(--app-menu-text));
+  --cg-menu-hover: rgb(var(--app-menu-hover));
+  --cg-chip-bg: rgb(var(--app-chip-bg));
+  --cg-press: rgb(var(--app-main-button));
+  --cg-press-text: rgb(var(--app-main-button-text));
+  --cg-select-on: rgb(var(--app-select-on));
+  --cg-stamp: rgb(var(--app-stamp));
 }
-html.dark .cg-menu { background-color: var(--cg-menu-bg); border-color: var(--cg-menu-border); color: var(--cg-menu-text); }
-html.dark .cg-menu-item:focus, html.dark .cg-menu-item[data-highlighted] { background-color: var(--cg-menu-hover); color: var(--cg-menu-text); }
-html.dark .cg-dialog-desc { color: var(--cg-summary-muted); }
-html.dark .cg-press-btn { background-color: var(--cg-press); color: var(--cg-press-text); border-color: transparent; }
-html.dark .cg-press-btn:hover { background-color: var(--cg-press); color: var(--cg-press-text); filter: brightness(1.1); }
-html.dark .cg-light-btn { background-color: var(--cg-menu-bg); border-color: var(--cg-menu-border); color: var(--cg-menu-text); }
-html.dark .cg-light-btn:hover { background-color: var(--cg-menu-hover); color: var(--cg-menu-text); }
-html.dark .cg-chip { background-color: var(--cg-chip-bg); border-color: var(--cg-menu-border); color: var(--cg-menu-text); }
-html.dark .cg-chip:hover { background-color: var(--cg-menu-hover); color: var(--cg-menu-text); }
-html.dark .cg-selected-blue, html.dark .cg-selected-blue:hover { background-color: var(--cg-press); color: var(--cg-press-text); }
 
 /* The schedule summary bar (date, level, voice...) shown at the top of widgets 2, 3 and 4.
    It grows only as far as its own text and icons need (they wrap onto a second line if they must). */
 .rr-summary { line-height: 1.35; }
 html.dark .rr-summary-right { color: var(--cg-summary-muted); }
-html.dark { --cg-summary-muted: #4A4A4A; }
+html.dark { --cg-summary-muted: rgb(var(--app-soft-text)); }
 
 /* Date picker time row: the hours reveal themselves, then the minutes slide in while the chosen hour shrinks into the corner */
 @keyframes rrTimeReveal { from { opacity: 0; transform: translateY(-10px) scale(0.98); } to { opacity: 1; transform: none; } }
@@ -180,11 +164,10 @@ html.dark { --cg-summary-muted: #4A4A4A; }
 .rr-minutes-in { animation: rrMinutesIn 0.3s cubic-bezier(.2, .8, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .rr-time-reveal, .rr-chip-in, .rr-chip-squeeze, .rr-minutes-in { animation: none; } }
 
-.rr-time-divider { background: #E3D6B8; }
-html.dark .rr-time-divider { background: var(--cg-edge); }
+.rr-time-divider { background: rgb(var(--app-divider)); }
 
 /* Tiny "Hour" / "Minutes" captions above the time chips in the date picker */
-.rr-time-label { font-size: 10px; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4A4A; margin: 0 0 3px 4px; white-space: nowrap; }
+.rr-time-label { font-size: 10px; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--app-time-label)); margin: 0 0 3px 4px; white-space: nowrap; }
 
 /* Smooth fade when the backdrop switches (added for ~0.8s by useBackdropTheme). */
 html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
@@ -376,12 +359,12 @@ input::-webkit-contacts-auto-fill-button {
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background-color: rgb(209 213 219);
+  background-color: rgb(var(--app-gray-300));
   border-radius: 0.375rem;
 }
 
 .scrollbar-thin::-webkit-scrollbar-track {
-  background-color: rgb(243 244 246);
+  background-color: rgb(var(--app-gray-100));
   border-radius: 0.375rem;
 }
 
@@ -495,8 +478,8 @@ html[data-deck-index="1"] .reem-pop {
   position: relative;
   margin-top: 14px; /* beside his head */
   max-width: min(240px, calc(100vw - 180px));
-  background: #fff;
-  border: 2px solid #111;
+  background: rgb(var(--app-reem-bubble));
+  border: 2px solid rgb(var(--app-reem-bubble-border));
   border-radius: 14px;
   padding: 10px 12px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
@@ -512,18 +495,17 @@ html[data-deck-index="1"] .reem-pop {
   border-style: solid;
   border-color: transparent;
 }
-.reem-pop-tail { left: -11px; top: 16px; border-width: 8px 10px 8px 0; border-right-color: #111; }
-.reem-pop-tail-inner { left: -7px; top: 18px; border-width: 6px 8px 6px 0; border-right-color: #fff; }
-.reem-pop-line { margin: 0; font-size: 13px; line-height: 1.35; font-style: italic; color: #111; }
-.reem-pop-x { position: fixed; top: calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 10px); right: 10px; z-index: 71; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #111; background: #fff; color: #111; font-size: 22px; font-weight: 700; line-height: 1; padding: 0 0 3px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-html.dark .reem-pop-x { border-color: #4A4A4A; }
-.reem-pop-hint { margin: 6px 0 0; font-size: 11px; line-height: 1.35; color: #6B7280; }
+.reem-pop-tail { left: -11px; top: 16px; border-width: 8px 10px 8px 0; border-right-color: rgb(var(--app-reem-bubble-border)); }
+.reem-pop-tail-inner { left: -7px; top: 18px; border-width: 6px 8px 6px 0; border-right-color: rgb(var(--app-reem-bubble)); }
+.reem-pop-line { margin: 0; font-size: 13px; line-height: 1.35; font-style: italic; color: rgb(var(--app-reem-bubble-text)); }
+.reem-pop-x { position: fixed; top: calc(max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 10px); right: 10px; z-index: 71; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgb(var(--app-reem-close-border)); background: rgb(var(--app-reem-close)); color: rgb(var(--app-reem-bubble-text)); font-size: 22px; font-weight: 700; line-height: 1; padding: 0 0 3px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.reem-pop-hint { margin: 6px 0 0; font-size: 11px; line-height: 1.35; color: rgb(var(--app-reem-hint)); }
 .reem-pop-teaser { margin: 6px 0 0; font-size: 11px; line-height: 1.35; font-style: italic; color: var(--reem-red); }
 .reem-pop-premium {
   display: block;
   margin-top: 8px;
   background: var(--reem-red);
-  color: #fff;
+  color: rgb(var(--app-white));
   border: 0;
   border-radius: 20px;
   padding: 5px 14px;
@@ -541,9 +523,8 @@ html.dark .reem-pop-x { border-color: #4A4A4A; }
 .rolodex-stage { position: sticky; z-index: 5; }
 .rolodex-title {
   display: flex; align-items: center; font-size: 17px; font-weight: 700; padding: 0 4px;
-  color: #1f2937; opacity: 0; transition: opacity .25s ease; pointer-events: none;
+  color: rgb(var(--app-deck-title)); opacity: 0; transition: opacity .25s ease; pointer-events: none;
 }
-html.dark .rolodex-title { color: #fff; }
 .rolodex-title.on { opacity: 1; }
 .rolodex-body { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; overflow-y: auto; scrollbar-width: none; }
 .rolodex-body::-webkit-scrollbar { display: none; }
@@ -556,23 +537,19 @@ html.dark .rolodex-title { color: #fff; }
 .rolodex-fan { position: absolute; left: -44px; width: 0; height: 0; z-index: 20; }
 .rolodex-fan button {
   position: absolute; left: -7px; top: -12px; width: 15px; height: 24px; padding: 0; border-radius: 3px;
-  background: rgba(160, 120, 64, .22); border: 0.5px solid rgba(160, 120, 64, .6);
+  background: rgb(var(--app-deck-dot)); border: 0.5px solid rgb(var(--app-deck-dot-border));
   transition: transform .3s cubic-bezier(.3, .8, .3, 1), background .2s ease;
 }
-.rolodex-fan button.on { background: #A07840; border-color: transparent; }
-html.dark .rolodex-fan button { background: rgba(247, 248, 250, .18); border-color: rgba(247, 248, 250, .4); }
-html.dark .rolodex-fan button.on { background: #555555; }
+.rolodex-fan button.on { background: rgb(var(--app-deck-dot-on)); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .rolodex-card, .rolodex-card.is-focus { transition: none; animation: none; } }
 /* Rudeness canvas — sits at the top of the first widget */
 .rolodex-top-slot { display: flex; align-items: flex-end; justify-content: center; }
 
 /* "Swipe up" hint on the Main page, first few sessions */
 @keyframes swipeHintBob { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-9px); opacity: 1; } }
-.swipe-hint { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 20px); z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; color: #111827; }
+.swipe-hint { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 20px); z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; color: rgb(var(--app-swipe-hint)); }
 .swipe-hint-chev { animation: swipeHintBob 1.5s ease-in-out infinite; }
-.swipe-hint-text { font-size: 13px; font-weight: 600; background: rgba(255,255,255,.9); border-radius: 999px; padding: 4px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.18); white-space: nowrap; max-width: calc(100vw - 32px); }
-html.dark .swipe-hint-text { background: rgba(85,85,85,.92); color: #fff; }
-html.dark .swipe-hint { color: #fff; }
+.swipe-hint-text { font-size: 13px; font-weight: 600; background: rgb(var(--app-swipe-hint-bg)); border-radius: 999px; padding: 4px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.18); white-space: nowrap; max-width: calc(100vw - 32px); }
 @media (prefers-reduced-motion: reduce) { .swipe-hint-chev { animation: none; } }
 
 /* Login screen: rose art over the cream, behind the white login and social sign-in cards.
@@ -611,8 +588,8 @@ html[data-text-size="xlarge"] .rr-sticky { font-size: calc(var(--sn-fs, 13px) * 
 .rr-scroll-hint {
   position: absolute; left: 50%; transform: translateX(-50%); z-index: 20;
   display: inline-flex; align-items: center; gap: 6px; max-width: 90%;
-  padding: 8px 14px; border-radius: 999px; border: 2px solid var(--reem-gold, #C9A063);
-  background: var(--reem-navy, #1B2A5E); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2;
+  padding: 8px 14px; border-radius: 999px; border: 2px solid rgb(var(--app-scroll-hint-border));
+  background: rgb(var(--app-scroll-hint)); color: rgb(var(--app-scroll-hint-text)); font-size: 14px; font-weight: 700; line-height: 1.2;
   box-shadow: 0 4px 12px rgba(0,0,0,.3); animation: rrHintBob 1.6s ease-in-out infinite;
 }
 .rr-scroll-hint span { white-space: normal; text-align: center; }
@@ -623,5 +600,56 @@ html[data-text-size="xlarge"] .rr-sticky { font-size: calc(var(--sn-fs, 13px) * 
 .rr-share-close {
   position: absolute; top: 8px; right: 8px; z-index: 20; width: 40px; height: 40px; border-radius: 999px;
   display: flex; align-items: center; justify-content: center;
-  background: #fff; color: #111; border: 2px solid #111; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  background: rgb(var(--app-share-close)); color: rgb(var(--app-share-close-text)); border: 2px solid rgb(var(--app-share-close-border)); box-shadow: 0 2px 8px rgba(0,0,0,.25);
 }
+
+/* ── Job classes ──────────────────────────────────────────────────────────────
+   Each shared piece wears ONE class and takes every colour from the job table in
+   client/src/lib/theme.ts (cream column normally, grey column in Concrete Grey).
+   Don't put colours here: change the table.
+   ("html " in front so they win over Tailwind's own hover/active classes.) */
+html .app-menu { background-color: rgb(var(--app-menu-bg)); border-color: rgb(var(--app-menu-border)); color: rgb(var(--app-menu-text)); }
+html .app-menu-item:focus, html .app-menu-item[data-highlighted] { background-color: rgb(var(--app-menu-hover)); color: rgb(var(--app-menu-hover-text)); }
+html .app-field { background-color: rgb(var(--app-field-bg)); border-color: rgb(var(--app-field-border)); color: rgb(var(--app-field-text)); }
+html .app-field[data-placeholder] { color: rgb(var(--app-field-placeholder)); }
+html .app-field:hover { background-color: rgb(var(--app-field-hover)); }
+html .app-chip { background-color: rgb(var(--app-chip-bg)); border-color: rgb(var(--app-chip-border)); color: rgb(var(--app-chip-text)); }
+html .app-chip:hover { background-color: rgb(var(--app-chip-hover)); border-color: rgb(var(--app-chip-border-hover)); color: rgb(var(--app-chip-text)); }
+html .app-popup { background-color: rgb(var(--app-popup-bg)); border-color: rgb(var(--app-popup-border)); color: rgb(var(--app-popup-text)); }
+html .app-popup-desc { color: rgb(var(--app-soft-text)); }
+html .app-main-btn { background-color: rgb(var(--app-main-button)); color: rgb(var(--app-main-button-text)); border-color: transparent; }
+html .app-main-btn:hover { background-color: rgb(var(--app-main-button-hover)); color: rgb(var(--app-main-button-text)); }
+html .app-light-btn { background-color: rgb(var(--app-light-button)); border-color: rgb(var(--app-light-button-border)); color: rgb(var(--app-light-button-text)); }
+html .app-light-btn:hover { background-color: rgb(var(--app-light-button-hover)); color: rgb(var(--app-light-button-hover-text)); }
+html .app-quick-btn { background-color: rgb(var(--app-quick-button)); border-color: rgb(var(--app-quick-button-border)); color: rgb(var(--app-quick-button-text)); }
+html .app-quick-btn:hover { background-color: rgb(var(--app-quick-button-hover)); color: rgb(var(--app-quick-button-text)); }
+html .app-drawer { background-color: rgb(var(--app-drawer-bg)); border-color: rgb(var(--app-drawer-border)); color: rgb(var(--app-drawer-text)); }
+html .app-panel { background-color: rgb(var(--app-panel-bg)); border-color: rgb(var(--app-panel-border)); color: rgb(var(--app-panel-text)); }
+html .app-summary { background-color: rgb(var(--app-summary-bg)); border-color: rgb(var(--app-summary-border)); color: rgb(var(--app-summary-text)); }
+html .app-upload { background-color: rgb(var(--app-upload-bg)); border-color: rgb(var(--app-upload-border)); color: rgb(var(--app-upload-text)); }
+html .app-upload:hover { background-color: rgb(var(--app-upload-hover)); }
+html .app-feature-tabs { border-color: rgb(var(--app-feature-tab-frame)); }
+html .app-feature-tab-split { border-color: rgb(var(--app-feature-tab-split)); }
+html .app-feature-tab { background-color: rgb(var(--app-feature-tab)); color: rgb(var(--app-feature-tab-text)); }
+html .app-feature-tab:hover { background-color: rgb(var(--app-feature-tab-hover)); }
+html .app-feature-tab-on, html .app-feature-tab-on:hover { background-color: rgb(var(--app-feature-tab-on)); color: rgb(var(--app-feature-tab-on-text)); }
+html .app-feature-tab-bar { background-color: rgb(var(--app-feature-tab-on-text)); }
+html .app-page-tabs { background-color: rgb(var(--app-page-tabs-bg)); }
+html.dark .app-page-tabs { border: 1px solid rgb(var(--app-page-tabs-border)); }
+html .app-page-tab[data-state=inactive] { background-color: rgb(var(--app-page-tab)); color: rgb(var(--app-page-tab-text)); }
+html .app-page-tab[data-state=active] { background-color: rgb(var(--app-page-tab-on)); color: rgb(var(--app-page-tab-on-text)); }
+html .app-toast { background-color: rgb(var(--app-toast-bg)); border-color: rgb(var(--app-toast-border)); color: rgb(var(--app-toast-text)); }
+html .app-toast-alert { background-color: rgb(var(--app-toast-alert-bg)); border-color: rgb(var(--app-toast-alert-border)); color: rgb(var(--app-toast-alert-text)); }
+html .app-picked { background-color: rgb(var(--app-picked)); color: rgb(var(--app-picked-text)); }
+html .app-picked:hover { background-color: rgb(var(--app-picked-hover)); color: rgb(var(--app-picked-text)); }
+html .app-page { background: linear-gradient(to bottom, rgb(var(--app-page-top)) 0%, rgb(var(--app-page-bg)) 320px, rgb(var(--app-page-bg)) 100%); }
+html .app-widget { background-color: rgb(var(--app-widget-bg)); border-color: rgb(var(--app-widget-border)); }
+html.dark .app-widget { box-shadow: none; }
+html .app-widget-label:not(.text-destructive) { color: rgb(var(--app-widget-label)); }
+html .app-input { background-color: rgb(var(--app-input-bg)); border-color: rgb(var(--app-input-border)); color: rgb(var(--app-input-text)); }
+html .app-input::placeholder { color: rgb(var(--app-input-text) / .5); }
+html .app-input:focus, html .app-input:focus-visible { border-color: rgb(var(--app-input-focus)); }
+html .app-create-btn { background-color: rgb(var(--app-create-button)); border-color: rgb(var(--app-create-button-border)); color: rgb(var(--app-create-button-text)); }
+html .app-create-btn:hover { background-color: rgb(var(--app-create-button-hover)); color: rgb(var(--app-create-button-text)); }
+html .app-slider-panel { background-color: rgb(var(--app-slider-panel)); }
+html.dark .app-slider-panel { border: 1px solid rgb(var(--app-slider-panel-border)); }

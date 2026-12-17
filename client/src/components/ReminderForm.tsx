@@ -354,7 +354,7 @@ export default function ReminderForm({
   };
 
   const widgetClass =
-    "bg-white border-2 border-reem-cream rounded-[28px] p-[18px] shadow-[var(--rr-card-shadow)] dark:bg-reem-concrete-widget dark:border-reem-concrete-edge dark:shadow-none";
+    "border-2 rounded-[28px] p-[18px] shadow-[var(--rr-card-shadow)] app-widget";
 
   // The Create screen is a rolodex of floating widgets (see RolodexDeck):
   //   1 rudeness slider · 2 the main piece (message + book + hours) · 3 Voice/Photo/Quotes · 4 Create + Quick Reminder
@@ -397,11 +397,11 @@ export default function ReminderForm({
               name="originalMessage"
               render={({ field }) => (
                 <FormItem data-tour="title">
-                  <FormLabel className="dark:text-white">{tr("form.whatDoYouNeedTo")}</FormLabel>
+                  <FormLabel className="app-widget-label">{tr("form.whatDoYouNeedTo")}</FormLabel>
                   <FormControl>
                     <Input
                       placeholder={tr("form.writeYourReminderHere")}
-                      className="bg-reem-cream border-2 border-reem-gold focus:border-[#EF4444] focus-visible:ring-0 focus-visible:border-[#EF4444] rounded-[14px] h-[50px] py-3 text-reem-ink placeholder:text-reem-ink/50 dark:bg-reem-concrete-light dark:border-reem-concrete-light"
+                      className="border-2 focus-visible:ring-0 rounded-[14px] h-[50px] py-3 app-input"
                       {...field}
                     />
                   </FormControl>
@@ -530,7 +530,7 @@ export default function ReminderForm({
               ref={createButtonRef}
               data-tour="create"
               type="submit"
-              className="w-full bg-reem-navy hover:bg-[#152347] border-2 border-[#F5B942] dark:bg-reem-concrete-ocean dark:hover:bg-[#2457B8] dark:border-reem-concrete-ocean text-white font-semibold py-8 px-6 text-lg disabled:opacity-100 disabled:cursor-default"
+              className="w-full border-2 app-create-btn font-semibold py-8 px-6 text-lg disabled:opacity-100 disabled:cursor-default"
               style={{
                 // Hidden while Reem "has" it, then pops back in
                 opacity: carryRect ? 0 : 1,

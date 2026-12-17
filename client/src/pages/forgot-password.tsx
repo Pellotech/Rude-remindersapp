@@ -49,8 +49,8 @@ export default function ForgotPasswordPage() {
             <CardContent className="pt-8 pb-8 px-6">
               {submitted ? (
                 <div className="text-center space-y-4">
-                  <div className="flex items-center justify-center h-14 w-14 rounded-full bg-green-100 mx-auto">
-                    <Mail className="h-7 w-7 text-green-600" />
+                  <div className="flex items-center justify-center h-14 w-14 rounded-full bg-app-green-100 mx-auto">
+                    <Mail className="h-7 w-7 text-app-green-600" />
                   </div>
                   <h2 className="text-xl font-bold text-reem-ink">Check your email</h2>
                   <p className="text-sm text-reem-text">
@@ -94,7 +94,7 @@ export default function ForgotPasswordPage() {
                     <Button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full bg-reem-red hover:bg-[#a83030] text-white rounded-[14px] py-5 h-[48px] font-semibold"
+                      className="w-full bg-reem-red hover:bg-app-red-button-hover text-app-white rounded-[14px] py-5 h-[48px] font-semibold"
                     >
                       {isLoading ? "Sending..." : "Send Reset Link"}
                     </Button>

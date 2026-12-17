@@ -59,15 +59,15 @@ export function ItHitToggle({ reminderId, hitConfirmed, hitAt }: ItHitToggleProp
   const disabledBase = hitMutation.isPending || answered || !reminderId;
 
   return (
-    <div className="flex items-center justify-center gap-1.5 flex-wrap text-xs text-gray-500">
+    <div className="flex items-center justify-center gap-1.5 flex-wrap text-xs text-app-gray-500">
       <span>Let us know did</span>
       <button
         onClick={() => hitMutation.mutate({ hit: true })}
         disabled={disabledBase}
         className={`px-2 py-0.5 rounded-full text-xs font-semibold border transition-colors ${
           hitAnswer === true
-            ? "bg-reem-green text-white border-reem-green"
-            : "bg-white text-reem-navy border-reem-gold hover:bg-reem-cream disabled:opacity-50"
+            ? "bg-reem-green text-app-white border-reem-green"
+            : "bg-app-white text-reem-navy border-reem-gold hover:bg-reem-cream disabled:opacity-50"
         }`}
         data-testid="button-it-hit"
       >
@@ -80,8 +80,8 @@ export function ItHitToggle({ reminderId, hitConfirmed, hitAt }: ItHitToggleProp
             disabled={disabledBase}
             className={`px-2 py-0.5 rounded-full text-xs font-semibold border transition-colors ${
               hitAnswer === false
-                ? "bg-gray-400 text-white border-gray-400"
-                : "bg-white text-reem-navy border-reem-gold hover:bg-reem-cream disabled:opacity-50"
+                ? "bg-app-gray-400 text-app-white border-app-gray-400"
+                : "bg-app-white text-reem-navy border-reem-gold hover:bg-reem-cream disabled:opacity-50"
             }`}
             data-testid="button-hit-nahh"
           >
@@ -100,7 +100,7 @@ export function ItHitToggle({ reminderId, hitConfirmed, hitAt }: ItHitToggleProp
           ))}
           <DropdownMenuItem
             onClick={() => hitMutation.mutate({ hit: false })}
-            className="text-gray-500"
+            className="text-app-gray-500"
             data-testid="option-nahh-skip"
           >
             Skip

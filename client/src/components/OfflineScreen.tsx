@@ -2,7 +2,7 @@ import { useState } from "react";
 import { WifiOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 interface OfflineScreenProps {
   onRetry: () => Promise<unknown> | void;
 }
@@ -34,8 +34,8 @@ export default function OfflineScreen({ onRetry }: OfflineScreenProps) {
         zIndex: 9999,
       }}
     >
-      <WifiOff size={64} style={{ color: "#7c2d12", marginBottom: 16 }} />
-      <h1 style={{ fontSize: 22, fontWeight: 700, color: "#1f2937", marginBottom: 8 }}>
+      <WifiOff size={64} style={{ color: appColor("offlineIcon"), marginBottom: 16 }} />
+      <h1 style={{ fontSize: 22, fontWeight: 700, color: appColor("offlineTitle"), marginBottom: 8 }}>
         No internet connection
       </h1>
       <p style={{ fontSize: 15, color: palette.textSoft, maxWidth: 320, marginBottom: 24 }}>

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { appColors } from "@/lib/theme";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { getPlatformInfo } from "@/utils/platformDetection";
 
@@ -15,7 +16,7 @@ export function useMobileStatusBar() {
 
       // Set background color to match app theme
       if (platform.isAndroid) {
-        StatusBar.setBackgroundColor({ color: '#ffffff' });
+        StatusBar.setBackgroundColor({ color: appColors.statusBar.cream });
       }
     }
   }, []);

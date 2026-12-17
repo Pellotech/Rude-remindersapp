@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { tr, trList } from "@/i18n";
 import { useQuery } from "@tanstack/react-query";
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 const RUDY_IMAGES = {
   idle:                       "/rudy/Rudy_leaning_2_transparent.png",
   idleSwap:                   "/rudy/Rudy_idle_smile_transparent.png",
@@ -600,7 +600,7 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
     );
   };
 
-  const edge = borderColor || "#111";
+  const edge = borderColor || appColor("reemCardEdge");
   const visible = stage !== "hidden";
   const walking = stage === "walkIn" || stage === "walkOut";
 

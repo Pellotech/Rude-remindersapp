@@ -13,7 +13,7 @@ export default function Sidebar() {
   return (
     <div className="space-y-6">
       {/* Sidebar content can be added here if needed, e.g., navigation links */}
-      <div className="text-center text-gray-500 text-sm py-8">
+      <div className="text-center text-app-gray-500 text-sm py-8">
         <p>All settings and stats have been moved to the Settings page for better organization.</p>
 
         {/* Displaying some mock stats for context, even though they are moved to Settings */}

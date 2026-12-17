@@ -72,8 +72,8 @@ export default function ResetPasswordPage() {
             <CardContent className="pt-8 pb-8 px-6">
               {success ? (
                 <div className="text-center space-y-4">
-                  <div className="flex items-center justify-center h-14 w-14 rounded-full bg-green-100 mx-auto">
-                    <Lock className="h-7 w-7 text-green-600" />
+                  <div className="flex items-center justify-center h-14 w-14 rounded-full bg-app-green-100 mx-auto">
+                    <Lock className="h-7 w-7 text-app-green-600" />
                   </div>
                   <h2 className="text-xl font-bold text-reem-ink">Password updated!</h2>
                   <p className="text-sm text-reem-text">Redirecting you to login...</p>
@@ -132,7 +132,7 @@ export default function ResetPasswordPage() {
                     <Button
                       type="submit"
                       disabled={isLoading || !token}
-                      className="w-full bg-reem-red hover:bg-[#a83030] text-white rounded-[14px] py-5 h-[48px] font-semibold"
+                      className="w-full bg-reem-red hover:bg-app-red-button-hover text-app-white rounded-[14px] py-5 h-[48px] font-semibold"
                     >
                       {isLoading ? "Updating..." : "Reset Password"}
                     </Button>

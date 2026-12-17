@@ -94,9 +94,9 @@ export function RudenessSlider({
       dir="ltr" // level 1 stays on the left in every language, matching the slider
       style={{ "--slider-color": color } as React.CSSProperties}
     >
-      <div className="px-4 pt-3 pb-5 bg-reem-cream dark:bg-reem-concrete-widget dark:border dark:border-reem-concrete-edge rounded-lg">
+      <div className="px-4 pt-3 pb-5 app-slider-panel rounded-lg">
         {title !== null && (
-          <p className="text-sm font-medium text-reem-charcoal dark:text-reem-concrete-text mb-3">{title ?? tr("rudeness.title")}</p>
+          <p className="text-sm font-medium text-app-slider-text mb-3">{title ?? tr("rudeness.title")}</p>
         )}
         <Slider
           min={1}
@@ -113,7 +113,7 @@ export function RudenessSlider({
             coloured pill on a line of its own, so it never runs into its neighbours. */}
         <div style={{ containerType: "inline-size", width: "100%" }}>
         <div
-          className="mt-3 text-reem-charcoal dark:text-reem-concrete-text"
+          className="mt-3 text-app-slider-text"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
@@ -133,10 +133,10 @@ export function RudenessSlider({
                 <span style={{ whiteSpace: "nowrap", fontSize: labelFont, lineHeight: 1.15, visibility: isSelected ? "hidden" : "visible" }}>{word}</span>
                 {isSelected && (
                   <div style={{ position: "absolute", top: -4, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", pointerEvents: "none", animation: "rudePop .25s cubic-bezier(.34,1.56,.64,1) both" }}>
-                    <div className="bg-[#FAEFD2] dark:bg-[#6B6B6B] flex items-center justify-center" style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", boxShadow: "0 3px 8px rgba(0,0,0,.28), inset 0 1px 3px rgba(0,0,0,.12)", fontSize: pop.emoji, lineHeight: 1 }}>
+                    <div className="bg-app-slider-bubble flex items-center justify-center" style={{ width: pop.disc, height: pop.disc, borderRadius: "50%", boxShadow: "0 3px 8px rgba(0,0,0,.28), inset 0 1px 3px rgba(0,0,0,.12)", fontSize: pop.emoji, lineHeight: 1 }}>
                       {item.emoji}
                     </div>
-                    <span className="bg-[#FAEFD2] dark:bg-[#6B6B6B] text-[#111827] dark:text-white" style={{ marginTop: -6, borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.25), inset 0 1px 2px rgba(0,0,0,.1)" }}>
+                    <span className="bg-app-slider-bubble text-app-slider-bubble-text" style={{ marginTop: -6, borderRadius: 999, padding: "1px 10px", fontSize: pop.pill, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.3, boxShadow: "0 2px 6px rgba(0,0,0,.25), inset 0 1px 2px rgba(0,0,0,.1)" }}>
                       {word}
                     </span>
                   </div>

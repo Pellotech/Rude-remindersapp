@@ -18,7 +18,7 @@ import { RudyEventType } from "@/components/RudyWidget";
 import { cn } from "@/lib/utils";
 import { RolodexDeck } from "@/components/RolodexDeck";
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 /**
  * AnalyticsPanel — self-contained analytics tab content.
  *
@@ -86,7 +86,7 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
           borderRadius: '12px',
           padding: '10px 12px',
           fontSize: '11px',
-          color: '#333',
+          color: appColor('tipText'),
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
@@ -96,7 +96,7 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
           <span style={{ flex: 1 }}>This is your habit journey. Every time you tap done or missed, it logs here. The 10 Weeks graph is where habits are built — science says day 66 is the magic number. 🔥</span>
           <button
             onClick={() => { localStorage.setItem('analytics_tooltip_seen', 'true'); setShowTooltip(false); }}
-            style={{ position: 'absolute', top: 6, right: 8, background: 'none', border: 'none', fontSize: '14px', cursor: 'pointer', color: '#999', lineHeight: 1 }}
+            style={{ position: 'absolute', top: 6, right: 8, background: 'none', border: 'none', fontSize: '14px', cursor: 'pointer', color: appColor('tipClose'), lineHeight: 1 }}
           >✕</button>
         </div>
       )}
@@ -124,7 +124,7 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
                   className={`flex-1 py-1 text-caption-sm font-semibold transition-all ${
                     graphTab === t
                       ? "bg-reem-gold text-reem-ink"
-                      : "bg-white text-reem-ink hover:bg-reem-cream-light"
+                      : "bg-app-white text-reem-ink hover:bg-reem-cream-light"
                   } ${i !== 0 ? "border-l border-reem-gold" : ""}`}
                 >
                   {labels[i]}
@@ -134,7 +134,7 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
           </div>
         </CardHeader>
         <CardContent className="px-2 pb-1">
-          <p className="text-tiny text-gray-400 text-center mb-1">Blue = positive day · Red = missed day</p>
+          <p className="text-tiny text-app-gray-400 text-center mb-1">Blue = positive day · Red = missed day</p>
           {(() => {
             const pts = ((graphData as any)?.[graphTab] ?? []).map((pt: any) => {
               const completed = pt.completed ?? 0;
@@ -154,7 +154,7 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
             const getBarColor = (entry: any) => {
               // Positive net (more completed than missed) → blue
               // Negative or zero net with activity → red
-              if (entry.net > 0) return '#0025CC';
+              if (entry.net > 0) return appColor('chartGood');
               if (entry.net < 0) return palette.red;
               return palette.lineLight;
             };
@@ -194,7 +194,7 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
                           <text x={x} y={y + 10} textAnchor="middle" fontSize={10} fill={isToday ? palette.gold : palette.textFaint} fontWeight={isToday ? 700 : 400}>
                             {payload.value}
                           </text>
-                          <text x={x} y={y + 22} textAnchor="middle" fontSize={9} fill={isToday ? palette.gold : "#b0b7c3"}>
+                          <text x={x} y={y + 22} textAnchor="middle" fontSize={9} fill={isToday ? palette.gold : appColor('chartAxis')}>
                             {dateLabel}
                           </text>
                         </g>
@@ -271,7 +271,7 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
             paddingBottom: 2,
           }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#0025CC', display: 'inline-block' }} />
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: appColor('chartGood'), display: 'inline-block' }} />
               Positive
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -342,28 +342,28 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
           <>
             {/* 66-day progress card — HIDDEN, saved for later
             <div style={{
-              background: '#FDF3E3',
-              border: '1.5px solid #C9A063',
+              background: appColor('habitBg'),
+              border: `1.5px solid ${appColor('habitBorder')}`,
               borderRadius: 12,
               padding: '10px 14px',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: '#6B3410' }}>66-Day Habit Challenge</span>
-                  <span style={{ fontSize: 11, color: '#C9A063' }}>Day {daysActive} of 66</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: appColor('habitTitle') }}>66-Day Habit Challenge</span>
+                  <span style={{ fontSize: 11, color: appColor('habitSub') }}>Day {daysActive} of 66</span>
                 </div>
                 <svg width="44" height="44" viewBox="0 0 44 44">
-                  <circle cx="22" cy="22" r="18" fill="none" stroke="#E5E7EB" strokeWidth="4" />
+                  <circle cx="22" cy="22" r="18" fill="none" stroke={appColor('habitRingTrack')} strokeWidth="4" />
                   <circle
                     cx="22" cy="22" r="18" fill="none"
-                    stroke="#C9A063" strokeWidth="4"
+                    stroke={appColor('habitRing')} strokeWidth="4"
                     strokeLinecap="round"
                     strokeDasharray={`${ringCircumference}`}
                     strokeDashoffset={`${ringCircumference * (1 - progressPct / 100)}`}
                     transform="rotate(-90 22 22)"
                     style={{ transition: 'stroke-dashoffset 0.6s ease' }}
                   />
-                  <text x="22" y="26" textAnchor="middle" fontSize="10" fontWeight="700" fill="#6B3410">
+                  <text x="22" y="26" textAnchor="middle" fontSize="10" fontWeight="700" fill={appColor('habitTitle')}>
                     {progressPct}%
                   </text>
                 </svg>
@@ -371,14 +371,14 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
               <div style={{
                 height: 6,
                 borderRadius: 3,
-                background: '#E5E7EB',
+                background: appColor('habitBarTrack'),
                 marginTop: 8,
                 overflow: 'hidden',
               }}>
                 <div style={{
                   height: '100%',
                   width: `${progressPct}%`,
-                  background: 'linear-gradient(to right, #C9A063, #C53B3B)',
+                  background: `linear-gradient(to right, ${appColor('habitBarFrom')}, ${appColor('habitBarTo')})`,
                   borderRadius: 3,
                   transition: 'width 0.6s ease',
                 }} />
@@ -441,13 +441,13 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
         {/* Completion Rate */}
         <Card className="border border-reem-gold">
           <CardContent className="p-3">
-            <p className="text-caption-sm text-gray-500 mb-1">Completion Rate</p>
-            <p className="text-2xl font-bold text-gray-900">
+            <p className="text-caption-sm text-app-gray-500 mb-1">Completion Rate</p>
+            <p className="text-2xl font-bold text-app-gray-900">
               {(reminders as any[]).length > 0
                 ? Math.round(((reminders as any[]).filter((r: any) => r.completed).length / (reminders as any[]).length) * 100)
                 : 0}%
             </p>
-            <p className="text-tiny text-gray-400">
+            <p className="text-tiny text-app-gray-400">
               {(reminders as any[]).filter((r: any) => r.completed).length} of {(reminders as any[]).length} done
             </p>
           </CardContent>
@@ -456,17 +456,17 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
         {/* Current Streak */}
         <Card className="border border-reem-gold">
           <CardContent className="p-3">
-            <p className="text-caption-sm text-gray-500 mb-1">Current Streak</p>
-            <p className="text-2xl font-bold text-gray-900">{(stats as any)?.currentStreak ?? 0}</p>
-            <p className="text-tiny text-gray-400">days in a row</p>
+            <p className="text-caption-sm text-app-gray-500 mb-1">Current Streak</p>
+            <p className="text-2xl font-bold text-app-gray-900">{(stats as any)?.currentStreak ?? 0}</p>
+            <p className="text-tiny text-app-gray-400">days in a row</p>
           </CardContent>
         </Card>
 
         {/* Most Productive Day */}
         <Card className="border border-reem-gold">
           <CardContent className="p-3">
-            <p className="text-caption-sm text-gray-500 mb-1">Best Day</p>
-            <p className="text-lg font-bold text-gray-900 truncate">
+            <p className="text-caption-sm text-app-gray-500 mb-1">Best Day</p>
+            <p className="text-lg font-bold text-app-gray-900 truncate">
               {(() => {
                 const dc = (reminders as any[])
                   .filter((r: any) => r.completed && r.completedAt)
@@ -480,42 +480,42 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
                 return entries.reduce((a: any, b: any) => (a[1] > b[1] ? a : b))[0];
               })()}
             </p>
-            <p className="text-tiny text-gray-400">most completions</p>
+            <p className="text-tiny text-app-gray-400">most completions</p>
           </CardContent>
         </Card>
 
         {/* Total Completed */}
         <Card className="border border-reem-gold">
           <CardContent className="p-3">
-            <p className="text-caption-sm text-gray-500 mb-1">Total Done</p>
-            <p className="text-2xl font-bold text-gray-900">
+            <p className="text-caption-sm text-app-gray-500 mb-1">Total Done</p>
+            <p className="text-2xl font-bold text-app-gray-900">
               {(reminders as any[]).filter((r: any) => r.completed).length}
             </p>
-            <p className="text-tiny text-gray-400">all time</p>
+            <p className="text-tiny text-app-gray-400">all time</p>
           </CardContent>
         </Card>
 
         {/* Active Reminders */}
         <Card className="border border-reem-gold">
           <CardContent className="p-3">
-            <p className="text-caption-sm text-gray-500 mb-1">Active</p>
-            <p className="text-2xl font-bold text-gray-900">
+            <p className="text-caption-sm text-app-gray-500 mb-1">Active</p>
+            <p className="text-2xl font-bold text-app-gray-900">
               {(reminders as any[]).filter((r: any) => !r.completed && new Date(r.scheduledFor) >= new Date()).length}
             </p>
-            <p className="text-tiny text-gray-400">upcoming reminders</p>
+            <p className="text-tiny text-app-gray-400">upcoming reminders</p>
           </CardContent>
         </Card>
 
         {/* Average Rudeness */}
         <Card className="border border-reem-gold">
           <CardContent className="p-3">
-            <p className="text-caption-sm text-gray-500 mb-1">Avg Rudeness</p>
-            <p className="text-2xl font-bold text-gray-900">
+            <p className="text-caption-sm text-app-gray-500 mb-1">Avg Rudeness</p>
+            <p className="text-2xl font-bold text-app-gray-900">
               {(reminders as any[]).length > 0
                 ? ((reminders as any[]).reduce((acc: number, r: any) => acc + (r.rudenessLevel || 3), 0) / (reminders as any[]).length).toFixed(1)
                 : "3.0"}
             </p>
-            <p className="text-tiny text-gray-400">out of 5.0</p>
+            <p className="text-tiny text-app-gray-400">out of 5.0</p>
           </CardContent>
         </Card>
       </div>

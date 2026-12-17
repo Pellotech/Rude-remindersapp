@@ -13,7 +13,7 @@ export function ScheduleSummary({ form, selectedVoice, voiceCharacters, attachme
   selectedCategory: string;
 }) {
   return (
-    <div className="rr-summary flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5 bg-reem-cream rounded-lg border border-reem-gold cg-menu">
+    <div className="rr-summary flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5 rounded-lg border app-summary">
       {/* Left: time or day count */}
       <span className="text-sm font-medium text-reem-ink">
         {form.watch("isMultiDay")

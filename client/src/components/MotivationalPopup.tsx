@@ -102,7 +102,7 @@ export function MotivationalPopup({
         <div className="bg-reem-cream px-5 py-4 flex flex-col items-center gap-3">
           <button
             onClick={dismiss}
-            className="w-full py-2.5 rounded-xl bg-reem-navy text-white font-semibold text-sm hover:bg-[#152347] transition-colors"
+            className="w-full py-2.5 rounded-xl bg-reem-navy text-app-white font-semibold text-sm hover:bg-app-navy-button-hover transition-colors"
           >
             Let's get it 💥
           </button>

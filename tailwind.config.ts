@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
-import { tailwindColors, cssVariables, fontSizes } from "./client/src/lib/theme";
+import { tailwindColors, cssVariables, appCssVariables, fontSizes } from "./client/src/lib/theme";
 
 export default {
   darkMode: ["class"],
@@ -95,6 +95,10 @@ export default {
     require("tailwindcss-animate"),
     require("@tailwindcss/typography"),
     // CSS variables for the theme colours: var(--reem-gold), var(--ui-card) …
-    plugin(({ addBase }) => addBase({ ":root": cssVariables() })),
+    // and the job table (cream on :root, Concrete Grey on html.dark): rgb(var(--app-toggle-on)) …
+    plugin(({ addBase }) => {
+      const { root, dark } = appCssVariables();
+      addBase({ ":root": { ...cssVariables(), ...root }, "html.dark": dark });
+    }),
   ],
 } satisfies Config;

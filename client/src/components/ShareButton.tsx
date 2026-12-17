@@ -22,7 +22,7 @@ import type { Reminder } from "@shared/schema";
 import { getRudyAvatarSrc } from "@/lib/rudyAvatar";
 import { ItHitToggle } from "./ItHitToggle";
 
-import { palette } from "@/lib/theme";
+import { palette, appColor } from "@/lib/theme";
 import { tr } from "@/i18n";
 import { quoteForDisplay } from "@/lib/utils";
 interface ShareButtonProps {
@@ -340,11 +340,11 @@ export function ShareButton({
       <Button 
         variant="ghost"
         size="sm" 
-        className={`${className} ${iconOnly ? 'text-gray-400 hover:text-blue-600 h-7 w-7 p-0' : ''}`}
+        className={`${className} ${iconOnly ? 'text-app-gray-400 hover:text-app-blue-600 h-7 w-7 p-0' : ''}`}
         style={!iconOnly ? {
-          backgroundColor: '#1a3a5c',
-          color: 'white',
-          border: '1.5px solid #1a3a5c',
+          backgroundColor: appColor('shareButton'),
+          color: appColor('shareButtonText'),
+          border: `1.5px solid ${appColor('shareButton')}`,
           borderRadius: '12px',
           padding: '3px 10px',
           height: 'auto',
@@ -392,7 +392,7 @@ export function ShareButton({
               padding: "16px"
             }}
           >
-            <div className="bg-white rounded-2xl p-4 shadow-lg">
+            <div className="bg-app-white rounded-2xl p-4 shadow-lg">
               <div className="flex items-center justify-center mb-3">
                 <img
                   src={logoImage}
@@ -414,7 +414,7 @@ export function ShareButton({
               </div>
 
               <div className="text-center mb-3">
-                <h2 className="text-lg font-bold text-gray-900 leading-tight">{reminderTitle}</h2>
+                <h2 className="text-lg font-bold text-app-gray-900 leading-tight">{reminderTitle}</h2>
                 <Badge
                   className="mt-1 text-xs"
                   style={{
@@ -428,20 +428,20 @@ export function ShareButton({
 
               <div className="space-y-3">
                 {rudeMessage && (
-                  <div className="p-3 rounded-lg bg-gray-50 border-l-4 border-gray-400">
-                    <p className="text-sm font-medium text-gray-800">{rudeMessage}</p>
+                  <div className="p-3 rounded-lg bg-app-gray-50 border-l-4 border-app-gray-400">
+                    <p className="text-sm font-medium text-app-gray-800">{rudeMessage}</p>
                   </div>
                 )}
 
                 {responses.length > 1 && (
                   <div className="space-y-2">
-                    <Label className="text-xs font-medium text-gray-500">Response Variations</Label>
+                    <Label className="text-xs font-medium text-app-gray-500">Response Variations</Label>
                     {displayResponses.map((response: string, index: number) => (
                       <div 
                         key={index}
-                        className="p-2 rounded-lg flex items-start justify-between bg-gray-50 border-l-4 border-gray-400"
+                        className="p-2 rounded-lg flex items-start justify-between bg-app-gray-50 border-l-4 border-app-gray-400"
                       >
-                        <p className="text-xs text-gray-700 flex-1">{response}</p>
+                        <p className="text-xs text-app-gray-700 flex-1">{response}</p>
                         <Badge variant="outline" className="ml-2 text-tiny px-1.5 py-0">
                           {index + 1}
                         </Badge>
@@ -451,8 +451,8 @@ export function ShareButton({
                 )}
 
                 {motivationalQuote && (
-                  <div className="p-2 rounded-lg bg-blue-50 border-l-4 border-blue-500">
-                    <p className="text-xs italic text-blue-800">{quoteForDisplay(motivationalQuote)}</p>
+                  <div className="p-2 rounded-lg bg-app-blue-50 border-l-4 border-app-blue-500">
+                    <p className="text-xs italic text-app-blue-800">{quoteForDisplay(motivationalQuote)}</p>
                   </div>
                 )}
 
@@ -472,7 +472,7 @@ export function ShareButton({
                           {isImage ? (
                             <img src={imageSrc} alt={`Attachment ${index + 1}`} className="w-full h-full object-cover" crossOrigin="anonymous" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-500">
+                            <div className="w-full h-full flex items-center justify-center bg-app-gray-100 text-app-gray-500">
                               <span className="text-sm">📁</span>
                             </div>
                           )}
@@ -483,14 +483,14 @@ export function ShareButton({
                 )}
 
                 {scheduledTime && (
-                  <div className="flex items-center gap-1 text-xs text-gray-500">
+                  <div className="flex items-center gap-1 text-xs text-app-gray-500">
                     <Clock className="h-3 w-3" />
                     <span>{scheduledTime}</span>
                   </div>
                 )}
               </div>
               
-              <p className="text-tiny text-gray-400 text-center mt-3 pt-2 border-t border-gray-100">
+              <p className="text-tiny text-app-gray-400 text-center mt-3 pt-2 border-t border-app-gray-100">
                 rudeboxreminders.com
               </p>
             </div>
@@ -503,7 +503,7 @@ export function ShareButton({
             <Button 
               onClick={handleShare} 
               disabled={isSharing || !imagesLoaded}
-              className="w-full bg-reem-red hover:bg-reem-red-dark text-white"
+              className="w-full bg-reem-red hover:bg-reem-red-dark text-app-white"
             >
               <Share2 className="h-4 w-4 mr-2" />
               {isSharing ? "Sharing..." : !imagesLoaded ? "Loading..." : "Share Now"}

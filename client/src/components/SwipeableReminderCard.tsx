@@ -100,17 +100,17 @@ export function SwipeableReminderCard({ children, onDelete, disabled = false }: 
     >
       {/* Delete background */}
       <div
-        className="absolute inset-0 bg-red-500 flex items-center justify-end pr-6"
+        className="absolute inset-0 bg-app-red-500 flex items-center justify-end pr-6"
         style={{ opacity: deleteOpacity, zIndex: 0 }}
       >
-        <Trash2 className="h-6 w-6 text-white" />
+        <Trash2 className="h-6 w-6 text-app-white" />
       </div>
 
       {/* Card content — touch-pan-y lets scroll work; switches to touch-none once horizontal lock confirmed */}
       <div
         ref={cardRef}
         className={cn(
-          "relative bg-white select-none",
+          "relative bg-app-white select-none",
           isSwiping ? "cursor-grabbing touch-none" : "cursor-grab touch-pan-y"
         )}
         style={{

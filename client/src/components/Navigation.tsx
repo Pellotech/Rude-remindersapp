@@ -43,7 +43,7 @@ export default function Navigation() {
 
   return (
     <>
-      <header className="bg-reem-gold dark:bg-reem-concrete-widget relative z-50 safe-area-header">
+      <header className="bg-app-header-bar relative z-50 safe-area-header">
         <div className="relative max-w-7xl mx-auto px-4 pt-4 pb-4">
           {/* Centered logo — no bottom margin so header ends at logo bottom */}
           <div className="flex justify-center">
@@ -71,7 +71,7 @@ export default function Navigation() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="bg-white border border-gray-200 shadow-sm text-reem-red hover:bg-reem-red hover:text-white hover:border-reem-red active:bg-reem-red active:text-white h-9 w-9 p-0"
+                  className="bg-app-white border border-app-gray-200 shadow-sm text-reem-red hover:bg-reem-red hover:text-app-white hover:border-reem-red active:bg-reem-red active:text-app-white h-9 w-9 p-0"
                   data-testid="button-nav-home"
                 >
                   <Home className="h-4 w-4" />
@@ -84,14 +84,14 @@ export default function Navigation() {
                 <img
                   src={user.profileImageUrl}
                   alt={tr("nav.profile")}
-                  className="w-8 h-8 rounded-full object-cover border-2 border-white shadow-sm"
+                  className="w-8 h-8 rounded-full object-cover border-2 border-app-white shadow-sm"
                 />
               )}
               <Link href="/settings">
                 <Button
                   variant="outline"
                   size="sm"
-                  className={`bg-white border border-gray-200 shadow-sm text-reem-red hover:bg-reem-red hover:text-white hover:border-reem-red active:bg-reem-red active:text-white h-9 w-9 p-0 ${location === "/settings" ? "bg-reem-red text-white border-reem-red" : ""}`}
+                  className={`bg-app-white border border-app-gray-200 shadow-sm text-reem-red hover:bg-reem-red hover:text-app-white hover:border-reem-red active:bg-reem-red active:text-app-white h-9 w-9 p-0 ${location === "/settings" ? "bg-reem-red text-app-white border-reem-red" : ""}`}
                   data-testid="button-nav-settings"
                 >
                   <Settings className="h-4 w-4" />
@@ -102,13 +102,13 @@ export default function Navigation() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="bg-white border border-gray-200 shadow-sm text-reem-red hover:bg-reem-red hover:text-white hover:border-reem-red active:bg-reem-red active:text-white h-9 w-9 p-0"
+                    className="bg-app-white border border-app-gray-200 shadow-sm text-reem-red hover:bg-reem-red hover:text-app-white hover:border-reem-red active:bg-reem-red active:text-app-white h-9 w-9 p-0"
                     data-testid="button-nav-logout"
                   >
                     <LogOut className="h-4 w-4" />
                   </Button>
                 </AlertDialogTrigger>
-                <AlertDialogContent className="bg-reem-cream">
+                <AlertDialogContent>
                   <AlertDialogHeader>
                     <AlertDialogTitle>{tr("nav.areYouSureYouWant")}</AlertDialogTitle>
                     <AlertDialogDescription>
@@ -119,7 +119,7 @@ export default function Navigation() {
                     <AlertDialogCancel data-testid="button-logout-cancel">{tr("nav.cancel")}</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={handleLogout}
-                      className="bg-reem-red text-white hover:bg-[#a82f2f]"
+                     
                       data-testid="button-logout-confirm"
                     >
                       {tr("nav.logOut")}

@@ -26,13 +26,13 @@ export function BackNavigation({
   };
 
   return (
-    <header className={`bg-white dark:bg-gray-900 safe-area-header ${className}`}>
+    <header className={`bg-app-back-bar safe-area-header ${className}`}>
       <div className="flex items-center gap-4 px-4 py-3 mb-3">
         <Button 
           onClick={handleBackClick}
           variant="ghost" 
           size="sm" 
-          className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+          className="text-app-back-text hover:text-app-back-text-hover"
           data-testid="button-back"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
@@ -41,12 +41,12 @@ export function BackNavigation({
         
         {showMainPageButton && customBackPath !== "/" && (
           <>
-            <div className="h-4 border-l border-gray-300 dark:border-gray-600"></div>
+            <div className="h-4 border-l border-app-back-divider"></div>
             <Button 
               onClick={handleHomeClick}
               variant="ghost" 
               size="sm" 
-              className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+              className="text-app-back-text hover:text-app-back-text-hover"
               data-testid="button-main-page"
             >
               <Home className="h-4 w-4 mr-2" />
