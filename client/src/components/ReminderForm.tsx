@@ -458,7 +458,7 @@ export default function ReminderForm({
           <FormControl>
             <Input
               placeholder={tr("form.writeYourReminderHere")}
-              className="border-2 focus-visible:ring-0 rounded-[14px] h-[50px] py-3 app-input"
+              className="border-2 focus-visible:ring-0 rounded-[14px] h-[61px] py-3 app-input rr-lined"
               {...field}
             />
           </FormControl>

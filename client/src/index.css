@@ -649,6 +649,19 @@ html .app-widget-label:not(.text-destructive) { color: rgb(var(--app-widget-labe
 html .app-input { background-color: rgb(var(--app-input-bg)); border-color: rgb(var(--app-input-border)); color: rgb(var(--app-input-text)); }
 html .app-input::placeholder { color: rgb(var(--app-input-text) / .5); }
 html .app-input:focus, html .app-input:focus-visible { border-color: rgb(var(--app-input-focus)); }
+/* "Write your reminder here": lined notepad paper with a red margin (same look as the Mini notepad) */
+html .app-input.rr-lined {
+  background-color: rgb(var(--app-note-paper));
+  background-image:
+    linear-gradient(90deg, transparent 27px, rgb(var(--app-note-margin) / .8) 27px, rgb(var(--app-note-margin) / .8) 28.5px, transparent 28.5px),
+    repeating-linear-gradient(180deg, transparent 0 19px, rgb(var(--app-note-line)) 19px 20px);
+  background-position: 0 0, 0 1px;
+  padding-left: 36px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  color: rgb(var(--app-note-ink));
+}
+html .app-input.rr-lined::placeholder { font-style: italic; color: rgb(var(--app-note-ink) / .45); }
 html .app-create-btn { background-color: rgb(var(--app-create-button)); border-color: rgb(var(--app-create-button-border)); color: rgb(var(--app-create-button-text)); }
 html .app-create-btn:hover { background-color: rgb(var(--app-create-button-hover)); color: rgb(var(--app-create-button-text)); }
 html .app-slider-panel { background-color: rgb(var(--app-slider-panel)); }
