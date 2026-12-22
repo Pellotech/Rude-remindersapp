@@ -43,7 +43,7 @@ function roundedPath(pts: Pt[], r: number) {
   return d + "Z";
 }
 
-interface Geo { box: { x: number; y: number; w: number; h: number }; pts: Pt[]; content: { x: number; y: number; w: number; h: number }; label: { x: number; y: number } }
+interface Geo { box: { x: number; y: number; w: number; h: number }; pts: Pt[]; content: { x: number; y: number; w: number; h: number }; label: { x: number; y: number }; vars?: Record<string, string> }
 
 function layout(W: number, k: number, g: number): { H: number; geo: Record<PieceId, Geo> } {
   // 4 columns: three equal, the last one wider so the "Remind me to" column has room for words
@@ -65,8 +65,9 @@ function layout(W: number, k: number, g: number): { H: number; geo: Record<Piece
   const remind: Geo = {
     box: { x: x[2], y: 0, w: W - x[2], h: Y1 + r2 },
     pts: rel(remindPts, x[2], 0),
-    // words sit in the tall column
-    content: { x: x[3] - x[2] + pad, y: pad, w: cw[3] - 2 * pad, h: Y1 + r2 - 2 * pad },
+    // the notepad covers the whole piece; the words sit in the tall column (--col-x / --col-w / --arm-y)
+    content: { x: 0, y: 0, w: W - x[2], h: Y1 + r2 },
+    vars: { "--col-x": `${x[3] - x[2]}px`, "--col-w": `${cw[3]}px`, "--arm-y": `${Y1}px` },
     label: { x: x[3] - x[2] + 8, y: 7 },
   };
   const whenPts: Pt[] = [[0, Y1], [x[1] + cw[1], Y1], [x[1] + cw[1], Y1 + r2], [cw[0], Y1 + r2], [cw[0], H], [0, H]];
@@ -136,7 +137,7 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
               <svg className="rr-mini-shape" width={G.box.w} height={G.box.h} aria-hidden="true">
                 <path d={d} className="rr-mini-fill" />
               </svg>
-              <div className="rr-mini-content" aria-hidden="true" {...({ inert: "" } as any)} style={{ left: G.content.x, top: G.content.y, width: G.content.w, height: G.content.h }}>
+              <div className="rr-mini-content" aria-hidden="true" {...({ inert: "" } as any)} style={{ left: G.content.x, top: G.content.y, width: G.content.w, height: G.content.h, ...(G.vars as any) }}>
                 {p.snapshot}
               </div>
               <span className="rr-mini-label" style={{ left: G.label.x, top: G.label.y, maxWidth: (p.id === "remind" ? G.content.w + 16 : G.box.w) - 44 }}>{p.label}</span>

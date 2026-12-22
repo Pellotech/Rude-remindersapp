@@ -41,6 +41,7 @@ export const palette = {
   green: "#22C55E",
   yellow: "#FDE047",
   orange: "#F97316",
+  slate: "#3F4A56",   // Bold Mode (dark slate grey)
 
   // ── Dark Settings screens (iPhone style) ──────────────────────────────────
   uiCard: "#1C1C1E",      // row / card background
@@ -69,7 +70,7 @@ export const rudenessColors: Record<number, string> = {
   1: palette.sky,
   2: palette.green,
   3: palette.yellow,
-  4: palette.orange,
+  4: palette.slate, // Bold Mode
   5: palette.redDeep,
 };
 
@@ -238,7 +239,7 @@ export const appColors = {
   sliderBubbleText:    { cream: "#111827", grey: "#FFFFFF" },
 
   // ── Mode reel (the slot-machine drum that picks the mode) ─────────────────
-  reelBezelTop:        { cream: "#F1DDB4", grey: "#6B6B6B" }, // frame around the drum (light gold), top…
+  reelBezelTop:        { cream: "#E4C485", grey: "#6B6B6B" }, // frame around the drum (light gold), top-right…
   reelBezelMid:        { cream: "#D9B87C", grey: "#3C3C3C" },
   reelBezelBottom:     { cream: "#B8904F", grey: "#262626" }, // …to bottom
   reelDrum:            { cream: "#FFF7EA", grey: "#E2E2E2" }, // the drum face
@@ -382,6 +383,16 @@ export const appColors = {
   miniWindowBar:       { cream: "#FDF3E3", grey: "#E9E9E9" }, // Back / Done bar
   miniWindowBarText:   { cream: "#6B3410", grey: "#111111" },
   miniDone:            { cream: "#1B2A5E", grey: "#555555" }, // Done button
+  notePaper:           { cream: "#FFFDF7", grey: "#FFFFFF" }, // Mini "Remind me to" notepad
+  noteLine:            { cream: "#E8D9B8", grey: "#DDDDDD" }, // ruled lines
+  noteMargin:          { cream: "#E07B6B", grey: "#E07B6B" }, // red margin line
+  noteInk:             { cream: "#3A2A1A", grey: "#111111" }, // handwriting
+  keepPhoto:           { cream: "#E9DCC1", grey: "#E2E2E2" }, // empty polaroid picture
+  keepPhotoOn:         { cream: "#8A5A2B", grey: "#555555" }, // polaroid with photos added
+  keepTape:            { cream: "#3A2A1A", grey: "#333333" }, // voice cassette
+  keepTapeLabel:       { cream: "#E4C485", grey: "#CCCCCC" },
+  keepCard:            { cream: "#FFF9EF", grey: "#F2F2F2" }, // quote card
+  keepEdge:            { cream: "#C9A063", grey: "#9A9A9A" },
   // ── Pop-up style picker + Newspaper pop-up (dev only for now) ─────────────
   styTile:             { cream: "#FFF9EF", grey: "#F2F2F2" },
   styTileBorder:       { cream: "#E3D6B8", grey: "#CCCCCC" },

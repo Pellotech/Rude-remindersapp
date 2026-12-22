@@ -654,7 +654,7 @@ html .app-create-btn:hover { background-color: rgb(var(--app-create-button-hover
 html .app-slider-panel { background-color: rgb(var(--app-slider-panel)); }
 html.dark .app-slider-panel { border: 1px solid rgb(var(--app-slider-panel-border)); }
 /* Mode reel: a one-row slot-machine drum (RudenessSlider). Colours: reel* rows in the job table. */
-html .rr-reel-bezel { padding: 5px; border-radius: 22px; background: linear-gradient(180deg, rgb(var(--app-reel-bezel-top)), rgb(var(--app-reel-bezel-mid)) 55%, rgb(var(--app-reel-bezel-bottom))); box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+html .rr-reel-bezel { padding: 5px; border-radius: 22px; background: linear-gradient(200deg, rgb(var(--app-reel-bezel-top)), rgb(var(--app-reel-bezel-mid)) 55%, rgb(var(--app-reel-bezel-bottom))); box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2); }
 html .rr-reel { position: relative; overflow: hidden; border-radius: 17px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; background: rgb(var(--app-reel-drum)); box-shadow: inset 0 0 0 2px rgb(var(--app-reel-rim)); }
 html .rr-reel:focus-visible { box-shadow: inset 0 0 0 3px rgb(var(--app-reel-rim)); }
 html .rr-reel-item { position: absolute; top: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; font-weight: 600; line-height: 1.1; color: rgb(var(--app-reel-text)); pointer-events: none; }
@@ -755,6 +755,26 @@ html .rr-news-dateline { display: flex; justify-content: space-between; gap: 6px
 html .rr-news-headline { margin: 10px 0 8px; font-size: 26px; line-height: 1.05; font-weight: 900; text-transform: uppercase; hyphens: none; }
 html .rr-news-body { line-height: 1.4; color: rgb(var(--app-news-soft)); text-align: justify; }
 html .rr-news-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; font-family: var(--font-sans, system-ui); }
+
+/* Mini "Remind me to": a lined notepad over the whole piece; words in the tall column */
+html .rr-note { position: absolute; inset: 0; background: repeating-linear-gradient(rgb(var(--app-note-paper)) 0 19px, rgb(var(--app-note-line)) 19px 20px); }
+html .rr-note::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--col-x, 0px) + 6px); width: 1.5px; background: rgb(var(--app-note-margin)); opacity: .8; }
+html .rr-note::after { content: ""; position: absolute; top: 0; bottom: var(--arm-y, 0px); left: 0; width: calc(var(--col-x, 0px) + 6px); background: transparent; }
+html .rr-note-tx { position: absolute; left: calc(var(--col-x, 0px) + 12px); width: calc(var(--col-w, 100px) - 18px); top: 26px; bottom: 8px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; font: italic 14px/20px Georgia, "Times New Roman", serif; color: rgb(var(--app-note-ink)); overflow-wrap: normal; word-break: normal; hyphens: none; }
+html .rr-note-pen { position: absolute; left: 10px; bottom: 8px; font-size: 18px; transform: rotate(-12deg); }
+
+/* Mini Extras: keepsakes, each with its name under it */
+html .rr-keep { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; }
+html .rr-keep-item { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+html .rr-keep-item small { font-size: 10px; font-weight: 700; letter-spacing: .03em; color: rgb(var(--app-mini-label)); white-space: nowrap; }
+html .rr-keep-pol { width: 42px; height: 46px; padding: 4px 4px 10px; box-sizing: border-box; background: rgb(var(--app-white)); transform: rotate(-6deg); box-shadow: 1px 2px 5px rgba(0,0,0,.2); }
+html .rr-keep-pol span { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; background: rgb(var(--app-keep-photo)); color: rgb(var(--app-white)); }
+html .rr-keep-pol-on span { background: linear-gradient(135deg, rgb(var(--app-keep-tape-label)), rgb(var(--app-keep-photo-on))); }
+html .rr-keep-tape { width: 58px; height: 38px; border-radius: 6px; transform: rotate(3deg); background: rgb(var(--app-keep-tape)); box-shadow: 1px 2px 4px rgba(0,0,0,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+html .rr-keep-tape b { max-width: 50px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; padding: 0 4px; border-radius: 2px; color: rgb(var(--app-keep-tape)); background: rgb(var(--app-keep-tape-label)); }
+html .rr-keep-tape i { font-style: normal; font-size: 11px; letter-spacing: 4px; color: rgb(var(--app-keep-tape-label)); }
+html .rr-keep-quote { width: 48px; height: 40px; display: flex; align-items: center; justify-content: center; transform: rotate(-3deg); font: italic 700 16px Georgia, serif; color: rgb(var(--app-mini-label)); background: rgb(var(--app-keep-card)); border: 1.5px solid rgb(var(--app-keep-edge)); box-shadow: 1px 2px 4px rgba(0,0,0,.15); }
+html .rr-keep-quote-on { border-color: rgb(var(--app-mini-check)); color: rgb(var(--app-mini-check)); }
 
 /* Mini windows: the real widget, centred over a dark backdrop */
 html .rr-mini-backdrop { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); background: rgb(var(--app-mini-backdrop)); }

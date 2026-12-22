@@ -86,7 +86,7 @@ export function ShareButton({
     1: palette.sky,
     2: palette.green,
     3: palette.yellow,
-    4: palette.orange,
+    4: palette.slate,
     5: palette.redDeep,
   };
   const rudenessTextColors: Record<number, string> = {

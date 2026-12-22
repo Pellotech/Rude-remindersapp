@@ -33,7 +33,7 @@ export const RUDENESS_COLORS: Record<number, string> = {
   1: palette.sky,
   2: palette.green,
   3: palette.yellow,
-  4: palette.orange,
+  4: palette.slate, // Bold Mode: dark slate
   5: palette.redDeep,
 };
 

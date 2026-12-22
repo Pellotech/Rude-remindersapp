@@ -51,7 +51,7 @@ const getRudenessStyle = (level: number): { bg: string; color: string } => {
     1: { bg: palette.sky, color: appColor('levelBadgeText') },
     2: { bg: palette.green, color: appColor('levelBadgeText') },
     3: { bg: palette.yellow, color: palette.charcoal },
-    4: { bg: palette.orange, color: appColor('levelBadgeText') },
+    4: { bg: palette.slate, color: appColor('levelBadgeText') },
     5: { bg: palette.redDeep, color: appColor('levelBadgeText') },
   };
   return map[level] ?? { bg: palette.gold, color: appColor('levelBadgeText') };

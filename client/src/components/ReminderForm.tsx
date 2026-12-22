@@ -645,11 +645,13 @@ export default function ReminderForm({
       id: "remind",
       label: String(tr("layout.pieceRemind")),
       filled: !!originalMessage?.trim(),
+      // a lined notepad covering the whole piece; the words sit in the tall column
       snapshot: (
-        <div className="rr-mini-remind">
-          <div className={cn("rr-mini-remind-box", !originalMessage?.trim() && "rr-mini-hint")}>
+        <div className="rr-note">
+          <div className={cn("rr-note-tx", !originalMessage?.trim() && "rr-mini-hint")}>
             {originalMessage?.trim() || tr("layout.tapToWrite")}
           </div>
+          <span className="rr-note-pen" aria-hidden="true">✏️</span>
         </div>
       ),
       window: <div className={`${widgetClass} space-y-3`}>{messageField}</div>,
@@ -676,11 +678,23 @@ export default function ReminderForm({
       id: "extras",
       label: String(tr("layout.pieceExtras")),
       filled: selectedAttachments.length > 0 || !!selectedCategory,
+      // keepsakes: a photo polaroid, a voice cassette and a quote card, each with its name under it
       snapshot: (
-        <div className="rr-mini-extras">
-          <span>🎙️ {voiceName || tr("features.voice")}</span>
-          <span className={cn(!selectedAttachments.length && "rr-mini-hint")}>📷 {selectedAttachments.length ? `${selectedAttachments.length}` : tr("features.photo")}</span>
-          <span className={cn(!selectedCategory && "rr-mini-hint")}>💬 {tr("features.quotes")}{selectedCategory ? " ✓" : ""}</span>
+        <div className="rr-keep">
+          <div className="rr-keep-item">
+            <div className={cn("rr-keep-pol", selectedAttachments.length > 0 && "rr-keep-pol-on")}>
+              <span>{selectedAttachments.length > 0 ? `×${selectedAttachments.length}` : "📷"}</span>
+            </div>
+            <small>{tr("features.photo")}</small>
+          </div>
+          <div className="rr-keep-item">
+            <div className="rr-keep-tape"><b>{voiceName || "—"}</b><i>◉ ◉</i></div>
+            <small>{tr("features.voice")}</small>
+          </div>
+          <div className="rr-keep-item">
+            <div className={cn("rr-keep-quote", !!selectedCategory && "rr-keep-quote-on")}>“{selectedCategory ? "✓" : "…"}”</div>
+            <small>{tr("features.quotes")}</small>
+          </div>
         </div>
       ),
       window: isSimplifiedInterface ? <div className={widgetClass}>{featureTabs}</div> : <div className={`${widgetClass} space-y-3`} data-tour="extras">{featureTabs}</div>,
