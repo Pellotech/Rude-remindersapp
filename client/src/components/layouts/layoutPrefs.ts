@@ -36,7 +36,8 @@ export function getSavedMode(): number | null {
     const n = parseInt(localStorage.getItem(MODE_KEY) || "", 10);
     if (!(n >= 1 && n <= 5)) return null;
     // Rude Mode asks for the 2-second hold again on a fresh visit (unless always unlocked)
-    if (n === 5 && localStorage.getItem("rude_always_unlocked") !== "true") return 3;
+    // Rude Mode stays open 15 minutes after the hold, even if the app was closed; after that it asks again
+    if (n === 5 && localStorage.getItem("rude_always_unlocked") !== "true" && !(Date.now() < Number(localStorage.getItem("rr_rude_open_until") || 0))) return 3;
     return n;
   } catch { return null; }
 }

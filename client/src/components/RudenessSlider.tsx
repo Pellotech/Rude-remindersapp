@@ -45,8 +45,12 @@ export const RUDE_ALWAYS_KEY = "rude_always_unlocked";
 export const RUDE_ALWAYS_EVENT = "rude_always_unlocked_changed";
 /** Ask Reem to say a line: window.dispatchEvent(new CustomEvent(REEM_SAY_EVENT, { detail: { text, pose } })) */
 export const REEM_SAY_EVENT = "rr-reem-say";
-/** Fired after a reminder is made: Rude Mode locks again for the next one. */
+/** Fired after a reminder is made: Rude Mode locks again if its 15 minutes are up. */
 export const RUDE_RELOCK_EVENT = "rr-rude-relock";
+/** Once unlocked with the hold, Rude Mode stays open this long (also across closing and reopening the app). */
+export const RUDE_OPEN_MS = 15 * 60 * 1000;
+export const RUDE_OPEN_UNTIL_KEY = "rr_rude_open_until";
+export const rudeStillOpen = () => { try { return Date.now() < Number(localStorage.getItem(RUDE_OPEN_UNTIL_KEY) || 0); } catch { return false; } };
 
 const STEP = (58 * Math.PI) / 180; // how far apart the modes sit on the drum
 const HOLD_MS = 2000;
@@ -147,7 +151,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
       return;
     }
     // Settings switch, or the guided tour putting back a saved Rude Mode: no hold needed
-    if (always || (window as any).__rrTour) { setPending(false); if (value !== RUDE_LEVEL) onChange(RUDE_LEVEL); return; }
+    if (always || (window as any).__rrTour || rudeStillOpen()) { setPending(false); if (value !== RUDE_LEVEL) onChange(RUDE_LEVEL); return; }
     if (value === RUDE_LEVEL) return; // already unlocked and chosen
     setPending(true);
     reemSay(String(tr("reem.rudeAsk")), "sittingForwardArmsCrossed");
@@ -180,7 +184,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
   valueRef.current = value;
   useEffect(() => {
     const h = () => {
-      if (valueRef.current !== RUDE_LEVEL || rudeAlways() || !isPremium) return;
+      if (valueRef.current !== RUDE_LEVEL || rudeAlways() || !isPremium || rudeStillOpen()) return;
       (window as any).__rrQuietModeUntil = Date.now() + 1500; // no "Sarcastic" reaction for the relock
       setPending(true);
       onChange(3);
@@ -203,6 +207,8 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
       feel(ImpactStyle.Heavy); setTimeout(() => feel(ImpactStyle.Heavy), 90);
       setShake(true); setTimeout(() => setShake(false), 400);
       onChange(RUDE_LEVEL);
+      try { localStorage.setItem(RUDE_OPEN_UNTIL_KEY, String(Date.now() + RUDE_OPEN_MS)); } catch {} // open for 15 minutes
+      (window as any).__rrQuietModeUntil = Date.now() + 1500; // Reem's "Alright. You asked for it." is the only line
       reemSay(String(tr("reem.rudeGo")), "fistBumpStandingAngry");
     };
     holdRaf.current = requestAnimationFrame(step);
@@ -227,7 +233,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
     const now = performance.now(), dt = now - drag.current.lt;
     if (dt > 0) { drag.current.v = 0.7 * drag.current.v + 0.3 * ((e.clientX - drag.current.lx) / dt); drag.current.lx = e.clientX; drag.current.lt = now; }
     let p = drag.current.p - dx / dragW;
-    const rudeLocked = !(isPremium && (always || value === RUDE_LEVEL));
+    const rudeLocked = !(isPremium && (always || value === RUDE_LEVEL || rudeStillOpen()));
     if (p < 1 && rudeLocked) p = 1 - (1 - p) * 0.3; // heavier toward Rude Mode
     setP(Math.max(-0.2, Math.min(REEL_ORDER.length - 0.8, p)));
   };
@@ -255,7 +261,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
   const H = Math.round(92 + (sizeScale - 1) * 70); // ~7 mm flatter than the first version (118)
   const R = width / 2;
   const chosen = RUDENESS_LABELS.find((l) => l.level === REEL_ORDER[Math.round(pos)]) ?? RUDENESS_LABELS[0];
-  const rudeBlurred = !isPremium || (pending || (value !== RUDE_LEVEL && !always));
+  const rudeBlurred = !isPremium || (pending || (value !== RUDE_LEVEL && !always && !rudeStillOpen()));
 
   return (
     <div className={cn("-mt-1", className)} dir="ltr">

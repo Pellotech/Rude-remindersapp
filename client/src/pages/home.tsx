@@ -172,10 +172,9 @@ export default function Home({ isPremium }: HomeProps) {
   useEffect(() => {
     if (badgeRudenessLevel === prevRudenessRef.current) return;
     prevRudenessRef.current = badgeRudenessLevel;
-    // Quiet when the app changed the mode itself (Rude Mode relocking after Lock it in, Mini "Back"),
-    // and on Rude Mode after the hold — Reem already said "Alright. You asked for it."
+    // Quiet when the app changed the mode itself (Rude Mode relocking, Mini "Back"),
+    // and right after the Rude Mode hold — Reem already said "Alright. You asked for it."
     if (Date.now() < ((window as any).__rrQuietModeUntil ?? 0)) return;
-    if (badgeRudenessLevel === 5 && localStorage.getItem("rude_always_unlocked") !== "true") return;
     if (sliderRudyRef.current) clearTimeout(sliderRudyRef.current);
     sliderRudyRef.current = setTimeout(() => {
       setLastEvent(`slider_${badgeRudenessLevel}` as RudyEventType);
