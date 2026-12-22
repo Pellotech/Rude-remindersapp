@@ -521,5 +521,26 @@
   },
   "rolodex": {
     "swipeHint": "上にスワイプして他のウィジェットを見る"
+  },
+  "layout": {
+    "picker": "ホーム画面のレイアウト",
+    "main": "メイン",
+    "mini": "ミニ",
+    "quick": "クイック",
+    "pinned": "これから{{name}}が最初に開きます。もう一度長押しで解除。",
+    "unpinned": "最後に使った画面で開くように戻しました。",
+    "lockIn": "決定",
+    "when": "いつ？",
+    "time": "時刻",
+    "tomorrow": "明日",
+    "timePassed": "その時刻は過ぎています。先へスライドして。",
+    "clearAll": "すべてクリア",
+    "tapToOpen": "タップで開く",
+    "tapToWrite": "タップして入力",
+    "lockedIn": "決定済み",
+    "pieceMode": "モード",
+    "pieceRemind": "リマインド内容",
+    "pieceWhen": "いつ",
+    "pieceExtras": "おまけ"
   }
 }

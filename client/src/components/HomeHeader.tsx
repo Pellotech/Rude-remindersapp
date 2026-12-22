@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 
 import { palette, appColor } from "@/lib/theme";
 import { tr } from "@/i18n";
+import { LayoutPicker } from "@/components/layouts/LayoutPicker";
+import type { HomeLayout } from "@/components/layouts/layoutPrefs";
 /**
  * HomeHeader — shared welcome header for the home pages.
  *
@@ -42,6 +44,9 @@ interface HomeHeaderProps {
   onPremiumPress?: () => void;
   /** Extra classes for the outer wrapper (e.g. to adjust margins). */
   className?: string;
+  /** The home layout in use; shows the three tiny phones (Main / Mini / Quick) on the right. */
+  layout?: HomeLayout;
+  onLayoutChange?: (v: HomeLayout) => void;
 }
 
 export function HomeHeader({
@@ -52,6 +57,8 @@ export function HomeHeader({
   onNudgeHandled,
   onPremiumPress,
   className,
+  layout,
+  onLayoutChange,
 }: HomeHeaderProps) {
   const { user } = useAuth();
 
@@ -74,7 +81,7 @@ export function HomeHeader({
   return (
     <div className={cn("relative pt-5 mb-4 sm:mb-6", className)}>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0" style={layout && onLayoutChange ? { paddingRight: typeof window !== "undefined" && window.innerWidth >= 768 ? 128 : 92 } : undefined}>
           <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-app-title-text mb-1 flex flex-wrap items-center gap-2">
             <span className="truncate">{tr("header.hey", { name: (user as any)?.nickname || (user as any)?.firstName || (user as any)?.username || tr("header.there") })}</span>
             <Badge
@@ -97,6 +104,10 @@ export function HomeHeader({
           </h1>
         </div>
       </div>
+      {/* Sits in the space right of the greeting, so it adds no height */}
+      {layout && onLayoutChange && (
+        <LayoutPicker value={layout} onChange={onLayoutChange} className="absolute right-0 bottom-1 z-10" />
+      )}
       {rudyWidget}
     </div>
   );

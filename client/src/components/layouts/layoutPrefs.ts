@@ -1,0 +1,45 @@
+// Which home screen layout is showing (Main / Mini / Quick), and which one the app opens on.
+//   rr_layout_last  – the layout used last (the app opens on it by default)
+//   rr_layout_pin   – a pinned favourite ("" = open on the last one used)
+// Pinning: long-press a tiny phone in the header, or Settings → Options → Open on.
+export type HomeLayout = "main" | "mini" | "quick";
+export const HOME_LAYOUTS: HomeLayout[] = ["main", "mini", "quick"];
+
+const LAST_KEY = "rr_layout_last";
+const PIN_KEY = "rr_layout_pin";
+export const LAYOUT_PIN_EVENT = "rr-layout-pin-changed";
+
+const isLayout = (v: unknown): v is HomeLayout => v === "main" || v === "mini" || v === "quick";
+
+export function getPinnedLayout(): HomeLayout | null {
+  try { const v = localStorage.getItem(PIN_KEY); return isLayout(v) ? v : null; } catch { return null; }
+}
+export function setPinnedLayout(v: HomeLayout | null) {
+  try { localStorage.setItem(PIN_KEY, v ?? ""); } catch {}
+  window.dispatchEvent(new CustomEvent(LAYOUT_PIN_EVENT, { detail: v }));
+}
+export function getLastLayout(): HomeLayout {
+  try { const v = localStorage.getItem(LAST_KEY); return isLayout(v) ? v : "main"; } catch { return "main"; }
+}
+export function setLastLayout(v: HomeLayout) {
+  try { localStorage.setItem(LAST_KEY, v); } catch {}
+}
+/** The layout to open the app on: the pinned favourite, or else the last one used. */
+export function startLayout(): HomeLayout {
+  return getPinnedLayout() ?? getLastLayout();
+}
+
+// ── The chosen mode is shared by all three layouts and kept between visits ──
+const MODE_KEY = "rr_current_mode";
+export function getSavedMode(): number | null {
+  try {
+    const n = parseInt(localStorage.getItem(MODE_KEY) || "", 10);
+    if (!(n >= 1 && n <= 5)) return null;
+    // Rude Mode asks for the 2-second hold again on a fresh visit (unless always unlocked)
+    if (n === 5 && localStorage.getItem("rude_always_unlocked") !== "true") return 3;
+    return n;
+  } catch { return null; }
+}
+export function saveMode(n: number) {
+  try { localStorage.setItem(MODE_KEY, String(n)); } catch {}
+}

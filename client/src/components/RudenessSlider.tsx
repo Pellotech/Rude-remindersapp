@@ -45,6 +45,8 @@ export const RUDE_ALWAYS_KEY = "rude_always_unlocked";
 export const RUDE_ALWAYS_EVENT = "rude_always_unlocked_changed";
 /** Ask Reem to say a line: window.dispatchEvent(new CustomEvent(REEM_SAY_EVENT, { detail: { text, pose } })) */
 export const REEM_SAY_EVENT = "rr-reem-say";
+/** Fired after a reminder is made: Rude Mode locks again for the next one. */
+export const RUDE_RELOCK_EVENT = "rr-rude-relock";
 
 const STEP = (58 * Math.PI) / 180; // how far apart the modes sit on the drum
 const HOLD_MS = 2000;
@@ -172,6 +174,21 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
   }, [value]);
   useEffect(() => () => { if (anim.current) cancelAnimationFrame(anim.current); if (holdRaf.current) cancelAnimationFrame(holdRaf.current); }, []);
 
+  // After each Lock it in / Create, Rude Mode asks for the 2-second hold again (unless always unlocked):
+  // the reel stays on Rude Mode with the face blurred, and the form drops back to Sarcastic until the hold.
+  const valueRef = useRef(value);
+  valueRef.current = value;
+  useEffect(() => {
+    const h = () => {
+      if (valueRef.current !== RUDE_LEVEL || rudeAlways() || !isPremium) return;
+      setPending(true);
+      onChange(3);
+    };
+    window.addEventListener(RUDE_RELOCK_EVENT, h);
+    return () => window.removeEventListener(RUDE_RELOCK_EVENT, h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPremium, onChange]);
+
   // ── 2-second hold to unlock Rude Mode ──
   const stopHold = () => { if (holdRaf.current) cancelAnimationFrame(holdRaf.current); holdRaf.current = null; setHold(0); };
   const startHold = () => {
@@ -234,16 +251,16 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
 
   // ── sizes ──
   const sizeScale = { normal: 1, large: 1.15, xlarge: 1.3 }[textSize] ?? 1;
-  const H = Math.round(118 + (sizeScale - 1) * 90);
+  const H = Math.round(106 + (sizeScale - 1) * 80); // ~3 mm flatter than the first version
   const R = width / 2;
   const chosen = RUDENESS_LABELS.find((l) => l.level === REEL_ORDER[Math.round(pos)]) ?? RUDENESS_LABELS[0];
   const rudeBlurred = !isPremium || (pending || (value !== RUDE_LEVEL && !always));
 
   return (
     <div className={cn("-mt-1", className)} dir="ltr">
-      <div className="px-3 pt-3 pb-4 app-slider-panel rounded-lg">
+      <div className="px-3 pt-3 pb-3 app-slider-panel rounded-lg">
         {title !== null && <p className="text-sm font-medium text-app-slider-text mb-3">{title ?? tr("rudeness.title")}</p>}
-        <div className="rr-reel-bezel">
+        <div className="rr-reel-bezel" style={{ marginInline: 4 }}>
           <div
             ref={winRef}
             className={cn("rr-reel", shake && "rr-reel-shake")}
@@ -278,7 +295,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
                   style={{ width: itemW, left: R + R * Math.sin(th) - itemW / 2, transform: `scaleX(${Math.max(0.05, c)}) scale(${0.82 + 0.18 * c})` }}
                 >
                   <span style={{ fontSize: wordPx, whiteSpace: "nowrap" }}>{word}</span>
-                  <span className={cn("rr-reel-face", isRude && rudeBlurred && "rr-reel-blur")} style={{ fontSize: 32 }}>{item.emoji}</span>
+                  <span className={cn("rr-reel-face", isRude && rudeBlurred && "rr-reel-blur")} style={{ fontSize: 38 }}>{item.emoji}</span>
                   {isRude && !isPremium && <span className="rr-reel-premium">{tr("reel.premium")}</span>}
                 </div>
               );

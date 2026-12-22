@@ -521,5 +521,26 @@
   },
   "rolodex": {
     "swipeHint": "向上滑动查看更多小组件"
+  },
+  "layout": {
+    "picker": "主屏幕布局",
+    "main": "主页",
+    "mini": "迷你",
+    "quick": "快速",
+    "pinned": "现在会先打开{{name}}。再次长按可取消。",
+    "unpinned": "已恢复为打开上次使用的屏幕。",
+    "lockIn": "锁定",
+    "when": "什么时候？",
+    "time": "时间",
+    "tomorrow": "明天",
+    "timePassed": "这个时间已经过了。往后滑。",
+    "clearAll": "全部清除",
+    "tapToOpen": "点按打开",
+    "tapToWrite": "点按输入",
+    "lockedIn": "已锁定",
+    "pieceMode": "模式",
+    "pieceRemind": "提醒我",
+    "pieceWhen": "时间",
+    "pieceExtras": "附加"
   }
 }

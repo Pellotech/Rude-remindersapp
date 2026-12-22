@@ -521,5 +521,26 @@
   },
   "rolodex": {
     "swipeHint": "Daha fazla widget için yukarı kaydırın"
+  },
+  "layout": {
+    "picker": "Ana ekran düzeni",
+    "main": "Ana",
+    "mini": "Mini",
+    "quick": "Hızlı",
+    "pinned": "Artık önce {{name}} açılıyor. Geri almak için tekrar basılı tut.",
+    "unpinned": "Yine son kullandığın ekranda açılacak.",
+    "lockIn": "Kilitle",
+    "when": "Ne zaman?",
+    "time": "Saat",
+    "tomorrow": "Yarın",
+    "timePassed": "O saat geçti. İleri kaydır.",
+    "clearAll": "Hepsini temizle",
+    "tapToOpen": "açmak için dokun",
+    "tapToWrite": "Yazmak için dokun",
+    "lockedIn": "KİLİTLENDİ",
+    "pieceMode": "Mod",
+    "pieceRemind": "Bana hatırlat",
+    "pieceWhen": "Ne zaman",
+    "pieceExtras": "Ekstralar"
   }
 }

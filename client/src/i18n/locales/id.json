@@ -521,5 +521,26 @@
   },
   "rolodex": {
     "swipeHint": "Geser ke atas untuk widget lainnya"
+  },
+  "layout": {
+    "picker": "Tata letak layar utama",
+    "main": "Utama",
+    "mini": "Mini",
+    "quick": "Cepat",
+    "pinned": "{{name}} sekarang dibuka duluan. Tekan lama lagi untuk membatalkan.",
+    "unpinned": "Kembali dibuka di layar terakhirmu.",
+    "lockIn": "Kunci",
+    "when": "Kapan?",
+    "time": "Waktu",
+    "tomorrow": "Besok",
+    "timePassed": "Waktu itu sudah lewat. Geser ke depan.",
+    "clearAll": "Hapus semua",
+    "tapToOpen": "ketuk untuk membuka",
+    "tapToWrite": "Ketuk untuk menulis",
+    "lockedIn": "TERKUNCI",
+    "pieceMode": "Mode",
+    "pieceRemind": "Ingatkan aku untuk",
+    "pieceWhen": "Kapan",
+    "pieceExtras": "Ekstra"
   }
 }

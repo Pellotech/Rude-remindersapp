@@ -522,5 +522,26 @@
   },
   "rolodex": {
     "swipeHint": "Nach oben wischen für weitere Widgets"
+  },
+  "layout": {
+    "picker": "Startbildschirm-Layout",
+    "main": "Haupt",
+    "mini": "Mini",
+    "quick": "Schnell",
+    "pinned": "{{name}} öffnet jetzt zuerst. Nochmal lange drücken zum Aufheben.",
+    "unpinned": "Öffnet wieder auf deinem letzten Bildschirm.",
+    "lockIn": "Festmachen",
+    "when": "Wann?",
+    "time": "Uhrzeit",
+    "tomorrow": "Morgen",
+    "timePassed": "Diese Zeit ist vorbei. Schieb weiter.",
+    "clearAll": "Alles löschen",
+    "tapToOpen": "zum Öffnen tippen",
+    "tapToWrite": "Tippen zum Schreiben",
+    "lockedIn": "FESTGELEGT",
+    "pieceMode": "Modus",
+    "pieceRemind": "Erinnere mich an",
+    "pieceWhen": "Wann",
+    "pieceExtras": "Extras"
   }
 }

@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { toZoned, zonedNow, formValueToInstant } from "@/lib/timeZone";
 import { ReemCarryAnimation } from "@/components/ReemCarryAnimation";
 import { useForm } from "react-hook-form";
@@ -37,6 +38,15 @@ import { FeatureTabs } from "./reminder-form/FeatureTabs";
 import { FreeLimitModal } from "./reminder-form/FreeLimitModal";
 import { QuickReminder } from "./reminder-form/QuickReminder";
 import { RolodexDeck } from "./RolodexDeck";
+import type { BookSelection } from "./BookDatePicker";
+import { TimeRuler } from "./layouts/TimeRuler";
+import { MiniBoard, type MiniPiece, type PieceId } from "./layouts/MiniBoard";
+import { FitBox } from "./layouts/FitBox";
+import type { HomeLayout } from "./layouts/layoutPrefs";
+import { RUDENESS_COLORS, RUDE_RELOCK_EVENT } from "./RudenessSlider";
+import { getTextSize, TEXT_SIZE_EVENT, type TextSize } from "@/lib/textSize";
+import bookClosedImg from "@assets/book-closed.png";
+import bookCoverLogo from "@assets/rr-icon-blonde.png";
 
 import { tr } from "@/i18n";
 // ─────────────────────────────────────────────────────────────────────────────
@@ -64,6 +74,10 @@ interface ReminderFormProps {
   rudenessSlot?: React.ReactNode;
   /** Space kept free at the bottom of the screen for the ad banner / nav bar. */
   bottomInset?: number;
+  /** Which home layout to draw: the widget deck (main), the puzzle board (mini) or the short column (quick). */
+  layout?: HomeLayout;
+  /** Mini layout: put the page's mode back when "Back" closes the Mode window. */
+  onRudenessRestore?: (level: number) => void;
 }
 
 
@@ -82,6 +96,8 @@ export default function ReminderForm({
   externalRudenessLevel,
   rudenessSlot,
   bottomInset,
+  layout = "main",
+  onRudenessRestore,
 }: ReminderFormProps = {}) {
   const { toast } = useToast();
   const { user } = useAuth();
@@ -129,6 +145,22 @@ export default function ReminderForm({
   const [todayIsSelected, setTodayIsSelected] = useState(false);
   const [scheduleValid, setScheduleValid] = useState(false);
   const [showLimitModal, setShowLimitModal] = useState(false);
+
+  // ── layouts ──
+  // The book's picks, so it can be put back after a remount (layout switch, Mini "Back")
+  const bookSelRef = useRef<BookSelection | null>(null);
+  const [bookKey, setBookKey] = useState(0);
+  const [rulerKey, setRulerKey] = useState(0);
+  const [openPiece, setOpenPiece] = useState<PieceId | null>(null);
+  const pieceSnap = useRef<any>(null);
+  const extLevelRef = useRef(externalRudenessLevel);
+  extLevelRef.current = externalRudenessLevel;
+  const [textSize, setTextSizeState] = useState<TextSize>(() => getTextSize());
+  useEffect(() => {
+    const h = (e: Event) => setTextSizeState((e as CustomEvent).detail);
+    window.addEventListener(TEXT_SIZE_EVENT, h);
+    return () => window.removeEventListener(TEXT_SIZE_EVENT, h);
+  }, []);
 
   // Detect if we're on mobile platform
   const platformInfo = getPlatformInfo();
@@ -244,7 +276,8 @@ export default function ReminderForm({
       originalMessage: "",
       context: "",
       scheduledFor: "",
-      rudenessLevel: (userNotificationSettings as any)?.defaultRudenessLevel || 3,
+      // the mode stays as chosen (it is shared by every layout)
+      rudenessLevel: extLevelRef.current ?? ((userNotificationSettings as any)?.defaultRudenessLevel || 3),
       voiceCharacter: (userNotificationSettings as any)?.defaultVoiceCharacter || "default",
       attachments: [],
       motivationalQuote: "",
@@ -258,6 +291,13 @@ export default function ReminderForm({
     setSelectedAttachments([]);
     setSelectedCategory("");
     setScheduleValid(false);
+    // clean slate: the book closes, the ruler goes back to "next 15 minutes", any Mini window closes
+    bookSelRef.current = null;
+    setBookKey((k) => k + 1);
+    setRulerKey((k) => k + 1);
+    setOpenPiece(null);
+    // Rude Mode asks for the hold again for the next reminder
+    window.dispatchEvent(new CustomEvent(RUDE_RELOCK_EVENT));
     },
   });
 
@@ -356,6 +396,21 @@ export default function ReminderForm({
   const widgetClass =
     "border-2 rounded-[28px] p-[18px] shadow-[var(--rr-card-shadow)] app-widget";
 
+  // Switching layout keeps the words, mode and extras but clears the time (each layout picks it its own way)
+  const firstLayout = useRef(true);
+  useEffect(() => {
+    if (firstLayout.current) { firstLayout.current = false; return; }
+    form.setValue("scheduledFor", "");
+    form.setValue("isMultiDay", false);
+    form.setValue("selectedDays", []);
+    setScheduleValid(false);
+    bookSelRef.current = null;
+    setBookKey((k) => k + 1);
+    setRulerKey((k) => k + 1);
+    setOpenPiece(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layout]);
+
   // The Create screen is a rolodex of floating widgets (see RolodexDeck):
   //   1 rudeness slider · 2 the main piece (message + book + hours) · 3 Voice/Photo/Quotes · 4 Create + Quick Reminder
   const widgetNames = [
@@ -372,190 +427,368 @@ export default function ReminderForm({
     </div>
   );
 
+  // ── pieces shared by the layouts (each layout shows every piece at most once) ──
+  const messageField = (
+    <FormField
+      control={form.control}
+      name="originalMessage"
+      render={({ field }) => (
+        <FormItem data-tour="title">
+          <FormLabel className="app-widget-label">{tr("form.whatDoYouNeedTo")}</FormLabel>
+          <FormControl>
+            <Input
+              placeholder={tr("form.writeYourReminderHere")}
+              className="border-2 focus-visible:ring-0 rounded-[14px] h-[50px] py-3 app-input"
+              {...field}
+            />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+
+  const bookPicker = (
+    <FormItem data-deck-control data-tour="date">
+      <FormControl>
+        <BookDatePicker
+          key={bookKey}
+          initial={bookSelRef.current}
+          onSelection={(sel) => { bookSelRef.current = sel; }}
+          rudenessLevel={rudenessLevel}
+          onScheduleChange={(result) => {
+            setScheduleValid(result.hasValidSchedule);
+            if (result.scheduledFor) {
+              form.setValue(
+                "scheduledFor",
+                format(toZoned(result.scheduledFor), "yyyy-MM-dd'T'HH:mm")
+              );
+            } else {
+              form.setValue("scheduledFor", "");
+            }
+            form.setValue("isMultiDay", result.isMultiDay);
+            form.setValue("selectedDays", result.selectedDays);
+            // Detect if today is selected (with or without a time chosen yet)
+            const todayName = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"][zonedNow().getDay()];
+            if (result.scheduledFor) {
+              const d = toZoned(result.scheduledFor);
+              setTodayIsSelected(d.toDateString() === zonedNow().toDateString());
+            } else if (!result.isMultiDay && result.selectedDays.length > 0) {
+              setTodayIsSelected(result.selectedDays.includes(todayName));
+            } else {
+              setTodayIsSelected(false);
+            }
+          }}
+          onDateEventFired={onDateSelected}
+        />
+      </FormControl>
+    </FormItem>
+  );
+
+  const summary = scheduleValid ? (
+    <ScheduleSummary
+      form={form}
+      selectedVoice={selectedVoice}
+      voiceCharacters={voiceCharacters as any[]}
+      attachmentsCount={selectedAttachments.length}
+      selectedCategory={selectedCategory}
+    />
+  ) : null;
+
+  const featureTabs = (
+    <FeatureTabs
+      form={form}
+      voiceCharacters={voiceCharacters as any[]}
+      setSelectedVoice={setSelectedVoice}
+      hasProAccess={hasProAccess}
+      isFreePlan={isFreePlan}
+      isMobileWithCamera={isMobileWithCamera}
+      gateAttachments={gateAttachments}
+      gateQuotes={gateQuotes}
+      attachments={attachments}
+      selectedCategory={selectedCategory}
+      onCategorySelect={handleCategorySelection}
+      onVoiceTap={onVoiceTap}
+      onPhotoTap={onPhotoTap}
+      onQuotesTap={onQuotesTap}
+    />
+  );
+
+  const createButton = (label: ReactNode) => (
+    <Button
+      ref={createButtonRef}
+      data-tour="create"
+      type="submit"
+      className="w-full border-2 app-create-btn font-semibold py-8 px-6 text-lg disabled:opacity-100 disabled:cursor-default"
+      style={{
+        // Hidden while Reem "has" it, then pops back in
+        opacity: carryRect ? 0 : 1,
+        transform: carryRect ? 'scale(0.9)' : 'scale(1)',
+        transition: carryRect ? 'none' : 'opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)',
+      }}
+      disabled={createReminderMutation.isPending || !scheduleValid || !!carryRect}
+    >
+      {createReminderMutation.isPending ? (
+        <>
+          <RoseSpinner size={20} className="mr-2" />
+          {tr("form.creatingReminder")}
+        </>
+      ) : (
+        label
+      )}
+    </Button>
+  );
+
+  // The page's mode reel with its picture (Main widget 1, and the Mini "Mode" window)
+  const modeWidget = rudenessSlot ? (
+    <div className="space-y-3">
+      <div className="rolodex-top-slot" style={{ height: "clamp(120px, 19vh, 190px)" }}>
+        <RudenessCanvas level={externalRudenessLevel ?? 3} />
+      </div>
+      <div className={widgetClass} data-tour="slider">{rudenessSlot}</div>
+    </div>
+  ) : null;
+
+  const modeLevel = externalRudenessLevel ?? rudenessLevel;
+  const modeColor = RUDENESS_COLORS[modeLevel] ?? RUDENESS_COLORS[3];
+
+  // ── Mini: open / Back / Done / Clear all ──
+  const openMini = (id: PieceId) => {
+    pieceSnap.current = {
+      message: form.getValues("originalMessage"),
+      scheduledFor: form.getValues("scheduledFor"),
+      isMultiDay: form.getValues("isMultiDay"),
+      selectedDays: form.getValues("selectedDays"),
+      scheduleValid,
+      book: bookSelRef.current,
+      voice: selectedVoice,
+      attachments: selectedAttachments,
+      category: selectedCategory,
+      level: modeLevel,
+    };
+    setOpenPiece(id);
+  };
+  const backMini = (id: PieceId) => {
+    const s = pieceSnap.current;
+    if (s) {
+      if (id === "mode") onRudenessRestore?.(s.level);
+      if (id === "remind") form.setValue("originalMessage", s.message);
+      if (id === "when") {
+        form.setValue("scheduledFor", s.scheduledFor);
+        form.setValue("isMultiDay", s.isMultiDay);
+        form.setValue("selectedDays", s.selectedDays);
+        setScheduleValid(s.scheduleValid);
+        bookSelRef.current = s.book;
+        setBookKey((k) => k + 1);
+      }
+      if (id === "extras") {
+        setSelectedVoice(s.voice);
+        form.setValue("voiceCharacter", s.voice);
+        setSelectedAttachments(s.attachments);
+        setSelectedCategory(s.category);
+      }
+    }
+    pieceSnap.current = null;
+    setOpenPiece(null);
+  };
+  const doneMini = () => { pieceSnap.current = null; setOpenPiece(null); };
+  const clearMini = () => {
+    form.setValue("originalMessage", "");
+    form.setValue("scheduledFor", "");
+    form.setValue("isMultiDay", false);
+    form.setValue("selectedDays", []);
+    setScheduleValid(false);
+    bookSelRef.current = null;
+    setBookKey((k) => k + 1);
+    setSelectedAttachments([]);
+    setSelectedCategory("");
+  };
+
+  const voiceName = (voiceCharacters as any[]).find((v: any) => v.id === selectedVoice)?.name?.split(" ")[0];
+  const schedDate = scheduleValid && scheduledForValue ? new Date(scheduledForValue) : null;
+  const miniPieces: MiniPiece[] = layout !== "mini" ? [] : [
+    {
+      id: "mode",
+      label: String(tr("layout.pieceMode")),
+      filled: true,
+      snapshot: (
+        <FitBox fx={0.9} fy={0.86}>
+          <div style={{ width: 330 }}>
+            <RudenessSlider value={modeLevel} onChange={() => {}} title={null} disableHaptics isPremium={hasProAccess} />
+          </div>
+        </FitBox>
+      ),
+      window: modeWidget,
+    },
+    {
+      id: "remind",
+      label: String(tr("layout.pieceRemind")),
+      filled: !!originalMessage?.trim(),
+      snapshot: (
+        <div className="rr-mini-remind">
+          <div className={cn("rr-mini-remind-box", !originalMessage?.trim() && "rr-mini-hint")}>
+            {originalMessage?.trim() || tr("layout.tapToWrite")}
+          </div>
+        </div>
+      ),
+      window: <div className={`${widgetClass} space-y-3`}>{messageField}</div>,
+    },
+    {
+      id: "when",
+      label: String(tr("layout.pieceWhen")),
+      filled: scheduleValid,
+      snapshot: (
+        <div className="rr-mini-book">
+          <img src={bookClosedImg} alt="" className="rr-mini-book-cover" draggable={false} />
+          <img src={bookCoverLogo} alt="" className="rr-mini-book-logo" draggable={false} />
+          {schedDate && (
+            <span className="rr-mini-stamp">
+              {tr("layout.lockedIn")}
+              <small>{formatDate(schedDate, "EEE d · h:mm a")}</small>
+            </span>
+          )}
+        </div>
+      ),
+      window: <div className={`${widgetClass} space-y-3`}>{bookPicker}{summary}</div>,
+    },
+    {
+      id: "extras",
+      label: String(tr("layout.pieceExtras")),
+      filled: selectedAttachments.length > 0 || !!selectedCategory,
+      snapshot: (
+        <div className="rr-mini-extras">
+          <span>🎙️ {voiceName || tr("features.voice")}</span>
+          <span className={cn(!selectedAttachments.length && "rr-mini-hint")}>📷 {selectedAttachments.length ? `${selectedAttachments.length}` : tr("features.photo")}</span>
+          <span className={cn(!selectedCategory && "rr-mini-hint")}>💬 {tr("features.quotes")}{selectedCategory ? " ✓" : ""}</span>
+        </div>
+      ),
+      window: isSimplifiedInterface ? <div className={widgetClass}>{featureTabs}</div> : <div className={`${widgetClass} space-y-3`} data-tour="extras">{featureTabs}</div>,
+    },
+  ];
+  const textScale = { normal: 1, large: 1.15, xlarge: 1.3 }[textSize] ?? 1;
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="mt-4">
-        <RolodexDeck
-          bottomInset={bottomInset}
-          names={widgetNames}
-          lockedTitle={tr("header.hey", { name: (user as any)?.nickname || (user as any)?.firstName || (user as any)?.username || tr("header.there") })}
-        >
-          {/* Widget 1 — the rudeness art and the slider, locked together (the slider is owned by the page) */}
-          {rudenessSlot ? (
-            <div className="space-y-3">
-              <div className="rolodex-top-slot" style={{ height: "clamp(120px, 19vh, 190px)" }}>
-                <RudenessCanvas level={externalRudenessLevel ?? 3} />
-              </div>
-              <div className={widgetClass} data-tour="slider">{rudenessSlot}</div>
+        {layout === "main" && (
+          <RolodexDeck
+            bottomInset={bottomInset}
+            names={widgetNames}
+            lockedTitle={tr("header.hey", { name: (user as any)?.nickname || (user as any)?.firstName || (user as any)?.username || tr("header.there") })}
+          >
+            {/* Widget 1 — the rudeness art and the slider, locked together (the slider is owned by the page) */}
+            {modeWidget}
+
+            {/* Widget 2 — the main piece */}
+            <div className={`${widgetClass} space-y-3`}>
+              {messageField}
+
+              {/* Select Date Section */}
+              {bookPicker}
+
+              {/* Rudeness slider inside the form only when the page does not own one */}
+              {externalRudenessLevel == null && !rudenessSlot && (
+                <FormField
+                  control={form.control}
+                  name="rudenessLevel"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <RudenessSlider
+                          isPremium={hasProAccess}
+                          value={field.value}
+                          onChange={(newLevel) => {
+                            field.onChange(newLevel);
+                            onRudenessChange?.(newLevel);
+                          }}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+
+              {/* Summary bubble */}
+              {summary}
+
+              {/* Hidden context field — value set programmatically if needed */}
+              <input type="hidden" {...form.register("context")} />
             </div>
-          ) : null}
 
-          {/* Widget 2 — the main piece */}
-          <div className={`${widgetClass} space-y-3`}>
-            <FormField
-              control={form.control}
-              name="originalMessage"
-              render={({ field }) => (
-                <FormItem data-tour="title">
-                  <FormLabel className="app-widget-label">{tr("form.whatDoYouNeedTo")}</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={tr("form.writeYourReminderHere")}
-                      className="border-2 focus-visible:ring-0 rounded-[14px] h-[50px] py-3 app-input"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {/* Widget 3 — Voice / Photo / Quotes */}
+            {!isSimplifiedInterface ? (
+              <div className="space-y-3">
+              <div className={`${widgetClass} space-y-3`} data-deck-control data-tour="extras">
+                {summary}
+                {featureTabs}
+              </div>
+              {filler}
+              </div>
+            ) : null}
 
-            {/* Select Date Section */}
-            <FormItem data-deck-control data-tour="date">
-              <FormControl>
-                <BookDatePicker
-                  rudenessLevel={rudenessLevel}
-                  onScheduleChange={(result) => {
-                    setScheduleValid(result.hasValidSchedule);
-                    if (result.scheduledFor) {
-                      form.setValue(
-                        "scheduledFor",
-                        format(toZoned(result.scheduledFor), "yyyy-MM-dd'T'HH:mm")
-                      );
-                    } else {
-                      form.setValue("scheduledFor", "");
-                    }
-                    form.setValue("isMultiDay", result.isMultiDay);
-                    form.setValue("selectedDays", result.selectedDays);
-                    // Detect if today is selected (with or without a time chosen yet)
-                    const todayName = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"][zonedNow().getDay()];
-                    if (result.scheduledFor) {
-                      const d = toZoned(result.scheduledFor);
-                      setTodayIsSelected(d.toDateString() === zonedNow().toDateString());
-                    } else if (!result.isMultiDay && result.selectedDays.length > 0) {
-                      setTodayIsSelected(result.selectedDays.includes(todayName));
-                    } else {
-                      setTodayIsSelected(false);
-                    }
-                  }}
-                  onDateEventFired={onDateSelected}
-                />
-              </FormControl>
-            </FormItem>
-
-            {/* Rudeness slider inside the form only when the page does not own one */}
-            {externalRudenessLevel == null && !rudenessSlot && (
-              <FormField
-                control={form.control}
-                name="rudenessLevel"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <RudenessSlider
-                        isPremium={hasProAccess}
-                        value={field.value}
-                        onChange={(newLevel) => {
-                          field.onChange(newLevel);
-                          onRudenessChange?.(newLevel);
-                        }}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-
-            {/* Summary bubble */}
-            {scheduleValid && (
-              <ScheduleSummary
-                form={form}
-                selectedVoice={selectedVoice}
-                voiceCharacters={voiceCharacters as any[]}
-                attachmentsCount={selectedAttachments.length}
-                selectedCategory={selectedCategory}
-              />
-            )}
-
-            {/* Hidden context field — value set programmatically if needed */}
-            <input type="hidden" {...form.register("context")} />
-          </div>
-
-          {/* Widget 3 — Voice / Photo / Quotes */}
-          {!isSimplifiedInterface ? (
+            {/* Widget 4 — Create Reminder + Quick Reminder */}
             <div className="space-y-3">
-            <div className={`${widgetClass} space-y-3`} data-deck-control data-tour="extras">
-              {scheduleValid && (
-                <ScheduleSummary
-                  form={form}
-                  selectedVoice={selectedVoice}
-                  voiceCharacters={voiceCharacters as any[]}
-                  attachmentsCount={selectedAttachments.length}
-                  selectedCategory={selectedCategory}
-                />
-              )}
-              <FeatureTabs
-                form={form}
-                voiceCharacters={voiceCharacters as any[]}
-                setSelectedVoice={setSelectedVoice}
-                hasProAccess={hasProAccess}
-                isFreePlan={isFreePlan}
-                isMobileWithCamera={isMobileWithCamera}
-                gateAttachments={gateAttachments}
-                gateQuotes={gateQuotes}
-                attachments={attachments}
-                selectedCategory={selectedCategory}
-                onCategorySelect={handleCategorySelection}
-                onVoiceTap={onVoiceTap}
-                onPhotoTap={onPhotoTap}
-                onQuotesTap={onQuotesTap}
-              />
+            <div className={`${widgetClass} space-y-3`}>
+              {summary}
+              {createButton(tr("form.createReminder"))}
+
+              {/* Quick Reminder — always available (fires from right now, no date needed) */}
+              <QuickReminder onPick={handleQuickReminder} />
             </div>
             {filler}
             </div>
-          ) : null}
+          </RolodexDeck>
+        )}
 
-          {/* Widget 4 — Create Reminder + Quick Reminder */}
-          <div className="space-y-3">
-          <div className={`${widgetClass} space-y-3`}>
-            {scheduleValid && (
-              <ScheduleSummary
-                form={form}
-                selectedVoice={selectedVoice}
-                voiceCharacters={voiceCharacters as any[]}
-                attachmentsCount={selectedAttachments.length}
-                selectedCategory={selectedCategory}
-              />
-            )}
-            <Button
-              ref={createButtonRef}
-              data-tour="create"
-              type="submit"
-              className="w-full border-2 app-create-btn font-semibold py-8 px-6 text-lg disabled:opacity-100 disabled:cursor-default"
-              style={{
-                // Hidden while Reem "has" it, then pops back in
-                opacity: carryRect ? 0 : 1,
-                transform: carryRect ? 'scale(0.9)' : 'scale(1)',
-                transition: carryRect ? 'none' : 'opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)',
-              }}
-              disabled={createReminderMutation.isPending || !scheduleValid || !!carryRect}
-            >
-              {createReminderMutation.isPending ? (
-                <>
-                  <RoseSpinner size={20} className="mr-2" />
-                  {tr("form.creatingReminder")}
-                </>
-              ) : (
-                tr("form.createReminder")
-              )}
-            </Button>
+        {/* Quick: mode reel · what · when (day chips + time ruler) · Lock it in */}
+        {layout === "quick" && (
+          <div className="space-y-3" style={{ paddingBottom: bottomInset }}>
+            {rudenessSlot && <div className={widgetClass}>{rudenessSlot}</div>}
+            <div className={`${widgetClass} space-y-3`}>
+              {messageField}
+              <div>
+                <p className="app-widget-label text-sm font-medium mb-2">{tr("layout.when")}</p>
+                <TimeRuler
+                  key={rulerKey}
+                  onChange={(r) => {
+                    setScheduleValid(r.valid);
+                    form.setValue("scheduledFor", r.scheduledFor ? format(toZoned(r.scheduledFor), "yyyy-MM-dd'T'HH:mm") : "");
+                    form.setValue("isMultiDay", false);
+                    form.setValue("selectedDays", []);
+                    if (r.scheduledFor) onDateSelected?.(toZoned(r.scheduledFor).toDateString() === zonedNow().toDateString() ? "date_today" : "date_future");
+                  }}
+                />
+              </div>
+              {summary}
+              <input type="hidden" {...form.register("context")} />
+            </div>
+            {createButton(tr("layout.lockIn"))}
+          </div>
+        )}
 
-            {/* Quick Reminder — always available (fires from right now, no date needed) */}
-            <QuickReminder onPick={handleQuickReminder} />
+        {/* Mini: four interlocking pieces · Lock it in · quick timers */}
+        {layout === "mini" && (
+          <div style={{ paddingBottom: bottomInset }}>
+            <input type="hidden" {...form.register("context")} />
+            <MiniBoard
+              pieces={miniPieces}
+              modeColor={modeColor}
+              textScale={textScale}
+              openId={openPiece}
+              onOpen={openMini}
+              onBack={backMini}
+              onDone={doneMini}
+              onClearAll={clearMini}
+              footer={
+                <div className="space-y-3 mt-3">
+                  {createButton(tr("layout.lockIn"))}
+                  <QuickReminder onPick={handleQuickReminder} />
+                </div>
+              }
+            />
           </div>
-          {filler}
-          </div>
-        </RolodexDeck>
+        )}
 
         {/* Pop-ups live outside the deck so the deck's movement never shifts them */}
         {attachmentsModal}

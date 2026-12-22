@@ -523,5 +523,26 @@
   "rolodex": {
     "widgets": "Widgets",
     "swipeHint": "Swipe up for more widgets"
+  },
+  "layout": {
+    "picker": "Home screen layout",
+    "main": "Main",
+    "mini": "Mini",
+    "quick": "Quick",
+    "pinned": "{{name}} opens first now. Long-press again to undo.",
+    "unpinned": "Back to opening on your last screen.",
+    "lockIn": "Lock it in",
+    "when": "When?",
+    "time": "Time",
+    "tomorrow": "Tomorrow",
+    "timePassed": "That time has passed. Slide ahead.",
+    "clearAll": "Clear all",
+    "tapToOpen": "tap to open",
+    "tapToWrite": "Tap to write",
+    "lockedIn": "LOCKED IN",
+    "pieceMode": "Mode",
+    "pieceRemind": "Remind me to",
+    "pieceWhen": "When",
+    "pieceExtras": "Extras"
   }
 }

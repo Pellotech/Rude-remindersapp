@@ -521,5 +521,26 @@
   },
   "rolodex": {
     "swipeHint": "위로 스와이프하여 더 많은 위젯 보기"
+  },
+  "layout": {
+    "picker": "홈 화면 레이아웃",
+    "main": "메인",
+    "mini": "미니",
+    "quick": "퀵",
+    "pinned": "이제 {{name}} 화면이 먼저 열려요. 다시 길게 누르면 취소돼요.",
+    "unpinned": "마지막으로 쓴 화면으로 열리게 돌아갔어요.",
+    "lockIn": "확정하기",
+    "when": "언제?",
+    "time": "시간",
+    "tomorrow": "내일",
+    "timePassed": "이미 지난 시간이에요. 앞으로 밀어 주세요.",
+    "clearAll": "모두 지우기",
+    "tapToOpen": "눌러서 열기",
+    "tapToWrite": "눌러서 쓰기",
+    "lockedIn": "확정",
+    "pieceMode": "모드",
+    "pieceRemind": "알려 줄 일",
+    "pieceWhen": "언제",
+    "pieceExtras": "추가"
   }
 }

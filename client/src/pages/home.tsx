@@ -17,6 +17,7 @@ import { adPreviewOn } from "@/lib/adPreview";
 import { RudyEventType } from "@/components/RudyWidget";
 import { HomeHeader } from "@/components/HomeHeader";
 import { RudenessSlider } from "@/components/RudenessSlider";
+import { startLayout, setLastLayout, getSavedMode, saveMode, type HomeLayout } from "@/components/layouts/layoutPrefs";
 import { AnalyticsPanel } from "@/components/AnalyticsPanel";
 import { AnalyticsLocked } from "@/components/AnalyticsLocked";
 import { FreePlanUsage } from "@/components/FreePlanUsage";
@@ -99,10 +100,25 @@ export default function Home({ isPremium }: HomeProps) {
   const [adActionCount, setAdActionCount] = useState(0);
 
   // ── Rudeness level (page-owned; the form follows it on both plans) ──
+  // The mode is shared by Main, Mini and Quick and kept between visits (see layoutPrefs)
   const [badgeRudenessLevel, setBadgeRudenessLevel] = useState<number>(
-    (user as any)?.defaultRudenessLevel ||
-      parseInt(localStorage.getItem("default_rudeness_level") || "2"),
+    () => getSavedMode() ??
+      ((user as any)?.defaultRudenessLevel ||
+      parseInt(localStorage.getItem("default_rudeness_level") || "2")),
   );
+  useEffect(() => { saveMode(badgeRudenessLevel); }, [badgeRudenessLevel]);
+
+  // ── Home layout: Main (widget deck) · Mini (puzzle pieces) · Quick (short column) ──
+  const [homeLayout, setHomeLayout] = useState<HomeLayout>(startLayout);
+  const changeLayout = (v: HomeLayout) => { setHomeLayout(v); setLastLayout(v); setActiveTab("create"); };
+  // The guided tour points at the Main widgets, so Main shows while it runs
+  const [tourRunning, setTourRunning] = useState(false);
+  useEffect(() => {
+    const on = () => setTourRunning(true), off = () => setTourRunning(false);
+    window.addEventListener("rr-tour-start", on);
+    window.addEventListener("rr-tour-end", off);
+    return () => { window.removeEventListener("rr-tour-start", on); window.removeEventListener("rr-tour-end", off); };
+  }, []);
 
   // Sync badge level when user data loads (it's async)
   // Catch up on reminders made by Siri / other devices so they still alert on this phone
@@ -118,7 +134,8 @@ export default function Home({ isPremium }: HomeProps) {
   }, []);
 
   useEffect(() => {
-    if ((user as any)?.defaultRudenessLevel) {
+    // the saved default only applies until the user has picked a mode themselves
+    if ((user as any)?.defaultRudenessLevel && getSavedMode() == null) {
       setBadgeRudenessLevel((user as any).defaultRudenessLevel);
     }
   }, [(user as any)?.defaultRudenessLevel]);
@@ -407,6 +424,8 @@ export default function Home({ isPremium }: HomeProps) {
             !isPremium ? () => setLocation("/subscribe") : undefined
           }
           className={isPremium ? undefined : "mb-3 sm:mb-4"}
+          layout={homeLayout}
+          onLayoutChange={changeLayout}
         />
 
         {/* Main Content Tabs */}
@@ -462,6 +481,8 @@ export default function Home({ isPremium }: HomeProps) {
                 />
               }
               bottomInset={bannerShown ? (isAndroid ? 112 : 120) : (isAndroid ? 60 : 80)}
+              layout={showIntro || tourReplay || tourRunning ? "main" : homeLayout}
+              onRudenessRestore={setBadgeRudenessLevel}
               onReminderCreated={() => {
                 if (isPremium) {
                   hasFiredCreatingRef.current = false;

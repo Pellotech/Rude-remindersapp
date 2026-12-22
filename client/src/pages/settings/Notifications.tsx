@@ -11,6 +11,7 @@ import { TextSizeTiles } from "@/components/settings/TextSizeTiles";
 
 import { palette } from "@/lib/theme";
 import { RUDE_ALWAYS_KEY, RUDE_ALWAYS_EVENT } from "@/components/RudenessSlider";
+import { getPinnedLayout, setPinnedLayout, LAYOUT_PIN_EVENT, type HomeLayout } from "@/components/layouts/layoutPrefs";
 interface ToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
@@ -51,6 +52,12 @@ export default function Notifications() {
   });
   const [saved, setSaved] = useState(readSaved);
   // Device-only: skip the 2-second hold for Rude Mode on the mode reel
+  const [openOn, setOpenOn] = useState<HomeLayout | null>(getPinnedLayout);
+  useEffect(() => {
+    const h = () => setOpenOn(getPinnedLayout());
+    window.addEventListener(LAYOUT_PIN_EVENT, h);
+    return () => window.removeEventListener(LAYOUT_PIN_EVENT, h);
+  }, []);
   const [rudeAlways, setRudeAlways] = useState(() => { try { return localStorage.getItem(RUDE_ALWAYS_KEY) === "true"; } catch { return false; } });
 
   const { data: user, isLoading } = useQuery<any>({
@@ -155,8 +162,8 @@ export default function Notifications() {
             <div className="bg-ui-card rounded-xl overflow-hidden divide-y divide-ui-separator">
               <div className="px-4 py-3">
                 <div className="mb-2">
-                  <p className="text-white text-body-lg">Default Rudeness Level</p>
-                  <p className="text-ui-label-2 text-note mt-0.5">Your reminder slider starts here every time</p>
+                  <p className="text-white text-body-lg">Starting Mode</p>
+                  <p className="text-ui-label-2 text-note mt-0.5">Where the mode reel starts the first time. After that the app remembers the last mode you picked. Changing it here also switches your current mode.</p>
                 </div>
                 <select
                   value={currentSettings.defaultRudenessLevel}
@@ -228,6 +235,25 @@ export default function Notifications() {
                   <p className="text-ui-label-2 text-note mt-0.5">Premium. Skip the 2-second hold when you spin to Rude Mode. Off: Reem asks if you're sure every time.</p>
                 </div>
                 <Toggle checked={rudeAlways} onChange={(v) => { setRudeAlways(v); try { localStorage.setItem(RUDE_ALWAYS_KEY, v ? "true" : "false"); } catch {} window.dispatchEvent(new CustomEvent(RUDE_ALWAYS_EVENT)); }} />
+              </div>
+              <div className="px-4 py-3">
+                <p className="text-white text-body-lg">Open on</p>
+                <p className="text-ui-label-2 text-note mt-0.5">Which home screen the app starts on. You can also long-press one of the three small phones on the home screen to pin it.</p>
+                <div className="mt-2 grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Open on">
+                  {([[null, "Last used"], ["main", "Main"], ["mini", "Mini"], ["quick", "Quick"]] as [HomeLayout | null, string][]).map(([v, label]) => (
+                    <button
+                      key={label}
+                      type="button"
+                      role="radio"
+                      aria-checked={openOn === v}
+                      onClick={() => { setOpenOn(v); setPinnedLayout(v); }}
+                      className="rounded-lg py-2 text-sm font-semibold whitespace-nowrap text-white"
+                      style={{ background: openOn === v ? palette.uiLink : palette.uiRaised, }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

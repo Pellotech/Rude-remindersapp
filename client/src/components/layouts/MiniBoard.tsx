@@ -1,0 +1,171 @@
+// Mini layout: four puzzle pieces that lock together without ever overlapping.
+//
+//   ┌──────────── Mode ────────────┐ ┌ Remind ┐
+//   └──────────────────────────────┘ │  me to │
+//   ┌────── When ──────────┐ ┌──────┘        │
+//   │                      │ └───────────────┘
+//   │      ┌───────────────┘ ┌──── Extras ───┐
+//   └──────┘                 └───────────────┘
+//
+// Every piece is cut from the same grid with an even gap (the seam) between neighbours,
+// and its contents are clipped to its own outline, so nothing can spill over another piece.
+// Tapping a piece opens its real widget in a centred window (Back = throw away, Done = keep).
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { tr } from "@/i18n";
+import { cn } from "@/lib/utils";
+
+export type PieceId = "mode" | "remind" | "when" | "extras";
+
+export interface MiniPiece {
+  id: PieceId;
+  label: string;
+  /** Picture of what's inside (not tappable). Gets the content box of the piece. */
+  snapshot: ReactNode;
+  /** The real widget, shown in the window. Always mounted so it keeps its state. */
+  window: ReactNode;
+  filled: boolean;
+}
+
+type Pt = [number, number];
+// Rounded polygon path (corner radius r, clamped to half of each edge)
+function roundedPath(pts: Pt[], r: number) {
+  const n = pts.length;
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+    const l1 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), l2 = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+    const rr = Math.min(r, l1 / 2, l2 / 2);
+    const a: Pt = [p1[0] + ((p0[0] - p1[0]) / l1) * rr, p1[1] + ((p0[1] - p1[1]) / l1) * rr];
+    const b: Pt = [p1[0] + ((p2[0] - p1[0]) / l2) * rr, p1[1] + ((p2[1] - p1[1]) / l2) * rr];
+    d += `${i === 0 ? "M" : "L"}${a[0].toFixed(1)},${a[1].toFixed(1)} Q${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} `;
+  }
+  return d + "Z";
+}
+
+interface Geo { box: { x: number; y: number; w: number; h: number }; pts: Pt[]; content: { x: number; y: number; w: number; h: number }; label: { x: number; y: number } }
+
+function layout(W: number, k: number, g: number): { H: number; geo: Record<PieceId, Geo> } {
+  // 4 columns: three equal, the last one wider so the "Remind me to" column has room for words
+  const usable = W - 3 * g;
+  const cw = [usable * 0.22, usable * 0.22, usable * 0.22, usable * 0.34];
+  const x = [0, cw[0] + g, cw[0] + cw[1] + 2 * g, cw[0] + cw[1] + cw[2] + 3 * g];
+  const r1 = Math.round(108 * k), r2 = Math.round(104 * k), r3 = Math.round(96 * k);
+  const Y1 = r1 + g, Y2 = Y1 + r2 + g, H = Y2 + r3;
+  const pad = 8;
+  const rel = (pts: Pt[], bx: number, by: number): Pt[] => pts.map(([px, py]) => [px - bx, py - by]);
+
+  const mode: Geo = {
+    box: { x: 0, y: 0, w: x[2] + cw[2], h: r1 },
+    pts: [[0, 0], [x[2] + cw[2], 0], [x[2] + cw[2], r1], [0, r1]],
+    content: { x: pad, y: pad + 14 * k, w: x[2] + cw[2] - 2 * pad, h: r1 - 2 * pad - 14 * k },
+    label: { x: 10, y: 7 },
+  };
+  const remindPts: Pt[] = [[x[3], 0], [W, 0], [W, Y1 + r2], [x[2], Y1 + r2], [x[2], Y1], [x[3], Y1]];
+  const remind: Geo = {
+    box: { x: x[2], y: 0, w: W - x[2], h: Y1 + r2 },
+    pts: rel(remindPts, x[2], 0),
+    // words sit in the tall column
+    content: { x: x[3] - x[2] + pad, y: pad, w: cw[3] - 2 * pad, h: Y1 + r2 - 2 * pad },
+    label: { x: x[3] - x[2] + 8, y: 7 },
+  };
+  const whenPts: Pt[] = [[0, Y1], [x[1] + cw[1], Y1], [x[1] + cw[1], Y1 + r2], [cw[0], Y1 + r2], [cw[0], H], [0, H]];
+  const when: Geo = {
+    box: { x: 0, y: Y1, w: x[1] + cw[1], h: H - Y1 },
+    pts: rel(whenPts, 0, Y1),
+    content: { x: 0, y: 0, w: x[1] + cw[1], h: H - Y1 },
+    label: { x: 10, y: 7 },
+  };
+  const extras: Geo = {
+    box: { x: x[1], y: Y2, w: W - x[1], h: r3 },
+    pts: [[0, 0], [W - x[1], 0], [W - x[1], r3], [0, r3]],
+    content: { x: pad, y: pad + 14 * k, w: W - x[1] - 2 * pad, h: r3 - 2 * pad - 14 * k },
+    label: { x: 10, y: 7 },
+  };
+  return { H, geo: { mode, remind, when, extras } };
+}
+
+export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack, onDone, onClearAll, footer }: {
+  pieces: MiniPiece[];
+  modeColor: string;
+  textScale: number;
+  openId: PieceId | null;
+  onOpen: (id: PieceId) => void;
+  onBack: (id: PieceId) => void;
+  onDone: (id: PieceId) => void;
+  onClearAll: () => void;
+  footer: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(340);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setW(el.clientWidth || 340));
+    ro.observe(el);
+    setW(el.clientWidth || 340);
+    return () => ro.disconnect();
+  }, []);
+  const isTablet = typeof window !== "undefined" && window.innerWidth >= 768;
+  const k = (isTablet ? 1.45 : 1) * (1 + (textScale - 1) * 0.6);
+  const g = Math.round(7 * (isTablet ? 1.3 : 1));
+  const { H, geo } = layout(W, k, g);
+  const open = pieces.find((p) => p.id === openId) || null;
+
+  return (
+    <div className="rr-mini">
+      <div className="rr-mini-top">
+        <button type="button" className="rr-mini-clear" onClick={onClearAll}>{tr("layout.clearAll")}</button>
+      </div>
+      <div ref={ref} className="rr-mini-board" style={{ height: H }}>
+        {pieces.map((p) => {
+          const G = geo[p.id];
+          const d = roundedPath(G.pts, 16);
+          return (
+            <button
+              key={p.id}
+              type="button"
+              className={cn("rr-mini-piece", `rr-mini-${p.id}`)}
+              style={{ left: G.box.x, top: G.box.y, width: G.box.w, height: G.box.h, clipPath: `path('${d}')`, WebkitClipPath: `path('${d}')` } as any}
+              onClick={() => onOpen(p.id)}
+              aria-label={`${p.label}: ${String(tr("layout.tapToOpen"))}`}
+              aria-haspopup="dialog"
+            >
+              <svg className="rr-mini-shape" width={G.box.w} height={G.box.h} aria-hidden="true">
+                <path d={d} className="rr-mini-fill" />
+              </svg>
+              <div className="rr-mini-content" aria-hidden="true" {...({ inert: "" } as any)} style={{ left: G.content.x, top: G.content.y, width: G.content.w, height: G.content.h }}>
+                {p.snapshot}
+              </div>
+              <span className="rr-mini-label" style={{ left: G.label.x, top: G.label.y, maxWidth: (p.id === "remind" ? G.content.w + 16 : G.box.w) - 44 }}>{p.label}</span>
+              <svg className="rr-mini-shape" width={G.box.w} height={G.box.h} aria-hidden="true">
+                <path d={d} fill="none" strokeWidth={p.filled ? 5 : 3} style={{ stroke: p.filled ? modeColor : "rgb(var(--app-mini-piece-edge))" }} />
+              </svg>
+              {p.filled && <span className="rr-mini-check" aria-hidden="true">✓</span>}
+            </button>
+          );
+        })}
+      </div>
+      {footer}
+
+      {/* The windows: each real widget stays mounted (hidden) so it keeps its state */}
+      {createPortal(
+        <div className={cn("rr-mini-backdrop", open && "rr-mini-backdrop-on")} aria-hidden={!open}>
+          {pieces.map((p) => (
+            <div key={p.id} role="dialog" aria-modal="true" aria-label={p.label} className="rr-mini-window" style={{ display: p.id === openId ? "flex" : "none" }}>
+              <div className="rr-mini-window-bar">
+                <button type="button" className="rr-mini-back" onClick={() => onBack(p.id)}>‹ {tr("settingsLanding.back")}</button>
+                <span className="rr-mini-window-title">{p.label}</span>
+                <button type="button" className="rr-mini-done" onClick={() => onDone(p.id)}>{tr("manage.done")}</button>
+              </div>
+              <div className="rr-mini-window-body">{p.window}</div>
+            </div>
+          ))}
+        </div>,
+        document.body,
+      )}
+    </div>
+  );
+}
+
+export default MiniBoard;

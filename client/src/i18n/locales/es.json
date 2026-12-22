@@ -522,5 +522,26 @@
   },
   "rolodex": {
     "swipeHint": "Desliza hacia arriba para ver más widgets"
+  },
+  "layout": {
+    "picker": "Diseño de inicio",
+    "main": "Principal",
+    "mini": "Mini",
+    "quick": "Rápido",
+    "pinned": "{{name}} se abre primero ahora. Mantén pulsado otra vez para deshacer.",
+    "unpinned": "Vuelve a abrir en tu última pantalla.",
+    "lockIn": "Fíjalo",
+    "when": "¿Cuándo?",
+    "time": "Hora",
+    "tomorrow": "Mañana",
+    "timePassed": "Esa hora ya pasó. Desliza hacia adelante.",
+    "clearAll": "Borrar todo",
+    "tapToOpen": "toca para abrir",
+    "tapToWrite": "Toca para escribir",
+    "lockedIn": "FIJADO",
+    "pieceMode": "Modo",
+    "pieceRemind": "Recuérdame",
+    "pieceWhen": "Cuándo",
+    "pieceExtras": "Extras"
   }
 }

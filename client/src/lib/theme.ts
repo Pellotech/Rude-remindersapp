@@ -349,6 +349,39 @@ export const appColors = {
   creatorStar:         { cream: "#F5B942", grey: "#F5B942" }, // gold star on a reminder sent through Wind Tunnel
   creatorStarEdge:     { cream: "#6B3410", grey: "#6B3410" },
   creatorFrom:         { cream: "#A07840", grey: "#6B3410" }, // "From …" line on those reminders
+  // ── Home layouts: the three tiny phones (Main / Mini / Quick) ───────────────
+  layoutPhone:         { cream: "#111111", grey: "#111111" }, // tiny phone frame
+  layoutPhoneScreen:   { cream: "#FDF3E3", grey: "#F2F2F2" }, // tiny phone screen
+  layoutPhoneInk:      { cream: "#C9A063", grey: "#9A9A9A" }, // shapes drawn on the tiny screen
+  layoutPhoneBar:      { cream: "#1B2A5E", grey: "#555555" }, // the Create bar on the tiny screen
+  layoutPicked:        { cream: "#B70D0D", grey: "#B70D0D" }, // outline on the chosen phone
+  layoutPinStar:       { cream: "#F5B942", grey: "#F5B942" }, // star on the pinned favourite
+  // ── Quick layout: day chips + time ruler ───────────────────────────────────
+  dayChip:             { cream: "#FFFFFF", grey: "#FFFFFF" },
+  dayChipBorder:       { cream: "#E3D6B8", grey: "#CCCCCC" },
+  dayChipText:         { cream: "#111111", grey: "#111111" },
+  dayChipOn:           { cream: "#6B3410", grey: "#333333" }, // the chosen day
+  dayChipOnText:       { cream: "#FFFFFF", grey: "#FFFFFF" },
+  rulerBg:             { cream: "#FFF7EA", grey: "#F2F2F2" },
+  rulerBorder:         { cream: "#C9A063", grey: "#9A9A9A" },
+  rulerTick:           { cream: "#B08A5A", grey: "#8A8A8A" }, // 15-minute ticks
+  rulerHourTick:       { cream: "#6B3410", grey: "#333333" }, // hour ticks and labels
+  rulerTime:           { cream: "#6B3410", grey: "#111111" }, // big time above the needle
+  rulerNeedle:         { cream: "#B70D0D", grey: "#B70D0D" },
+  rulerWarn:           { cream: "#B3261E", grey: "#B3261E" }, // "that time has passed"
+  // ── Mini layout: puzzle pieces and their windows ───────────────────────────
+  miniPiece:           { cream: "#FFF9EF", grey: "#F2F2F2" }, // piece face
+  miniPieceEdge:       { cream: "#C9A063", grey: "#9A9A9A" }, // piece outline before it's filled in
+  miniLabel:           { cream: "#6B3410", grey: "#333333" }, // MODE / REMIND ME TO … pills
+  miniLabelBg:         { cream: "#F3E6CF", grey: "#E2E2E2" },
+  miniHint:            { cream: "#A07840", grey: "#777777" }, // "Tap to write" etc.
+  miniStamp:           { cream: "#B3261E", grey: "#B3261E" }, // LOCKED IN stamp on the book
+  miniStampBg:         { cream: "#FFFFFFD9", grey: "#FFFFFFD9" }, // see-through
+  miniCheck:           { cream: "#1B7F3A", grey: "#1B7F3A" }, // ✓ badge on a filled piece
+  miniBackdrop:        { cream: "#000000A6", grey: "#000000A6" }, // behind an open window (see-through)
+  miniWindowBar:       { cream: "#FDF3E3", grey: "#E9E9E9" }, // Back / Done bar
+  miniWindowBarText:   { cream: "#6B3410", grey: "#111111" },
+  miniDone:            { cream: "#1B2A5E", grey: "#555555" }, // Done button
   // ── Stats widget ───────────────────────────────────────────────────────────
   chartGood:           { cream: "#0025CC", grey: "#0025CC" }, // bars on good days, and its key dot
   chartAxis:           { cream: "#B0B7C3", grey: "#B0B7C3" }, // day labels under the chart

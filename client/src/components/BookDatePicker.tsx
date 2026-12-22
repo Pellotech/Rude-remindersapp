@@ -22,7 +22,13 @@ interface BookDatePickerProps {
   onDateEventFired?: (type: 'date_today' | 'date_tomorrow' | 'date_future') => void;
   /** 1-5. Milder than sarcastic (1-2) gets LOCKED IN, sarcastic and ruder (3-5) gets LET'S GET IT. */
   rudenessLevel?: number;
+  /** Start with these picks already made (Mini layout puts a selection back after "Back"). */
+  initial?: BookSelection | null;
+  /** Told every time the picked days / hour / minute change. */
+  onSelection?: (s: BookSelection) => void;
 }
+
+export interface BookSelection { dates: string[]; hour: number | null; minute: number; }
 
 // Where the rubber stamp lands, by day-of-month. mt = overlap with the date (px, negative = over it), dx = sideways nudge, rot = tilt.
 const STAMP_SPOTS = [
@@ -67,16 +73,26 @@ const RIGHT_FAN = [
   { right: 8, bg: '#FFFFFF' },
 ];
 
-export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLevel = 2 }: BookDatePickerProps) {
+export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLevel = 2, initial, onSelection }: BookDatePickerProps) {
+  // Picks to start with (only days still inside this week's 7 pages)
+  const initRef = useRef<{ dates: Date[]; hour: number | null; minute: number; page: number } | null>(null);
+  if (initRef.current === null) {
+    const t0 = zonedNow();
+    const wk = Array.from({ length: 7 }, (_, i) => addDays(t0, i));
+    const ds = (initial?.dates ?? []).map((x) => new Date(x)).filter((d) => wk.some((w) => isSameDay(w, d)));
+    const page = ds.length ? wk.findIndex((w) => isSameDay(w, ds[0])) + 1 : 0;
+    initRef.current = { dates: ds, hour: ds.length ? initial?.hour ?? null : null, minute: ds.length ? initial?.minute ?? 0 : 0, page };
+  }
+  const init = initRef.current;
   const isTablet = typeof window !== 'undefined' && window.innerWidth >= 768;
   // The closed cover and the open spread are the same book: same height, the open one is two pages wide.
   const BOOK_H = isTablet ? 260 : 176;
   /* ─── navigation state ───────────────────────────────────────────────── */
-  const [currentIdx, setCurrentIdx]       = useState(0);
-  const [displayIdx, setDisplayIdx]       = useState(0);
+  const [currentIdx, setCurrentIdx]       = useState(init.page);
+  const [displayIdx, setDisplayIdx]       = useState(init.page);
   const [isExiting, setIsExiting]         = useState(false);
   const [animDir, setAnimDir]             = useState<'forward' | 'backward'>('forward');
-  const [bookOpen, setBookOpen]           = useState(false);
+  const [bookOpen, setBookOpen]           = useState(init.page > 0);
   const [closedExiting, setClosedExiting] = useState(false);
 
   /* ─── one-time-per-session swipe hints ─────────────────────────────── */
@@ -114,9 +130,13 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   }, []);
 
   /* ─── selection state ────────────────────────────────────────────────── */
-  const [selectedDates, setSelectedDates] = useState<Date[]>([]);
-  const [selectedHour, setSelectedHour]   = useState<number | null>(null);
-  const [selectedMinute, setSelectedMinute] = useState(0);
+  const [selectedDates, setSelectedDates] = useState<Date[]>(init.dates);
+  const [selectedHour, setSelectedHour]   = useState<number | null>(init.hour);
+  const [selectedMinute, setSelectedMinute] = useState(init.minute);
+  useEffect(() => {
+    onSelection?.({ dates: selectedDates.map((d) => d.toISOString()), hour: selectedHour, minute: selectedMinute });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedDates, selectedHour, selectedMinute]);
   // hours and minutes share one row: the one being picked gets the room, the other folds to a small chip
   const [timeFocus, setTimeFocus] = useState<'hour' | 'minute'>('hour');
 
