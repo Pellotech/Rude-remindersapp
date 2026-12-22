@@ -10,7 +10,7 @@ import { supportsNotifications } from "@/utils/platformDetection";
 import { useMobileNotifications } from "../MobileNotifications";
 import { incrementFreeReminderCount } from "./schema";
 
-export function useCreateReminder({ isFreePlan, getAttachments, onReminderCreated, startCarry, onSaved }: {
+export function useCreateReminder({ isFreePlan, getAttachments, onReminderCreated, startCarry, onSaved, onResult }: {
   isFreePlan: boolean;
   /** Photos to send (read when saving). */
   getAttachments: () => string[];
@@ -19,6 +19,8 @@ export function useCreateReminder({ isFreePlan, getAttachments, onReminderCreate
   startCarry: () => void;
   /** Clear the form back to the user's defaults. */
   onSaved: () => void;
+  /** The saved reminder(s), straight from the server. */
+  onResult?: (result: any) => void;
 }) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -42,6 +44,7 @@ export function useCreateReminder({ isFreePlan, getAttachments, onReminderCreate
     onSuccess: async (result) => {
       // Handle both single reminder and multi-day reminder responses
       const isMultiDayResult = result.count && result.reminders;
+      try { onResult?.(result); } catch {}
 
       if (isFreePlan) {
         incrementFreeReminderCount();

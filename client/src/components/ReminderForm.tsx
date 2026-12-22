@@ -40,9 +40,13 @@ import { QuickReminder } from "./reminder-form/QuickReminder";
 import { RolodexDeck } from "./RolodexDeck";
 import type { BookSelection } from "./BookDatePicker";
 import { TimeRuler } from "./layouts/TimeRuler";
+import { PopupStylePicker } from "./layouts/PopupStylePicker";
+import { setPopupStyle, type PopupStyle } from "@/lib/popupStyle";
+import { isAdminEmail } from "@/lib/admin";
 import { MiniBoard, type MiniPiece, type PieceId } from "./layouts/MiniBoard";
 import { FitBox } from "./layouts/FitBox";
 import type { HomeLayout } from "./layouts/layoutPrefs";
+import type { RudyEventType } from "./RudyWidget";
 import { RUDENESS_COLORS, RUDE_RELOCK_EVENT } from "./RudenessSlider";
 import { getTextSize, TEXT_SIZE_EVENT, type TextSize } from "@/lib/textSize";
 import bookClosedImg from "@assets/book-closed.png";
@@ -76,6 +80,8 @@ interface ReminderFormProps {
   bottomInset?: number;
   /** Which home layout to draw: the widget deck (main), the puzzle board (mini) or the short column (quick). */
   layout?: HomeLayout;
+  /** Reem reacts to layout actions (Clear all). */
+  onRudyEvent?: (e: RudyEventType) => void;
   /** Mini layout: put the page's mode back when "Back" closes the Mode window. */
   onRudenessRestore?: (level: number) => void;
 }
@@ -98,6 +104,7 @@ export default function ReminderForm({
   bottomInset,
   layout = "main",
   onRudenessRestore,
+  onRudyEvent,
 }: ReminderFormProps = {}) {
   const { toast } = useToast();
   const { user } = useAuth();
@@ -151,6 +158,12 @@ export default function ReminderForm({
   const bookSelRef = useRef<BookSelection | null>(null);
   const [bookKey, setBookKey] = useState(0);
   const [rulerKey, setRulerKey] = useState(0);
+  const rulerDayRef = useRef<string | null>(null);
+  // Newspaper pop-up: dev accounts only for now (not in 1.3.0)
+  const isDevAccount = isAdminEmail((user as any)?.email);
+  const [popupStyle, setPopupStyleState] = useState<PopupStyle>("popup");
+  const popupStyleRef = useRef<PopupStyle>("popup");
+  popupStyleRef.current = popupStyle;
   const [openPiece, setOpenPiece] = useState<PieceId | null>(null);
   const pieceSnap = useRef<any>(null);
   const extLevelRef = useRef(externalRudenessLevel);
@@ -271,6 +284,11 @@ export default function ReminderForm({
       }
     }
     },
+    onResult: (result) => {
+      if (!isDevAccount || popupStyleRef.current !== "newspaper") return;
+      const list = Array.isArray(result?.reminders) ? result.reminders : [result];
+      setPopupStyle(list.map((r: any) => r?.id).filter((x: any) => x != null), "newspaper");
+    },
     onSaved: () => {
     form.reset({
       originalMessage: "",
@@ -295,6 +313,7 @@ export default function ReminderForm({
     bookSelRef.current = null;
     setBookKey((k) => k + 1);
     setRulerKey((k) => k + 1);
+    rulerDayRef.current = null;
     setOpenPiece(null);
     // Rude Mode asks for the hold again for the next reminder
     window.dispatchEvent(new CustomEvent(RUDE_RELOCK_EVENT));
@@ -603,6 +622,7 @@ export default function ReminderForm({
     setBookKey((k) => k + 1);
     setSelectedAttachments([]);
     setSelectedCategory("");
+    onRudyEvent?.("clear_all");
   };
 
   const voiceName = (voiceCharacters as any[]).find((v: any) => v.id === selectedVoice)?.name?.split(" ")[0];
@@ -748,6 +768,9 @@ export default function ReminderForm({
             <div className={`${widgetClass} space-y-3 rr-quick-card`}>
               {isValidElement(rudenessSlot) ? cloneElement(rudenessSlot as any, { title: String(tr("layout.quick")) }) : rudenessSlot}
               {renderMessageField(true)}
+              {isDevAccount && (
+                <PopupStylePicker value={popupStyle} onChange={setPopupStyleState} text={originalMessage || ""} />
+              )}
               <TimeRuler
                 key={rulerKey}
                 onChange={(r) => {
@@ -755,7 +778,14 @@ export default function ReminderForm({
                   form.setValue("scheduledFor", r.scheduledFor ? format(toZoned(r.scheduledFor), "yyyy-MM-dd'T'HH:mm") : "");
                   form.setValue("isMultiDay", false);
                   form.setValue("selectedDays", []);
-                  if (r.scheduledFor) onDateSelected?.(toZoned(r.scheduledFor).toDateString() === zonedNow().toDateString() ? "date_today" : "date_future");
+                  if (r.scheduledFor) {
+                    const d = toZoned(r.scheduledFor), now = zonedNow();
+                    const tmr = new Date(now); tmr.setDate(now.getDate() + 1);
+                    const kind = d.toDateString() === now.toDateString() ? "date_today" : d.toDateString() === tmr.toDateString() ? "date_tomorrow" : "date_future";
+                    // Reem reacts when the day changes, not on every slide of the ruler (and not to the starting time)
+                    if (rulerDayRef.current !== null && rulerDayRef.current !== d.toDateString()) onDateSelected?.(kind);
+                    rulerDayRef.current = d.toDateString();
+                  }
                 }}
               />
               {summary}

@@ -19,6 +19,8 @@ import { getRudyAvatarSrc } from "@/lib/rudyAvatar";
 
 import { palette, appColor } from "@/lib/theme";
 import { quoteForDisplay } from "@/lib/utils";
+import { getPopupStyle, newsHeadline } from "@/lib/popupStyle";
+import { formatDate } from "@/i18n/dates";
 const isImagePath = (path: string): boolean => {
   if (!path) return false;
   if (path.startsWith('blob:') || path.startsWith('data:image')) return true;
@@ -112,6 +114,36 @@ export function RichReminderNotification({
     : isIOS
     ? 'calc(100vh - 140px)'
     : '85vh';
+
+  // Dev only (not in 1.3.0): a reminder made with the Newspaper style arrives as a front page that spins in
+  if (getPopupStyle(reminder.id) === "newspaper") {
+    const when = reminder.scheduledFor ? toZoned(reminder.scheduledFor) : new Date();
+    return (
+      <Dialog open={isOpen} onOpenChange={onClose}>
+        <DialogContent className="max-w-md p-0 bg-transparent border-0 shadow-none overflow-visible" style={{ maxHeight: dialogMaxHeight }}>
+          <DialogHeader className="sr-only"><DialogTitle>{reminder.title}</DialogTitle></DialogHeader>
+          <div className="rr-news rr-news-spin" style={{ maxHeight: dialogMaxHeight }}>
+            <div className="rr-news-extra">EXTRA! EXTRA!</div>
+            <div className="rr-news-mast">The Bold Box Times</div>
+            <div className="rr-news-dateline">
+              <span>{formatDate(when, "EEEE, MMM d")}</span>
+              <span>{tr(`rudeness.l${reminder.rudenessLevel}`)} Edition</span>
+              <span>5¢</span>
+            </div>
+            <h2 className="rr-news-headline" style={{ fontSize: newsHeadline(reminder.title).length > 45 ? 18 : newsHeadline(reminder.title).length > 28 ? 22 : 26 }}>{newsHeadline(reminder.title)}</h2>
+            {reminder.rudeMessage && <p className="rr-news-body" style={{ fontSize: notifFontSize - 1 }}>{reminder.rudeMessage}</p>}
+            {showActionButtons && (
+              <div className="rr-news-actions">
+                <Button onClick={onComplete} className="w-full h-10 text-sm font-semibold bg-reem-green hover:bg-app-green-600 text-app-white">Got it done 👊</Button>
+                <Button onClick={onClose} className="w-full h-10 text-sm font-semibold bg-reem-cream hover:bg-reem-cream-deep text-reem-navy border border-reem-gold">Let you know later</Button>
+                <Button onClick={onMissed} className="w-full h-9 text-sm font-semibold bg-app-yellow-400 hover:bg-app-yellow-500 text-app-gray-900">Didn't do it.</Button>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>

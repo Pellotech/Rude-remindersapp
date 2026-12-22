@@ -181,6 +181,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
   useEffect(() => {
     const h = () => {
       if (valueRef.current !== RUDE_LEVEL || rudeAlways() || !isPremium) return;
+      (window as any).__rrQuietModeUntil = Date.now() + 1500; // no "Sarcastic" reaction for the relock
       setPending(true);
       onChange(3);
     };

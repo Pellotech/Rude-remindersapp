@@ -110,7 +110,10 @@ export default function Home({ isPremium }: HomeProps) {
 
   // ── Home layout: Main (widget deck) · Mini (puzzle pieces) · Quick (short column) ──
   const [homeLayout, setHomeLayout] = useState<HomeLayout>(startLayout);
-  const changeLayout = (v: HomeLayout) => { setHomeLayout(v); setLastLayout(v); setActiveTab("create"); };
+  const changeLayout = (v: HomeLayout) => {
+    setHomeLayout(v); setLastLayout(v); setActiveTab("create");
+    fireEvent(`layout_${v}` as RudyEventType); // Reem reacts to the switch
+  };
   // The guided tour points at the Main widgets, so Main shows while it runs
   const [tourRunning, setTourRunning] = useState(false);
   useEffect(() => {
@@ -168,6 +171,10 @@ export default function Home({ isPremium }: HomeProps) {
   useEffect(() => {
     if (badgeRudenessLevel === prevRudenessRef.current) return;
     prevRudenessRef.current = badgeRudenessLevel;
+    // Quiet when the app changed the mode itself (Rude Mode relocking after Lock it in, Mini "Back"),
+    // and on Rude Mode after the hold — Reem already said "Alright. You asked for it."
+    if (Date.now() < ((window as any).__rrQuietModeUntil ?? 0)) return;
+    if (badgeRudenessLevel === 5 && localStorage.getItem("rude_always_unlocked") !== "true") return;
     if (sliderRudyRef.current) clearTimeout(sliderRudyRef.current);
     sliderRudyRef.current = setTimeout(() => {
       setLastEvent(`slider_${badgeRudenessLevel}` as RudyEventType);
@@ -482,7 +489,8 @@ export default function Home({ isPremium }: HomeProps) {
               }
               bottomInset={bannerShown ? (isAndroid ? 112 : 120) : (isAndroid ? 60 : 80)}
               layout={showIntro || tourReplay || tourRunning ? "main" : homeLayout}
-              onRudenessRestore={setBadgeRudenessLevel}
+              onRudenessRestore={(lvl) => { (window as any).__rrQuietModeUntil = Date.now() + 1500; setBadgeRudenessLevel(lvl); }}
+              onRudyEvent={fireEvent}
               onReminderCreated={() => {
                 if (isPremium) {
                   hasFiredCreatingRef.current = false;

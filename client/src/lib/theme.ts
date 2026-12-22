@@ -382,6 +382,16 @@ export const appColors = {
   miniWindowBar:       { cream: "#FDF3E3", grey: "#E9E9E9" }, // Back / Done bar
   miniWindowBarText:   { cream: "#6B3410", grey: "#111111" },
   miniDone:            { cream: "#1B2A5E", grey: "#555555" }, // Done button
+  // ── Pop-up style picker + Newspaper pop-up (dev only for now) ─────────────
+  styTile:             { cream: "#FFF9EF", grey: "#F2F2F2" },
+  styTileBorder:       { cream: "#E3D6B8", grey: "#CCCCCC" },
+  styTileOn:           { cream: "#6B3410", grey: "#333333" }, // chosen tile edge, ✓ and label
+  newsPaper:           { cream: "#F4EEDF", grey: "#F4EEDF" }, // old newsprint
+  newsEdge:            { cream: "#BFB08C", grey: "#BFB08C" },
+  newsInk:             { cream: "#111111", grey: "#111111" },
+  newsRule:            { cream: "#333333", grey: "#333333" }, // the double lines round the masthead
+  newsSoft:            { cream: "#555555", grey: "#555555" }, // dateline and body
+  newsExtra:           { cream: "#B70D0D", grey: "#B70D0D" }, // EXTRA! EXTRA!
   // ── Stats widget ───────────────────────────────────────────────────────────
   chartGood:           { cream: "#0025CC", grey: "#0025CC" }, // bars on good days, and its key dot
   chartAxis:           { cream: "#B0B7C3", grey: "#B0B7C3" }, // day labels under the chart

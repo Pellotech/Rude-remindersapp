@@ -128,52 +128,92 @@ const RUDY_LINES = {
   },
   slider_1: {
     rude: [
-      "Sympathy mode. Fine, I'll hold your hand... this once.",
-      "Going soft on yourself? I'll allow it. Today.",
+      "Sympathy. Fine, I'll be gentle... this once.",
+      "Soft mode on. Don't get used to it.",
     ],
     positive: [
-      "Rough day? I've got you. Small steps still count.",
-      "Being kind to yourself is still showing up. Proud of you.",
+      "Rough day? I've got you. Small steps count.",
+      "Being kind to yourself still counts. Proud of you.",
     ],
   },
   slider_2: {
     rude: [
-      "Okay, a little nudge. Baby steps.",
-      "Motivational. The participation trophy of rudeness.",
+      "Motivational. Okay coach, let's see you move.",
+      "Pep talk mode. Now earn it.",
     ],
     positive: [
-      "Motivational is underrated. Steady wins the race.",
-      "A consistent nudge beats a one-time shove. Smart.",
+      "Motivational it is. You've got this.",
+      "Let's go! One step at a time.",
     ],
   },
   slider_3: {
     rude: [
-      "Now we're talking. Mediocrity detector activated.",
-      "Sarcastic. So you want honesty with a smile. Smart.",
+      "Sarcastic. Honesty with a smirk. Good choice.",
+      "Oh, this'll be fun. For me.",
     ],
     positive: [
-      "Sarcastic but effective. You clearly know yourself.",
-      "Level 3. The sweet spot for most people.",
+      "Sarcastic but effective. You know yourself.",
+      "The sweet spot. A laugh and a push.",
     ],
   },
   slider_4: {
     rude: [
-      "Ooh someone wants tough love. Respect.",
-      "Harsh mode. Finally someone who can handle the truth.",
+      "Bold Mode. No excuses from here.",
+      "Bold. Say it, then do it.",
     ],
     positive: [
-      "Harsh mode means you're serious. Respect that.",
-      "You want real accountability. That's rare.",
+      "Bold Mode. Straight talk, real results.",
+      "You want it raw. Respect.",
     ],
   },
   slider_5: {
     rude: [
-      "SAVAGE mode. I like you. You're unhinged.",
-      "Full savage. Your future self is already scared.",
+      "Rude Mode. You asked for this.",
+      "Rude Mode. Your excuses are about to cry.",
     ],
     positive: [
-      "Savage. You don't mess around. Neither will I.",
+      "Rude Mode. Bold move. I'll make it count.",
       "Full send. I respect the commitment.",
+    ],
+  },
+  layoutMain: {
+    rude: [
+      "The full spread. Take your time, I guess.",
+      "Main screen. All the bells and whistles.",
+    ],
+    positive: [
+      "Main screen. Everything you need, right here.",
+      "Back to the full view. Let's build a good one.",
+    ],
+  },
+  layoutMini: {
+    rude: [
+      "Mini. Same job, less scrolling. Clever.",
+      "Puzzle pieces. Try not to lose one.",
+    ],
+    positive: [
+      "Mini. Tap a piece, fill it in, lock it.",
+      "Everything on one page. Nice and tidy.",
+    ],
+  },
+  layoutQuick: {
+    rude: [
+      "Quick mode. Type it, slide it, done. No excuses.",
+      "In a rush? Good. So am I.",
+    ],
+    positive: [
+      "Quick and simple. I like it.",
+      "Fast lane. Write it, pick a time, lock it in.",
+    ],
+  },
+  clearAll: {
+    rude: [
+      "Wiped it all. Fresh start or cold feet?",
+      "Clean slate. Try to fill it this time.",
+    ],
+    positive: [
+      "Fresh start. Let's do it right.",
+      "All clear. Ready when you are.",
     ],
   },
   dateToday: {
@@ -330,7 +370,11 @@ const RUDY_LINES = {
   },
 };
 
-const getRudyLine = (category: keyof typeof RUDY_LINES, niceMode = false): string => {
+// How often Reem picks a rude line, by the mode on the reel (1 Sympathy … 5 Rude Mode).
+// Mode reactions (slider_N) always match the mode itself; everything else leans the way the mode does.
+const RUDE_SHARE: Record<number, number> = { 1: 0, 2: 0.15, 3: 0.5, 4: 0.35, 5: 0.85 };
+
+const getRudyLine = (category: keyof typeof RUDY_LINES, niceMode = false, level = 3): string => {
   const cat = RUDY_LINES[category];
   const pick = (kind: "rude" | "positive"): string[] => {
     const translated = trList(`reemLines.${category}.${kind}`);
@@ -340,7 +384,7 @@ const getRudyLine = (category: keyof typeof RUDY_LINES, niceMode = false): strin
     const pool = pick("positive");
     return pool[Math.floor(Math.random() * pool.length)];
   }
-  const useRude = Math.random() < 0.7;
+  const useRude = Math.random() < (RUDE_SHARE[level] ?? 0.4);
   const pool = pick(useRude ? "rude" : "positive");
   return pool[Math.floor(Math.random() * pool.length)];
 };
@@ -371,6 +415,10 @@ export type RudyEventType =
   | "analytics_graph_dip"
   | "multiple_days_on"
   | "multiple_days_off"
+  | "layout_main"
+  | "layout_mini"
+  | "layout_quick"
+  | "clear_all"
   | null;
 
 const EVENT_IMAGE: Record<NonNullable<RudyEventType>, string> = {
@@ -398,6 +446,10 @@ const EVENT_IMAGE: Record<NonNullable<RudyEventType>, string> = {
   analytics_graph_dip:  RUDY_IMAGES.standingArmsCrossedSideways,
   multiple_days_on:     RUDY_IMAGES.fistBumpStandingSmirk,
   multiple_days_off:    RUDY_IMAGES.idle,
+  layout_main:          RUDY_IMAGES.sittingUpright,
+  layout_mini:          RUDY_IMAGES.creating,
+  layout_quick:         RUDY_IMAGES.fistBumpStandingSmirk,
+  clear_all:            RUDY_IMAGES.standingArmsCrossedSideways,
 };
 
 const EVENT_LINE_KEY: Record<NonNullable<RudyEventType>, keyof typeof RUDY_LINES> = {
@@ -425,6 +477,10 @@ const EVENT_LINE_KEY: Record<NonNullable<RudyEventType>, keyof typeof RUDY_LINES
   analytics_graph_dip:  "analyticsGraphDip",
   multiple_days_on:     "multipleDaysOn",
   multiple_days_off:    "multipleDaysOff",
+  layout_main:          "layoutMain",
+  layout_mini:          "layoutMini",
+  layout_quick:         "layoutQuick",
+  clear_all:            "clearAll",
 };
 
 // Events important enough to override the cooldown and always show immediately
@@ -546,12 +602,12 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
     if (!nudgeEvent) return;
     if (!popInEnabled()) { onNudgeHandledRef.current?.(); return; }
     if (isPremium) {
-      popIn(getRudyLine(EVENT_LINE_KEY[nudgeEvent], niceMode), EVENT_IMAGE[nudgeEvent], false);
+      popIn(getRudyLine(EVENT_LINE_KEY[nudgeEvent], niceMode, rudenessLevel ?? 3), EVENT_IMAGE[nudgeEvent], false);
     } else {
       const now = Date.now();
       if (now - lastFreeShowRef.current < FREE_EVENT_COOLDOWN_MS) { onNudgeHandledRef.current?.(); return; }
       lastFreeShowRef.current = now;
-      popIn(getRudyLine("idle", niceMode), RUDY_IMAGES.idle, true);
+      popIn(getRudyLine("idle", niceMode, rudenessLevel ?? 3), RUDY_IMAGES.idle, true);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nudgeEvent, nudgeKey]);
@@ -607,7 +663,7 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
 
   const handlePerchTap = () => {
     popIn(
-      isPremium ? tr("reem.premiumTap") : getRudyLine("idle", niceMode),
+      isPremium ? tr("reem.premiumTap") : getRudyLine("idle", niceMode, rudenessLevel ?? 3),
       isPremium ? RUDY_IMAGES.fistBumpStandingSmirk : RUDY_IMAGES.idle,
       !isPremium,
     );

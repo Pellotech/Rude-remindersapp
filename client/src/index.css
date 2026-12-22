@@ -731,6 +731,31 @@ html .rr-mini-stamp small { font-family: inherit; font-size: 9px; letter-spacing
 html .rr-mini-extras { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: rgb(var(--app-mini-label)); }
 html .rr-mini-extras span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* Pop-up style picker (dev only): two live mini previews under the reminder box */
+html .rr-sty { display: flex; gap: 8px; }
+html .rr-sty-op { position: relative; flex: 1; height: 64px; padding: 0; overflow: hidden; border-radius: 12px; border: 2px solid rgb(var(--app-sty-tile-border)); background: rgb(var(--app-sty-tile)); }
+html .rr-sty-on { border-color: rgb(var(--app-sty-tile-on)); box-shadow: 0 0 0 2px rgb(var(--app-sty-tile-on) / .18); }
+html .rr-sty-lab { position: absolute; left: 6px; bottom: 4px; font-size: 9px; font-weight: 700; letter-spacing: .05em; padding: 0 6px; border-radius: 999px; color: rgb(var(--app-sty-tile-on)); background: rgb(var(--app-sty-tile) / .92); white-space: nowrap; }
+html .rr-sty-ok { position: absolute; right: 5px; top: 5px; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; color: rgb(var(--app-white)); background: rgb(var(--app-sty-tile-on)); }
+html .rr-sty-pop { position: absolute; left: 8px; right: 8px; top: 7px; height: 32px; display: flex; align-items: center; gap: 5px; padding: 0 6px; border-radius: 7px; background: rgb(var(--app-white)); border: 1px solid rgb(var(--app-sty-tile-border)); box-shadow: 0 2px 4px rgba(0,0,0,.12); }
+html .rr-sty-logo { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font: 700 7px Georgia, serif; color: rgb(var(--app-sty-tile)); background: rgb(var(--app-sty-tile-on)); }
+html .rr-sty-tx { font-size: 9px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgb(var(--app-news-ink)); }
+html .rr-sty-news { position: absolute; left: 10px; right: 10px; top: 5px; height: 38px; display: flex; flex-direction: column; padding: 2px 4px; transform: rotate(-3deg); background: rgb(var(--app-news-paper)); border: 1px solid rgb(var(--app-news-edge)); box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+html .rr-sty-mast { font: 700 6px Georgia, serif; text-align: center; letter-spacing: .05em; border-bottom: 1px solid rgb(var(--app-news-rule)); color: rgb(var(--app-news-ink)); }
+html .rr-sty-hl { margin-top: 2px; font: 900 8px/1.05 Georgia, serif; text-transform: uppercase; color: rgb(var(--app-news-ink)); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-align: left; }
+
+/* Newspaper pop-up (dev only): a front page that spins in */
+html .rr-news { overflow-y: auto; padding: 12px 14px 14px; font-family: Georgia, "Times New Roman", serif; color: rgb(var(--app-news-ink)); background: rgb(var(--app-news-paper)); border: 1px solid rgb(var(--app-news-edge)); box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+html .rr-news-spin { animation: rr-news-spin 1.1s cubic-bezier(.2,.8,.3,1); }
+@keyframes rr-news-spin { 0% { transform: rotate(-720deg) scale(.05); opacity: 0; } 70% { transform: rotate(8deg) scale(1.04); opacity: 1; } 100% { transform: rotate(-1.5deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { html .rr-news-spin { animation: none; transform: rotate(-1.5deg); } }
+html .rr-news-extra { text-align: center; font: 700 11px var(--font-sans, system-ui); letter-spacing: .3em; color: rgb(var(--app-news-extra)); }
+html .rr-news-mast { text-align: center; font-size: 26px; font-weight: 700; margin: 4px 0; padding: 2px 0; border-top: 3px double rgb(var(--app-news-rule)); border-bottom: 3px double rgb(var(--app-news-rule)); white-space: nowrap; }
+html .rr-news-dateline { display: flex; justify-content: space-between; gap: 6px; padding-bottom: 3px; border-bottom: 1px solid rgb(var(--app-news-rule)); font: 10px var(--font-sans, system-ui); color: rgb(var(--app-news-soft)); }
+html .rr-news-headline { margin: 10px 0 8px; font-size: 26px; line-height: 1.05; font-weight: 900; text-transform: uppercase; hyphens: none; }
+html .rr-news-body { line-height: 1.4; color: rgb(var(--app-news-soft)); text-align: justify; }
+html .rr-news-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; font-family: var(--font-sans, system-ui); }
+
 /* Mini windows: the real widget, centred over a dark backdrop */
 html .rr-mini-backdrop { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); background: rgb(var(--app-mini-backdrop)); }
 html .rr-mini-backdrop-on { display: flex; animation: rr-mini-fade .18s ease; }
