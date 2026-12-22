@@ -13,7 +13,11 @@ export function useAdMob() {
       setIsInitialized(adMobService.isAvailable());
     };
 
-    initializeAdMob();
+    // Start the ad SDK a few seconds after the app opens. Its start-up (and loading the first
+    // full-screen ad) runs on the phone's main thread and froze the screen briefly — the mode
+    // wheel wouldn't move for a moment right after launch. Ads only appear later anyway.
+    const t = setTimeout(initializeAdMob, 3500);
+    return () => clearTimeout(t);
   }, []);
 
   const showBanner = async (position?: BannerAdPosition) => {

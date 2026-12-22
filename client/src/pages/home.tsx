@@ -127,13 +127,14 @@ export default function Home({ isPremium }: HomeProps) {
   // Catch up on reminders made by Siri / other devices so they still alert on this phone
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    resyncReminderNotifications();
+    // A little after launch, so scheduling phone alerts doesn't compete with the first swipes
+    const first = setTimeout(() => resyncReminderNotifications(), 4000);
     let remove: (() => void) | undefined;
     import("@capacitor/app").then(({ App }) =>
       App.addListener("appStateChange", ({ isActive }) => { if (isActive) resyncReminderNotifications(); })
         .then((h) => { remove = () => h.remove(); })
     ).catch(() => {});
-    return () => remove?.();
+    return () => { clearTimeout(first); remove?.(); };
   }, []);
 
   useEffect(() => {
