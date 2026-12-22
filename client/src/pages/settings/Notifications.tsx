@@ -10,6 +10,7 @@ import { getTextSize, setTextSize, type TextSize } from "@/lib/textSize";
 import { TextSizeTiles } from "@/components/settings/TextSizeTiles";
 
 import { palette } from "@/lib/theme";
+import { RUDE_ALWAYS_KEY, RUDE_ALWAYS_EVENT } from "@/components/RudenessSlider";
 interface ToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
@@ -49,6 +50,8 @@ export default function Notifications() {
     textSize: getTextSize() as TextSize, // phone-only; same setting as Text Size & Time Zone
   });
   const [saved, setSaved] = useState(readSaved);
+  // Device-only: skip the 2-second hold for Rude Mode on the mode reel
+  const [rudeAlways, setRudeAlways] = useState(() => { try { return localStorage.getItem(RUDE_ALWAYS_KEY) === "true"; } catch { return false; } });
 
   const { data: user, isLoading } = useQuery<any>({
     queryKey: ["/api/auth/user"],
@@ -171,11 +174,11 @@ export default function Notifications() {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value={1}>1 — 🤗 Sympathy</option>
-                  <option value={2}>2 — 🙂 Motivational</option>
-                  <option value={3}>3 — 😏 Sarcastic</option>
-                  <option value={4}>4 — 😤 Harsh</option>
-                  <option value={5}>5 — 🤬 Savage</option>
+                  <option value={5}>🤬 Rude Mode (Premium)</option>
+                  <option value={3}>😏 Sarcastic</option>
+                  <option value={1}>🤗 Sympathy</option>
+                  <option value={2}>🙂 Motivational</option>
+                  <option value={4}>😤 Bold Mode</option>
                 </select>
               </div>
               <div className="px-4 py-3">
@@ -218,6 +221,13 @@ export default function Notifications() {
                   <p className="text-ui-label-2 text-note mt-0.5">Reem walks in from the side to react when you tap things. Off: he stays sitting on the banner (tap him to talk).</p>
                 </div>
                 <Toggle checked={!!currentSettings.reemPopIn} onChange={(v) => updateSetting("reemPopIn", v)} />
+              </div>
+              <div className="px-4 py-3 flex items-center justify-between gap-4">
+                <div className="min-w-0 flex-1">
+                  <p className="text-white text-body-lg">Rude Mode Always Unlocked</p>
+                  <p className="text-ui-label-2 text-note mt-0.5">Premium. Skip the 2-second hold when you spin to Rude Mode. Off: Reem asks if you're sure every time.</p>
+                </div>
+                <Toggle checked={rudeAlways} onChange={(v) => { setRudeAlways(v); try { localStorage.setItem(RUDE_ALWAYS_KEY, v ? "true" : "false"); } catch {} window.dispatchEvent(new CustomEvent(RUDE_ALWAYS_EVENT)); }} />
               </div>
             </div>
           </div>

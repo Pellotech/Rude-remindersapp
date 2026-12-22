@@ -103,6 +103,8 @@ export async function ensureWindTunnelTables(): Promise<void> {
         sent_at timestamp
       )`);
     await db.execute(sql`ALTER TABLE creator_messages ADD COLUMN IF NOT EXISTS voice_url text`);
+    await db.execute(sql`ALTER TABLE creator_messages ADD COLUMN IF NOT EXISTS sender_label text`);
+    await db.execute(sql`ALTER TABLE reminders ADD COLUMN IF NOT EXISTS creator_label text`);
     await db.execute(sql`CREATE INDEX IF NOT EXISTS creator_messages_due_idx ON creator_messages (status, deliver_at)`);
   } catch (err) {
     console.error("❌ Wind tunnel tables could not be ensured:", err instanceof Error ? err.message : err);
@@ -150,6 +152,7 @@ export interface SendInput {
   createdBy: string;
   role?: SenderRole;    // default owner
   voiceUrl?: string;    // a voice note (owner only); attached to the reminder
+  senderLabel?: string; // the name/title the user sees as the sender (empty: "the Bold Box team")
 }
 
 /** Works out the real instant to deliver at. Throws a plain-English Error when it can't. */
@@ -247,7 +250,7 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
 
   let pending = false;
   if (input.role === "staff") {
-    await screenStaffMessage(input.subject, input.body);
+    await screenStaffMessage(input.subject, input.senderLabel ? `${input.body}\n${input.senderLabel}` : input.body);
     await enforceStaffCap(input.createdBy);
     pending = await approvalRequired();
   }
@@ -263,6 +266,7 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
     timeZoneUsed: zoneUsed,
     createdBy: input.createdBy,
     voiceUrl: input.voiceUrl ?? null,
+    senderLabel: input.senderLabel ?? null,
   };
   const written: CreatorMessage[] = [];
 
@@ -282,6 +286,7 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
         scheduledFor: when,
         attachments: input.voiceUrl ? [input.voiceUrl] : [],
         fromCreator: true,
+        creatorLabel: input.senderLabel ?? null,
         browserNotification: true,
         voiceNotification: false,
         emailNotification: false,
@@ -345,6 +350,7 @@ export async function approveCreatorMessage(id: string): Promise<boolean> {
         rudenessLevel: 3,
         scheduledFor: deliverAt,
         fromCreator: true,
+        creatorLabel: row.senderLabel ?? null,
         browserNotification: true,
         voiceNotification: false,
         emailNotification: false,

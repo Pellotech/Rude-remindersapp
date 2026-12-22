@@ -77,6 +77,8 @@ export function registerWindTunnelRoutes(app: Express) {
       const b = req.body ?? {};
       const subject = String(b.subject ?? "").trim();
       const voiceUrl = typeof b.voiceUrl === "string" && b.voiceUrl ? b.voiceUrl : undefined;
+      const senderLabel = String(b.senderLabel ?? "").trim() || undefined;
+      if (senderLabel && senderLabel.length > 40) return res.status(400).json({ message: "Keep the From name to 40 characters." });
       let body = String(b.body ?? "").trim();
       if (voiceUrl) {
         if ((await roleOf(req)) !== "owner") return res.status(403).json({ message: "Voice notes can only be sent from the owner account." });
@@ -101,6 +103,7 @@ export function registerWindTunnelRoutes(app: Express) {
         createdBy: String(getAuthUserId(req) ?? "admin"),
         role: await roleOf(req),
         voiceUrl,
+        senderLabel,
       });
       res.json({ sent });
     } catch (err: any) {

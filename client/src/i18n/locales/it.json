@@ -168,12 +168,12 @@
     "unlockAnalytics": "Sblocca statistiche"
   },
   "rudeness": {
-    "title": "Livello di scortesia",
+    "title": "Scegli la tua modalità",
     "l1": "Comprensivo",
     "l2": "Motivante",
     "l3": "Sarcastico",
-    "l4": "Duro",
-    "l5": "Spietato"
+    "l4": "Modalità Audace",
+    "l5": "Modalità Scortese"
   },
   "tip": {
     "firstReminder": "<b>Primo promemoria?</b> Scrivi qui sotto cosa vuoi ricordare, apri il libro per scegliere data, ora e minuto, regola la scortesia da Comprensivo a Spietato e, se vuoi, aggiungi una foto, una voce o una citazione. Tocca <b>Crea promemoria</b> quando sei pronto.",
@@ -188,7 +188,18 @@
     "share": "Condividi",
     "sharing": "Condivisione..."
   },
+  "creator": {
+    "from": "Da {{name}}",
+    "team": "il team di Bold Box"
+  },
+  "reel": {
+    "hold": "Tieni premuto 2 secondi",
+    "premium": "Premium"
+  },
   "reem": {
+    "rudeAsk": "Sicuro? Tieni premuto il rullo per 2 secondi.",
+    "rudeGo": "Va bene. L'hai voluto tu.",
+    "rudePremium": "La Modalità Scortese è Premium. Passa a Premium e smetto di trattenermi.",
     "teaser": "Scopri cosa pensa davvero Reem di te..",
     "goPremium": "🔥 Passa a Premium",
     "offHint": "Non vuoi che compaia? Tocca la X o disattivami in Impostazioni > Options.",
@@ -202,8 +213,9 @@
   },
   "reemTap": {
     "l1": ["Stai andando meglio di quanto pensi.", "Sii gentile con te oggi, ok?", "Faccio il tifo per te. Sempre.", "Anche i piccoli passi contano. Sono fiero di te.", "Grazie di essere passato. Ce la fai."],
-    "l2": ["Pugno! Ora vai a spaccare.", "Questa è l'energia giusta! Continua così.", "Bum! Un passo più vicino.", "Tu tocchi, io ti carico. Andiamo!", "I campioni si fanno vedere. Ora al lavoro!"],
-    "l3": ["Ma scusa, eh!", "Scusa, ero d'intralcio?", "Oh, un tocco. Che originalità.", "Sì? Posso aiutarti?", "Attento, mi faccio i lividi come una pesca."]
+    "l2": ["Ehii, attento! Ora vai e fallo.", "Non fare il rompiscatole. Al lavoro.", "Carino. Ora muoviti.", "Ahah, ok, ok. Al lavoro!", "Meno tocchi, più vittorie. Vai!"],
+    "l3": ["Ma scusa, eh!", "Scusa, ero d'intralcio?", "Oh, un tocco. Che originalità.", "Sì? Posso aiutarti?", "Attento, mi faccio i lividi come una pesca."],
+    "l4": ["Giù le mani. Occhi sull'obiettivo.", "Meno tocchi, più fatti.", "Toccami di nuovo quando hai finito.", "Non mi serve un batti cinque. Mi servono risultati.", "Bella energia. Ora mettila nel compito."]
   },
   "reemLines": {
     "idle": {

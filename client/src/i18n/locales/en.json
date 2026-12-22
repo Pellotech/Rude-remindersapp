@@ -168,12 +168,12 @@
     "unlockAnalytics": "Unlock Stats Bank"
   },
   "rudeness": {
-    "title": "Rudeness Level",
+    "title": "Pick your mode",
     "l1": "Sympathy",
     "l2": "Motivational",
     "l3": "Sarcastic",
-    "l4": "Harsh",
-    "l5": "Savage"
+    "l4": "Bold Mode",
+    "l5": "Rude Mode"
   },
   "tip": {
     "firstReminder": "<b>First reminder?</b> Type what you want to be reminded about below, open the book to pick a date, hour and minute, slide the rudeness from Sympathy to Savage, then add a photo, voice or quote if you want. Hit <b>Create Reminder</b> when you're ready.",
@@ -188,7 +188,18 @@
     "share": "Share",
     "sharing": "Sharing..."
   },
+  "creator": {
+    "from": "From {{name}}",
+    "team": "the Bold Box team"
+  },
+  "reel": {
+    "hold": "Hold 2 seconds",
+    "premium": "Premium"
+  },
   "reem": {
+    "rudeAsk": "You sure? Hold the reel for 2 seconds.",
+    "rudeGo": "Alright. You asked for it.",
+    "rudePremium": "Rude Mode is Premium. Upgrade and I'll stop holding back.",
     "teaser": "Find out what Reem really has to say about you..",
     "goPremium": "🔥 Go Premium",
     "offHint": "Don't want me popping in? Tap the X, or switch me off in Settings > Options.",
@@ -202,8 +213,9 @@
   },
   "reemTap": {
     "l1": ["You're doing better than you think.", "Be kind to yourself today, okay?", "I'm cheering for you. Always.", "Small steps still count. Proud of you.", "Thanks for checking in. You've got this."],
-    "l2": ["Fist bump! Now go crush it.", "That's the energy! Keep it rolling.", "Boom! One step closer.", "You tap, I hype. Let's go!", "Champions check in. Now get to work!"],
-    "l3": ["Excuse you!", "Excuse me, was I in the way?", "Oh, a tap. How original.", "Yes? Can I help you?", "Careful, I bruise like a peach."]
+    "l2": ["Heyy, watch it! Now go get it done.", "Don't be a pain. Get to work.", "Cute. Now get moving.", "Haha, okay okay. Back to work!", "Tap less, win more. Go!"],
+    "l3": ["Excuse you!", "Excuse me, was I in the way?", "Oh, a tap. How original.", "Yes? Can I help you?", "Careful, I bruise like a peach."],
+    "l4": ["Hands off. Eyes on the goal.", "Less tapping, more doing.", "Tap me again when it's done.", "I don't need a high five. I need results.", "Good energy. Now put it into the task."]
   },
   "reemLines": {
     "idle": {

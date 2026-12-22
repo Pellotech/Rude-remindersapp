@@ -35,8 +35,8 @@ const rudenessLevelLabels = {
   1: "Sympathy",
   2: "Motivational",
   3: "Sarcastic",
-  4: "Harsh",
-  5: "Savage",
+  4: "Bold Mode",
+  5: "Rude Mode",
 };
 
 const formatShortDate = (scheduledFor: string | Date) => {
@@ -278,7 +278,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
           </div>
         ) : (
           <div
-            className="space-y-2 overflow-y-auto pr-0.5"
+            className="space-y-2 overflow-y-auto pr-0.5 pl-1.5 pt-1.5" // a little room so the Wind Tunnel star can sit over the card corner
             style={{ maxHeight: "calc(100svh - 260px)", minHeight: "420px" }}
           >
             {displayed.map((reminder: Reminder) => {
@@ -293,8 +293,10 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                 ? `I just crushed it! ✅ ${reminder.title} — tracked with Rude Box Reminders 🔥`
                 : `Keeping it real — missed ${reminder.title} today. Tomorrow I'll do better 💪 — Rude Box Reminders`;
               return (
+                <div key={reminder.id} className="relative">
+                {/* Sent by you through the Wind Tunnel: a gold star over the card corner */}
+                {(reminder as any).fromCreator && <span aria-hidden="true" className="rr-creator-star">★</span>}
                 <SwipeableReminderCard
-                  key={reminder.id}
                   onDelete={() => {
                     if (isPast) {
                       if (isLogged && clearTime) {
@@ -358,6 +360,11 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                               </Badge>
                             )}
                           </div>
+                          {(reminder as any).fromCreator && (
+                            <div className="rr-creator-from text-caption-sm truncate">
+                              {tr("creator.from", { name: (reminder as any).creatorLabel || tr("creator.team") })}
+                            </div>
+                          )}
                           <div className="flex items-center gap-1 text-caption-sm text-app-gray-400">
                             <Clock className="h-2.5 w-2.5 flex-shrink-0" />
                             <span>{formatShortDate(reminder.scheduledFor)}</span>
@@ -464,6 +471,7 @@ export default function RemindersList({ onEvent }: RemindersListProps = {}) {
                     </CardContent>
                   </Card>
                 </SwipeableReminderCard>
+                </div>
               );
             })}
           </div>

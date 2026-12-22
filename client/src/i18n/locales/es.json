@@ -168,12 +168,12 @@
     "unlockAnalytics": "Desbloquear estadísticas"
   },
   "rudeness": {
-    "title": "Nivel de grosería",
+    "title": "Elige tu modo",
     "l1": "Compasivo",
     "l2": "Motivador",
     "l3": "Sarcástico",
-    "l4": "Duro",
-    "l5": "Salvaje"
+    "l4": "Modo Audaz",
+    "l5": "Modo Grosero"
   },
   "tip": {
     "firstReminder": "<b>¿Tu primer recordatorio?</b> Escribe abajo qué quieres recordar, abre el libro para elegir fecha, hora y minuto, desliza la grosería de Compasivo a Salvaje y, si quieres, añade una foto, voz o frase. Toca <b>Crear recordatorio</b> cuando estés listo.",
@@ -188,7 +188,18 @@
     "share": "Compartir",
     "sharing": "Compartiendo..."
   },
+  "creator": {
+    "from": "De {{name}}",
+    "team": "el equipo de Bold Box"
+  },
+  "reel": {
+    "hold": "Mantén 2 segundos",
+    "premium": "Premium"
+  },
   "reem": {
+    "rudeAsk": "¿Seguro? Mantén pulsado el rodillo 2 segundos.",
+    "rudeGo": "Muy bien. Tú lo pediste.",
+    "rudePremium": "El Modo Grosero es Premium. Mejora y dejaré de contenerme.",
     "teaser": "Descubre lo que Reem realmente piensa de ti..",
     "goPremium": "🔥 Hazte Premium",
     "offHint": "¿No quieres que aparezca? Toca la X o desactívame en Ajustes > Options.",
@@ -202,8 +213,9 @@
   },
   "reemTap": {
     "l1": ["Lo estás haciendo mejor de lo que crees.", "Sé amable contigo hoy, ¿vale?", "Te estoy animando. Siempre.", "Los pasos pequeños también cuentan. Estoy orgulloso de ti.", "Gracias por pasar. Tú puedes."],
-    "l2": ["¡Choca ese puño! Ahora ve a arrasar.", "¡Esa es la energía! Sigue así.", "¡Bum! Un paso más cerca.", "Tú tocas, yo te animo. ¡Vamos!", "Los campeones se reportan. ¡Ahora a trabajar!"],
-    "l3": ["¡Perdona, tú!", "Disculpa, ¿estaba en tu camino?", "Oh, un toque. Qué original.", "¿Sí? ¿Te ayudo en algo?", "Cuidado, me salen moratones como a un melocotón."]
+    "l2": ["¡Eyy, cuidado! Ahora ve y hazlo.", "No seas pesado. A trabajar.", "Qué lindo. Ahora muévete.", "Jaja, vale, vale. ¡A trabajar!", "Menos toques, más logros. ¡Vamos!"],
+    "l3": ["¡Perdona, tú!", "Disculpa, ¿estaba en tu camino?", "Oh, un toque. Qué original.", "¿Sí? ¿Te ayudo en algo?", "Cuidado, me salen moratones como a un melocotón."],
+    "l4": ["Las manos quietas. Ojos en la meta.", "Menos tocar, más hacer.", "Tócame otra vez cuando esté hecho.", "No necesito un choca esos cinco. Necesito resultados.", "Buena energía. Ahora ponla en la tarea."]
   },
   "reemLines": {
     "idle": {

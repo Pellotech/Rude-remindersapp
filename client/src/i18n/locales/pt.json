@@ -168,12 +168,12 @@
     "unlockAnalytics": "Liberar estatísticas"
   },
   "rudeness": {
-    "title": "Nível de grosseria",
+    "title": "Escolha seu modo",
     "l1": "Compreensivo",
     "l2": "Motivador",
     "l3": "Sarcástico",
-    "l4": "Duro",
-    "l5": "Selvagem"
+    "l4": "Modo Ousado",
+    "l5": "Modo Rude"
   },
   "tip": {
     "firstReminder": "<b>Primeiro lembrete?</b> Escreva abaixo do que quer lembrar, abra o livro para escolher data, hora e minuto, ajuste a grosseria de Compreensivo a Selvagem e, se quiser, adicione foto, voz ou frase. Toque em <b>Criar lembrete</b> quando estiver pronto.",
@@ -188,7 +188,18 @@
     "share": "Compartilhar",
     "sharing": "Compartilhando..."
   },
+  "creator": {
+    "from": "De {{name}}",
+    "team": "a equipe Bold Box"
+  },
+  "reel": {
+    "hold": "Segure 2 segundos",
+    "premium": "Premium"
+  },
   "reem": {
+    "rudeAsk": "Tem certeza? Segure o rolo por 2 segundos.",
+    "rudeGo": "Tudo bem. Você pediu.",
+    "rudePremium": "O Modo Rude é Premium. Faça o upgrade e eu paro de me segurar.",
     "teaser": "Descubra o que a Reem realmente pensa de você..",
     "goPremium": "🔥 Seja Premium",
     "offHint": "Não quer que eu apareça? Toque no X ou me desligue em Configurações > Options.",
@@ -202,8 +213,9 @@
   },
   "reemTap": {
     "l1": ["Você está indo melhor do que pensa.", "Seja gentil consigo hoje, tá?", "Estou torcendo por você. Sempre.", "Passos pequenos também contam. Tenho orgulho de você.", "Valeu por passar aqui. Você consegue."],
-    "l2": ["Soquinho! Agora vai arrasar.", "Essa é a energia! Continua assim.", "Bum! Um passo mais perto.", "Você toca, eu animo. Bora!", "Campeões dão sinal de vida. Agora ao trabalho!"],
-    "l3": ["Com licença, hein!", "Com licença, eu estava no caminho?", "Ah, um toque. Que original.", "Sim? Posso ajudar?", "Cuidado, eu fico roxo igual pêssego."]
+    "l2": ["Eii, cuidado! Agora vai lá e faz.", "Não seja chato. Ao trabalho.", "Fofo. Agora se mexe.", "Haha, tá bom, tá bom. Ao trabalho!", "Menos toques, mais vitórias. Vai!"],
+    "l3": ["Com licença, hein!", "Com licença, eu estava no caminho?", "Ah, um toque. Que original.", "Sim? Posso ajudar?", "Cuidado, eu fico roxo igual pêssego."],
+    "l4": ["Mãos para lá. Olhos no objetivo.", "Menos toques, mais ação.", "Toque de novo quando estiver feito.", "Não preciso de um toca aqui. Preciso de resultados.", "Boa energia. Agora coloque na tarefa."]
   },
   "reemLines": {
     "idle": {

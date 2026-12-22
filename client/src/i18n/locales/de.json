@@ -168,12 +168,12 @@
     "unlockAnalytics": "Statistik freischalten"
   },
   "rudeness": {
-    "title": "Frechheitsstufe",
+    "title": "Wähle deinen Modus",
     "l1": "Mitfühlend",
     "l2": "Motivierend",
     "l3": "Sarkastisch",
-    "l4": "Hart",
-    "l5": "Gnadenlos"
+    "l4": "Mutig-Modus",
+    "l5": "Frech-Modus"
   },
   "tip": {
     "firstReminder": "<b>Erste Erinnerung?</b> Schreib unten, woran du erinnert werden willst, öffne das Buch, um Datum, Stunde und Minute zu wählen, stell die Frechheit von Mitfühlend bis Gnadenlos ein und füge bei Bedarf ein Foto, eine Stimme oder ein Zitat hinzu. Tippe auf <b>Erinnerung erstellen</b>, wenn du so weit bist.",
@@ -188,7 +188,18 @@
     "share": "Teilen",
     "sharing": "Wird geteilt..."
   },
+  "creator": {
+    "from": "Von {{name}}",
+    "team": "dem Bold-Box-Team"
+  },
+  "reel": {
+    "hold": "2 Sekunden halten",
+    "premium": "Premium"
+  },
   "reem": {
+    "rudeAsk": "Sicher? Halte die Walze 2 Sekunden gedrückt.",
+    "rudeGo": "Na gut. Du wolltest es so.",
+    "rudePremium": "Der Frech-Modus ist Premium. Upgrade, und ich halte mich nicht mehr zurück.",
     "teaser": "Finde heraus, was Reem wirklich über dich denkt..",
     "goPremium": "🔥 Premium holen",
     "offHint": "Soll ich nicht mehr auftauchen? Tippe auf das X oder schalte mich unter Einstellungen > Options aus.",
@@ -202,8 +213,9 @@
   },
   "reemTap": {
     "l1": ["Du machst das besser, als du denkst.", "Sei heute nett zu dir, okay?", "Ich feuere dich an. Immer.", "Kleine Schritte zählen auch. Ich bin stolz auf dich.", "Danke, dass du vorbeischaust. Du schaffst das."],
-    "l2": ["Fistbump! Jetzt leg los.", "Das ist die Energie! Bleib dran.", "Bumm! Einen Schritt näher.", "Du tippst, ich feuere an. Los geht's!", "Champions melden sich. Jetzt ab an die Arbeit!"],
-    "l3": ["Na hör mal!", "Entschuldigung, stand ich im Weg?", "Oh, ein Antippen. Wie originell.", "Ja? Kann ich helfen?", "Vorsicht, ich kriege schnell blaue Flecken."]
+    "l2": ["Heyy, pass auf! Jetzt erledige das.", "Sei keine Nervensäge. An die Arbeit.", "Süß. Jetzt beweg dich.", "Haha, okay, okay. Zurück an die Arbeit!", "Weniger tippen, mehr gewinnen. Los!"],
+    "l3": ["Na hör mal!", "Entschuldigung, stand ich im Weg?", "Oh, ein Antippen. Wie originell.", "Ja? Kann ich helfen?", "Vorsicht, ich kriege schnell blaue Flecken."],
+    "l4": ["Finger weg. Augen aufs Ziel.", "Weniger tippen, mehr machen.", "Tipp mich wieder an, wenn's erledigt ist.", "Ich brauche kein High Five. Ich brauche Ergebnisse.", "Gute Energie. Jetzt steck sie in die Aufgabe."]
   },
   "reemLines": {
     "idle": {

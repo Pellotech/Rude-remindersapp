@@ -653,3 +653,27 @@ html .app-create-btn { background-color: rgb(var(--app-create-button)); border-c
 html .app-create-btn:hover { background-color: rgb(var(--app-create-button-hover)); color: rgb(var(--app-create-button-text)); }
 html .app-slider-panel { background-color: rgb(var(--app-slider-panel)); }
 html.dark .app-slider-panel { border: 1px solid rgb(var(--app-slider-panel-border)); }
+/* Mode reel: a one-row slot-machine drum (RudenessSlider). Colours: reel* rows in the job table. */
+html .rr-reel-bezel { padding: 9px; border-radius: 26px; background: linear-gradient(180deg, rgb(var(--app-reel-bezel-top)), rgb(var(--app-reel-bezel-mid)) 55%, rgb(var(--app-reel-bezel-bottom))); box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+html .rr-reel { position: relative; overflow: hidden; border-radius: 18px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; background: rgb(var(--app-reel-drum)); box-shadow: inset 0 0 0 2px rgb(var(--app-reel-rim)); }
+html .rr-reel:focus-visible { box-shadow: inset 0 0 0 3px rgb(var(--app-reel-rim)); }
+html .rr-reel-item { position: absolute; top: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; font-weight: 600; line-height: 1.1; color: rgb(var(--app-reel-text)); pointer-events: none; }
+html .rr-reel-face { line-height: 1; transition: filter .6s ease; }
+html .rr-reel-blur { filter: blur(7px); }
+html .rr-reel-premium { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgb(var(--app-reel-premium)); color: rgb(var(--app-white)); font-weight: 600; }
+html .rr-reel-shade { position: absolute; inset: 0; pointer-events: none; border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgb(var(--app-reel-shadow)) 0%, rgb(var(--app-reel-shadow) / .7) 7%, rgb(var(--app-reel-shadow) / .28) 18%, transparent 32%, rgb(var(--app-reel-shine) / .45) 43%, rgb(var(--app-reel-shine) / .12) 50%, transparent 58%, transparent 68%, rgb(var(--app-reel-shadow) / .28) 82%, rgb(var(--app-reel-shadow) / .7) 93%, rgb(var(--app-reel-shadow)) 100%),
+    linear-gradient(180deg, rgb(var(--app-reel-shadow) / .35) 0%, transparent 12%, transparent 88%, rgb(var(--app-reel-shadow) / .35) 100%); }
+html .rr-reel-ring { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; pointer-events: none; transition: opacity .15s;
+  background: conic-gradient(rgb(var(--app-reel-hold)) var(--p, 0%), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 25px, #000 26px); mask: radial-gradient(circle, transparent 25px, #000 26px); }
+html .rr-reel-hint { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); pointer-events: none; font-size: 11px; font-weight: 600; white-space: nowrap; padding: 1px 8px; border-radius: 999px; color: rgb(var(--app-reel-hint)); background: rgb(var(--app-reel-hint-bg)); }
+@keyframes rrReelShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+html .rr-reel-shake { animation: rrReelShake .18s 2; }
+@media (prefers-reduced-motion: reduce) { html .rr-reel-shake { animation: none; } html .rr-reel-face { transition: none; } }
+/* Reminders sent through the Wind Tunnel: a gold star and a "From …" line (creatorStar / creatorFrom rows) */
+html .rr-creator-star { position: absolute; top: -7px; left: -6px; z-index: 5; pointer-events: none; font-size: 22px; line-height: 1; transform: rotate(-12deg);
+  color: rgb(var(--app-creator-star)); -webkit-text-stroke: 1.2px rgb(var(--app-creator-star-edge)); filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+html .rr-creator-star-inline { color: rgb(var(--app-creator-star)); -webkit-text-stroke: .8px rgb(var(--app-creator-star-edge)); }
+html .rr-creator-from { color: rgb(var(--app-creator-from)); font-weight: 600; }

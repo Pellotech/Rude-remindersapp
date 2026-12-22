@@ -118,6 +118,8 @@ export const reminders = pgTable("reminders", {
   // tunnel"). Its wording is never rewritten by the AI. Set only by the server;
   // users cannot send it. Added at startup by server/utils/windTunnel.ts.
   fromCreator: boolean("from_creator").default(false),
+  // Who the wind-tunnel reminder says it is from ("Mo · Founder"…). Empty: "the Bold Box team".
+  creatorLabel: text("creator_label"),
 
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -143,6 +145,7 @@ export const creatorMessages = pgTable("creator_messages", {
   createdAt: timestamp("created_at").defaultNow(),
   sentAt: timestamp("sent_at"),
   voiceUrl: text("voice_url"), // a voice note (owner only): attached to the email / reminder
+  senderLabel: text("sender_label"), // the name/title shown to the user as the sender
 });
 export type CreatorMessage = typeof creatorMessages.$inferSelect;
 
@@ -217,6 +220,7 @@ const baseInsertReminderSchema = createInsertSchema(reminders).omit({
   completedAt: true,
   loggedAt: true,
   fromCreator: true,
+  creatorLabel: true,
 });
 
 export const insertReminderSchema = baseInsertReminderSchema.refine((data) => {

@@ -457,6 +457,8 @@ export default function Home({ isPremium }: HomeProps) {
                 <RudenessSlider
                   value={badgeRudenessLevel}
                   onChange={setBadgeRudenessLevel}
+                  isPremium={isPremium}
+                  onPremiumPress={() => setLocation("/subscribe")}
                 />
               }
               bottomInset={bannerShown ? (isAndroid ? 112 : 120) : (isAndroid ? 60 : 80)}

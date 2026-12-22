@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { ArrowRight, X } from "lucide-react";
 import { palette, appColor } from "@/lib/theme";
 import { useNotificationContext } from "@/components/NotificationProvider";
-import { RUDENESS_COLORS } from "@/components/RudenessSlider";
+import { RUDENESS_COLORS, REEL_ORDER } from "@/components/RudenessSlider";
 
 /**
  * IntroTour — Reem takes over the REAL Main page. He walks in from the side, the rest of the screen
@@ -43,7 +43,8 @@ async function moveSlider(to: number) {
   if (!t) return;
   t.focus();
   for (let i = 0; i < 6 && sliderLevel() !== to; i++) {
-    t.dispatchEvent(new KeyboardEvent("keydown", { key: sliderLevel() < to ? "ArrowRight" : "ArrowLeft", bubbles: true }));
+    const at = (REEL_ORDER as readonly number[]).indexOf(sliderLevel()), want = (REEL_ORDER as readonly number[]).indexOf(to);
+    t.dispatchEvent(new KeyboardEvent("keydown", { key: at < want ? "ArrowRight" : "ArrowLeft", bubbles: true }));
     await sleep(380);
   }
   t.blur();
@@ -71,8 +72,8 @@ const deckIndexOf = (el: Element) => {
 type Step = { line: string; pose: string; at?: "above" | "below"; target?: string; act?: () => Promise<void> | void; next?: string; ask?: boolean };
 const STEPS: Step[] = [
   { pose: "Rudy_confident_arms_crossed", line: "Hi, I'm Reem, and I'm so glad you're here. Give me a minute and I'll show you around. Hands off, though. I've got this." },
-  { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(5),
-    line: "Slide this to pick how rude I get. Gentle and encouraging, or the kind your mother warned you about. Your call, and you can change it any time." },
+  { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(4),
+    line: "Spin this to pick my mode. Sympathy in the middle, Bold on the right, Sarcastic on the left. Keep spinning left and you might find something your mother warned you about. Your call, and you can change it any time." },
   { pose: "Rudy_standing_arms_crossed_sideways", at: "above", target: '[data-tour="title"]', act: typeReminder,
     line: "Tell me what you need a nudge about. I'll type something your cat would care about." },
   { pose: "Rudy_leaning", at: "below", target: '[data-tour="date"]', act: pickDate,

@@ -13,8 +13,8 @@ const rudenessLevelLabels = {
   1: "Sympathy",
   2: "Firm",
   3: "Sarcastic",
-  4: "Harsh",
-  5: "Savage",
+  4: "Bold Mode",
+  5: "Rude Mode",
 };
 
 export default function ReminderHistory() {
@@ -245,7 +245,7 @@ export default function ReminderHistory() {
                 <div key={reminder.id} className="bg-ui-card rounded-xl p-4">
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex-1">
-                      <h3 className="text-white text-body-lg font-semibold">{reminder.title}</h3>
+                      <h3 className="text-white text-body-lg font-semibold">{(reminder as any).fromCreator && <span className="rr-creator-star-inline" aria-hidden="true">★ </span>}{reminder.title}</h3>
                       <p className="text-ui-label-2 text-note mt-1">{reminder.originalMessage.substring(0, 60)}...</p>
                     </div>
                     <span className="bg-ui-separator text-ui-label-2 text-note px-2 py-1 rounded">

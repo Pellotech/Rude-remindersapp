@@ -146,6 +146,12 @@ export function RichReminderNotification({
 
           {/* Title + badge */}
           <div className="text-center">
+            {(reminder as any).fromCreator && (
+              <div className="rr-creator-from text-note mb-1">
+                <span className="rr-creator-star-inline" aria-hidden="true">★</span>{" "}
+                {tr("creator.from", { name: (reminder as any).creatorLabel || tr("creator.team") })}
+              </div>
+            )}
             <h2 className="text-lg font-bold text-app-gray-900 leading-tight">{reminder.title}</h2>
             <span
               className="inline-block mt-1 px-3.5 py-1 rounded-full text-note font-bold"

@@ -84,6 +84,8 @@ export function WindTunnel() {
   const [user, setUser] = useState<FoundUser | null>(null);
   const [via, setVia] = useState<Via>('reminder');
   const [subject, setSubject] = useState('');
+  // Who the user sees it's from. Remembered on this device.
+  const [senderLabel, setSenderLabel] = useState(() => { try { return localStorage.getItem('wt_sender_label') || ''; } catch { return ''; } });
   const [body, setBody] = useState('');
   // Voice note (owner only): recorded here or chosen from a file; uploaded as soon as it is ready
   const [voiceUrl, setVoiceUrl] = useState('');
@@ -120,6 +122,7 @@ export function WindTunnel() {
     mutationFn: () => {
       const payload: Record<string, unknown> = { userId: user!.id, via, subject, body, timeMode: mode };
       if (voiceUrl) payload.voiceUrl = voiceUrl;
+      if (senderLabel.trim()) { payload.senderLabel = senderLabel.trim(); try { localStorage.setItem('wt_sender_label', senderLabel.trim()); } catch {} }
       if (mode === 'user_local') { payload.localDate = localDate; payload.localTime = localTime; }
       if (mode === 'my_time') payload.atIso = myTime ? new Date(myTime).toISOString() : '';
       return apiRequest('/api/admin/wind-tunnel/send', { method: 'POST', body: JSON.stringify(payload) });
@@ -236,6 +239,10 @@ export function WindTunnel() {
             <div className="text-xs mt-1.5" style={{ color: palette.uiLabel2 }}>{viaOptions.find((o) => o.id === via)?.hint}</div>
           </div>
 
+          {via !== 'email' && (
+            <input className={inputCls} style={raised} maxLength={40} placeholder='From (shown to the user, e.g. Mo · Founder). Empty: the Bold Box team'
+              value={senderLabel} onChange={(e) => setSenderLabel(e.target.value)} data-testid="input-wt-sender" />
+          )}
           <input className={inputCls} style={raised} maxLength={120} placeholder={via === 'email' ? 'Email subject' : 'Title (shown on the reminder)'}
             value={subject} onChange={(e) => setSubject(e.target.value)} data-testid="input-wt-subject" />
           <textarea className={inputCls} style={{ ...raised, minHeight: 110 }} maxLength={2000} placeholder="Your message — delivered exactly as written"

@@ -167,12 +167,12 @@
     "unlockAnalytics": "Buka statistik"
   },
   "rudeness": {
-    "title": "Tingkat kekasaran",
+    "title": "Pilih mode-mu",
     "l1": "Simpati",
     "l2": "Memotivasi",
     "l3": "Sarkastis",
-    "l4": "Keras",
-    "l5": "Sadis"
+    "l4": "Mode Berani",
+    "l5": "Mode Kasar"
   },
   "tip": {
     "firstReminder": "<b>Pengingat pertama?</b> Tulis di bawah apa yang ingin diingatkan, buka buku untuk memilih tanggal, jam, dan menit, geser kekasaran dari Simpati sampai Sadis, lalu tambahkan foto, suara, atau kutipan jika mau. Ketuk <b>Buat pengingat</b> kalau sudah siap.",
@@ -187,7 +187,18 @@
     "share": "Bagikan",
     "sharing": "Membagikan..."
   },
+  "creator": {
+    "from": "Dari {{name}}",
+    "team": "tim Bold Box"
+  },
+  "reel": {
+    "hold": "Tahan 2 detik",
+    "premium": "Premium"
+  },
   "reem": {
+    "rudeAsk": "Yakin? Tahan gulungannya selama 2 detik.",
+    "rudeGo": "Baiklah. Kamu yang minta.",
+    "rudePremium": "Mode Kasar khusus Premium. Upgrade dan aku nggak akan menahan diri lagi.",
     "teaser": "Cari tahu apa yang sebenarnya Reem pikirkan tentangmu..",
     "goPremium": "🔥 Ambil Premium",
     "offHint": "Tidak mau aku muncul? Ketuk X, atau matikan aku di Pengaturan > Options.",
@@ -201,8 +212,9 @@
   },
   "reemTap": {
     "l1": ["Kamu lebih hebat dari yang kamu kira.", "Hari ini baik-baiklah pada dirimu, oke?", "Aku mendukungmu. Selalu.", "Langkah kecil tetap berarti. Aku bangga padamu.", "Makasih sudah mampir. Kamu pasti bisa."],
-    "l2": ["Tos tinju! Sekarang taklukkan harimu.", "Itu dia semangatnya! Terus lanjutkan.", "Bum! Selangkah lebih dekat.", "Kamu tekan, aku semangati. Ayo!", "Juara selalu hadir. Sekarang kerja!"],
-    "l3": ["Permisi, ya!", "Maaf, aku menghalangi?", "Oh, ditoel. Orisinal sekali.", "Ya? Ada yang bisa kubantu?", "Hati-hati, aku gampang memar kayak buah persik."]
+    "l2": ["Heyy, hati-hati! Sekarang selesaikan.", "Jangan ngeselin. Kerja sana.", "Lucu. Sekarang gerak.", "Haha, oke oke. Balik kerja!", "Kurangi tap, perbanyak menang. Ayo!"],
+    "l3": ["Permisi, ya!", "Maaf, aku menghalangi?", "Oh, ditoel. Orisinal sekali.", "Ya? Ada yang bisa kubantu?", "Hati-hati, aku gampang memar kayak buah persik."],
+    "l4": ["Tangan jauh-jauh. Fokus ke tujuan.", "Kurangi menyentuh, perbanyak bertindak.", "Sentuh aku lagi kalau sudah selesai.", "Aku nggak butuh tos. Aku butuh hasil.", "Energi bagus. Sekarang pakai buat tugasmu."]
   },
   "reemLines": {
     "idle": {

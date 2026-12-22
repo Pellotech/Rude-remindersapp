@@ -440,7 +440,7 @@ export interface RudyWidgetProps {
   onPremiumPress?: () => void;
   /** Colour of the bubble edge (follows the rudeness level). */
   borderColor?: string;
-  /** 1 to 5; on 4 (Harsh) and 5 (Savage) he shouts when he is touched. */
+  /** 1 to 5; on 5 (Rude Mode) he shouts when he is touched. */
   rudenessLevel?: number;
 }
 
@@ -556,16 +556,28 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nudgeEvent, nudgeKey]);
 
+  // The mode reel (and anything else) can ask Reem to say a line: "rr-reem-say" { text, pose }
+  useEffect(() => {
+    const h = (e: Event) => {
+      const d = (e as CustomEvent).detail || {};
+      if (!d.text || !popInEnabled()) return;
+      popIn(String(d.text), (RUDY_IMAGES as Record<string, string>)[d.pose] || RUDY_IMAGES.idle, false);
+    };
+    window.addEventListener("rr-reem-say", h);
+    return () => window.removeEventListener("rr-reem-say", h);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => () => clearTimers(), []);
 
   // ─── Tapping the sitting Reem always brings him in ─────────────────────────
   // Tap Reem while he's on screen: fist bump, then he heads off
   const bumpAndLeave = () => {
     clearTimers();
-    // Harsh and Savage: he mostly yells, then storms off.
+    // Rude Mode: he mostly yells, then storms off.
     // It cycles: four different yells, then a fist bump, and round again.
     let step = -1;
-    if ((rudenessLevel ?? 0) >= 4 && !niceMode) {
+    if ((rudenessLevel ?? 0) >= 5 && !niceMode) {
       try {
         const n = parseInt(localStorage.getItem("reemTouchCount") || "0", 10) || 0;
         localStorage.setItem("reemTouchCount", String(n + 1));
@@ -573,11 +585,12 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
       } catch { step = 0; }
     }
     const savage = step >= 0 && step <= 3;
-    // Gentler levels (and Nice Mode): a fist bump with a line that fits the level, cycling through 5
+    // Other modes (and Nice Mode): a fist bump with a line that fits the mode, cycling through 5
+    // (1 Sympathy, 2 Motivational: playful, 3 Sarcastic, 4 Bold: firm, no insults; Rude's fist bump uses reem.bump)
     let bumpLine = tr("reem.bump");
-    if (!savage) {
-      const lvl = rudenessLevel ?? 2;
-      const set = niceMode ? (lvl <= 1 ? 1 : 2) : Math.min(3, Math.max(1, lvl));
+    const lvl = rudenessLevel ?? 2;
+    if (!savage && !(lvl >= 5 && !niceMode)) {
+      const set = niceMode ? (lvl <= 1 ? 1 : 2) : Math.min(4, Math.max(1, lvl));
       const pool = trList(`reemTap.l${set}`);
       if (pool.length) {
         let n = 0;

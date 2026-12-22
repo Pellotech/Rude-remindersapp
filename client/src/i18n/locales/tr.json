@@ -167,12 +167,12 @@
     "unlockAnalytics": "İstatistikleri aç"
   },
   "rudeness": {
-    "title": "Kabalık seviyesi",
+    "title": "Modunu seç",
     "l1": "Şefkatli",
     "l2": "Motive edici",
     "l3": "Alaycı",
-    "l4": "Sert",
-    "l5": "Acımasız"
+    "l4": "Cesur Mod",
+    "l5": "Kaba Mod"
   },
   "tip": {
     "firstReminder": "<b>İlk hatırlatıcın mı?</b> Aşağıya neyi hatırlatmamı istediğini yaz, tarih, saat ve dakikayı seçmek için kitabı aç, kabalığı Şefkatli'den Acımasız'a ayarla, istersen fotoğraf, ses ya da alıntı ekle. Hazır olunca <b>Hatırlatıcı oluştur</b>'a dokun.",
@@ -187,7 +187,18 @@
     "share": "Paylaş",
     "sharing": "Paylaşılıyor..."
   },
+  "creator": {
+    "from": "Gönderen: {{name}}",
+    "team": "Bold Box ekibi"
+  },
+  "reel": {
+    "hold": "2 saniye basılı tut",
+    "premium": "Premium"
+  },
   "reem": {
+    "rudeAsk": "Emin misin? Makarayı 2 saniye basılı tut.",
+    "rudeGo": "Peki. Sen istedin.",
+    "rudePremium": "Kaba Mod Premium'a özel. Yükselt, ben de kendimi tutmayı bırakayım.",
     "teaser": "Reem'in senin hakkında gerçekten ne düşündüğünü öğren..",
     "goPremium": "🔥 Premium'a geç",
     "offHint": "Ortaya çıkmamı istemiyor musun? X'e dokun veya Ayarlar > Options'tan beni kapat.",
@@ -201,8 +212,9 @@
   },
   "reemTap": {
     "l1": ["Sandığından daha iyi gidiyorsun.", "Bugün kendine iyi davran, tamam mı?", "Seni destekliyorum. Her zaman.", "Küçük adımlar da sayılır. Seninle gurur duyuyorum.", "Uğradığın için sağ ol. Başarabilirsin."],
-    "l2": ["Yumruk selamı! Şimdi git ve döktür.", "İşte enerji bu! Böyle devam.", "Bum! Bir adım daha yakın.", "Sen dokun, ben gaz vereyim. Hadi!", "Şampiyonlar yoklama verir. Şimdi işe koyul!"],
-    "l3": ["Pardon, pardon!", "Affedersin, yolunda mıydım?", "Ah, bir dokunuş. Ne kadar orijinal.", "Evet? Yardımcı olabilir miyim?", "Dikkat, şeftali gibi çabuk morarırım."]
+    "l2": ["Heyy, dikkat et! Şimdi git ve hallet.", "Baş belası olma. İşine dön.", "Tatlı. Şimdi harekete geç.", "Haha, tamam tamam. İşe dön!", "Az dokun, çok kazan. Hadi!"],
+    "l3": ["Pardon, pardon!", "Affedersin, yolunda mıydım?", "Ah, bir dokunuş. Ne kadar orijinal.", "Evet? Yardımcı olabilir miyim?", "Dikkat, şeftali gibi çabuk morarırım."],
+    "l4": ["Eller yukarı. Gözün hedefte olsun.", "Daha az dokun, daha çok yap.", "Bitince bana tekrar dokun.", "Beşlik istemiyorum. Sonuç istiyorum.", "Güzel enerji. Şimdi onu işe aktar."]
   },
   "reemLines": {
     "idle": {

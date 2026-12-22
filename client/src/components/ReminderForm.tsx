@@ -452,6 +452,7 @@ export default function ReminderForm({
                   <FormItem>
                     <FormControl>
                       <RudenessSlider
+                        isPremium={hasProAccess}
                         value={field.value}
                         onChange={(newLevel) => {
                           field.onChange(newLevel);

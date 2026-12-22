@@ -237,6 +237,20 @@ export const appColors = {
   sliderBubble:        { cream: "#FAEFD2", grey: "#6B6B6B" }, // the emoji bubble that pops up
   sliderBubbleText:    { cream: "#111827", grey: "#FFFFFF" },
 
+  // ── Mode reel (the slot-machine drum that picks the mode) ─────────────────
+  reelBezelTop:        { cream: "#8A5A2B", grey: "#6B6B6B" }, // frame around the drum, top…
+  reelBezelMid:        { cream: "#5B3412", grey: "#3C3C3C" },
+  reelBezelBottom:     { cream: "#3D230B", grey: "#262626" }, // …to bottom
+  reelDrum:            { cream: "#FFF7EA", grey: "#E2E2E2" }, // the drum face
+  reelRim:             { cream: "#C9A063", grey: "#808080" }, // thin line inside the frame
+  reelText:            { cream: "#6B3410", grey: "#111111" }, // mode names
+  reelShadow:          { cream: "#000000", grey: "#000000" }, // the dark curve at the drum's edges
+  reelShine:           { cream: "#FFFFFF", grey: "#FFFFFF" }, // the shine stripe
+  reelHold:            { cream: "#B70D0D", grey: "#B70D0D" }, // ring that fills while holding for Rude Mode
+  reelHint:            { cream: "#FFFFFF", grey: "#FFFFFF" }, // "Hold 2 seconds" text
+  reelHintBg:          { cream: "#000000A6", grey: "#000000A6" }, // see-through
+  reelPremium:         { cream: "#B70D0D", grey: "#B70D0D" }, // Premium tag on Rude Mode
+
   // ── Free Plan usage card ───────────────────────────────────────────────────
   usageCardBorder:     { cream: "#EAEAEA", grey: "#4A4A4A" },
   usageLabel:          { cream: "#2563EB", grey: "#93C5FD" },
@@ -332,6 +346,9 @@ export const appColors = {
   shareCloseBorder:    { cream: "#111111", grey: "#111111" },
   timeLabel:           { cream: "#4A4A4A", grey: "#4A4A4A" }, // "HOUR" / "MINUTES" above the time chips
   redLight:            { cream: "#E85555", grey: "#E85555" },
+  creatorStar:         { cream: "#F5B942", grey: "#F5B942" }, // gold star on a reminder sent through Wind Tunnel
+  creatorStarEdge:     { cream: "#6B3410", grey: "#6B3410" },
+  creatorFrom:         { cream: "#A07840", grey: "#6B3410" }, // "From …" line on those reminders
   // ── Stats widget ───────────────────────────────────────────────────────────
   chartGood:           { cream: "#0025CC", grey: "#0025CC" }, // bars on good days, and its key dot
   chartAxis:           { cream: "#B0B7C3", grey: "#B0B7C3" }, // day labels under the chart

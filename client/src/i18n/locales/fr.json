@@ -168,12 +168,12 @@
     "unlockAnalytics": "Débloquer les statistiques"
   },
   "rudeness": {
-    "title": "Niveau d'impolitesse",
+    "title": "Choisis ton mode",
     "l1": "Compatissant",
     "l2": "Motivant",
     "l3": "Sarcastique",
-    "l4": "Dur",
-    "l5": "Sans pitié"
+    "l4": "Mode Audace",
+    "l5": "Mode Grossier"
   },
   "tip": {
     "firstReminder": "<b>Premier rappel ?</b> Écrivez ci-dessous ce que vous voulez vous rappeler, ouvrez le livre pour choisir la date, l'heure et la minute, réglez l'impolitesse de Compatissant à Sans pitié, puis ajoutez une photo, une voix ou une citation si vous voulez. Touchez <b>Créer le rappel</b> quand vous êtes prêt.",
@@ -188,7 +188,18 @@
     "share": "Partager",
     "sharing": "Partage..."
   },
+  "creator": {
+    "from": "De la part de {{name}}",
+    "team": "l'équipe Bold Box"
+  },
+  "reel": {
+    "hold": "Maintiens 2 secondes",
+    "premium": "Premium"
+  },
   "reem": {
+    "rudeAsk": "Tu es sûr ? Maintiens le rouleau 2 secondes.",
+    "rudeGo": "D'accord. Tu l'as cherché.",
+    "rudePremium": "Le Mode Grossier est Premium. Passe à Premium et je ne me retiens plus.",
     "teaser": "Découvre ce que Reem pense vraiment de toi..",
     "goPremium": "🔥 Passer à Premium",
     "offHint": "Vous ne voulez pas que j'apparaisse ? Touchez la X, ou désactivez-moi dans Réglages > Options.",
@@ -202,8 +213,9 @@
   },
   "reemTap": {
     "l1": ["Tu t'en sors mieux que tu ne le penses.", "Sois gentil avec toi aujourd'hui, d'accord ?", "Je t'encourage. Toujours.", "Les petits pas comptent aussi. Je suis fier de toi.", "Merci d'être passé. Tu vas y arriver."],
-    "l2": ["Check ! Maintenant, va tout déchirer.", "Voilà l'énergie ! Continue comme ça.", "Boum ! Un pas de plus.", "Tu touches, je t'encourage. C'est parti !", "Les champions passent dire bonjour. Au boulot !"],
-    "l3": ["Non mais dis donc !", "Pardon, je te gênais ?", "Oh, une petite tape. Quelle originalité.", "Oui ? Je peux t'aider ?", "Doucement, je marque comme une pêche."]
+    "l2": ["Héé, attention ! Maintenant, au boulot.", "Fais pas le relou. Au travail.", "Mignon. Maintenant, bouge-toi.", "Haha, ok, ok. Au boulot !", "Moins de tapotis, plus de victoires. Go !"],
+    "l3": ["Non mais dis donc !", "Pardon, je te gênais ?", "Oh, une petite tape. Quelle originalité.", "Oui ? Je peux t'aider ?", "Doucement, je marque comme une pêche."],
+    "l4": ["Pas touche. Les yeux sur l'objectif.", "Moins de tapotis, plus d'action.", "Retape-moi quand c'est fait.", "Pas besoin d'un check. J'ai besoin de résultats.", "Belle énergie. Mets-la dans ta tâche."]
   },
   "reemLines": {
     "idle": {

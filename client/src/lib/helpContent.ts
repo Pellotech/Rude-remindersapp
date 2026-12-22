@@ -66,12 +66,12 @@ export const helpCategories: HelpCategory[] = [
         icon: "Flame",
         keywords: ["rudeness", "level", "intensity", "rude", "mild", "spicy", "emoji", "smiley", "slider"],
         steps: [
-          "Level 1 🤗 Sympathy: Understanding, warm and encouraging — Reem gets that it's hard",
-          "Level 2 🙂 Motivational: Friendly nudge with personality",
-          "Level 3 😏 Sarcastic: Balanced motivation with attitude",
-          "Level 4 😠 Harsh: Strong push with humor",
-          "Level 5 🤬 Savage: Maximum sass and tough love",
-          "Drag the slider in the cream-coloured box to adjust your level"
+          "😏 Sarcastic: Balanced motivation with attitude",
+          "🤗 Sympathy: Understanding, warm and encouraging — Reem gets that it's hard",
+          "🙂 Motivational: An encouraging push, still friendly",
+          "😤 Bold Mode: Raw motivation, no excuses, no insults",
+          "🤬 Rude Mode (Premium): Hidden past Sarcastic. Spin left, then hold the reel for 2 seconds if you're sure",
+          "Spin the mode reel left or right; the mode in the middle is the one you get"
         ],
         faqs: [
           { question: "What level should I start with?", answer: "Try Level 3 to get a feel for the app. Adjust up or down based on your motivation style." },
@@ -191,13 +191,13 @@ export const helpCategories: HelpCategory[] = [
       },
       {
         id: "rudeness-slider",
-        title: "Using the Rudeness Slider",
+        title: "Using the Mode Reel",
         icon: "Sliders",
         keywords: ["slider", "rudeness", "adjust", "level"],
         steps: [
-          "The rudeness slider sits in the cream-coloured section with emoji labels",
-          "Drag left for kinder (🤗 Sympathy) or right for more aggressive (🤬 Savage)",
-          "The emoji row shows: Sympathy · Motivational · Sarcastic · Harsh · Savage",
+          "The mode reel works like a slot machine: three modes show, the middle one is chosen",
+          "Left to right: Sarcastic · Sympathy · Motivational · Bold Mode, with Rude Mode hidden past the far left",
+          "Rude Mode is Premium: Reem asks if you're sure, then hold the reel for 2 seconds (or turn on Rude Mode Always Unlocked in Settings → Options)",
           "Your default level can be saved in Settings"
         ],
         faqs: [
