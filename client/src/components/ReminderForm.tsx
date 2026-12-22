@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useEffect, useRef, isValidElement, cloneElement, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { toZoned, zonedNow, formValueToInstant } from "@/lib/timeZone";
 import { ReemCarryAnimation } from "@/components/ReemCarryAnimation";
@@ -428,13 +428,14 @@ export default function ReminderForm({
   );
 
   // ── pieces shared by the layouts (each layout shows every piece at most once) ──
-  const messageField = (
+  const messageField = renderMessageField(false);
+  function renderMessageField(hideLabel: boolean) { return (
     <FormField
       control={form.control}
       name="originalMessage"
       render={({ field }) => (
         <FormItem data-tour="title">
-          <FormLabel className="app-widget-label">{tr("form.whatDoYouNeedTo")}</FormLabel>
+          <FormLabel className={hideLabel ? "sr-only" : "app-widget-label"}>{tr("form.whatDoYouNeedTo")}</FormLabel>
           <FormControl>
             <Input
               placeholder={tr("form.writeYourReminderHere")}
@@ -446,7 +447,7 @@ export default function ReminderForm({
         </FormItem>
       )}
     />
-  );
+  ); }
 
   const bookPicker = (
     <FormItem data-deck-control data-tour="date">
@@ -741,25 +742,22 @@ export default function ReminderForm({
           </RolodexDeck>
         )}
 
-        {/* Quick: mode reel · what · when (day chips + time ruler) · Lock it in */}
+        {/* Quick: one widget — mode reel (titled "Quick") · what · day chips + time ruler · summary — then Lock it in */}
         {layout === "quick" && (
           <div className="space-y-3" style={{ paddingBottom: bottomInset }}>
-            {rudenessSlot && <div className={widgetClass}>{rudenessSlot}</div>}
-            <div className={`${widgetClass} space-y-3`}>
-              {messageField}
-              <div>
-                <p className="app-widget-label text-sm font-medium mb-2">{tr("layout.when")}</p>
-                <TimeRuler
-                  key={rulerKey}
-                  onChange={(r) => {
-                    setScheduleValid(r.valid);
-                    form.setValue("scheduledFor", r.scheduledFor ? format(toZoned(r.scheduledFor), "yyyy-MM-dd'T'HH:mm") : "");
-                    form.setValue("isMultiDay", false);
-                    form.setValue("selectedDays", []);
-                    if (r.scheduledFor) onDateSelected?.(toZoned(r.scheduledFor).toDateString() === zonedNow().toDateString() ? "date_today" : "date_future");
-                  }}
-                />
-              </div>
+            <div className={`${widgetClass} space-y-3 rr-quick-card`}>
+              {isValidElement(rudenessSlot) ? cloneElement(rudenessSlot as any, { title: String(tr("layout.quick")) }) : rudenessSlot}
+              {renderMessageField(true)}
+              <TimeRuler
+                key={rulerKey}
+                onChange={(r) => {
+                  setScheduleValid(r.valid);
+                  form.setValue("scheduledFor", r.scheduledFor ? format(toZoned(r.scheduledFor), "yyyy-MM-dd'T'HH:mm") : "");
+                  form.setValue("isMultiDay", false);
+                  form.setValue("selectedDays", []);
+                  if (r.scheduledFor) onDateSelected?.(toZoned(r.scheduledFor).toDateString() === zonedNow().toDateString() ? "date_today" : "date_future");
+                }}
+              />
               {summary}
               <input type="hidden" {...form.register("context")} />
             </div>
@@ -780,6 +778,7 @@ export default function ReminderForm({
               onBack={backMini}
               onDone={doneMini}
               onClearAll={clearMini}
+              bottomInset={bottomInset}
               footer={
                 <div className="space-y-3 mt-3">
                   {createButton(tr("layout.lockIn"))}

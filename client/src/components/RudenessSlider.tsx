@@ -251,7 +251,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
 
   // ── sizes ──
   const sizeScale = { normal: 1, large: 1.15, xlarge: 1.3 }[textSize] ?? 1;
-  const H = Math.round(106 + (sizeScale - 1) * 80); // ~3 mm flatter than the first version
+  const H = Math.round(92 + (sizeScale - 1) * 70); // ~7 mm flatter than the first version (118)
   const R = width / 2;
   const chosen = RUDENESS_LABELS.find((l) => l.level === REEL_ORDER[Math.round(pos)]) ?? RUDENESS_LABELS[0];
   const rudeBlurred = !isPremium || (pending || (value !== RUDE_LEVEL && !always));

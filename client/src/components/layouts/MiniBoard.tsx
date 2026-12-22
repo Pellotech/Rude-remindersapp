@@ -85,7 +85,7 @@ function layout(W: number, k: number, g: number): { H: number; geo: Record<Piece
   return { H, geo: { mode, remind, when, extras } };
 }
 
-export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack, onDone, onClearAll, footer }: {
+export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack, onDone, onClearAll, footer, bottomInset = 0 }: {
   pieces: MiniPiece[];
   modeColor: string;
   textScale: number;
@@ -95,6 +95,8 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
   onDone: (id: PieceId) => void;
   onClearAll: () => void;
   footer: ReactNode;
+  /** Room kept free at the bottom for the ad banner / nav bar, so a window never sits under it. */
+  bottomInset?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(340);
@@ -150,7 +152,7 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
 
       {/* The windows: each real widget stays mounted (hidden) so it keeps its state */}
       {createPortal(
-        <div className={cn("rr-mini-backdrop", open && "rr-mini-backdrop-on")} aria-hidden={!open}>
+        <div className={cn("rr-mini-backdrop", open && "rr-mini-backdrop-on")} aria-hidden={!open} style={{ paddingBottom: Math.max(16, bottomInset) }}>
           {pieces.map((p) => (
             <div key={p.id} role="dialog" aria-modal="true" aria-label={p.label} className="rr-mini-window" style={{ display: p.id === openId ? "flex" : "none" }}>
               <div className="rr-mini-window-bar">

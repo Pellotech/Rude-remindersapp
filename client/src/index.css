@@ -657,7 +657,7 @@ html.dark .app-slider-panel { border: 1px solid rgb(var(--app-slider-panel-borde
 html .rr-reel-bezel { padding: 5px; border-radius: 22px; background: linear-gradient(180deg, rgb(var(--app-reel-bezel-top)), rgb(var(--app-reel-bezel-mid)) 55%, rgb(var(--app-reel-bezel-bottom))); box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35); }
 html .rr-reel { position: relative; overflow: hidden; border-radius: 17px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; background: rgb(var(--app-reel-drum)); box-shadow: inset 0 0 0 2px rgb(var(--app-reel-rim)); }
 html .rr-reel:focus-visible { box-shadow: inset 0 0 0 3px rgb(var(--app-reel-rim)); }
-html .rr-reel-item { position: absolute; top: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; font-weight: 600; line-height: 1.1; color: rgb(var(--app-reel-text)); pointer-events: none; }
+html .rr-reel-item { position: absolute; top: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; font-weight: 600; line-height: 1.1; color: rgb(var(--app-reel-text)); pointer-events: none; }
 html .rr-reel-face { line-height: 1; transition: filter .6s ease; }
 html .rr-reel-blur { filter: blur(7px); }
 html .rr-reel-premium { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgb(var(--app-reel-premium)); color: rgb(var(--app-white)); font-weight: 600; }
@@ -685,6 +685,12 @@ html .rr-layout-screen { display: block; width: 100%; height: 100%; border-radiu
 html .rr-layout-star { position: absolute; top: -7px; right: -6px; font-size: 12px; line-height: 1; color: rgb(var(--app-layout-pin-star)); text-shadow: 0 0 1px rgb(var(--app-creator-star-edge)), 0 1px 1px rgba(0,0,0,.4); pointer-events: none; }
 
 /* ── Quick layout: day chips + time ruler ── */
+/* Quick is one condensed card: the reel sits straight in it (no inner panel), tighter spacing */
+html .rr-quick-card { padding: 14px !important; }
+html .rr-quick-card > * + * { margin-top: 10px !important; }
+html .rr-quick-card .app-slider-panel { padding: 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; }
+html .rr-quick-card .app-slider-panel > p { margin-bottom: 8px; }
+html .rr-quick-card .rr-ruler { margin-top: 6px; }
 html .rr-day-chips { display: flex; gap: 6px; padding-bottom: 2px; scrollbar-width: none; }
 html .rr-day-chips::-webkit-scrollbar { display: none; }
 html .rr-day-chip { flex: 0 0 auto; height: 2.1em; padding: 0 .9em; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; background: rgb(var(--app-day-chip)); border: 1px solid rgb(var(--app-day-chip-border)); color: rgb(var(--app-day-chip-text)); }
