@@ -238,9 +238,9 @@ export const appColors = {
   sliderBubbleText:    { cream: "#111827", grey: "#FFFFFF" },
 
   // ── Mode reel (the slot-machine drum that picks the mode) ─────────────────
-  reelBezelTop:        { cream: "#8A5A2B", grey: "#6B6B6B" }, // frame around the drum, top…
-  reelBezelMid:        { cream: "#5B3412", grey: "#3C3C3C" },
-  reelBezelBottom:     { cream: "#3D230B", grey: "#262626" }, // …to bottom
+  reelBezelTop:        { cream: "#F1DDB4", grey: "#6B6B6B" }, // frame around the drum (light gold), top…
+  reelBezelMid:        { cream: "#D9B87C", grey: "#3C3C3C" },
+  reelBezelBottom:     { cream: "#B8904F", grey: "#262626" }, // …to bottom
   reelDrum:            { cream: "#FFF7EA", grey: "#E2E2E2" }, // the drum face
   reelRim:             { cream: "#C9A063", grey: "#808080" }, // thin line inside the frame
   reelText:            { cream: "#6B3410", grey: "#111111" }, // mode names

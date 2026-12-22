@@ -73,7 +73,7 @@ export function LayoutPicker({ value, onChange, className }: { value: HomeLayout
   const release = () => { if (timer.current) clearTimeout(timer.current); timer.current = null; };
 
   return (
-    <div role="group" aria-label={String(tr("layout.picker"))} className={cn("flex items-end", className)} style={{ gap: 6 * k }}>
+    <div role="group" data-tour="layouts" aria-label={String(tr("layout.picker"))} className={cn("flex items-end", className)} style={{ gap: 6 * k }}>
       {HOME_LAYOUTS.map((v) => {
         const on = v === value;
         return (

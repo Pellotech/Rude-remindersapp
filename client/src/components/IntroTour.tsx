@@ -69,9 +69,24 @@ const deckIndexOf = (el: Element) => {
   return c ? Array.from(document.querySelectorAll(".rolodex-card")).indexOf(c) : -1;
 };
 
-type Step = { line: string; pose: string; at?: "above" | "below"; target?: string; act?: () => Promise<void> | void; next?: string; ask?: boolean };
+type Step = { line: string; pose: string; at?: "above" | "below"; target?: string; act?: () => Promise<void> | void; next?: string; ask?: boolean; spanDown?: boolean };
+
+// The three home screens: flash Mini and Quick for a moment, then back to Main (the rest of the tour uses Main)
+let peekToken = 0;
+const peek = (v: "mini" | "quick" | null) => window.dispatchEvent(new CustomEvent("rr-tour-peek", { detail: v }));
+const showLayouts = async () => {
+  const me = ++peekToken;
+  for (const v of ["mini", "quick"] as const) {
+    if (me !== peekToken) return;
+    peek(v);
+    await sleep(1800);
+  }
+  if (me === peekToken) peek(null);
+};
 const STEPS: Step[] = [
   { pose: "Rudy_confident_arms_crossed", line: "Hi, I'm Reem, and I'm so glad you're here. Give me a minute and I'll show you around. Hands off, though. I've got this." },
+  { pose: "Rudy_leaning", target: '[data-tour="layouts"]', spanDown: true, act: showLayouts,
+    line: "Three ways to make a reminder: Main, Mini and Quick. Tap a little phone up top to switch any time." },
   { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(4),
     line: "Spin this to pick my mode. Sympathy in the middle, Bold on the right, Sarcastic on the left. Keep spinning left and you might find something your mother warned you about. Your call, and you can change it any time." },
   { pose: "Rudy_standing_arms_crossed_sideways", at: "above", target: '[data-tour="title"]', act: typeReminder,
@@ -133,7 +148,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
       await sleep(800);
       if (!stop) await s.act?.();
     })();
-    return () => { stop = true; };
+    return () => { stop = true; peekToken++; peek(null); };
   }, [isOpen, step]);
 
   // ── follow the real element with the spotlight ──
@@ -154,7 +169,9 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
       prevEl = el;
       setHole((prev) => {
         if (!r || r.width < 4) return prev === null ? prev : null;
-        const nx = { x: r.left - 8, y: r.top - 8, w: r.width + 16, h: r.height + 16 };
+        const nx = STEPS[step].spanDown
+          ? { x: 8, y: r.top - 8, w: window.innerWidth - 16, h: Math.max(r.height + 16, window.innerHeight - r.top - 90) }
+          : { x: r.left - 8, y: r.top - 8, w: r.width + 16, h: r.height + 16 };
         return prev && Math.abs(prev.x - nx.x) < 0.5 && Math.abs(prev.y - nx.y) < 0.5 && Math.abs(prev.w - nx.w) < 0.5 && Math.abs(prev.h - nx.h) < 0.5 ? prev : nx;
       });
       raf = requestAnimationFrame(tick);

@@ -116,11 +116,15 @@ export default function Home({ isPremium }: HomeProps) {
   };
   // The guided tour points at the Main widgets, so Main shows while it runs
   const [tourRunning, setTourRunning] = useState(false);
+  // the tour flashes Mini and Quick for a moment on its "three screens" step
+  const [tourPeek, setTourPeek] = useState<HomeLayout | null>(null);
   useEffect(() => {
-    const on = () => setTourRunning(true), off = () => setTourRunning(false);
+    const on = () => setTourRunning(true), off = () => { setTourRunning(false); setTourPeek(null); };
+    const pk = (e: Event) => setTourPeek((e as CustomEvent).detail ?? null);
     window.addEventListener("rr-tour-start", on);
     window.addEventListener("rr-tour-end", off);
-    return () => { window.removeEventListener("rr-tour-start", on); window.removeEventListener("rr-tour-end", off); };
+    window.addEventListener("rr-tour-peek", pk);
+    return () => { window.removeEventListener("rr-tour-start", on); window.removeEventListener("rr-tour-end", off); window.removeEventListener("rr-tour-peek", pk); };
   }, []);
 
   // Sync badge level when user data loads (it's async)
@@ -431,7 +435,7 @@ export default function Home({ isPremium }: HomeProps) {
             !isPremium ? () => setLocation("/subscribe") : undefined
           }
           className={isPremium ? undefined : "mb-3 sm:mb-4"}
-          layout={homeLayout}
+          layout={tourPeek ?? (showIntro || tourReplay || tourRunning ? "main" : homeLayout)}
           onLayoutChange={changeLayout}
         />
 
@@ -488,7 +492,7 @@ export default function Home({ isPremium }: HomeProps) {
                 />
               }
               bottomInset={bannerShown ? (isAndroid ? 112 : 120) : (isAndroid ? 60 : 80)}
-              layout={showIntro || tourReplay || tourRunning ? "main" : homeLayout}
+              layout={tourPeek ?? (showIntro || tourReplay || tourRunning ? "main" : homeLayout)}
               onRudenessRestore={(lvl) => { (window as any).__rrQuietModeUntil = Date.now() + 1500; setBadgeRudenessLevel(lvl); }}
               onRudyEvent={fireEvent}
               onReminderCreated={() => {
