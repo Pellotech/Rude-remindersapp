@@ -663,8 +663,8 @@ html .rr-reel-blur { filter: blur(7px); }
 html .rr-reel-premium { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgb(var(--app-reel-premium)); color: rgb(var(--app-white)); font-weight: 600; }
 html .rr-reel-shade { position: absolute; inset: 0; pointer-events: none; border-radius: 18px;
   background:
-    linear-gradient(90deg, rgb(var(--app-reel-shadow)) 0%, rgb(var(--app-reel-shadow) / .7) 7%, rgb(var(--app-reel-shadow) / .28) 18%, transparent 32%, rgb(var(--app-reel-shine) / .45) 43%, rgb(var(--app-reel-shine) / .12) 50%, transparent 58%, transparent 68%, rgb(var(--app-reel-shadow) / .28) 82%, rgb(var(--app-reel-shadow) / .7) 93%, rgb(var(--app-reel-shadow)) 100%),
-    linear-gradient(180deg, rgb(var(--app-reel-shadow) / .35) 0%, transparent 12%, transparent 88%, rgb(var(--app-reel-shadow) / .35) 100%); }
+    linear-gradient(90deg, rgb(var(--app-reel-shadow) / .55) 0%, rgb(var(--app-reel-shadow) / .3) 6%, rgb(var(--app-reel-shadow) / .1) 16%, transparent 27%, rgb(var(--app-reel-shine) / .4) 43%, rgb(var(--app-reel-shine) / .1) 50%, transparent 58%, transparent 73%, rgb(var(--app-reel-shadow) / .1) 84%, rgb(var(--app-reel-shadow) / .3) 94%, rgb(var(--app-reel-shadow) / .55) 100%),
+    linear-gradient(180deg, rgb(var(--app-reel-shadow) / .2) 0%, transparent 10%, transparent 90%, rgb(var(--app-reel-shadow) / .2) 100%); }
 html .rr-reel-ring { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; pointer-events: none; transition: opacity .15s;
   background: conic-gradient(rgb(var(--app-reel-hold)) var(--p, 0%), transparent 0);
   -webkit-mask: radial-gradient(circle, transparent 25px, #000 26px); mask: radial-gradient(circle, transparent 25px, #000 26px); }

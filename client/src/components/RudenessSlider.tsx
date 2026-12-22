@@ -94,6 +94,25 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
     return () => ro.disconnect();
   }, []);
 
+  // Phones start most sideways swipes with a little up/down drift. Without this the page
+  // grabs that drift as a scroll and cancels the drag, so the reel felt stuck.
+  // Once the finger is clearly going sideways, the reel keeps the whole swipe.
+  useEffect(() => {
+    const el = winRef.current;
+    if (!el) return;
+    let sx = 0, sy = 0, side: boolean | null = null;
+    const start = (e: TouchEvent) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; side = null; };
+    const move = (e: TouchEvent) => {
+      const t = e.touches[0];
+      const adx = Math.abs(t.clientX - sx), ady = Math.abs(t.clientY - sy);
+      if (side === null && (adx > 4 || ady > 4)) side = adx >= ady * 0.8;
+      if (side && e.cancelable) e.preventDefault();
+    };
+    el.addEventListener("touchstart", start, { passive: true });
+    el.addEventListener("touchmove", move, { passive: false });
+    return () => { el.removeEventListener("touchstart", start); el.removeEventListener("touchmove", move); };
+  }, []);
+
   const [pos, setPos] = useState(() => idxOf(value));
   const posRef = useRef(pos);
   const lastIdx = useRef(Math.round(pos));
@@ -172,21 +191,24 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
   };
 
   // ── drag ──
-  const drag = useRef({ x: 0, p: 0, moved: false });
+  const drag = useRef({ x: 0, p: 0, moved: false, lx: 0, lt: 0, v: 0 });
   const itemW = width * 0.42;
+  const dragW = width * 0.3; // finger travel for one mode (shorter = lighter reel)
   const onDown = (e: React.PointerEvent) => {
     if (anim.current) cancelAnimationFrame(anim.current);
     dragging.current = true;
-    drag.current = { x: e.clientX, p: posRef.current, moved: false };
+    drag.current = { x: e.clientX, p: posRef.current, moved: false, lx: e.clientX, lt: performance.now(), v: 0 };
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     if (pending && Math.round(posRef.current) === idxOf(RUDE_LEVEL)) startHold();
   };
   const onMove = (e: React.PointerEvent) => {
     if (!dragging.current) return;
     const dx = e.clientX - drag.current.x;
-    if (!drag.current.moved && Math.abs(dx) > 8) { drag.current.moved = true; stopHold(); }
+    if (!drag.current.moved && Math.abs(dx) > 5) { drag.current.moved = true; stopHold(); }
     if (!drag.current.moved) return;
-    let p = drag.current.p - dx / itemW;
+    const now = performance.now(), dt = now - drag.current.lt;
+    if (dt > 0) { drag.current.v = 0.7 * drag.current.v + 0.3 * ((e.clientX - drag.current.lx) / dt); drag.current.lx = e.clientX; drag.current.lt = now; }
+    let p = drag.current.p - dx / dragW;
     const rudeLocked = !(isPremium && (always || value === RUDE_LEVEL));
     if (p < 1 && rudeLocked) p = 1 - (1 - p) * 0.3; // heavier toward Rude Mode
     setP(Math.max(-0.2, Math.min(REEL_ORDER.length - 0.8, p)));
@@ -195,7 +217,13 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
     if (!dragging.current) return;
     dragging.current = false;
     stopHold();
-    if (drag.current.moved) { setPending(false); goTo(Math.round(posRef.current)); }
+    if (!drag.current.moved) return;
+    setPending(false);
+    // a quick flick moves at least one mode, even if the finger barely travelled
+    let t = Math.round(posRef.current);
+    const v = drag.current.v; // px per ms, + = finger moving right
+    if (Math.abs(v) > 0.35 && t === Math.round(drag.current.p)) t += v > 0 ? -1 : 1;
+    goTo(t);
   };
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
