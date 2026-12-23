@@ -196,6 +196,8 @@
     "premium": "Premium"
   },
   "reem": {
+    "gibberish": ["Kamu ngomong apa sih?", "Kamu baik-baik aja? wkwk", "Itu yang nulis kantongmu ya? Coba lagi.", "Aku nggak ngerti bahasa keyboard dipencet asal. Pakai kata, dong.", "Eh… kamu oke? Itu bukan pengingat, itu bersin."],
+    "gibberishHint": "Sengaja? Ketuk lagi untuk tetap menyimpannya.",
     "rudeAsk": "Yakin? Tahan gulungannya selama 2 detik.",
     "rudeGo": "Baiklah. Kamu yang minta.",
     "rudePremium": "Mode Kasar khusus Premium. Upgrade dan aku nggak akan menahan diri lagi.",

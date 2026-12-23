@@ -44,6 +44,8 @@ import { TimeRuler } from "./layouts/TimeRuler";
 import { PopupStylePicker } from "./layouts/PopupStylePicker";
 import { setPopupStyle, type PopupStyle } from "@/lib/popupStyle";
 import { isAdminEmail } from "@/lib/admin";
+import { looksLikeGibberish } from "@/lib/gibberish";
+import { trList } from "@/i18n";
 import { MiniBoard, type MiniPiece, type PieceId } from "./layouts/MiniBoard";
 import { FitBox } from "./layouts/FitBox";
 import type { HomeLayout } from "./layouts/layoutPrefs";
@@ -335,7 +337,22 @@ export default function ReminderForm({
     });
   };
 
+  // Keyboard mash / pocket-dial: Reem asks what on earth that was, once. Tapping again with the
+  // same words makes it anyway (names, brands and short-hand can look odd but be real).
+  const gibberishWarned = useRef<string | null>(null);
+  const passesGibberishCheck = (msg: string): boolean => {
+    const m = (msg || "").trim();
+    if (!looksLikeGibberish(m) || gibberishWarned.current === m) return true;
+    gibberishWarned.current = m;
+    const lines = trList("reem.gibberish");
+    const line = lines.length ? lines[Math.floor(Math.random() * lines.length)] : "What are you even talking about?";
+    window.dispatchEvent(new CustomEvent("rr-reem-say", { detail: { text: line, pose: "standingArmsCrossedSideways" } }));
+    toast({ title: line, description: String(tr("reem.gibberishHint")) });
+    return false;
+  };
+
   const onSubmit = async (data: FormData) => {
+    if (!passesGibberishCheck(data.originalMessage)) return;
     if (isFreePlan && getFreeReminderCount() >= 30) {
       setShowLimitModal(true);
       return;
@@ -387,6 +404,7 @@ export default function ReminderForm({
       });
       return;
     }
+    if (!passesGibberishCheck(currentMessage)) return;
 
     const newTime = new Date();
     if (seconds) {

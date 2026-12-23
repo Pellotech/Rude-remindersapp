@@ -197,6 +197,8 @@
     "premium": "Premium"
   },
   "reem": {
+    "gibberish": ["Tu parles de quoi, là ?", "Ça va ? lol", "C'est ta poche qui a écrit ça ? Recommence.", "Je ne parle pas le 'clavier écrasé'. Des mots, s'il te plaît.", "Euh… ça va ? Ce n'est pas un rappel, c'est un éternuement."],
+    "gibberishHint": "C'est voulu ? Touche encore pour le garder tel quel.",
     "rudeAsk": "Tu es sûr ? Maintiens le rouleau 2 secondes.",
     "rudeGo": "D'accord. Tu l'as cherché.",
     "rudePremium": "Le Mode Grossier est Premium. Passe à Premium et je ne me retiens plus.",

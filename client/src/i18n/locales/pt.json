@@ -197,6 +197,8 @@
     "premium": "Premium"
   },
   "reem": {
+    "gibberish": ["Do que você está falando?", "Tá tudo bem? kkk", "Foi o seu bolso que escreveu isso? De novo.", "Eu não falo 'teclado amassado'. Palavras, por favor.", "Hã… tudo certo? Isso não é um lembrete, é um espirro."],
+    "gibberishHint": "Foi de propósito? Toque de novo para manter assim.",
     "rudeAsk": "Tem certeza? Segure o rolo por 2 segundos.",
     "rudeGo": "Tudo bem. Você pediu.",
     "rudePremium": "O Modo Rude é Premium. Faça o upgrade e eu paro de me segurar.",

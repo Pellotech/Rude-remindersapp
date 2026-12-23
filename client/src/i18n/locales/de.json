@@ -197,6 +197,8 @@
     "premium": "Premium"
   },
   "reem": {
+    "gibberish": ["Wovon redest du überhaupt?", "Alles okay? lol", "Hat das deine Hosentasche geschrieben? Nochmal.", "Ich spreche kein Tastatur-Gehämmer. Wörter, bitte.", "Äh… alles gut? Das ist keine Erinnerung, das ist ein Nieser."],
+    "gibberishHint": "Absicht? Tipp nochmal, dann bleibt es so.",
     "rudeAsk": "Sicher? Halte die Walze 2 Sekunden gedrückt.",
     "rudeGo": "Na gut. Du wolltest es so.",
     "rudePremium": "Der Frech-Modus ist Premium. Upgrade, und ich halte mich nicht mehr zurück.",

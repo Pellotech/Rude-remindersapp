@@ -197,6 +197,8 @@
     "premium": "Premium"
   },
   "reem": {
+    "gibberish": ["Ma di cosa stai parlando?", "Tutto ok? lol", "L'ha scritto la tua tasca? Riprova.", "Non parlo 'tastiera schiacciata'. Parole, per favore.", "Ehm… tutto bene? Non è un promemoria, è uno starnuto."],
+    "gibberishHint": "Era voluto? Tocca di nuovo per lasciarlo così.",
     "rudeAsk": "Sicuro? Tieni premuto il rullo per 2 secondi.",
     "rudeGo": "Va bene. L'hai voluto tu.",
     "rudePremium": "La Modalità Scortese è Premium. Passa a Premium e smetto di trattenermi.",

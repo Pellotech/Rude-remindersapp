@@ -196,6 +196,8 @@
     "premium": "Premium"
   },
   "reem": {
+    "gibberish": ["Neden bahsediyorsun sen?", "İyi misin? lol", "Bunu cebin mi yazdı? Tekrar dene.", "Klavye ezmesi dilini bilmiyorum. Kelimeler lütfen.", "Ee… iyi misin? Bu hatırlatma değil, hapşırık."],
+    "gibberishHint": "Bilerek mi? Böyle kalsın diye tekrar dokun.",
     "rudeAsk": "Emin misin? Makarayı 2 saniye basılı tut.",
     "rudeGo": "Peki. Sen istedin.",
     "rudePremium": "Kaba Mod Premium'a özel. Yükselt, ben de kendimi tutmayı bırakayım.",

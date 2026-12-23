@@ -197,6 +197,8 @@
     "premium": "Premium"
   },
   "reem": {
+    "gibberish": ["What are you even talking about?", "You okay? lol", "Did your pocket write that? Try again.", "I don't speak keyboard smash. Words, please.", "Uh… you good? That's not a reminder, that's a sneeze."],
+    "gibberishHint": "Meant it? Tap again to keep it as it is.",
     "rudeAsk": "You sure? Hold the reel for 2 seconds.",
     "rudeGo": "Alright. You asked for it.",
     "rudePremium": "Rude Mode is Premium. Upgrade and I'll stop holding back.",

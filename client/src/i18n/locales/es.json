@@ -197,6 +197,8 @@
     "premium": "Premium"
   },
   "reem": {
+    "gibberish": ["¿De qué estás hablando?", "¿Estás bien? jaja", "¿Eso lo escribió tu bolsillo? Otra vez.", "No hablo 'teclado aplastado'. Palabras, por favor.", "Eh… ¿todo bien? Eso no es un recordatorio, es un estornudo."],
+    "gibberishHint": "¿Era a propósito? Toca otra vez para dejarlo así.",
     "rudeAsk": "¿Seguro? Mantén pulsado el rodillo 2 segundos.",
     "rudeGo": "Muy bien. Tú lo pediste.",
     "rudePremium": "El Modo Grosero es Premium. Mejora y dejaré de contenerme.",
