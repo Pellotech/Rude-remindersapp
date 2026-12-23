@@ -1,21 +1,27 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, X, User, Bell, Type, Globe, Mic, CreditCard, LifeBuoy } from "lucide-react";
+import { ArrowRight, X, User, SlidersHorizontal, LayoutGrid, Type, Globe, Mic, CreditCard, LifeBuoy, Volume2, VolumeX } from "lucide-react";
 import { palette } from "@/lib/theme";
 import { getPlatformInfo } from "@/utils/platformDetection";
 
 /**
  * SettingsTour — Reem's walkthrough of the Settings list. Opens the first time someone visits Settings:
  * Reem asks first, and only walks through the rows if they say yes. Plays on stand-in rows.
+ * Reem talks each stop out loud (ElevenLabs "Reem voice on point": client/public/audio/settings-tour/en/<key>.mp3).
+ * Options is two stops: "Your Reem" and "Your screens". Email alerts aren't offered, so they aren't mentioned.
  */
 const POSE = (f: string) => `/rudy/${f}_transparent.png`;
+const VOICE_SRC = (key: string) => `/audio/settings-tour/en/${key}.mp3`;
+const MUTE_KEY = "rr_tour_muted"; // shared with the main tour
 
 type Row = { key: string; title: string; icon: React.ReactNode; line: string; pose: string; iosOnly?: boolean };
 const ALL_ROWS: Row[] = [
   { key: "personal", title: "Personal information", icon: <User size={18} />, pose: "Rudy_punching_forward",
     line: "Your name, nickname and password live here. So does Delete Account, but please don't. I'd take it personally." },
-  { key: "notifications", title: "Options", icon: <Bell size={18} />, pose: "Rudy_walking",
-    line: "Push, email and voice alerts, how rude I start out, which voice reads to you, and Nice Reem Mode for when you need a gentler me. Most of what you can tweak lives here." },
+  { key: "reem", title: "Options: your Reem", icon: <SlidersHorizontal size={18} />, pose: "Rudy_walking",
+    line: "In Options, you set me up. Pick the mode I start in, and which voice reads your reminders out loud. Need a gentler me? Turn on Nice Reem Mode. On Premium, Rude Mode Always Unlocked skips the hold. Otherwise, once you open it, it stays open for 25 minutes." },
+  { key: "screens", title: "Options: your screens", icon: <LayoutGrid size={18} />, pose: "Rudy_relaxing_leaning",
+    line: "Also in Options: pick which screen the app opens on. Main, Quick, the Full page, or whatever you used last. And the backdrop: Light, Concrete Grey, or Auto, which follows your phone's dark mode." },
   { key: "display", title: "Text size and time zone", icon: <Type size={18} />, pose: "Rudy_sitting_upright",
     line: "Make the letters bigger and set your time zone, so I nudge you at the right hour and not at 3am." },
   { key: "language", title: "Language", icon: <Globe size={18} />, pose: "Rudy_smirk_content",
@@ -35,15 +41,29 @@ export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
   // step -1 = the question, 0..rows.length-1 = the rows, rows.length = the sign-off
   const [step, setStep] = useState(-1);
   useEffect(() => { if (isOpen) setStep(skipAsk ? 0 : -1); }, [isOpen, skipAsk]);
+  const [muted, setMuted] = useState(() => { try { return localStorage.getItem(MUTE_KEY) === "1"; } catch { return false; } });
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const voiceKey = step === -1 ? "ask" : step >= rows.length ? "done" : rows[step]?.key;
+  // each stop plays its clip; it stops on Next / Back / Cancel
+  useEffect(() => {
+    audio.current?.pause();
+    if (!isOpen || muted || !voiceKey) return;
+    const a = new Audio(VOICE_SRC(voiceKey));
+    audio.current = a;
+    a.play().catch(() => {});
+    return () => { a.pause(); };
+  }, [isOpen, muted, voiceKey]);
+  const toggleMute = () => { const m = !muted; setMuted(m); try { localStorage.setItem(MUTE_KEY, m ? "1" : "0"); } catch {} };
+  const retryVoice = () => { const a = audio.current; if (a && a.paused && !muted && a.currentTime === 0) a.play().catch(() => {}); };
   if (!isOpen || typeof document === "undefined") return null;
 
   const end = rows.length;
   const asking = step === -1;
   const done = step === end;
   const line = asking
-    ? "Settings, the grown-up part. Want a quick walk-through, or are you happy to explore on your own?"
+    ? "Settings, the grown-up part. Want me to walk you through it, or are you happy to explore on your own?"
     : done
-    ? "That's the lot. We're pushing you to your best, but not pushing you into a locker. We motivate you to do the stuff you want to do and don't want to do. We're kind of obsessed."
+    ? "That's the lot. We push you to be your best, not into a locker. Now go make a reminder."
     : rows[step].line;
   const pose = asking ? "Rudy_confident_arms_crossed" : done ? "Rudy_thumbs_up_smile" : rows[step].pose;
 
@@ -51,7 +71,7 @@ export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
   const ghost: React.CSSProperties = { fontSize: 15, color: palette.brown, background: "none", border: `1.5px solid ${palette.gold}`, borderRadius: 10, padding: "9px 18px" };
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Reem's Settings tour"
+    <div role="dialog" aria-modal="true" aria-label="Reem's Settings tour" onPointerDown={retryVoice}
       style={{ position: "fixed", inset: 0, zIndex: 10000, background: palette.creamLight, display: "flex", flexDirection: "column", paddingTop: "calc(env(safe-area-inset-top) + 10px)", paddingBottom: "calc(env(safe-area-inset-bottom) + 14px)" }}>
       <style>{`@keyframes rudyEntrance{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}`}</style>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px 6px" }}>
@@ -60,9 +80,14 @@ export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
             <div key={i} style={{ height: 6, width: i === step ? 22 : 8, borderRadius: 3, background: i === step ? palette.gold : i < step ? palette.green : palette.lineLight, transition: "all .25s" }} />
           ))}
         </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={toggleMute} aria-label={muted ? "Turn Reem's voice on" : "Mute Reem"} style={{ display: "flex", alignItems: "center", padding: "6px 6px", color: palette.textMuted, background: "none", border: "none" }}>
+          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+        </button>
         <button onClick={onClose} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: palette.textMuted, background: "none", border: "none", padding: "6px 4px" }}>
           Cancel tour <X size={16} />
         </button>
+        </div>
       </div>
       <div style={{ padding: "0 16px 6px", fontSize: 12, color: palette.textFaint }}>Demo</div>
 
