@@ -30,7 +30,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { usePaywallGate } from "@/components/PaywallGate";
 import RoseSpinner from "@/components/RoseSpinner";
 // The pieces of this screen live in ./reminder-form/
-import { formSchema, QUICK_TIMES, getFreeReminderCount, type ReminderFormData as FormData } from "./reminder-form/schema";
+import { formSchema, QUICK_TIMES, getFreeReminderCount, MESSAGE_MAX, type ReminderFormData as FormData } from "./reminder-form/schema";
 import { reminderExtras, fetchMotivationalQuote } from "./reminder-form/payload";
 import { useReminderAttachments } from "./reminder-form/useReminderAttachments";
 import { useCreateReminder } from "./reminder-form/useCreateReminder";
@@ -480,11 +480,20 @@ export default function ReminderForm({
         <FormItem data-tour="title">
           <FormLabel className={hideLabel ? "sr-only" : "app-widget-label"}>{tr("form.whatDoYouNeedTo")}</FormLabel>
           <FormControl>
-            <Input
-              placeholder={tr("form.writeYourReminderHere")}
-              className="border-2 focus-visible:ring-0 rounded-[14px] h-[61px] py-3 app-input rr-lined"
-              {...field}
-            />
+            <div className="relative">
+              <Input
+                placeholder={tr("form.writeYourReminderHere")}
+                className="border-2 focus-visible:ring-0 rounded-[14px] h-[61px] py-3 app-input rr-lined"
+                maxLength={MESSAGE_MAX}
+                {...field}
+              />
+              {/* about two sentences max: a small counter shows up only near the limit (no layout change) */}
+              {(field.value?.length ?? 0) >= MESSAGE_MAX - 30 && (
+                <span className={cn("rr-count", (field.value?.length ?? 0) >= MESSAGE_MAX && "rr-count-full")} aria-live="polite">
+                  {field.value?.length ?? 0}/{MESSAGE_MAX}
+                </span>
+              )}
+            </div>
           </FormControl>
           <FormMessage />
         </FormItem>

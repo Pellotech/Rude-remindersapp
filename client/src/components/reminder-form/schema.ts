@@ -5,7 +5,8 @@ import { Zap, Crown, Bot, User, Heart } from "lucide-react";
 import { formValueToInstant } from "@/lib/timeZone";
 
 export const formSchema = z.object({
-  originalMessage: z.string().min(1, "Message is required"),
+  // about two sentences (Dec 23): reminders are meant to be short and punchy
+  originalMessage: z.string().min(1, "Message is required").max(150),
   context: z.string().optional(),
   scheduledFor: z.string().optional(), // Made optional since multi-day doesn't use this
   rudenessLevel: z.number().min(1).max(5),
@@ -89,3 +90,6 @@ export const getFreeReminderCount = () => {
 export const incrementFreeReminderCount = () => {
   try { localStorage.setItem(FREE_REMINDER_STORAGE_KEY, String(getFreeReminderCount() + 1)); } catch {}
 };
+
+/** Most characters a reminder can have: about two sentences. The server enforces the same limit. */
+export const MESSAGE_MAX = 150;

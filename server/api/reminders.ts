@@ -104,6 +104,11 @@ export function registerRemindersRoutes(app: Express) {
       // Older app versions don't send ?tz=, so fall back to hints in the body.
       noteClientZone(req.body?.timeZone, clientLocalTime);
 
+      // About two sentences max (Dec 23), same as the app's box
+      if (typeof originalMessage === 'string' && originalMessage.trim().length > 150) {
+        return res.status(400).json({ error: "Keep it short: a reminder can be up to 150 characters (about two sentences).", code: 'MESSAGE_TOO_LONG' });
+      }
+
       // Content safety check — covers both the multi-day and single-day paths
       // below since it runs before either. See moderationService.ts for what's
       // blocked and why it fails open rather than closed.

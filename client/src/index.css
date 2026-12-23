@@ -660,6 +660,8 @@ html .app-input.rr-lined {
   font-size: 1.0625rem; /* a touch bigger than before (1rem), in the app's normal font; still follows Text Size */
   color: rgb(var(--app-note-ink));
 }
+html .rr-count { position: absolute; right: 10px; bottom: 4px; font-size: 10px; font-weight: 600; pointer-events: none; color: rgb(var(--app-note-ink) / .5); }
+html .rr-count-full { color: rgb(var(--app-ruler-warn)); }
 html .app-input.rr-lined::placeholder { color: rgb(var(--app-note-ink) / .45); }
 html .app-create-btn { background-color: rgb(var(--app-create-button)); border-color: rgb(var(--app-create-button-border)); color: rgb(var(--app-create-button-text)); }
 html .app-create-btn:hover { background-color: rgb(var(--app-create-button-hover)); color: rgb(var(--app-create-button-text)); }
