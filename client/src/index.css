@@ -657,7 +657,7 @@ html .app-input.rr-lined {
     repeating-linear-gradient(180deg, transparent 0 19px, rgb(var(--app-note-line)) 19px 20px);
   background-position: 0 0, 0 1px;
   padding-left: 36px;
-  font-size: 17px; /* a touch bigger than before (16px), in the app's normal font */
+  font-size: 1.0625rem; /* a touch bigger than before (1rem), in the app's normal font; still follows Text Size */
   color: rgb(var(--app-note-ink));
 }
 html .app-input.rr-lined::placeholder { color: rgb(var(--app-note-ink) / .45); }
