@@ -361,5 +361,21 @@
     "pieceRemind": "Ingatkan aku untuk",
     "pieceWhen": "Kapan",
     "pieceExtras": "Ekstra"
+  },
+  "sheet": {
+    "gotItDone": "Sudah 👊",
+    "later": "Nanti kukabari",
+    "didnt": "Tidak kulakukan.",
+    "more": "Lainnya",
+    "less": "Sedikit",
+    "otherResponses": "Respons Reem lainnya",
+    "voiceNote": "Catatan suara",
+    "photos": "Foto",
+    "quote": "Kutipan",
+    "details": "Detail",
+    "setFor": "Untuk",
+    "mode": "Mode",
+    "play": "Putar",
+    "playing": "Memutar..."
   }
 }

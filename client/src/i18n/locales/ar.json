@@ -362,5 +362,21 @@
     "pieceRemind": "ذكّرني بـ",
     "pieceWhen": "متى",
     "pieceExtras": "إضافات"
+  },
+  "sheet": {
+    "gotItDone": "أنجزتها 👊",
+    "later": "سأخبرك لاحقاً",
+    "didnt": "لم أفعلها.",
+    "more": "المزيد",
+    "less": "أقل",
+    "otherResponses": "ردود ريم الأخرى",
+    "voiceNote": "ملاحظة صوتية",
+    "photos": "الصور",
+    "quote": "اقتباس",
+    "details": "التفاصيل",
+    "setFor": "موعدها",
+    "mode": "الوضع",
+    "play": "تشغيل",
+    "playing": "يعمل..."
   }
 }

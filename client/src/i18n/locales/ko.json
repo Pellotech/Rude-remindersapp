@@ -361,5 +361,21 @@
     "pieceRemind": "알려 줄 일",
     "pieceWhen": "언제",
     "pieceExtras": "추가"
+  },
+  "sheet": {
+    "gotItDone": "해냈어 👊",
+    "later": "나중에 알려줄게",
+    "didnt": "못 했어.",
+    "more": "더 보기",
+    "less": "접기",
+    "otherResponses": "림의 다른 답변",
+    "voiceNote": "음성 메모",
+    "photos": "사진",
+    "quote": "명언",
+    "details": "자세히",
+    "setFor": "예정",
+    "mode": "모드",
+    "play": "재생",
+    "playing": "재생 중..."
   }
 }

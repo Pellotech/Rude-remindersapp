@@ -363,5 +363,21 @@
     "pieceRemind": "Remind me to",
     "pieceWhen": "When",
     "pieceExtras": "Extras"
+  },
+  "sheet": {
+    "gotItDone": "Got it done 👊",
+    "later": "Let you know later",
+    "didnt": "Didn't do it.",
+    "more": "More",
+    "less": "Less",
+    "otherResponses": "Reem's other responses",
+    "voiceNote": "Voice note",
+    "photos": "Photos",
+    "quote": "Quote",
+    "details": "Details",
+    "setFor": "Set for",
+    "mode": "Mode",
+    "play": "Play",
+    "playing": "Playing..."
   }
 }

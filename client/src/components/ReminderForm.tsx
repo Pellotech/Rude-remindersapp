@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { RudenessSlider } from "./RudenessSlider";
 import { RudenessCanvas } from "./RudenessCanvas";
+import { useModeCanvas, lookFor } from "@/lib/modeCanvas";
 import { Card, CardContent } from "@/components/ui/card";
 import { BookDatePicker } from "./BookDatePicker";
 import { format } from "date-fns";
@@ -559,10 +560,15 @@ export default function ReminderForm({
     </Button>
   );
 
+  // Height of the mode picture comes from the console's "Mode pictures" page (on iPad it scales up)
+  const { data: modeCanvas } = useModeCanvas();
+  const isTabletWide = typeof window !== "undefined" && window.innerWidth >= 768;
+  const modePicHeight = Math.round(lookFor(modeCanvas?.settings, externalRudenessLevel ?? 3).height * (isTabletWide ? 1.4 : 1));
+
   // The page's mode reel with its picture (Main widget 1, and the Mini "Mode" window)
   const modeWidget = rudenessSlot ? (
     <div className="space-y-3">
-      <div className="rolodex-top-slot" style={{ height: "clamp(120px, 19vh, 190px)" }}>
+      <div className="rolodex-top-slot" style={{ height: modePicHeight }}>
         <RudenessCanvas level={externalRudenessLevel ?? 3} />
       </div>
       <div className={widgetClass} data-tour="slider">{rudenessSlot}</div>

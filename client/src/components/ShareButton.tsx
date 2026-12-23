@@ -18,6 +18,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import logoImage from "@assets/reems_logo_trimmed.png";
+import { useModeCanvas, pictureSrc } from "@/lib/modeCanvas";
+import { RUDENESS_LABELS, RUDENESS_COLORS } from "./RudenessSlider";
 import type { Reminder } from "@shared/schema";
 import { getRudyAvatarSrc } from "@/lib/rudyAvatar";
 import { ItHitToggle } from "./ItHitToggle";
@@ -97,8 +99,15 @@ export function ShareButton({
     5: 'white',
   };
 
+  // Hero card: the picture of the reminder's mode across the top (from the console's "Mode pictures")
+  const { data: modeCanvas } = useModeCanvas();
+  const heroSrc = pictureSrc(rudenessLevel, modeCanvas?.pictures);
+  const modeLabel = RUDENESS_LABELS.find((l) => l.level === rudenessLevel);
+  const modeColor = RUDENESS_COLORS[rudenessLevel] ?? palette.gold;
+  const moreResponses = (responses as string[]).filter((r) => r && r !== rudeMessage).slice(0, 2);
+
   const preloadImages = async (): Promise<void> => {
-    const imageUrls: string[] = [logoImage];
+    const imageUrls: string[] = [logoImage, heroSrc];
     
     if (attachments && attachments.length > 0) {
       attachments.forEach((att: string) => {
@@ -151,7 +160,7 @@ export function ShareButton({
       await new Promise(resolve => setTimeout(resolve, 100));
       
       const canvas = await html2canvas(cardRef.current, {
-        backgroundColor: palette.gold,
+        backgroundColor: null, // the card's own rounded corners stay clean
         scale: 3,
         useCORS: true,
         allowTaint: true,
@@ -384,115 +393,31 @@ export function ShareButton({
           </button>
 
           <div ref={scrollRef} data-share-scroll className="flex-1 min-h-0 overflow-y-auto">
-          <div 
+          {/* Hero card, 4:5 (1080 × 1350 once captured at 3×). html2canvas can't draw CSS masks or
+              blur, so the picture melts into the card with a gradient layer on top instead. */}
+          <div
             ref={cardRef}
-            className="rounded-2xl overflow-hidden"
-            style={{ 
-              backgroundColor: palette.gold,
-              padding: "16px"
-            }}
+            className="rr-share-card"
+            style={{ ["--rr-mode" as any]: modeColor }}
           >
-            <div className="bg-app-white rounded-2xl p-4 shadow-lg">
-              <div className="flex items-center justify-center mb-3">
-                <img
-                  src={logoImage}
-                  alt="Rude Box Reminders"
-                  className="h-12 w-auto"
-                  crossOrigin="anonymous"
-                />
-              </div>
-
-              <div className="flex justify-center mb-3">
-                <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-reem-gold bg-reem-cream p-1">
-                  <img
-                    src={getRudyAvatarSrc(rudenessLevel)}
-                    alt="Rudy"
-                    className="w-full h-full object-contain"
-                    crossOrigin="anonymous"
-                  />
+            <div className="rr-share-hero">
+              <img src={heroSrc} alt="" crossOrigin="anonymous" />
+              <div className="rr-share-hero-fade" />
+              <span className="rr-share-tag">{modeLabel?.emoji} {tr(`rudeness.l${rudenessLevel}`)}</span>
+            </div>
+            <div className="rr-share-text">
+              <h2 className="rr-share-title">{reminderTitle}</h2>
+              {rudeMessage && <p className="rr-share-msg">{rudeMessage}</p>}
+              {moreResponses.length > 0 && (
+                <div className="rr-share-more">
+                  {moreResponses.map((r, i) => <p key={i}>{r}</p>)}
                 </div>
-              </div>
-
-              <div className="text-center mb-3">
-                <h2 className="text-lg font-bold text-app-gray-900 leading-tight">{reminderTitle}</h2>
-                <Badge
-                  className="mt-1 text-xs"
-                  style={{
-                    backgroundColor: rudenessColors[rudenessLevel] ?? palette.gold,
-                    color: rudenessTextColors[rudenessLevel] ?? 'white',
-                  }}
-                >
-                  Rudeness Level {rudenessLevel}
-                </Badge>
-              </div>
-
-              <div className="space-y-3">
-                {rudeMessage && (
-                  <div className="p-3 rounded-lg bg-app-gray-50 border-l-4 border-app-gray-400">
-                    <p className="text-sm font-medium text-app-gray-800">{rudeMessage}</p>
-                  </div>
-                )}
-
-                {responses.length > 1 && (
-                  <div className="space-y-2">
-                    <Label className="text-xs font-medium text-app-gray-500">Response Variations</Label>
-                    {displayResponses.map((response: string, index: number) => (
-                      <div 
-                        key={index}
-                        className="p-2 rounded-lg flex items-start justify-between bg-app-gray-50 border-l-4 border-app-gray-400"
-                      >
-                        <p className="text-xs text-app-gray-700 flex-1">{response}</p>
-                        <Badge variant="outline" className="ml-2 text-tiny px-1.5 py-0">
-                          {index + 1}
-                        </Badge>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {motivationalQuote && (
-                  <div className="p-2 rounded-lg bg-app-blue-50 border-l-4 border-app-blue-500">
-                    <p className="text-xs italic text-app-blue-800">{quoteForDisplay(motivationalQuote)}</p>
-                  </div>
-                )}
-
-                <ItHitToggle
-                  reminderId={reminder?.id}
-                  hitConfirmed={reminder?.hitConfirmed}
-                  hitAt={reminder?.hitAt}
-                />
-
-                {attachments && attachments.length > 0 && (
-                  <div className="flex gap-1.5 overflow-x-auto">
-                    {attachments.slice(0, 4).map((attachment: string, index: number) => {
-                      const isImage = isImagePath(attachment);
-                      const imageSrc = getImageSrc(attachment);
-                      return (
-                        <div key={index} className="flex-shrink-0 w-14 h-14 rounded border overflow-hidden">
-                          {isImage ? (
-                            <img src={imageSrc} alt={`Attachment ${index + 1}`} className="w-full h-full object-cover" crossOrigin="anonymous" />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-app-gray-100 text-app-gray-500">
-                              <span className="text-sm">📁</span>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {scheduledTime && (
-                  <div className="flex items-center gap-1 text-xs text-app-gray-500">
-                    <Clock className="h-3 w-3" />
-                    <span>{scheduledTime}</span>
-                  </div>
-                )}
-              </div>
-              
-              <p className="text-tiny text-app-gray-400 text-center mt-3 pt-2 border-t border-app-gray-100">
-                rudeboxreminders.com
-              </p>
+              )}
+              {motivationalQuote && <p className="rr-share-quote">{quoteForDisplay(motivationalQuote)}</p>}
+            </div>
+            <div className="rr-share-foot">
+              <img src={logoImage} alt="Bold Box Reminders" crossOrigin="anonymous" />
+              <span>{scheduledTime}</span>
             </div>
           </div>
           </div>

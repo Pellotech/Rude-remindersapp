@@ -361,5 +361,21 @@
     "pieceRemind": "リマインド内容",
     "pieceWhen": "いつ",
     "pieceExtras": "おまけ"
+  },
+  "sheet": {
+    "gotItDone": "やった 👊",
+    "later": "あとで報告",
+    "didnt": "やらなかった",
+    "more": "もっと見る",
+    "less": "閉じる",
+    "otherResponses": "リームのほかの返事",
+    "voiceNote": "ボイスメモ",
+    "photos": "写真",
+    "quote": "名言",
+    "details": "詳細",
+    "setFor": "予定",
+    "mode": "モード",
+    "play": "再生",
+    "playing": "再生中..."
   }
 }

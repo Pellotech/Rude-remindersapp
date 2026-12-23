@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { useModeCanvas, lookFor, pictureSrc, fadeMask, sharpMask, type ModeLookSettings } from "@/lib/modeCanvas";
 import { RUDENESS_COLORS } from "./RudenessSlider";
 import { CANVAS_SCENES as SCENES } from "@/config/rudenessCanvas";
 
@@ -38,29 +39,71 @@ const S = {
 } as const;
 
 
-// Cutouts: soften only the left and right borders, so a character or dummy cut off by the picture's edge melts away instead of ending in a hard line.
-const SIDE_FADE = "linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%)";
-
-// Soft edge for room scenes: the picture melts into whatever is behind it.
-const FEATHER = `radial-gradient(ellipse ${S.featherWidth}% ${S.featherWidth}% at 50% 50%, #000 ${S.featherSolid}%, rgba(0,0,0,.5) ${(S.featherSolid + 100) / 2}%, transparent 100%)`;
-
 interface RudenessCanvasProps {
   /** Current rudeness level (1–5). */
   level: number;
+  /** Console preview: use these look settings instead of the saved ones. */
+  lookOverride?: ModeLookSettings;
+  /** Console preview: use these pictures (level → image URL) instead of the saved ones. */
+  pictureOverride?: Record<number, string>;
+  /** Draw the area this tall instead of the saved height (the faint copy under widgets 3 and 4). */
+  fill?: boolean;
 }
 
-export function RudenessCanvas({ level }: RudenessCanvasProps) {
+const MASK = (m: string): React.CSSProperties =>
+  m ? ({ WebkitMaskImage: m, maskImage: m, WebkitMaskComposite: "source-in", maskComposite: "intersect" } as any) : {};
+
+/**
+ * Each picture sits in its own box (its real shape), at the bottom of the area.
+ * Edge blur: a blurred copy underneath and a sharp copy on top that melts into it near the
+ * picture's own edges, so the edges go soft and fuzzy instead of ending in a hard frame.
+ * Then the whole thing can fade out (oval or straight-edged). All of it comes from the
+ * console's "Mode pictures" page (lib/modeCanvas.ts).
+ */
+export function RudenessCanvas({ level, lookOverride, pictureOverride }: RudenessCanvasProps) {
   const [missing, setMissing] = useState<Record<number, boolean>>({});
+  const [ratio, setRatio] = useState<Record<number, number>>({});
+  const { data } = useModeCanvas();
+  const settings = lookOverride ?? data?.settings;
+  const box = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 340, h: 160 });
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const calc = () => setSize({ w: el.clientWidth || 340, h: el.clientHeight || 160 });
+    calc();
+    const ro = new ResizeObserver(calc);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
-    <div className="relative h-full w-full" style={{ maxWidth: S.maxWidthPx }} aria-hidden="true">
+    <div ref={box} className="relative h-full w-full" style={{ maxWidth: S.maxWidthPx }} aria-hidden="true">
       {SCENES.map((s) => {
         const active = s.level === level;
         const color = RUDENESS_COLORS[s.level];
-        const fade = active
+        const L = lookFor(settings, s.level);
+        const src = pictureOverride?.[s.level] ?? pictureSrc(s.level, data?.pictures);
+        const ar = ratio[s.level] || 1680 / 944;
+        const pw = Math.min(size.w, size.h * ar) * (L.zoom / 100);
+        const ph = pw / ar;
+        const fade = fadeMask(L);
+        const shadow = L.shadow ? "drop-shadow(0 6px 10px rgba(0,0,0,.18))" : "";
+        const trans = active
           ? `opacity ${S.fadeInMs}ms ease-out ${S.fadeInDelayMs}ms, filter ${S.fadeInMs}ms ease-out ${S.fadeInDelayMs}ms, transform ${S.fadeInMs + 200}ms ease-out ${S.fadeInDelayMs}ms, visibility 0s`
           // after the fade-out, switch the picture fully off (visibility) so its blurred layers aren't kept alive
           : `opacity ${S.fadeOutMs}ms ease-in, filter ${S.fadeOutMs}ms ease-in, transform ${S.fadeOutMs}ms ease-in, visibility 0s linear ${S.fadeOutMs}ms`;
+        const img = (style: React.CSSProperties) => (
+          <img
+            src={src}
+            alt=""
+            draggable={false}
+            onLoad={(e) => { const t = e.currentTarget; if (t.naturalWidth && t.naturalHeight) setRatio((r) => (r[s.level] ? r : { ...r, [s.level]: t.naturalWidth / t.naturalHeight })); }}
+            onError={() => setMissing((m) => ({ ...m, [s.level]: true }))}
+            className="absolute inset-0 h-full w-full select-none"
+            style={{ objectFit: "fill", ...style }}
+          />
+        );
         return (
           <div
             key={s.level}
@@ -71,32 +114,24 @@ export function RudenessCanvas({ level }: RudenessCanvasProps) {
               visibility: active ? "visible" : "hidden",
               filter: active ? "blur(0px)" : `blur(${S.mistBlurPx}px)`,
               transform: active ? "scale(1)" : "scale(1.04)",
-              transition: fade,
+              transition: trans,
             }}
           >
-            {s.kind === "cutout" && (
-              // light tint of the slider colour. The gradient fades to nothing by itself, so no blur filter is
-              // needed (a big blur layer drew stripes in scroll mode on the phone).
+            {s.kind === "cutout" && L.tint > 0 && (
+              // light glow of the mode colour behind see-through pictures (no blur filter: it drew stripes on phones)
               <div
                 className="absolute inset-[1%]"
                 style={{
-                  background: `radial-gradient(ellipse closest-side at 50% 55%, color-mix(in srgb, ${color} ${S.tintStrength}%, white) 0%, color-mix(in srgb, ${color} ${Math.round(S.tintStrength * 0.8)}%, white) 25%, color-mix(in srgb, ${color} ${Math.round(S.tintStrength / 2)}%, white) 55%, color-mix(in srgb, ${color} ${Math.round(S.tintStrength / 4)}%, white) 80%, transparent 100%)`,
+                  background: `radial-gradient(ellipse closest-side at 50% 55%, color-mix(in srgb, ${color} ${L.tint}%, white) 0%, color-mix(in srgb, ${color} ${Math.round(L.tint * 0.8)}%, white) 25%, color-mix(in srgb, ${color} ${Math.round(L.tint / 2)}%, white) 55%, color-mix(in srgb, ${color} ${Math.round(L.tint / 4)}%, white) 80%, transparent 100%)`,
                   opacity: 0.85,
+                  ...MASK(fade),
                 }}
               />
             )}
-            <img
-              src={s.src}
-              alt=""
-              draggable={false}
-              onError={() => setMissing((m) => ({ ...m, [s.level]: true }))}
-              className="absolute inset-0 h-full w-full select-none object-contain object-bottom"
-              style={
-                s.kind === "room"
-                  ? { WebkitMaskImage: FEATHER, maskImage: FEATHER }
-                  : { filter: "drop-shadow(0 6px 10px rgba(0,0,0,.18))", WebkitMaskImage: SIDE_FADE, maskImage: SIDE_FADE }
-              }
-            />
+            <div style={{ position: "absolute", left: "50%", bottom: -L.y, width: pw, height: ph, marginLeft: -pw / 2, ...MASK(fade) }}>
+              {L.blur > 0 && img({ filter: `blur(${L.blur}px) ${shadow}` })}
+              {img(L.blur > 0 ? MASK(sharpMask(L)) : shadow ? { filter: shadow } : {})}
+            </div>
           </div>
         );
       })}

@@ -362,5 +362,21 @@
     "pieceRemind": "Recuérdame",
     "pieceWhen": "Cuándo",
     "pieceExtras": "Extras"
+  },
+  "sheet": {
+    "gotItDone": "Hecho 👊",
+    "later": "Te aviso luego",
+    "didnt": "No lo hice.",
+    "more": "Más",
+    "less": "Menos",
+    "otherResponses": "Otras respuestas de Reem",
+    "voiceNote": "Nota de voz",
+    "photos": "Fotos",
+    "quote": "Cita",
+    "details": "Detalles",
+    "setFor": "Para",
+    "mode": "Modo",
+    "play": "Reproducir",
+    "playing": "Sonando..."
   }
 }

@@ -393,6 +393,12 @@ export const appColors = {
   keepTapeLabel:       { cream: "#E4C485", grey: "#CCCCCC" },
   keepCard:            { cream: "#FFF9EF", grey: "#F2F2F2" }, // quote card
   keepEdge:            { cream: "#C9A063", grey: "#9A9A9A" },
+  // ── Reminder pop-up (bottom sheet) ─────────────────────────────────────────
+  sheetBg:             { cream: "#FFFBF3", grey: "#F2F2F2" },
+  sheetInk:            { cream: "#1A1A1A", grey: "#111111" },
+  sheetSoft:           { cream: "#5A4A3A", grey: "#555555" }, // time, details, quote
+  sheetLine:           { cream: "#F0E6D2", grey: "#DDDDDD" },
+  sheetAccent:         { cream: "#A07840", grey: "#666666" }, // More, section titles
   // ── Pop-up style picker + Newspaper pop-up (dev only for now) ─────────────
   styTile:             { cream: "#FFF9EF", grey: "#F2F2F2" },
   styTileBorder:       { cream: "#E3D6B8", grey: "#CCCCCC" },

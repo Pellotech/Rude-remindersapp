@@ -362,5 +362,21 @@
     "pieceRemind": "मुझे याद दिलाएँ",
     "pieceWhen": "कब",
     "pieceExtras": "एक्स्ट्रा"
+  },
+  "sheet": {
+    "gotItDone": "कर दिया 👊",
+    "later": "बाद में बताऊँगा",
+    "didnt": "नहीं किया।",
+    "more": "और",
+    "less": "कम",
+    "otherResponses": "रीम के और जवाब",
+    "voiceNote": "वॉइस नोट",
+    "photos": "फ़ोटो",
+    "quote": "कोट",
+    "details": "विवरण",
+    "setFor": "समय",
+    "mode": "मोड",
+    "play": "चलाएँ",
+    "playing": "चल रहा है..."
   }
 }

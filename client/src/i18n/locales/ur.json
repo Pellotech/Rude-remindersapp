@@ -361,5 +361,21 @@
     "pieceRemind": "مجھے یاد دلائیں",
     "pieceWhen": "کب",
     "pieceExtras": "اضافی"
+  },
+  "sheet": {
+    "gotItDone": "کر لیا 👊",
+    "later": "بعد میں بتاؤں گا",
+    "didnt": "نہیں کیا۔",
+    "more": "مزید",
+    "less": "کم",
+    "otherResponses": "ریم کے اور جواب",
+    "voiceNote": "وائس نوٹ",
+    "photos": "تصاویر",
+    "quote": "اقتباس",
+    "details": "تفصیل",
+    "setFor": "وقت",
+    "mode": "موڈ",
+    "play": "چلائیں",
+    "playing": "چل رہا ہے..."
   }
 }

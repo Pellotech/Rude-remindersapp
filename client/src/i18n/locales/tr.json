@@ -361,5 +361,21 @@
     "pieceRemind": "Bana hatırlat",
     "pieceWhen": "Ne zaman",
     "pieceExtras": "Ekstralar"
+  },
+  "sheet": {
+    "gotItDone": "Hallettim 👊",
+    "later": "Sonra söylerim",
+    "didnt": "Yapmadım.",
+    "more": "Daha fazla",
+    "less": "Daha az",
+    "otherResponses": "Reem'in diğer cevapları",
+    "voiceNote": "Sesli not",
+    "photos": "Fotoğraflar",
+    "quote": "Alıntı",
+    "details": "Ayrıntılar",
+    "setFor": "Zamanı",
+    "mode": "Mod",
+    "play": "Oynat",
+    "playing": "Oynatılıyor..."
   }
 }

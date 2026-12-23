@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, Users, Send, Crown, Gauge, ToggleLeft, ThumbsUp, UserCog, ScrollText,
-  Lock, LogOut, Loader2, Shield, Search, Clock, LayoutGrid, FlaskConical, BarChart3,
+  Lock, LogOut, Loader2, Shield, Search, Clock, LayoutGrid, FlaskConical, BarChart3, Image as ImageIcon,
 } from "lucide-react";
 import { apiRequest, setAuthToken, clearAuthToken, getAuthToken } from "@/lib/queryClient";
 import { apiErrorText } from "@/lib/admin";
@@ -15,6 +15,7 @@ import { AdminHits } from "@/components/admin/AdminHits";
 import { DevWhitelist } from "@/components/dev/DevWhitelist";
 import { AppPages } from "./AppPages";
 import { ReminderLab } from "./ReminderLab";
+import { ModePictures } from "./ModePictures";
 
 const GOLD = palette.gold;
 const SESSION_KEY = "dev_space_session";
@@ -478,6 +479,7 @@ export default function AdminApp() {
     { id: "flags", label: "Feature flags", icon: ToggleLeft, perm: "flags", group: "System", render: () => <AdminFeatureFlags /> },
     { id: "apppages", label: "App pages", icon: LayoutGrid, perm: "apppages", group: "App", render: () => <AppPages /> },
     { id: "lab", label: "Reminder lab", icon: FlaskConical, perm: "apppages", group: "App", render: () => <ReminderLab /> },
+    { id: "modepics", label: "Mode pictures", icon: ImageIcon, perm: "modepics", group: "App", render: () => <ModePictures /> },
     { id: "staff", label: "Staff", icon: UserCog, perm: "staff", group: "System", render: () => <StaffPage /> },
     { id: "audit", label: "Audit log", icon: ScrollText, perm: "audit", group: "System", render: () => <AuditPage /> },
   ];

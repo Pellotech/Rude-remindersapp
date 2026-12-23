@@ -362,5 +362,21 @@
     "pieceRemind": "Erinnere mich an",
     "pieceWhen": "Wann",
     "pieceExtras": "Extras"
+  },
+  "sheet": {
+    "gotItDone": "Erledigt 👊",
+    "later": "Sag ich dir später",
+    "didnt": "Nicht gemacht.",
+    "more": "Mehr",
+    "less": "Weniger",
+    "otherResponses": "Reems andere Antworten",
+    "voiceNote": "Sprachnotiz",
+    "photos": "Fotos",
+    "quote": "Zitat",
+    "details": "Details",
+    "setFor": "Geplant für",
+    "mode": "Modus",
+    "play": "Abspielen",
+    "playing": "Spielt..."
   }
 }

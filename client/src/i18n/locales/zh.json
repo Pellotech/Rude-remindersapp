@@ -361,5 +361,21 @@
     "pieceRemind": "提醒我",
     "pieceWhen": "时间",
     "pieceExtras": "附加"
+  },
+  "sheet": {
+    "gotItDone": "搞定了 👊",
+    "later": "晚点告诉你",
+    "didnt": "没做到。",
+    "more": "更多",
+    "less": "收起",
+    "otherResponses": "Reem 的其他回复",
+    "voiceNote": "语音备注",
+    "photos": "照片",
+    "quote": "名言",
+    "details": "详情",
+    "setFor": "时间",
+    "mode": "模式",
+    "play": "播放",
+    "playing": "播放中..."
   }
 }

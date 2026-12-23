@@ -361,5 +361,21 @@
     "pieceRemind": "Напомни мне",
     "pieceWhen": "Когда",
     "pieceExtras": "Дополнительно"
+  },
+  "sheet": {
+    "gotItDone": "Сделано 👊",
+    "later": "Скажу позже",
+    "didnt": "Не сделал.",
+    "more": "Ещё",
+    "less": "Меньше",
+    "otherResponses": "Другие ответы Рима",
+    "voiceNote": "Голосовая заметка",
+    "photos": "Фото",
+    "quote": "Цитата",
+    "details": "Подробности",
+    "setFor": "Время",
+    "mode": "Режим",
+    "play": "Слушать",
+    "playing": "Играет..."
   }
 }
