@@ -28,6 +28,7 @@ export function QuickReminder({ onPick }: { onPick: (option: (typeof QUICK_TIMES
     >
       <div
         ref={quickReminderRef}
+        data-tour="quick-timer"
         style={{ scrollMarginBottom: platformInfo.isAndroid ? 170 : 120 }}
       >
       <CollapsibleTrigger asChild>

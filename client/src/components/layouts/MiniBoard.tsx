@@ -143,6 +143,7 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
               key={p.id}
               type="button"
               className={cn("rr-mini-piece", `rr-mini-${p.id}`)}
+              data-tour={`piece-${p.id}`}
               style={{ left: G.box.x, top: G.box.y, width: G.box.w, height: G.box.h, clipPath: `path('${d}')`, WebkitClipPath: `path('${d}')` } as any}
               onClick={() => onOpen(p.id)}
               aria-label={`${p.label}: ${String(tr("layout.tapToOpen"))}`}
@@ -175,7 +176,7 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
           onClick={(e) => { if (e.target === e.currentTarget && openId) onBack(openId); }}
         >
           {pieces.map((p) => (
-            <div key={p.id} role="dialog" aria-modal="true" aria-label={p.label} className="rr-mini-window" style={{ display: p.id === openId ? "flex" : "none" }}>
+            <div key={p.id} data-tour={`win-${p.id}`} role="dialog" aria-modal="true" aria-label={p.label} className="rr-mini-window" style={{ display: p.id === openId ? "flex" : "none" }}>
               <div className="rr-mini-window-bar">
                 <button type="button" className="rr-mini-back" onClick={() => onBack(p.id)}>‹ {tr("settingsLanding.back")}</button>
                 <span className="rr-mini-window-title">{p.label}</span>

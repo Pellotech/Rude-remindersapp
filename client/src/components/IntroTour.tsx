@@ -1,12 +1,17 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, X, Volume2, VolumeX } from "lucide-react";
 import { palette, appColor } from "@/lib/theme";
 import { useNotificationContext } from "@/components/NotificationProvider";
 import { RUDENESS_COLORS, REEL_ORDER } from "@/components/RudenessSlider";
 
 /**
- * IntroTour — Reem takes over the REAL Main page. He walks in from the side, the rest of the screen
+ * IntroTour — Reem takes over the REAL Main (puzzle) screen and talks you through it out loud
+ * (ElevenLabs voice "Reem voice on point", clips in client/public/audio/tour/en/01–12.mp3).
+ * He opens the real pieces, spins the real wheel, types into the real box and flips the real date book,
+ * then shows the Quick screen, the screen switcher and the two Bank tabs.
+ *
+ * Older notes: Reem takes over the REAL Main page. He walks in from the side, the rest of the screen
  * dims, and he scrolls the real widgets, types into the real box, flips the real date book and moves
  * the real slider. Touches are blocked while he talks. At the end the real reminder pop-up shows a pretend
  * reminder (nothing is saved), and everything he touched is put back.
@@ -69,39 +74,80 @@ const deckIndexOf = (el: Element) => {
   return c ? Array.from(document.querySelectorAll(".rolodex-card")).indexOf(c) : -1;
 };
 
-type Step = { line: string; pose: string; at?: "above" | "below"; target?: string; act?: () => Promise<void> | void; next?: string; ask?: boolean; spanDown?: boolean };
+type Step = {
+  line: string; pose: string; voice: number; at?: "above" | "below"; target?: string;
+  /** the spotlight moves along these [selector, from ms] while the step runs */
+  targets?: [string, number][];
+  act?: () => Promise<void> | void; next?: string; ask?: boolean; spanDown?: boolean;
+  /** the Main piece whose window this step opens (other windows are closed first) */
+  win?: "mode" | "remind" | "when" | "extras";
+  /** the pretend reminder pops up; Reem only talks (no bubble) */
+  popup?: boolean;
+};
 
-// The three home screens: flash Mini and Quick for a moment, then back to Main (the rest of the tour uses Main)
+// ── the voice ──
+const VOICE_SRC = (n: number) => `/audio/tour/en/${String(n).padStart(2, "0")}.mp3`;
+const MUTE_KEY = "rr_tour_muted";
+const readMuted = () => { try { return localStorage.getItem(MUTE_KEY) === "1"; } catch { return false; } };
+
+// ── Main (puzzle) pieces: open one window, close the open one (Done keeps what Reem did) ──
+const openWindow = () => q('[data-tour^="win-"][style*="display: flex"]');
+const closeWindow = async () => { const w = openWindow(); if (w) { (w.querySelector(".rr-mini-done") as HTMLElement | null)?.click(); await sleep(350); } };
+const openPiece = async (id: string) => {
+  if (openWindow()?.getAttribute("data-tour") === `win-${id}`) return;
+  await closeWindow();
+  q(`[data-tour="piece-${id}"]`)?.click();
+  await sleep(450);
+};
+
+// The other two screens: Quick stays up for its step; the switcher step flashes Quick and the Full page
 let peekToken = 0;
-const peek = (v: "mini" | "quick" | null) => window.dispatchEvent(new CustomEvent("rr-tour-peek", { detail: v }));
+const peek = (v: "main" | "quick" | null) => window.dispatchEvent(new CustomEvent("rr-tour-peek", { detail: v }));
+const showQuick = () => { ++peekToken; peek("quick"); };
 const showLayouts = async () => {
   const me = ++peekToken;
-  for (const v of ["mini", "quick"] as const) {
+  await sleep(2600); // "Main is the puzzle…"
+  for (const [v, ms] of [["quick", 2200], ["main", 2600]] as const) {
     if (me !== peekToken) return;
     peek(v);
-    await sleep(1800);
+    await sleep(ms);
   }
   if (me === peekToken) peek(null);
 };
 const STEPS: Step[] = [
-  { pose: "Rudy_confident_arms_crossed", line: "Hi, I'm Reem, and I'm so glad you're here. Give me a minute and I'll show you around. Hands off, though. I've got this." },
-  { pose: "Rudy_leaning", target: '[data-tour="layouts"]', spanDown: true, act: showLayouts,
-    line: "Three ways to make a reminder: Main, Quick and the Full page. Tap a little phone up top to switch any time." },
-  { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(4),
-    line: "Spin this to pick my mode. Sympathy in the middle, Bold on the right, Sarcastic on the left. Keep spinning left and you might find something your mother warned you about. Your call, and you can change it any time." },
-  { pose: "Rudy_standing_arms_crossed_sideways", at: "above", target: '[data-tour="title"]', act: typeReminder,
-    line: "Tell me what you need a nudge about. I'll type something your cat would care about." },
-  { pose: "Rudy_leaning", at: "below", target: '[data-tour="date"]', act: pickDate,
-    line: "Now pick a day and time in the date book. Flip, tap Select, and a stamp lands when you're locked in. Satisfying, right?" },
-  { pose: "Rudy_sitting_bench", at: "below", target: '[data-tour="extras"]',
-    line: "Voice, photos and quotes live here. Add a photo and I'll show it to you when it's time. A little motivation never hurt." },
-  { pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Create it",
-    line: "Now hit Create. Go on, you've got this. I'll wait. Not for long." },
-  { pose: "Rudy_smirk_content",
-    line: "We motivate you to do the stuff you want to do and don't want to do. We're kind of obsessed." },
-  { pose: "Rudy_idle_smile", ask: true,
-    line: "Do you want to continue on to the Settings part, or is that too much for your attention to handle? I know you have to go on to another boring app soon." },
+  { voice: 1, pose: "Rudy_confident_arms_crossed",
+    line: "Hey, I'm Reem. Welcome to Bold Box Reminders. Give me one minute and I'll show you around. Hands off, though… I've got this." },
+  { voice: 2, pose: "Rudy_leaning", at: "below", target: ".rr-mini-board",
+    line: "This is your Main screen. Four pieces make one reminder. Fill them in, lock it in, done." },
+  { voice: 3, pose: "Rudy_relaxing_leaning", at: "above", win: "mode", target: '[data-tour="win-mode"]', act: () => moveSlider(4),
+    line: "First, my mode. Spin the wheel to pick how I talk to you, from sweet Sympathy all the way to Bold. Keep spinning left and you'll find Rude Mode. You've been warned." },
+  { voice: 4, pose: "Rudy_standing_arms_crossed_sideways", at: "above", win: "remind", target: '[data-tour="win-remind"]', act: typeReminder,
+    line: "Next, tell me what you need a nudge about. Keep it short. Two sentences, tops." },
+  { voice: 5, pose: "Rudy_leaning", at: "above", win: "when", target: '[data-tour="win-when"]', act: pickDate,
+    line: "Pick a day and a time in the date book. You can plan up to seven days out. When the stamp lands, you're locked in." },
+  { voice: 6, pose: "Rudy_sitting_bench", at: "above", win: "extras", target: '[data-tour="win-extras"]',
+    line: "Extras is where voice, photos and quotes live. Add a photo and I'll show it to you when it's time." },
+  { voice: 7, pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Lock it in",
+    line: "Then hit Lock it in. Go on, I'll wait. Not for long." },
+  { voice: 8, pose: "Rudy_smirk_content", popup: true,
+    line: "That's me showing up. Pull it up for more, and tell me if you got it done. Be honest." },
+  { voice: 9, pose: "Rudy_leaning", at: "above", act: showQuick,
+    targets: [['[data-tour="quick-card"]', 0], ['[data-tour="quick-timer"]', 5600]],
+    line: "In a hurry? This is the Quick screen. Mode, words, time, all on one card. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, play with it." },
+  { voice: 10, pose: "Rudy_leaning", target: '[data-tour="layouts"]', spanDown: true, act: showLayouts,
+    line: "Up top are your three screens. Main is the puzzle, Quick is the fast lane, and the Full page has everything spread out. Switch any time, and press and hold one to make it your favourite." },
+  { voice: 11, pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="tabs"]',
+    line: "Reminder Bank keeps every reminder you've set. Stats Bank shows how you're really doing." },
+  { voice: 12, pose: "Rudy_idle_smile", ask: true,
+    line: "We help you do the stuff you want to do, and the stuff you don't. Want me to show you Settings too?" },
 ];
+// where the spotlight is right now (some steps move it partway through)
+const targetOf = (s: Step, ms: number) => {
+  if (!s.targets) return s.target;
+  let sel = s.targets[0][0];
+  for (const [t, from] of s.targets) if (ms >= from) sel = t;
+  return sel;
+};
 
 interface IntroTourProps { isOpen: boolean; onClose: () => void; onSettings?: () => void }
 
@@ -114,6 +160,9 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   // Reem's stage, same as the side Reem: he walks in, talks, and walks back out
   const [stage, setStage] = useState<"walkIn" | "talking" | "walkOut">("walkIn");
   const saved = useRef<{ title: string; level: number } | null>(null);
+  const [muted, setMuted] = useState(readMuted);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const stepStart = useRef(0);
   const notif = useNotificationContext() as any;
 
   // ── start / finish: take over, then put everything back ──
@@ -127,6 +176,8 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
     const t = setTimeout(() => setStage("talking"), 700);
     return () => {
       clearTimeout(t);
+      audio.current?.pause();
+      void closeWindow();
       const s = saved.current;
       const el = titleInput();
       if (el && s) setInputValue(el, s.title);
@@ -142,10 +193,14 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
     if (!isOpen) return;
     let stop = false;
     const s = STEPS[step];
+    stepStart.current = Date.now();
     (async () => {
-      const el = s.target ? q(s.target) : null;
+      if (s.popup) return;
+      if (s.win) await openPiece(s.win); else await closeWindow();
+      const sel = targetOf(s, 0);
+      const el = sel ? q(sel) : null;
       if (el) { const k = deckIndexOf(el); if (k >= 0) window.dispatchEvent(new CustomEvent("rr-deck-go", { detail: k })); }
-      await sleep(800);
+      await sleep(s.win ? 350 : 800);
       if (!stop) await s.act?.();
     })();
     return () => { stop = true; peekToken++; peek(null); };
@@ -158,7 +213,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
     let prevEl: Element | null = null;
     let prevTop = 0;
     const tick = () => {
-      const sel = STEPS[step].target;
+      const sel = targetOf(STEPS[step], Date.now() - stepStart.current);
       const el = sel ? q(sel) : null;
       const r = el ? el.getBoundingClientRect() : null;
       if (r && el) {
@@ -179,6 +234,22 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [isOpen, step]);
+
+  // ── Reem's voice: each step plays its clip once he's talking (stops on Next / Back / Cancel) ──
+  useEffect(() => {
+    if (!isOpen || stage !== "talking" || muted) { audio.current?.pause(); return; }
+    const a = new Audio(VOICE_SRC(STEPS[step].voice));
+    audio.current?.pause();
+    audio.current = a;
+    a.play().catch(() => {}); // a phone that blocks it plays it on the next tap (see onPointerDown below)
+    return () => { a.pause(); };
+  }, [isOpen, step, stage, muted]);
+  const toggleMute = () => {
+    const m = !muted;
+    setMuted(m);
+    try { localStorage.setItem(MUTE_KEY, m ? "1" : "0"); } catch {}
+  };
+  const retryVoice = () => { const a = audio.current; if (a && a.paused && !muted && a.currentTime === 0) a.play().catch(() => {}); };
 
   if (!isOpen || typeof document === "undefined") return null;
   // while the pretend reminder is showing, keep a clear Finish button on top of it
@@ -204,19 +275,20 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
       voiceCharacter: "default", hitConfirmed: false, hitAt: null, motivationalQuote: null, completed: false,
     };
     notif?.showNotification?.(fake);
-    for (let i = 0; i < 20 && !document.querySelector("[role=dialog]"); i++) await sleep(150);
-    while (document.querySelector("[role=dialog]")) await sleep(250);
-    setStep(STEPS.length - 2);
+    for (let i = 0; i < 20 && !document.querySelector('[role=dialog]:not([data-tour^="win-"])'); i++) await sleep(150);
+    while (document.querySelector('[role=dialog]:not([data-tour^="win-"])')) await sleep(250);
+    audio.current?.pause();
+    setStep((n) => n + 1);
     setHidden(false);
   };
   // walk out like the side Reem (flipped, same speed), then really close
   const finish = (after?: () => void) => { setStage("walkOut"); setTimeout(() => { onClose(); after?.(); }, 550); };
   const next = () => {
     if (last) finish();
-    else if (step === STEPS.length - 3) void showPopup();
+    else if (STEPS[step + 1]?.popup) { setStep(step + 1); void showPopup(); }
     else setStep(step + 1);
   };
-  const back = () => { if (step > 0) setStep(step - 1); };
+  const back = () => { let n = step - 1; while (n > 0 && STEPS[n].popup) n--; if (n >= 0) setStep(n); };
 
   const edge = RUDENESS_COLORS[sliderLevel()] || appColor("reemCardEdge");
   // Where Reem stands: beside the thing he's describing (above or below it), or the usual top-left spot
@@ -234,7 +306,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   const ghost: React.CSSProperties = { fontSize: 15, color: appColor("tourGhostText"), background: appColor("tourGhost"), border: `1.5px solid ${appColor("tourGhostBorder")}`, borderRadius: 10, padding: "9px 18px" };
 
   return createPortal(
-    <div style={{ position: "fixed", inset: 0, zIndex: 10000, touchAction: "none", userSelect: "none" }} aria-label="Reem's tour">
+    <div style={{ position: "fixed", inset: 0, zIndex: 10000, touchAction: "none", userSelect: "none" }} aria-label="Reem's tour" onPointerDown={retryVoice}>
       <style>{`@keyframes rudyEntrance{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}`}</style>
 
       {/* dim everything except the part Reem is talking about; touches stop here */}
@@ -252,9 +324,14 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
             <div key={i} style={{ height: 6, width: i === step ? 22 : 8, borderRadius: 3, background: i === step ? palette.gold : i < step ? palette.green : "rgba(255,255,255,.45)", transition: "all .25s" }} />
           ))}
         </div>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <button onClick={toggleMute} aria-label={muted ? "Turn Reem's voice on" : "Mute Reem"} style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 34, height: 30, color: appColor("tourCancelText"), background: appColor("tourCancel"), border: "none", borderRadius: 14 }}>
+          {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+        </button>
         <button onClick={() => finish()} aria-label="Cancel tour" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, color: appColor("tourCancelText"), background: appColor("tourCancel"), border: "none", borderRadius: 14, padding: "6px 12px" }}>
           Cancel tour <X size={16} />
         </button>
+        </div>
       </div>
 
       {/* Reem: the same walk-in, figure and speech bubble as the side Reem (see .reem-pop in index.css) */}

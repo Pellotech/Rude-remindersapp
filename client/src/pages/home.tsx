@@ -114,9 +114,9 @@ export default function Home({ isPremium }: HomeProps) {
     setHomeLayout(v); setLastLayout(v); setActiveTab("create");
     fireEvent(`layout_${v}` as RudyEventType); // Reem reacts to the switch
   };
-  // The guided tour points at the Main widgets, so Main shows while it runs
+  // The guided tour walks the Main puzzle screen (Mini), so it shows while the tour runs
   const [tourRunning, setTourRunning] = useState(false);
-  // the tour flashes Mini and Quick for a moment on its "three screens" step
+  // the tour shows Quick and flashes the Full page on its screens steps
   const [tourPeek, setTourPeek] = useState<HomeLayout | null>(null);
   useEffect(() => {
     const on = () => setTourRunning(true), off = () => { setTourRunning(false); setTourPeek(null); };
@@ -435,7 +435,7 @@ export default function Home({ isPremium }: HomeProps) {
             !isPremium ? () => setLocation("/subscribe") : undefined
           }
           className={isPremium ? undefined : "mb-3 sm:mb-4"}
-          layout={tourPeek ?? (showIntro || tourReplay || tourRunning ? "main" : homeLayout)}
+          layout={tourPeek ?? (showIntro || tourReplay || tourRunning ? "mini" : homeLayout)}
           onLayoutChange={changeLayout}
         />
 
@@ -454,7 +454,7 @@ export default function Home({ isPremium }: HomeProps) {
             <CreateTooltip onDismiss={createTooltip.dismiss} />
           )}
 
-          <TabsList className="grid w-full grid-cols-3 overflow-x-auto flex-shrink-0 app-page-tabs">
+          <TabsList data-tour="tabs" className="grid w-full grid-cols-3 overflow-x-auto flex-shrink-0 app-page-tabs">
             <TabsTrigger
               value="create"
               className="reem-tight-tab flex items-center gap-2 app-page-tab"
@@ -492,7 +492,7 @@ export default function Home({ isPremium }: HomeProps) {
                 />
               }
               bottomInset={bannerShown ? (isAndroid ? 112 : 120) : (isAndroid ? 60 : 80)}
-              layout={tourPeek ?? (showIntro || tourReplay || tourRunning ? "main" : homeLayout)}
+              layout={tourPeek ?? (showIntro || tourReplay || tourRunning ? "mini" : homeLayout)}
               onRudenessRestore={(lvl) => { (window as any).__rrQuietModeUntil = Date.now() + 1500; setBadgeRudenessLevel(lvl); }}
               onRudyEvent={fireEvent}
               onReminderCreated={() => {

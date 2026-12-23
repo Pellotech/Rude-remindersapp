@@ -833,7 +833,7 @@ export default function ReminderForm({
         {/* Quick: one widget — mode reel (titled "Quick") · what · day chips + time ruler · summary — then Lock it in */}
         {layout === "quick" && (
           <div className="space-y-3" style={{ paddingBottom: bottomInset }}>
-            <div className={`${widgetClass} space-y-3 rr-quick-card`}>
+            <div className={`${widgetClass} space-y-3 rr-quick-card`} data-tour="quick-card">
               {isValidElement(rudenessSlot) ? cloneElement(rudenessSlot as any, { title: String(tr("layout.quick")) }) : rudenessSlot}
               {renderMessageField(true)}
               {isDevAccount && (
