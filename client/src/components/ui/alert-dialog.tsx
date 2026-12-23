@@ -21,7 +21,10 @@ const AlertDialogOverlay = React.forwardRef<
     )}
     {...props}
     ref={ref}
-  />
+  >
+    {/* Tapping outside the box closes it, the same as Cancel */}
+    <AlertDialogPrimitive.Cancel aria-hidden="true" tabIndex={-1} className="absolute inset-0 w-full h-full cursor-default bg-transparent border-0 p-0" />
+  </AlertDialogPrimitive.Overlay>
 ))
 AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName
 

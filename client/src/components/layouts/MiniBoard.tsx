@@ -10,7 +10,7 @@
 // Every piece is cut from the same grid with an even gap (the seam) between neighbours,
 // and its contents are clipped to its own outline, so nothing can spill over another piece.
 // Tapping a piece opens its real widget in a centred window (Back = throw away, Done = keep).
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { tr } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -115,6 +115,20 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
   const { H, geo } = layout(W, k, g);
   const open = pieces.find((p) => p.id === openId) || null;
 
+  // While a window is open, the page behind it must not scroll (iPhone ignores overflow:hidden alone,
+  // so the page is pinned in place and put back exactly where it was on close)
+  useEffect(() => {
+    if (!openId) return;
+    const y = window.scrollY;
+    const b = document.body.style;
+    const prev = { position: b.position, top: b.top, left: b.left, right: b.right, width: b.width, overflow: b.overflow };
+    b.position = "fixed"; b.top = `-${y}px`; b.left = "0"; b.right = "0"; b.width = "100%"; b.overflow = "hidden";
+    return () => {
+      Object.assign(b, prev);
+      window.scrollTo(0, y);
+    };
+  }, [openId]);
+
   return (
     <div className="rr-mini">
       <div className="rr-mini-top">
@@ -153,7 +167,13 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
 
       {/* The windows: each real widget stays mounted (hidden) so it keeps its state */}
       {createPortal(
-        <div className={cn("rr-mini-backdrop", open && "rr-mini-backdrop-on")} aria-hidden={!open} style={{ paddingBottom: Math.max(16, bottomInset) }}>
+        <div
+          className={cn("rr-mini-backdrop", open && "rr-mini-backdrop-on")}
+          aria-hidden={!open}
+          style={{ paddingBottom: Math.max(16, bottomInset) }}
+          // Tapping outside the window = Back (nothing changed in it is kept)
+          onClick={(e) => { if (e.target === e.currentTarget && openId) onBack(openId); }}
+        >
           {pieces.map((p) => (
             <div key={p.id} role="dialog" aria-modal="true" aria-label={p.label} className="rr-mini-window" style={{ display: p.id === openId ? "flex" : "none" }}>
               <div className="rr-mini-window-bar">

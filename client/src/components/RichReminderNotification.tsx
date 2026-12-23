@@ -119,7 +119,7 @@ export function RichReminderNotification({
   if (getPopupStyle(reminder.id) === "newspaper") {
     const when = reminder.scheduledFor ? toZoned(reminder.scheduledFor) : new Date();
     return (
-      <Dialog open={isOpen} onOpenChange={onClose}>
+      <Dialog open={isOpen} onOpenChange={(o) => { if (!o) onClose(); }}>
         <DialogContent className="max-w-md p-0 bg-transparent border-0 shadow-none overflow-visible" style={{ maxHeight: dialogMaxHeight }}>
           <DialogHeader className="sr-only"><DialogTitle>{reminder.title}</DialogTitle></DialogHeader>
           <div className="rr-news rr-news-spin" style={{ maxHeight: dialogMaxHeight }}>
@@ -146,7 +146,7 @@ export function RichReminderNotification({
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={(o) => { if (!o) onClose(); }}>
       <DialogContent
         className="max-w-md p-0 overflow-hidden flex flex-col bg-app-white border-[6px] border-reem-gold rounded-[16px]"
         style={{ maxHeight: dialogMaxHeight }}
