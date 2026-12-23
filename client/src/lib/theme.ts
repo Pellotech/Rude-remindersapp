@@ -176,10 +176,10 @@ export const appColors = {
   featureTabFrame:     { cream: "#C9A063", grey: "#4A4A4A" },
   featureTabSplit:     { cream: "#B8904F", grey: "#808080" }, // line between tabs
   featureTab:          { cream: "#C9A063", grey: "#4A4A4A" },
-  featureTabText:      { cream: "#1A1A1A", grey: "#000000" },
+  featureTabText:      { cream: "#1A1A1A", grey: "#FDF3E3" }, // grey look: cream letters (black was hard to read)
   featureTabHover:     { cream: "#B8904F", grey: "#5E5E5E" },
   featureTabOn:        { cream: "#A07840", grey: "#555555" },
-  featureTabOnText:    { cream: "#1A1A1A", grey: "#FFFFFF" }, // also the little bar under it
+  featureTabOnText:    { cream: "#1A1A1A", grey: "#FFFFFF" }, // also the little bar under it (grey look: white when selected)
 
   // ── Page tabs (the three tabs on the main page) ────────────────────────────
   pageTabsBg:          { cream: "#F9FAFB", grey: "#808080" },
