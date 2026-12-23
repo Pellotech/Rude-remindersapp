@@ -79,10 +79,28 @@ export function ModePictures() {
   const groups = useMemo(() => Array.from(new Set(SLIDERS.map((s) => s.group))), []);
   const dirty = JSON.stringify(draft) !== JSON.stringify(data?.settings);
 
+  // Don't lose tuned settings: warn before leaving the page while there are unsaved changes
+  useEffect(() => {
+    if (!dirty) return;
+    const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", h);
+    return () => window.removeEventListener("beforeunload", h);
+  }, [dirty]);
+
   if (isLoading || !draft) return <Loader2 className="h-6 w-6 animate-spin" style={{ color: GOLD }} />;
 
   return (
     <div className="space-y-3">
+      {/* The sliders only change this preview until saved: make that impossible to miss */}
+      {dirty && (
+        <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-3" style={{ background: GOLD, color: palette.ink }}>
+          <span className="text-sm font-semibold">Unsaved changes. The app still shows the old look until you save.</span>
+          <button onClick={() => save.mutate()} disabled={save.isPending} className="flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-bold" style={{ background: palette.ink, color: GOLD }}>
+            {save.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save for everyone
+          </button>
+        </div>
+      )}
+      {msg && !dirty && <div className="rounded-xl px-4 py-2 text-sm" style={{ ...card, color: palette.uiLabel4 }}>{msg}</div>}
       {/* Mode picker (reel order) */}
       <div className="flex flex-wrap gap-1 rounded-xl p-1" style={card}>
         {REEL_ORDER.map((l) => (
