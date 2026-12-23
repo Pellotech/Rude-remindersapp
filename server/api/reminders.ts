@@ -116,6 +116,13 @@ export function registerRemindersRoutes(app: Express) {
           categories: moderationResult.categories,
           stage: 'input',
         });
+        // Self-harm: no telling-off. A caring note and where to get help, right away.
+        if (moderationResult.categories.some((c) => c.startsWith('self-harm'))) {
+          return res.status(400).json({
+            error: "Hey, it sounds like you might be going through something really heavy. You don't have to deal with it alone. If you're in Canada or the US, call or text 988 any time. Anywhere else, findahelpline.com lists free, confidential lines. If you're in danger right now, call your local emergency number.",
+            code: 'CONTENT_SELF_HARM',
+          });
+        }
         return res.status(400).json({
           error: "This reminder can't be created because it may reference harmful or illegal content. Please rephrase it.",
           code: 'CONTENT_BLOCKED',
@@ -496,6 +503,25 @@ export function registerRemindersRoutes(app: Express) {
         delete (validatedData as any).originalMessage;
         delete (validatedData as any).rudenessLevel;
         delete (validatedData as any).title;
+      }
+      const newWords = [(validatedData as any).originalMessage, (validatedData as any).title].filter(Boolean).join('\n');
+      if (newWords) {
+        const { moderationService } = await import('../services/moderationService');
+        const mod = await moderationService.checkContent(newWords);
+        if (mod.flagged) {
+          slog.warn('content_blocked', { userId, categories: mod.categories, stage: 'edit' });
+            // Self-harm: no telling-off. A caring note and where to get help, right away.
+            if (mod.categories.some((c: string) => c.startsWith('self-harm'))) {
+              return res.status(400).json({
+                error: "Hey, it sounds like you might be going through something really heavy. You don't have to deal with it alone. If you're in Canada or the US, call or text 988 any time. Anywhere else, findahelpline.com lists free, confidential lines. If you're in danger right now, call your local emergency number.",
+                code: 'CONTENT_SELF_HARM',
+              });
+            }
+          return res.status(400).json({
+            error: "This reminder can't be saved because it may reference harmful or illegal content. Please rephrase it.",
+            code: 'CONTENT_BLOCKED',
+          });
+        }
       }
       const reminder = await storage.updateReminder(req.params.id, userId, validatedData);
 

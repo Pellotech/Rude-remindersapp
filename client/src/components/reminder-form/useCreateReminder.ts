@@ -155,6 +155,12 @@ export function useCreateReminder({ isFreePlan, getAttachments, onReminderCreate
             description: errorData.error || `You've reached your reminder limit for this month. Your limit resets on ${errorData.resetDate || 'the 1st of next month'}.`,
             variant: "destructive",
           });
+        } else if (errorData?.code === 'CONTENT_SELF_HARM') {
+          toast({
+            title: "You don't have to do this alone 💛",
+            description: errorData.error || "If you're in Canada or the US, call or text 988 any time. Anywhere else, findahelpline.com lists free, confidential lines.",
+            duration: 20000,
+          });
         } else if (errorData?.code === 'CONTENT_BLOCKED') {
           toast({
             title: "Can't Create This Reminder",

@@ -26,6 +26,13 @@ const PAST: Record<string, string> = {
   find: "found", bring: "brought", read: "read", drive: "drove", sleep: "slept", put: "put", hit: "hit",
   give: "gave", leave: "left", tell: "told", think: "thought", swim: "swam", ring: "rang", sell: "sold",
   stop: "stopped", plan: "planned", drop: "dropped", shop: "shopped", text: "texted", study: "studied", try: "tried",
+  have: "had", be: "was", feel: "felt", keep: "kept", lose: "lost", say: "said", sit: "sat", spend: "spent",
+  stand: "stood", teach: "taught", win: "won", hold: "held", hear: "heard", fly: "flew", forget: "forgot",
+  begin: "began", build: "built", catch: "caught", choose: "chose", come: "came", cut: "cut", draw: "drew",
+  fall: "fell", fight: "fought", grow: "grew", hide: "hid", know: "knew", lead: "led", lend: "lent", let: "let",
+  light: "lit", mean: "meant", quit: "quit", ride: "rode", rise: "rose", set: "set", shake: "shook", shut: "shut",
+  sing: "sang", speak: "spoke", steal: "stole", stick: "stuck", throw: "threw", understand: "understood",
+  wake: "woke", wear: "wore", hug: "hugged", jog: "jogged", plug: "plugged", mop: "mopped", nap: "napped",
 };
 export function newsHeadline(title: string): string {
   const t = (title || "").trim().replace(/^(to|remember to|remind me to|don't forget to)\s+/i, "");

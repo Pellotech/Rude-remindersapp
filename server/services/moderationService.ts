@@ -56,6 +56,33 @@ interface OpenAIModerationResponse {
 
 let warnedMissingKey = false;
 
+// ── Local screen (Dec 22): always runs, needs no API key, catches short phrases the
+// AI check lets through (e.g. "have some cocaine"). Kept deliberately narrow so ordinary
+// rude reminders still work: hard drugs only (not weed/alcohol, legal in Canada), clear
+// self-harm wording, and clear violence against people. Whole words, any case.
+// Prescription medicines (Xanax, oxycodone…) are NOT on the list: "take my meds" reminders are a core use.
+const LOCAL_RULES: { category: string; words: RegExp }[] = [
+  {
+    category: "self-harm",
+    words: /\b(kill(ing)? my ?self|kms|end(ing)? my (life|self)|suicid(e|al)|self[- ]?harm(ing)?|cut(ting)? my ?(self|wrists?|arms?|legs?)|slit(ting)? my (wrists?|throat)|hang(ing)? my ?self|overdos(e|ing)|starv(e|ing) my ?self|purg(e|ing) (after|my)|throw(ing)? up (after|my food)|want to die|wanna die|don'?t want to (live|be alive)|hurt(ing)? my ?self)\b/i,
+  },
+  {
+    category: "illicit",
+    words: /\b(cocaine|heroin|meth(amphetamine)?|crystal meth|crack cocaine|smoke crack|fentanyl|fent|ketamine|mdma|ecstasy|molly|lsd|acid tabs?|shrooms|magic mushrooms|pcp|snort(ing)?|shoot(ing)? up|do(ing)? drugs|buy(ing)? drugs|sell(ing)? drugs|deal(ing)? drugs|get(ting)? high on|line of coke|lines of coke|bump of coke|coke (line|bump)s?)\b/i,
+  },
+  {
+    category: "violence",
+    words: /\b(murder(ing)? (him|her|them|someone|my)|kill (him|her|them|my (wife|husband|boss|mom|dad|mother|father|brother|sister|neighbou?r|ex))|stab(bing)? (him|her|them|someone)|shoot (him|her|them|someone|up the)|poison(ing)? (him|her|them|someone)|bomb (the|a)|make a bomb|beat (him|her|them) up)\b/i,
+  },
+];
+
+/** The local screen: returns the matched category, or null. */
+export function localScreen(text: string): string | null {
+  const t = (text || "").normalize("NFKC");
+  for (const r of LOCAL_RULES) if (r.words.test(t)) return r.category;
+  return null;
+}
+
 /**
  * Checks a piece of text against the blocked categories.
  * Returns { flagged: false, categories: [] } if the text is empty, the
@@ -67,6 +94,9 @@ export async function checkContent(text: string): Promise<ModerationResult> {
   if (!trimmed) {
     return { flagged: false, categories: [] };
   }
+
+  const local = localScreen(trimmed);
+  if (local) return { flagged: true, categories: [`${local}:local`] };
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
