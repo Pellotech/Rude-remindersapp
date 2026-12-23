@@ -11,22 +11,45 @@ export type BackdropTheme = "light" | "dark" | "auto";
  * picks up. Elements opt in with `dark:` classes (colours in lib/theme.ts,
  * concrete*), and inline-styled ones read the --cg-* variables in index.css.
  *
- * Auto goes by the time of day in the user's time zone (the manual one from
- * Settings if they set it): Concrete Grey from 7 PM to 7 AM, Light otherwise.
- * It re-checks every minute and when the app comes back to the front.
+ * Auto (changed Dec 22: in winter it stayed beige long after dark, because it waited for 7 PM):
+ *  - Concrete Grey whenever the phone itself is in Dark Mode (iPhone's own Automatic
+ *    appearance already follows sunset), and
+ *  - otherwise by the clock in the user's time zone, with the evening start moving with
+ *    the seasons: about 5 PM in Nov–Feb, 6 PM in Mar and Oct, 7:30 PM in Apr and Sep,
+ *    8:30 PM in May–Aug (northern half of the world; flipped for the southern half). Light from 7 AM.
+ * It re-checks every minute, when the app comes back to the front, and when the phone's
+ * Dark Mode changes.
  */
-export const AUTO_DARK_FROM_HOUR = 19; // 7 PM
 export const AUTO_DARK_UNTIL_HOUR = 7; // 7 AM
 
+// Evening start (hour, can be fractional) by month, northern hemisphere: Jan … Dec
+const EVENING_FROM = [17, 17, 18, 19.5, 20.5, 20.5, 20.5, 20.5, 19.5, 18, 17, 17];
+
+function southernHemisphere(): boolean {
+  // A rough guess from the time zone: these regions have their seasons the other way round
+  const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
+  return /^(Australia|Antarctica|Pacific\/Auckland|Pacific\/Chatham|America\/(Argentina|Santiago|Sao_Paulo|Montevideo|Asuncion|Punta_Arenas)|Africa\/(Johannesburg|Maputo|Harare|Lusaka|Windhoek|Gaborone|Maseru|Mbabane))/.test(tz);
+}
+
 export function isNightTime(now: Date = zonedNow()): boolean {
-  const h = now.getHours();
-  return h >= AUTO_DARK_FROM_HOUR || h < AUTO_DARK_UNTIL_HOUR;
+  let m = now.getMonth();
+  if (southernHemisphere()) m = (m + 6) % 12;
+  const h = now.getHours() + now.getMinutes() / 60;
+  return h >= EVENING_FROM[m] || h < AUTO_DARK_UNTIL_HOUR;
+}
+
+function phoneIsDark(): boolean {
+  try { return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false; } catch { return false; }
 }
 
 function resolveIsDark(theme: BackdropTheme): boolean {
   if (theme === "dark") return true;
   if (theme === "light") return false;
-  return isNightTime();
+  try {
+    return phoneIsDark() || isNightTime();
+  } catch {
+    return phoneIsDark();
+  }
 }
 
 let fadeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -74,12 +97,16 @@ export function useBackdropTheme() {
     };
     document.addEventListener("visibilitychange", handleVisible);
     window.addEventListener("focus", recheck);
+    // the phone switching Dark Mode on or off
+    const mq = (() => { try { return window.matchMedia("(prefers-color-scheme: dark)"); } catch { return null; } })();
+    mq?.addEventListener?.("change", recheck);
 
     return () => {
       window.removeEventListener("backdrop_theme_changed", handleThemeChanged);
       clearInterval(minuteTimer);
       document.removeEventListener("visibilitychange", handleVisible);
       window.removeEventListener("focus", recheck);
+      mq?.removeEventListener?.("change", recheck);
     };
   }, []);
 }
