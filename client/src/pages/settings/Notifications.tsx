@@ -240,7 +240,7 @@ export default function Notifications() {
                 <p className="text-white text-body-lg">Open on</p>
                 <p className="text-ui-label-2 text-note mt-0.5">Which home screen the app starts on. You can also long-press one of the three small phones on the home screen to pin it.</p>
                 <div className="mt-2 grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Open on">
-                  {([[null, "Last used"], ["main", "Main"], ["mini", "Mini"], ["quick", "Quick"]] as [HomeLayout | null, string][]).map(([v, label]) => (
+                  {([[null, "Last used"], ["quick", "Quick"], ["mini", "Mini"], ["main", "Main"]] as [HomeLayout | null, string][]).map(([v, label]) => (
                     <button
                       key={label}
                       type="button"

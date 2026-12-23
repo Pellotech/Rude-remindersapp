@@ -163,6 +163,8 @@ export default function ReminderForm({
   // Newspaper pop-up: dev accounts only for now (not in 1.3.0)
   const isDevAccount = isAdminEmail((user as any)?.email);
   const [popupStyle, setPopupStyleState] = useState<PopupStyle>("popup");
+  // the style choice slides out once you start writing, and tucks away again after a pick
+  const [styleTucked, setStyleTucked] = useState(false);
   const popupStyleRef = useRef<PopupStyle>("popup");
   popupStyleRef.current = popupStyle;
   const [openPiece, setOpenPiece] = useState<PieceId | null>(null);
@@ -254,6 +256,9 @@ export default function ReminderForm({
 
   const originalMessage = form.watch("originalMessage");
   const scheduledForValue = form.watch("scheduledFor");
+
+  // Dev style picker: cleared box (after saving or by hand) = it may slide out again next time
+  useEffect(() => { if (!originalMessage?.trim()) setStyleTucked(false); }, [originalMessage]);
 
   // Notify parent of title changes for Rudy widget reactions
   useEffect(() => {
@@ -789,7 +794,12 @@ export default function ReminderForm({
               {isValidElement(rudenessSlot) ? cloneElement(rudenessSlot as any, { title: String(tr("layout.quick")) }) : rudenessSlot}
               {renderMessageField(true)}
               {isDevAccount && (
-                <PopupStylePicker value={popupStyle} onChange={setPopupStyleState} text={originalMessage || ""} />
+                <PopupStylePicker
+                  open={!!originalMessage?.trim() && !styleTucked}
+                  value={popupStyle}
+                  onChange={(v) => { setPopupStyleState(v); setStyleTucked(true); }}
+                  text={originalMessage || ""}
+                />
               )}
               <TimeRuler
                 key={rulerKey}

@@ -86,7 +86,7 @@ const showLayouts = async () => {
 const STEPS: Step[] = [
   { pose: "Rudy_confident_arms_crossed", line: "Hi, I'm Reem, and I'm so glad you're here. Give me a minute and I'll show you around. Hands off, though. I've got this." },
   { pose: "Rudy_leaning", target: '[data-tour="layouts"]', spanDown: true, act: showLayouts,
-    line: "Three ways to make a reminder: Main, Mini and Quick. Tap a little phone up top to switch any time." },
+    line: "Three ways to make a reminder: Quick, Mini and the full Main page. Tap a little phone up top to switch any time." },
   { pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="slider"]', act: () => moveSlider(4),
     line: "Spin this to pick my mode. Sympathy in the middle, Bold on the right, Sarcastic on the left. Keep spinning left and you might find something your mother warned you about. Your call, and you can change it any time." },
   { pose: "Rudy_standing_arms_crossed_sideways", at: "above", target: '[data-tour="title"]', act: typeReminder,

@@ -41,7 +41,7 @@ export const palette = {
   green: "#22C55E",
   yellow: "#FDE047",
   orange: "#F97316",
-  slate: "#3F4A56",   // Bold Mode (dark slate grey)
+  slate: "#151515",   // Bold Mode (black)
 
   // ── Dark Settings screens (iPhone style) ──────────────────────────────────
   uiCard: "#1C1C1E",      // row / card background
