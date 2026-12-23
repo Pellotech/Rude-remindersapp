@@ -835,6 +835,8 @@ export default function ReminderForm({
               <input type="hidden" {...form.register("context")} />
             </div>
             {createButton(tr("layout.lockIn"))}
+            {/* Quick Reminder: only the words are needed (10s / 5m / 15m / 30m from now, no day or time) */}
+            <QuickReminder onPick={handleQuickReminder} />
           </div>
         )}
 
