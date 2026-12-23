@@ -3,8 +3,12 @@
 //   rr_layout_pin   – a pinned favourite ("" = open on the last one used)
 // Pinning: long-press a tiny phone in the header, or Settings → Options → Open on.
 export type HomeLayout = "main" | "mini" | "quick";
-// Order of the three tiny phones: Quick first (the new main page), then Mini, then Main (the full widget deck)
-export const HOME_LAYOUTS: HomeLayout[] = ["quick", "mini", "main"];
+// Order of the three tiny phones and their names (Dec 22):
+//   "mini"  = Main (the widget puzzle board) — first, the main page
+//   "quick" = Quick — second
+//   "main"  = Full page (the full widget deck) — third
+// (The ids stay as they were so saved choices keep working.)
+export const HOME_LAYOUTS: HomeLayout[] = ["mini", "quick", "main"];
 
 const LAST_KEY = "rr_layout_last";
 const PIN_KEY = "rr_layout_pin";
@@ -20,7 +24,7 @@ export function setPinnedLayout(v: HomeLayout | null) {
   window.dispatchEvent(new CustomEvent(LAYOUT_PIN_EVENT, { detail: v }));
 }
 export function getLastLayout(): HomeLayout {
-  try { const v = localStorage.getItem(LAST_KEY); return isLayout(v) ? v : "quick"; } catch { return "quick"; } // new users start on Quick
+  try { const v = localStorage.getItem(LAST_KEY); return isLayout(v) ? v : "mini"; } catch { return "mini"; } // new users start on Main (the puzzle board)
 }
 export function setLastLayout(v: HomeLayout) {
   try { localStorage.setItem(LAST_KEY, v); } catch {}

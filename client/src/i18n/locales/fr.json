@@ -323,12 +323,12 @@
       "positive": ["Toute chute n'est qu'un rebond qui attend de se produire.", "La chute ne te définit pas. Ce que tu fais ensuite, si."]
     },
     "layoutMain": {
-      "rude": ["La totale. Prends ton temps, j'imagine.", "Écran principal. Avec toutes les options."],
-      "positive": ["Écran principal. Tout ce qu'il te faut, ici.", "Retour à la vue complète. Faisons-en un bon."]
+      "rude": ["La totale. Prends ton temps, j'imagine.", "Page complète. Avec toutes les options."],
+      "positive": ["Page complète. Tout ce qu'il te faut, ici.", "Retour à la vue complète. Faisons-en un bon."]
     },
     "layoutMini": {
-      "rude": ["Mini. Même boulot, moins de défilement. Malin.", "Des pièces de puzzle. Essaie de n'en perdre aucune."],
-      "positive": ["Mini. Touche une pièce, remplis-la, verrouille.", "Tout sur une page. Propre et net."]
+      "rude": ["Écran principal. Même boulot, moins de défilement. Malin.", "Des pièces de puzzle. Essaie de n'en perdre aucune."],
+      "positive": ["Écran principal. Touche une pièce, remplis-la, verrouille.", "Tout sur une page. Propre et net."]
     },
     "layoutQuick": {
       "rude": ["Mode rapide. Tape, glisse, fini. Pas d'excuses.", "Pressé ? Tant mieux. Moi aussi."],
@@ -344,8 +344,8 @@
   },
   "layout": {
     "picker": "Disposition de l'accueil",
-    "main": "Principal",
-    "mini": "Mini",
+    "main": "Page complète",
+    "mini": "Principal",
     "quick": "Rapide",
     "pinned": "{{name}} s'ouvre en premier maintenant. Appui long à nouveau pour annuler.",
     "unpinned": "Retour à l'ouverture sur ton dernier écran.",

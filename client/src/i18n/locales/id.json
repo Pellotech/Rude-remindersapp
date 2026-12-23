@@ -322,12 +322,12 @@
       "positive": ["Setiap penurunan hanyalah pantulan yang menunggu terjadi.", "Penurunan tidak mendefinisikanmu. Yang kamu lakukan selanjutnya yang menentukan."]
     },
     "layoutMain": {
-      "rude": ["Tampilan lengkap. Santai saja, kurasa.", "Layar utama. Lengkap dengan semuanya."],
-      "positive": ["Layar utama. Semua yang kamu butuhkan di sini.", "Kembali ke tampilan penuh. Ayo buat yang bagus."]
+      "rude": ["Tampilan lengkap. Santai saja, kurasa.", "Halaman penuh. Lengkap dengan semuanya."],
+      "positive": ["Halaman penuh. Semua yang kamu butuhkan di sini.", "Kembali ke tampilan penuh. Ayo buat yang bagus."]
     },
     "layoutMini": {
-      "rude": ["Mini. Tugas sama, gulir lebih sedikit. Cerdik.", "Kepingan puzzle. Jangan sampai hilang satu."],
-      "positive": ["Mini. Ketuk kepingan, isi, kunci.", "Semua di satu halaman. Rapi."]
+      "rude": ["Layar utama. Tugas sama, gulir lebih sedikit. Cerdik.", "Kepingan puzzle. Jangan sampai hilang satu."],
+      "positive": ["Layar utama. Ketuk kepingan, isi, kunci.", "Semua di satu halaman. Rapi."]
     },
     "layoutQuick": {
       "rude": ["Mode cepat. Ketik, geser, beres. Tanpa alasan.", "Buru-buru? Bagus. Aku juga."],
@@ -343,8 +343,8 @@
   },
   "layout": {
     "picker": "Tata letak layar utama",
-    "main": "Utama",
-    "mini": "Mini",
+    "main": "Halaman penuh",
+    "mini": "Utama",
     "quick": "Cepat",
     "pinned": "{{name}} sekarang dibuka duluan. Tekan lama lagi untuk membatalkan.",
     "unpinned": "Kembali dibuka di layar terakhirmu.",

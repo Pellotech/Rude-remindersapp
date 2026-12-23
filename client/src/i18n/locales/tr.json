@@ -322,12 +322,12 @@
       "positive": ["Her düşüş, gerçekleşmeyi bekleyen bir sıçramadır.", "Düşüş seni tanımlamaz. Sonra ne yaptığın tanımlar."]
     },
     "layoutMain": {
-      "rude": ["Tam paket. Acele etme bakalım.", "Ana ekran. Her şeyiyle."],
-      "positive": ["Ana ekran. İhtiyacın olan her şey burada.", "Tam görünüme döndük. Güzel bir tane yapalım."]
+      "rude": ["Tam paket. Acele etme bakalım.", "Tam sayfa. Her şeyiyle."],
+      "positive": ["Tam sayfa. İhtiyacın olan her şey burada.", "Tam görünüme döndük. Güzel bir tane yapalım."]
     },
     "layoutMini": {
-      "rude": ["Mini. Aynı iş, daha az kaydırma. Akıllıca.", "Yapboz parçaları. Birini kaybetme."],
-      "positive": ["Mini. Bir parçaya dokun, doldur, kilitle.", "Her şey tek sayfada. Derli toplu."]
+      "rude": ["Ana ekran. Aynı iş, daha az kaydırma. Akıllıca.", "Yapboz parçaları. Birini kaybetme."],
+      "positive": ["Ana ekran. Bir parçaya dokun, doldur, kilitle.", "Her şey tek sayfada. Derli toplu."]
     },
     "layoutQuick": {
       "rude": ["Hızlı mod. Yaz, kaydır, bitti. Bahane yok.", "Acelen mi var? Güzel. Benim de."],
@@ -343,8 +343,8 @@
   },
   "layout": {
     "picker": "Ana ekran düzeni",
-    "main": "Ana",
-    "mini": "Mini",
+    "main": "Tam sayfa",
+    "mini": "Ana",
     "quick": "Hızlı",
     "pinned": "Artık önce {{name}} açılıyor. Geri almak için tekrar basılı tut.",
     "unpinned": "Yine son kullandığın ekranda açılacak.",

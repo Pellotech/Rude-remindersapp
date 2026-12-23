@@ -323,12 +323,12 @@
       "positive": ["Toda queda é só um impulso esperando acontecer.", "A queda não define você. O que você faz depois define."]
     },
     "layoutMain": {
-      "rude": ["O pacote completo. Sem pressa, né.", "Tela principal. Com todos os extras."],
-      "positive": ["Tela principal. Tudo o que você precisa, aqui.", "De volta à visão completa. Vamos fazer um bom."]
+      "rude": ["O pacote completo. Sem pressa, né.", "Página completa. Com todos os extras."],
+      "positive": ["Página completa. Tudo o que você precisa, aqui.", "De volta à visão completa. Vamos fazer um bom."]
     },
     "layoutMini": {
-      "rude": ["Mini. Mesmo trabalho, menos rolagem. Esperto.", "Peças de quebra-cabeça. Tente não perder nenhuma."],
-      "positive": ["Mini. Toque numa peça, preencha, feche.", "Tudo numa página. Limpo e organizado."]
+      "rude": ["Tela principal. Mesmo trabalho, menos rolagem. Esperto.", "Peças de quebra-cabeça. Tente não perder nenhuma."],
+      "positive": ["Tela principal. Toque numa peça, preencha, feche.", "Tudo numa página. Limpo e organizado."]
     },
     "layoutQuick": {
       "rude": ["Modo rápido. Digite, deslize, pronto. Sem desculpas.", "Com pressa? Ótimo. Eu também."],
@@ -344,8 +344,8 @@
   },
   "layout": {
     "picker": "Layout da tela inicial",
-    "main": "Principal",
-    "mini": "Mini",
+    "main": "Página completa",
+    "mini": "Principal",
     "quick": "Rápido",
     "pinned": "{{name}} abre primeiro agora. Pressione de novo para desfazer.",
     "unpinned": "Volta a abrir na sua última tela.",

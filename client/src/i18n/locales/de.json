@@ -323,12 +323,12 @@
       "positive": ["Jeder Einbruch ist nur ein Aufprall, der auf den Rebound wartet.", "Der Einbruch definiert dich nicht. Was du als Nächstes tust, schon."]
     },
     "layoutMain": {
-      "rude": ["Die volle Auswahl. Lass dir ruhig Zeit.", "Hauptbildschirm. Mit allem Drum und Dran."],
-      "positive": ["Hauptbildschirm. Alles, was du brauchst, hier.", "Zurück zur ganzen Ansicht. Machen wir eine gute."]
+      "rude": ["Die volle Auswahl. Lass dir ruhig Zeit.", "Ganze Seite. Mit allem Drum und Dran."],
+      "positive": ["Ganze Seite. Alles, was du brauchst, hier.", "Zurück zur ganzen Ansicht. Machen wir eine gute."]
     },
     "layoutMini": {
-      "rude": ["Mini. Gleicher Job, weniger Scrollen. Clever.", "Puzzleteile. Verlier bloß keins."],
-      "positive": ["Mini. Teil antippen, ausfüllen, festmachen.", "Alles auf einer Seite. Schön ordentlich."]
+      "rude": ["Hauptbildschirm. Gleicher Job, weniger Scrollen. Clever.", "Puzzleteile. Verlier bloß keins."],
+      "positive": ["Hauptbildschirm. Teil antippen, ausfüllen, festmachen.", "Alles auf einer Seite. Schön ordentlich."]
     },
     "layoutQuick": {
       "rude": ["Schnell. Tippen, schieben, fertig. Keine Ausreden.", "Eilig? Gut. Ich auch."],
@@ -344,8 +344,8 @@
   },
   "layout": {
     "picker": "Startbildschirm-Layout",
-    "main": "Haupt",
-    "mini": "Mini",
+    "main": "Ganze Seite",
+    "mini": "Haupt",
     "quick": "Schnell",
     "pinned": "{{name}} öffnet jetzt zuerst. Nochmal lange drücken zum Aufheben.",
     "unpinned": "Öffnet wieder auf deinem letzten Bildschirm.",

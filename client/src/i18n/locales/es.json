@@ -323,12 +323,12 @@
       "positive": ["Toda caída es un rebote esperando a pasar.", "La caída no te define. Lo que hagas después, sí."]
     },
     "layoutMain": {
-      "rude": ["Todo el despliegue. Tómate tu tiempo.", "Pantalla principal. Con todos los extras."],
-      "positive": ["Pantalla principal. Todo lo que necesitas, aquí.", "Vuelta a la vista completa. Hagamos uno bueno."]
+      "rude": ["Todo el despliegue. Tómate tu tiempo.", "Página completa. Con todos los extras."],
+      "positive": ["Página completa. Todo lo que necesitas, aquí.", "Vuelta a la vista completa. Hagamos uno bueno."]
     },
     "layoutMini": {
-      "rude": ["Mini. Mismo trabajo, menos scroll. Listo.", "Piezas de puzle. Intenta no perder ninguna."],
-      "positive": ["Mini. Toca una pieza, rellénala, fíjalo.", "Todo en una página. Limpio y ordenado."]
+      "rude": ["Pantalla principal. Mismo trabajo, menos scroll. Listo.", "Piezas de puzle. Intenta no perder ninguna."],
+      "positive": ["Pantalla principal. Toca una pieza, rellénala, fíjalo.", "Todo en una página. Limpio y ordenado."]
     },
     "layoutQuick": {
       "rude": ["Modo rápido. Escribe, desliza, listo. Sin excusas.", "¿Con prisa? Bien. Yo también."],
@@ -344,8 +344,8 @@
   },
   "layout": {
     "picker": "Diseño de inicio",
-    "main": "Principal",
-    "mini": "Mini",
+    "main": "Página completa",
+    "mini": "Principal",
     "quick": "Rápido",
     "pinned": "{{name}} se abre primero ahora. Mantén pulsado otra vez para deshacer.",
     "unpinned": "Vuelve a abrir en tu última pantalla.",

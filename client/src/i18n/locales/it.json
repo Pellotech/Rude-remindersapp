@@ -323,12 +323,12 @@
       "positive": ["Ogni calo è solo un rimbalzo in attesa di accadere.", "Il calo non ti definisce. Quello che fai dopo, sì."]
     },
     "layoutMain": {
-      "rude": ["Il pacchetto completo. Prenditela comoda.", "Schermata principale. Con tutti gli extra."],
-      "positive": ["Schermata principale. Tutto quello che serve, qui.", "Di nuovo la vista completa. Facciamone uno buono."]
+      "rude": ["Il pacchetto completo. Prenditela comoda.", "Pagina completa. Con tutti gli extra."],
+      "positive": ["Pagina completa. Tutto quello che serve, qui.", "Di nuovo la vista completa. Facciamone uno buono."]
     },
     "layoutMini": {
-      "rude": ["Mini. Stesso lavoro, meno scorrere. Furbo.", "Pezzi di puzzle. Cerca di non perderne uno."],
-      "positive": ["Mini. Tocca un pezzo, compilalo, fissalo.", "Tutto in una pagina. Pulito e ordinato."]
+      "rude": ["Schermata principale. Stesso lavoro, meno scorrere. Furbo.", "Pezzi di puzzle. Cerca di non perderne uno."],
+      "positive": ["Schermata principale. Tocca un pezzo, compilalo, fissalo.", "Tutto in una pagina. Pulito e ordinato."]
     },
     "layoutQuick": {
       "rude": ["Modalità veloce. Scrivi, scorri, fatto. Niente scuse.", "Di fretta? Bene. Anch'io."],
@@ -344,8 +344,8 @@
   },
   "layout": {
     "picker": "Layout della home",
-    "main": "Principale",
-    "mini": "Mini",
+    "main": "Pagina completa",
+    "mini": "Principale",
     "quick": "Veloce",
     "pinned": "Ora si apre prima {{name}}. Tieni premuto di nuovo per annullare.",
     "unpinned": "Torna ad aprirsi sull'ultima schermata.",
