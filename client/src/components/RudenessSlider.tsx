@@ -45,10 +45,10 @@ export const RUDE_ALWAYS_KEY = "rude_always_unlocked";
 export const RUDE_ALWAYS_EVENT = "rude_always_unlocked_changed";
 /** Ask Reem to say a line: window.dispatchEvent(new CustomEvent(REEM_SAY_EVENT, { detail: { text, pose } })) */
 export const REEM_SAY_EVENT = "rr-reem-say";
-/** Fired after a reminder is made: Rude Mode locks again if its 15 minutes are up. */
+/** Fired after a reminder is made: Rude Mode locks again if its 25 minutes are up. */
 export const RUDE_RELOCK_EVENT = "rr-rude-relock";
 /** Once unlocked with the hold, Rude Mode stays open this long (also across closing and reopening the app). */
-export const RUDE_OPEN_MS = 15 * 60 * 1000;
+export const RUDE_OPEN_MS = 25 * 60 * 1000; // 25 minutes (Mo, Dec 22)
 export const RUDE_OPEN_UNTIL_KEY = "rr_rude_open_until";
 export const rudeStillOpen = () => { try { return Date.now() < Number(localStorage.getItem(RUDE_OPEN_UNTIL_KEY) || 0); } catch { return false; } };
 
@@ -207,7 +207,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
       feel(ImpactStyle.Heavy); setTimeout(() => feel(ImpactStyle.Heavy), 90);
       setShake(true); setTimeout(() => setShake(false), 400);
       onChange(RUDE_LEVEL);
-      try { localStorage.setItem(RUDE_OPEN_UNTIL_KEY, String(Date.now() + RUDE_OPEN_MS)); } catch {} // open for 15 minutes
+      try { localStorage.setItem(RUDE_OPEN_UNTIL_KEY, String(Date.now() + RUDE_OPEN_MS)); } catch {} // open for 25 minutes
       (window as any).__rrQuietModeUntil = Date.now() + 1500; // Reem's "Alright. You asked for it." is the only line
       reemSay(String(tr("reem.rudeGo")), "fistBumpStandingAngry");
     };

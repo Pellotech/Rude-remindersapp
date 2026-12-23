@@ -665,7 +665,20 @@ export default function ReminderForm({
           <span className="rr-note-pen" aria-hidden="true">✏️</span>
         </div>
       ),
-      window: <div className={`${widgetClass} space-y-3`}>{messageField}</div>,
+      window: (
+        <div className={`${widgetClass} space-y-3`}>
+          {messageField}
+          {/* dev only: how it pops up, slides out once you start writing */}
+          {isDevAccount && (
+            <PopupStylePicker
+              open={!!originalMessage?.trim() && !styleTucked}
+              value={popupStyle}
+              onChange={(v) => { setPopupStyleState(v); setStyleTucked(true); }}
+              text={originalMessage || ""}
+            />
+          )}
+        </div>
+      ),
     },
     {
       id: "when",
