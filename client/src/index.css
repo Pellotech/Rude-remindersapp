@@ -681,7 +681,7 @@ html .rr-reel-shade { position: absolute; inset: 0; pointer-events: none; border
     linear-gradient(180deg, rgb(var(--app-reel-shadow) / .2) 0%, transparent 10%, transparent 90%, rgb(var(--app-reel-shadow) / .2) 100%); }
 html .rr-reel-ring { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; pointer-events: none; transition: opacity .15s;
   background: conic-gradient(rgb(var(--app-reel-hold)) var(--p, 0%), transparent 0);
-  -webkit-mask: radial-gradient(circle, transparent 25px, #000 26px); mask: radial-gradient(circle, transparent 25px, #000 26px); }
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); } /* a 4px ring at any wheel size */
 html .rr-reel-hint { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); pointer-events: none; font-size: 11px; font-weight: 600; white-space: nowrap; padding: 1px 8px; border-radius: 999px; color: rgb(var(--app-reel-hint)); background: rgb(var(--app-reel-hint-bg)); }
 @keyframes rrReelShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 html .rr-reel-shake { animation: rrReelShake .18s 2; }

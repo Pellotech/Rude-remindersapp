@@ -258,7 +258,9 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
 
   // ── sizes ──
   const sizeScale = { normal: 1, large: 1.15, xlarge: 1.3 }[textSize] ?? 1;
-  const H = Math.round(92 + (sizeScale - 1) * 70); // ~7 mm flatter than the first version (118)
+  const H = Math.round(60 + (sizeScale - 1) * 60); // slim wheel (Mo, Dec 23: 60 px; was 92, first version 118)
+  const faceSize = Math.round(Math.max(24, Math.min(38, H * 0.41))); // faces scale with the wheel
+  const wordMax = Math.max(12, Math.round(H * 0.2));
   const R = width / 2;
   const chosen = RUDENESS_LABELS.find((l) => l.level === REEL_ORDER[Math.round(pos)]) ?? RUDENESS_LABELS[0];
   const rudeBlurred = !isPremium || (pending || (value !== RUDE_LEVEL && !always && !rudeStillOpen()));
@@ -293,7 +295,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
               const word = String(tr(`rudeness.l${level}`));
               // Shrink long words (other languages) to fit; never break them
               const fitPx = (itemW * 0.92) / Math.max(4, word.length * 0.56);
-              const wordPx = Math.min(17, fitPx / sizeScale);
+              const wordPx = Math.min(wordMax, fitPx / sizeScale);
               const isRude = level === RUDE_LEVEL;
               return (
                 <div
@@ -302,7 +304,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
                   style={{ width: itemW, left: R + R * Math.sin(th) - itemW / 2, transform: `scaleX(${Math.max(0.05, c)}) scale(${0.82 + 0.18 * c})` }}
                 >
                   <span style={{ fontSize: wordPx, whiteSpace: "nowrap" }}>{word}</span>
-                  <span className={cn("rr-reel-face", isRude && rudeBlurred && "rr-reel-blur")} style={{ fontSize: 38 }}>{item.emoji}</span>
+                  <span className={cn("rr-reel-face", isRude && rudeBlurred && "rr-reel-blur")} style={{ fontSize: faceSize }}>{item.emoji}</span>
                   {isRude && !isPremium && <span className="rr-reel-premium">{tr("reel.premium")}</span>}
                 </div>
               );
@@ -310,7 +312,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
             <div className="rr-reel-shade" />
             {pending && (
               <>
-                <div className="rr-reel-ring" style={{ ["--p" as any]: `${hold * 100}%`, opacity: hold > 0 ? 1 : 0 }} />
+                <div className="rr-reel-ring" style={{ ["--p" as any]: `${hold * 100}%`, opacity: hold > 0 ? 1 : 0, width: H - 6, height: H - 6, margin: `${-(H - 6) / 2}px 0 0 ${-(H - 6) / 2}px` }} />
                 <span className="rr-reel-hint">{tr("reel.hold")}</span>
               </>
             )}
