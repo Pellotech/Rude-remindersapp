@@ -130,11 +130,11 @@ const STEPS: Step[] = [
   { voice: 7, pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Lock it in",
     line: "Then hit Lock it in. Go on, I'll wait. Not for long." },
   { voice: 8, pose: "Rudy_smirk_content", popup: true,
-    line: "That's me showing up. Pull it up for more, and tell me if you got it done. Be honest." },
-  { voice: 9, pose: "Rudy_leaning", at: "above", act: showQuick,
+    line: "That's me, showing up right on time. Your reminder, your picture, and a little push from me. Later, you tell me if you got it done. Be honest." },
+  { voice: 9, pose: "Rudy_leaning", act: showQuick,
     targets: [['[data-tour="quick-card"]', 0], ['[data-tour="quick-timer"]', 5600]],
     line: "In a hurry? This is the Quick screen. Mode, words, time, all on one card. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, play with it." },
-  { voice: 10, pose: "Rudy_leaning", target: '[data-tour="layouts"]', spanDown: true, act: showLayouts,
+  { voice: 10, pose: "Rudy_leaning", at: "above", target: '[data-tour="layouts"]', act: showLayouts,
     line: "Up top are your three screens. Main is the puzzle, Quick is the fast lane, and the Full page has everything spread out. Switch any time, and press and hold one to make it your favourite." },
   { voice: 11, pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="tabs"]',
     line: "Reminder Bank keeps every reminder you've set. Stats Bank shows how you're really doing." },
@@ -153,7 +153,9 @@ interface IntroTourProps { isOpen: boolean; onClose: () => void; onSettings?: ()
 
 export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   const [step, setStep] = useState(0);
-  const [hidden, setHidden] = useState(false);
+  const popRef = useRef<HTMLDivElement | null>(null);
+  const [popH, setPopH] = useState(150);
+  const scrolledTo = useRef<string | null>(null);
   const [hole, setHole] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   // slide the highlight between steps, but not while the page itself is moving (it would trail behind)
   const [glide, setGlide] = useState(true);
@@ -170,7 +172,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
     if (!isOpen) return;
     (window as any).__rrTour = true;
     window.dispatchEvent(new CustomEvent("rr-tour-start")); // free users: the banner ad steps aside so it can't cover Next
-    setStep(0); setHidden(false); setStage("walkIn");
+    setStep(0); setStage("walkIn");
     saved.current = { title: titleInput()?.value || "", level: sliderLevel() };
     window.scrollTo({ top: 0 });
     const t = setTimeout(() => setStage("talking"), 700);
@@ -194,8 +196,17 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
     let stop = false;
     const s = STEPS[step];
     stepStart.current = Date.now();
+    scrolledTo.current = null;
     (async () => {
-      if (s.popup) return;
+      if (s.popup) {
+        await closeWindow();
+        notif?.showNotification?.({
+          id: "__tour__", title: REMINDER_TEXT, originalMessage: REMINDER_TEXT, rudeMessage: CAT_LINE, responses: [],
+          rudenessLevel: 4, attachments: [CAT_URI], scheduledFor: new Date(Date.now() + 86400000).toISOString(),
+          voiceCharacter: "default", hitConfirmed: false, hitAt: null, motivationalQuote: null, completed: false,
+        } as any);
+        return;
+      }
       if (s.win) await openPiece(s.win); else await closeWindow();
       const sel = targetOf(s, 0);
       const el = sel ? q(sel) : null;
@@ -203,7 +214,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
       await sleep(s.win ? 350 : 800);
       if (!stop) await s.act?.();
     })();
-    return () => { stop = true; peekToken++; peek(null); };
+    return () => { stop = true; peekToken++; peek(null); if (s.popup) notif?.closeNotification?.(); };
   }, [isOpen, step]);
 
   // ── follow the real element with the spotlight ──
@@ -216,6 +227,12 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
       const sel = targetOf(STEPS[step], Date.now() - stepStart.current);
       const el = sel ? q(sel) : null;
       const r = el ? el.getBoundingClientRect() : null;
+      if (popRef.current) { const h = popRef.current.offsetHeight; setPopH((p) => (Math.abs(p - h) > 2 ? h : p)); }
+      // a target below the fold (or under Back / Next) is scrolled into the middle of the screen, once
+      if (r && el && sel && scrolledTo.current !== sel && (r.bottom > window.innerHeight - 110 || r.top < 60)) {
+        scrolledTo.current = sel;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       if (r && el) {
         const moving = el === prevEl && Math.abs(r.top - prevTop) > 1.5;
         setGlide(!moving);
@@ -252,47 +269,19 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   const retryVoice = () => { const a = audio.current; if (a && a.paused && !muted && a.currentTime === 0) a.play().catch(() => {}); };
 
   if (!isOpen || typeof document === "undefined") return null;
-  // while the pretend reminder is showing, keep a clear Finish button on top of it
-  if (hidden) {
-    return createPortal(
-      <button
-        onClick={() => notif?.closeNotification?.()}
-        style={{ position: "fixed", left: 24, right: 24, bottom: "calc(env(safe-area-inset-bottom) + 18px)", zIndex: 100000, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 16, fontWeight: 700, color: appColor("tourButtonText"), background: appColor("tourButton"), border: "none", borderRadius: 14, padding: "14px 22px", boxShadow: "0 6px 18px rgba(0,0,0,.35)" }}
-      >
-        Finish <ArrowRight size={18} />
-      </button>,
-      document.body,
-    );
-  }
-
   const s = STEPS[step];
   const last = step === STEPS.length - 1;
-  const showPopup = async () => {
-    setHidden(true);
-    const fake: any = {
-      id: "__tour__", title: REMINDER_TEXT, originalMessage: REMINDER_TEXT, rudeMessage: CAT_LINE, responses: [],
-      rudenessLevel: 4, attachments: [CAT_URI], scheduledFor: new Date(Date.now() + 86400000).toISOString(),
-      voiceCharacter: "default", hitConfirmed: false, hitAt: null, motivationalQuote: null, completed: false,
-    };
-    notif?.showNotification?.(fake);
-    for (let i = 0; i < 20 && !document.querySelector('[role=dialog]:not([data-tour^="win-"])'); i++) await sleep(150);
-    while (document.querySelector('[role=dialog]:not([data-tour^="win-"])')) await sleep(250);
-    audio.current?.pause();
-    setStep((n) => n + 1);
-    setHidden(false);
-  };
   // walk out like the side Reem (flipped, same speed), then really close
   const finish = (after?: () => void) => { setStage("walkOut"); setTimeout(() => { onClose(); after?.(); }, 550); };
   const next = () => {
     if (last) finish();
-    else if (STEPS[step + 1]?.popup) { setStep(step + 1); void showPopup(); }
     else setStep(step + 1);
   };
-  const back = () => { let n = step - 1; while (n > 0 && STEPS[n].popup) n--; if (n >= 0) setStep(n); };
+  const back = () => { if (step > 0) setStep(step - 1); };
 
   const edge = RUDENESS_COLORS[sliderLevel()] || appColor("reemCardEdge");
   // Where Reem stands: beside the thing he's describing (above or below it), or the usual top-left spot
-  const FIG = 150;
+  const FIG = popH; // Reem + his bubble, measured
   const vh = window.innerHeight;
   let popTop: number | undefined;
   if (hole && s.at) {
@@ -306,11 +295,11 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
   const ghost: React.CSSProperties = { fontSize: 15, color: appColor("tourGhostText"), background: appColor("tourGhost"), border: `1.5px solid ${appColor("tourGhostBorder")}`, borderRadius: 10, padding: "9px 18px" };
 
   return createPortal(
-    <div style={{ position: "fixed", inset: 0, zIndex: 10000, touchAction: "none", userSelect: "none" }} aria-label="Reem's tour" onPointerDown={retryVoice}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 100000, touchAction: "none", userSelect: "none", pointerEvents: "auto" }} aria-label="Reem's tour" onPointerDown={retryVoice}>
       <style>{`@keyframes rudyEntrance{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}`}</style>
 
       {/* dim everything except the part Reem is talking about; touches stop here */}
-      {hole ? (
+      {s.popup ? null : hole ? (
         <div style={{ position: "fixed", left: hole.x, top: hole.y, width: hole.w, height: hole.h, borderRadius: 18, border: `2px solid ${palette.gold}`, boxShadow: "0 0 0 100vmax rgba(0,0,0,.62)", transition: glide ? "all .35s ease" : "none", pointerEvents: "none" }} />
       ) : (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.62)", pointerEvents: "none" }} />
@@ -335,7 +324,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
       </div>
 
       {/* Reem: the same walk-in, figure and speech bubble as the side Reem (see .reem-pop in index.css) */}
-      <div className={`reem-pop reem-pop-${stage}`} dir="ltr" style={{ pointerEvents: "none", ...(popTop !== undefined && stage === "talking" ? { top: popTop } : {}), transition: "top .55s cubic-bezier(.3,.8,.3,1)" }}>
+      <div ref={popRef} className={`reem-pop reem-pop-${stage}`} dir="ltr" style={{ pointerEvents: "none", ...(popTop !== undefined && stage === "talking" ? { top: popTop } : {}), transition: "top .55s cubic-bezier(.3,.8,.3,1)" }}>
         <img
           src={stage === "talking" ? POSE(s.pose) : POSE("Rudy_walking")}
           alt="Reem"

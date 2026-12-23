@@ -73,7 +73,7 @@ interface RudenessSliderProps {
   isPremium?: boolean;
   /** Where a free user goes after landing on Rude Mode (the upgrade screen). */
   onPremiumPress?: () => void;
-  /** About 4 mm wider (less side padding): the Main puzzle and Full page screens. */
+  /** About 2 mm wider (less side padding): the Main puzzle and Full page screens. */
   wide?: boolean;
 }
 
@@ -269,7 +269,7 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
 
   return (
     <div className={cn("-mt-1", className)} dir="ltr">
-      <div className={cn(wide ? "px-1" : "px-3", "pt-3 pb-3 app-slider-panel rounded-lg")}>
+      <div className={cn(wide ? "px-2" : "px-3", "pt-3 pb-3 app-slider-panel rounded-lg")}>
         {title !== null && <p className="text-sm font-medium text-app-slider-text mb-3">{title ?? tr("rudeness.title")}</p>}
         <div className="rr-reel-bezel" style={{ marginInline: wide ? 0 : 4 }}>
           <div

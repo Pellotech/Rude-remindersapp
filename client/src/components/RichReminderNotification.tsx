@@ -235,6 +235,10 @@ export function RichReminderNotification({
           style={{ transform: `translateY(${sheetDragY !== null ? sheetDragY : sheetFull ? 0 : peek}px)`, ["--rr-mode" as any]: modeColor }}
           aria-describedby={undefined}
           onOpenAutoFocus={(e) => e.preventDefault()}
+          // during the guided tour the pop-up is only shown: Reem's Back / Next take it away, taps elsewhere don't
+          onPointerDownOutside={(e) => { if ((window as any).__rrTour) e.preventDefault(); }}
+          onInteractOutside={(e) => { if ((window as any).__rrTour) e.preventDefault(); }}
+          onEscapeKeyDown={(e) => { if ((window as any).__rrTour) e.preventDefault(); }}
         >
           <DialogPrimitive.Title className="sr-only">{reminder.title}</DialogPrimitive.Title>
 

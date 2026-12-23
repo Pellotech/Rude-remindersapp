@@ -604,7 +604,7 @@ export default function ReminderForm({
         <RudenessCanvas level={externalRudenessLevel ?? 3} />
       </div>
       <div className={widgetClass} data-tour="slider">
-        {/* ~4 mm wider wheel on Main (puzzle) and the Full page */}
+        {/* ~2 mm wider wheel on Main (puzzle) and the Full page */}
         {isValidElement(rudenessSlot) ? cloneElement(rudenessSlot as any, { wide: true }) : rudenessSlot}
       </div>
     </div>
@@ -674,7 +674,7 @@ export default function ReminderForm({
       label: String(tr("layout.pieceMode")),
       filled: true,
       snapshot: (
-        <FitBox fx={0.97} fy={0.86}>
+        <FitBox fx={0.94} fy={0.86}>
           <div style={{ width: 330 }}>
             <RudenessSlider value={modeLevel} onChange={() => {}} title={null} disableHaptics isPremium={hasProAccess} wide />
           </div>
