@@ -16,9 +16,10 @@ export const ROLES: StaffRole[] = ["owner", "admin", "support", "viewer"];
 // What each role may do. Owner can do everything.
 export type Perm =
   | "dashboard" | "users.read" | "users.write" | "premium" | "wind"
-  | "costs" | "flags" | "staff" | "audit" | "apppages" | "usage" | "revenue";
+  | "costs" | "flags" | "staff" | "audit" | "apppages" | "usage" | "revenue"
+  | "modepics"; // mode pictures above the wheel: owners only
 const PERMS: Record<StaffRole, Perm[]> = {
-  owner: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "staff", "audit", "apppages", "usage", "revenue"],
+  owner: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "staff", "audit", "apppages", "usage", "revenue", "modepics"],
   admin: ["dashboard", "users.read", "users.write", "premium", "wind", "costs", "flags", "audit", "apppages", "usage", "revenue"],
   support: ["dashboard", "users.read", "users.write"],
   viewer: ["dashboard", "users.read", "costs", "usage"],

@@ -13,6 +13,7 @@ import { backfillUserCodes, ensureUserCodeColumn } from "./utils/userCode";
 import { ensureLanguageColumn } from "./utils/userLanguage";
 import { ensureTimeZoneColumn } from "./utils/userTime";
 import { ensureWindTunnelTables } from "./services/windTunnelService";
+import { ensureModePictureTables } from "./api/modePictures";
 import { ensureCostTables } from "./services/costGuard";
 import { ensureConsoleTables } from "./api/console";
 import { ensureLineTables } from "./services/lineLibrary";
@@ -293,6 +294,7 @@ app.use("/api/auth/reset-password", authLimiter);
   await ensureWindTunnelTables();
   await ensureCostTables();
   await ensureConsoleTables();
+  await ensureModePictureTables();
   await ensureLineTables();
 
   const server = await registerRoutes(app);
