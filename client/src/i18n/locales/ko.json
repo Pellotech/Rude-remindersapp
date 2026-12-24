@@ -110,6 +110,10 @@
     }
   },
   "book": {
+    "morning": "아침",
+    "lunch": "점심",
+    "afterWork": "퇴근 후",
+    "evening": "저녁",
     "sameTime": "여러 날 같은 시간",
     "hour": "시",
     "minutes": "분",

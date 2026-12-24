@@ -110,6 +110,10 @@
     }
   },
   "book": {
+    "morning": "صبح",
+    "lunch": "دوپہر",
+    "afterWork": "کام کے بعد",
+    "evening": "شام",
     "sameTime": "کئی دنوں کے لیے ایک ہی وقت",
     "hour": "گھنٹہ",
     "minutes": "منٹ",

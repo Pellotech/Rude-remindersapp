@@ -509,6 +509,8 @@ export default function ReminderForm({
           initial={bookSelRef.current}
           onSelection={(sel) => { bookSelRef.current = sel; }}
           rudenessLevel={rudenessLevel}
+          // Main (puzzle): tapping the time closes the When window, keeping it
+          onTimeConfirm={() => { if (layout === "mini") doneMini(); }}
           onScheduleChange={(result) => {
             setScheduleValid(result.hasValidSchedule);
             if (result.scheduledFor) {
@@ -634,7 +636,8 @@ export default function ReminderForm({
     if (s) {
       if (id === "mode") onRudenessRestore?.(s.level);
       if (id === "remind") form.setValue("originalMessage", s.message);
-      if (id === "when") {
+      // When: leaving the window keeps the day and time (only Clear takes them away)
+      if (id === "when" && false) {
         form.setValue("scheduledFor", s.scheduledFor);
         form.setValue("isMultiDay", s.isMultiDay);
         form.setValue("selectedDays", s.selectedDays);

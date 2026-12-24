@@ -110,6 +110,10 @@
     }
   },
   "book": {
+    "morning": "朝",
+    "lunch": "お昼",
+    "afterWork": "仕事後",
+    "evening": "夜",
     "sameTime": "複数の日で同じ時刻",
     "hour": "時",
     "minutes": "分",

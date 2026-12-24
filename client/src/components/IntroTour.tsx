@@ -66,8 +66,9 @@ async function pickDate() {
   await sleep(900);
   q('[data-tour="book-select"]')?.click();
   await sleep(900);
-  const hours = Array.from(document.querySelectorAll('[data-tour="date"] [data-hour]:not([disabled])')) as HTMLElement[];
-  (hours[Math.min(2, hours.length - 1)])?.click();
+  // the time: tap a quick pick (Evening if it's still ahead, otherwise the first one that is)
+  const picks = Array.from(document.querySelectorAll('[data-tour="date"] .rr-qp-pick:not([disabled])')) as HTMLElement[];
+  (picks[picks.length - 1])?.click();
 }
 const deckIndexOf = (el: Element) => {
   const c = el.closest(".rolodex-card");

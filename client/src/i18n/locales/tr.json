@@ -110,6 +110,10 @@
     }
   },
   "book": {
+    "morning": "Sabah",
+    "lunch": "Öğle",
+    "afterWork": "İş çıkışı",
+    "evening": "Akşam",
     "sameTime": "Birden fazla gün için aynı saat",
     "hour": "Saat",
     "minutes": "Dakika",

@@ -26,7 +26,54 @@ interface BookDatePickerProps {
   initial?: BookSelection | null;
   /** Told every time the picked days / hour / minute change. */
   onSelection?: (s: BookSelection) => void;
+  /** Tapping the time = "that's the one" (Main puzzle: closes the When window). */
+  onTimeConfirm?: () => void;
 }
+
+// ── Time: four quick picks + a nudge (Dec 24). Steps are 30 minutes, or 15 if Settings says so. ──
+export const TIME_STEP_KEY = "rr_time_step";
+export const TIME_STEP_EVENT = "rr-time-step";
+export const readTimeStep = (): 15 | 30 => { try { return localStorage.getItem(TIME_STEP_KEY) === "15" ? 15 : 30; } catch { return 30; } };
+const QUICK_PICKS = [
+  { key: "morning", min: 9 * 60 },
+  { key: "lunch", min: 12 * 60 + 30 },
+  { key: "afterWork", min: 17 * 60 + 30 },
+  { key: "evening", min: 20 * 60 },
+] as const;
+/** − / + button: a tap moves one step; holding for 1 second starts scrubbing (faster the longer you hold).
+ *  Lifting the finger stops it. A tap never scrubs, and a hold never adds an extra step at the end. */
+function HoldStep({ onStep, children, label }: { onStep: () => void; children: React.ReactNode; label: string }) {
+  const step = useRef(onStep);
+  step.current = onStep; // always the newest time, so a scrub keeps counting from where it is
+  const t = useRef<{ wait?: ReturnType<typeof setTimeout>; tick?: ReturnType<typeof setTimeout>; held: boolean }>({ held: false });
+  const stop = () => { clearTimeout(t.current.wait); clearTimeout(t.current.tick); };
+  useEffect(() => stop, []);
+  const scrub = (n: number) => {
+    step.current();
+    t.current.tick = setTimeout(() => scrub(n + 1), n < 6 ? 220 : n < 16 ? 130 : 70);
+  };
+  return (
+    <button
+      type="button"
+      className="rr-qp-step"
+      aria-label={label}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+        t.current.held = false;
+        stop();
+        t.current.wait = setTimeout(() => { t.current.held = true; scrub(0); }, 1000);
+      }}
+      onPointerUp={() => { stop(); if (!t.current.held) step.current(); t.current.held = false; }}
+      onPointerCancel={() => { stop(); t.current.held = false; }}
+      onContextMenu={(e) => e.preventDefault()}
+      // keyboard / screen readers: Enter or Space = one step
+      onClick={(e) => { if (e.detail === 0) step.current(); }}
+      style={{ touchAction: "none", WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" } as React.CSSProperties}
+    >{children}</button>
+  );
+}
+const clockText = (m: number) => formatDate(new Date(2000, 0, 1, Math.floor(m / 60), m % 60), "h:mm a");
 
 export interface BookSelection { dates: string[]; hour: number | null; minute: number; }
 
@@ -73,7 +120,7 @@ const RIGHT_FAN = [
   { right: 8, bg: '#FFFFFF' },
 ];
 
-export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLevel = 2, initial, onSelection }: BookDatePickerProps) {
+export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLevel = 2, initial, onSelection, onTimeConfirm }: BookDatePickerProps) {
   // Picks to start with (only days still inside this week's 7 pages)
   const initRef = useRef<{ dates: Date[]; hour: number | null; minute: number; page: number } | null>(null);
   if (initRef.current === null) {
@@ -86,7 +133,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const init = initRef.current;
   const isTablet = typeof window !== 'undefined' && window.innerWidth >= 768;
   // The closed cover and the open spread are the same book: same height, the open one is two pages wide.
-  const BOOK_H = isTablet ? 260 : 176;
+  const BK = 1.2; // the whole book is 20% bigger (Dec 24)
+  const BOOK_H = Math.round((isTablet ? 260 : 176) * BK);
   /* ─── navigation state ───────────────────────────────────────────────── */
   const [currentIdx, setCurrentIdx]       = useState(init.page);
   const [displayIdx, setDisplayIdx]       = useState(init.page);
@@ -132,6 +180,9 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   /* ─── selection state ────────────────────────────────────────────────── */
   const [selectedDates, setSelectedDates] = useState<Date[]>(init.dates);
   const [selectedHour, setSelectedHour]   = useState<number | null>(init.hour);
+  const [timeStep, setTimeStep] = useState<15 | 30>(readTimeStep);
+  useEffect(() => { const h = () => setTimeStep(readTimeStep()); window.addEventListener(TIME_STEP_EVENT, h); return () => window.removeEventListener(TIME_STEP_EVENT, h); }, []);
+  const [confirmPulse, setConfirmPulse] = useState(false);
   const [selectedMinute, setSelectedMinute] = useState(init.minute);
   useEffect(() => {
     onSelection?.({ dates: selectedDates.map((d) => d.toISOString()), hour: selectedHour, minute: selectedMinute });
@@ -163,7 +214,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const pageRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [stampTop, setStampTop] = useState<number | null>(null);
-  const stampW = isTablet ? 96 : 72;   // the stamp keeps this size at any text size
+  const stampW = Math.round((isTablet ? 96 : 72) * BK);   // the stamp keeps this size at any text size
   const stampH = stampW * 0.5;
   useLayoutEffect(() => {
     const page = pageRef.current, c = contentRef.current;
@@ -482,7 +533,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
               }}>
                 <img src={bookCoverLogo} alt="Bold Box Reminders" draggable={false}
-                  style={{ width: isTablet ? 76 : 60, height: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.45))' }} />
+                  style={{ width: Math.round((isTablet ? 76 : 60) * BK), height: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.45))' }} />
               </div>
               {/* Swipe nudge arrow */}
               <div style={{
@@ -563,10 +614,10 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             }}>
               {ghostPage && (
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: isTablet ? 44 : 30, fontWeight: 500, color: 'rgba(50,20,5,0.28)', lineHeight: 1 }}>
+                  <div style={{ fontSize: Math.round((isTablet ? 44 : 30) * BK), fontWeight: 500, color: 'rgba(50,20,5,0.28)', lineHeight: 1 }}>
                     {formatDate(ghostPage, 'd')}
                   </div>
-                  <div style={{ fontSize: isTablet ? 13 : 10, color: 'rgba(50,20,5,0.25)', marginTop: 2 }}>
+                  <div style={{ fontSize: Math.round((isTablet ? 13 : 10) * BK), color: 'rgba(50,20,5,0.25)', marginTop: 2 }}>
                     {formatDate(ghostPage, 'EEE')}
                   </div>
                 </div>
@@ -593,22 +644,22 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               {displayIdx === 1 && (
                 <div style={{
                   position: 'absolute', top: 4, left: '50%', transform: 'translateX(-50%)', zIndex: 8,
-                  background: '#FEF9C3', color: palette.brown, fontSize: 9, fontWeight: 600,
+                  background: '#FEF9C3', color: palette.brown, fontSize: 11, fontWeight: 600,
                   padding: '2px 8px', borderRadius: 20, whiteSpace: 'nowrap',
                 }}>{tr("book.today")}</div>
               )}
 
               <div ref={contentRef} key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: isTablet ? 76 : 50, fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
+                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: Math.round((isTablet ? 76 : 50) * BK), fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
                 </div>
                 <div style={{
-                  fontSize: isTablet ? 20 : 13,
+                  fontSize: Math.round((isTablet ? 20 : 13) * BK),
                   color: '#3d2010',
                 }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'EEEE') : ''}
                 </div>
-                <div style={{ fontSize: isTablet ? 16 : 11, fontWeight: 600, color: '#8a5a1a' }}>
+                <div style={{ fontSize: Math.round((isTablet ? 16 : 11) * BK), fontWeight: 600, color: '#8a5a1a' }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'MMM') : ''}
                 </div>
               </div>
@@ -814,83 +865,48 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
       </div>{/* end controls + meta wrapper */}
 
-      {/* ── HOUR + MINUTE (one row: the open one takes the space, the other folds to a chip) ── */}
+      {/* ── TIME: four quick picks, then the time with − / + (30 or 15 minutes). Tap the time to confirm;
+           leaving keeps it; only Clear takes it away. ── */}
       {selectedDates.length > 0 && (() => {
-        const hourOpen = timeFocus === 'hour' || selectedHour === null;
-        const slots = generateTimeSlots();
-        const hourChip = selectedHour !== null
-          ? (slots.find((x) => x.value === selectedHour)?.display ?? '').replace(':00 ', ' ')
-          : '';
-        const minuteChip = QUARTER_SLOTS.find((x) => x.value === selectedMinute)?.label ?? ':00';
-        const chipCls = "rr-chip-squeeze h-10 px-2.5 rounded-full shadow-sm text-[13px] font-bold whitespace-nowrap flex-shrink-0 app-picked";
+        const cur = selectedHour === null ? null : selectedHour * 60 + selectedMinute;
+        const past = (m: number) => isTimeInPast(Math.floor(m / 60), m % 60);
+        const setTime = (m: number) => {
+          if (m < 0 || m > 24 * 60 - timeStep || past(m)) return;
+          const h = Math.floor(m / 60), mi = m % 60;
+          setSelectedHour(h); setSelectedMinute(mi);
+          fireChange(selectedDates, h, mi);
+        };
+        // a nudge with no time yet starts from the next free step (9:00 AM, or later today)
+        const startFrom = () => { let m = 9 * 60; while (m < 24 * 60 && past(m)) m += timeStep; return m; };
+        const nudge = (d: number) => {
+          if (cur === null) { setTime(startFrom()); return; }
+          let m = Math.round((cur + d) / timeStep) * timeStep;
+          if (d < 0 && past(m)) return;
+          setTime(m);
+        };
         return (
-          <Card className="border-reem-gold rr-time-reveal">
-            <CardContent className="pt-3 pb-3">
-              <div className="flex gap-2 items-stretch">
-                <div className={cn("flex flex-col min-w-0", hourOpen ? "flex-1" : "flex-shrink-0")}>
-                <span className="rr-time-label">{tr("book.hour")}</span>
-                {hourOpen ? (
-                  <div ref={hourRowRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide min-w-0">
-                    {slots.map((slot, si) => {
-                      const isSel  = selectedHour === slot.value;
-                      const isPast = isTimeInPast(slot.value);
-                      return (
-                        <button
-                          key={slot.value}
-                          data-hour={slot.value}
-                          type="button"
-                          onClick={() => !isPast && handleHourSelect(slot.value)}
-                          disabled={isPast}
-                          style={{ animationDelay: `${Math.min(si, 8) * 28}ms` }}
-                          className={cn(
-                            "rr-chip-in h-12 min-w-[90px] rounded-full shadow-sm text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all",
-                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
-                            isSel  && "app-picked",
-                            isPast && "opacity-40 bg-app-gray-200 text-app-gray-400 cursor-not-allowed",
-                          )}
-                        >{slot.display}</button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <button type="button" className={chipCls} onClick={() => setTimeFocus('hour')} aria-label="Change hour">{hourChip}</button>
-                )}
-                </div>
-
-                {selectedHour !== null && <div aria-hidden="true" className="rr-time-divider self-stretch w-[2px] rounded-full flex-shrink-0 mx-0.5" />}
-
-                {selectedHour !== null && (
-                <div className={cn("rr-minutes-in flex flex-col min-w-0", timeFocus === 'minute' ? "flex-1" : "flex-shrink-0")}>
-                <span className="rr-time-label">{tr("book.minutes")}</span>
-                {timeFocus === 'minute' ? (
-                  <div className={cn("flex gap-2 overflow-x-auto pb-1 scrollbar-hide min-w-0", isTablet && "justify-center")}>
-                    {QUARTER_SLOTS.map((slot) => {
-                      const isSel  = selectedMinute === slot.value;
-                      const isPast = isTimeInPast(selectedHour, slot.value);
-                      return (
-                        <button
-                          key={slot.value}
-                          type="button"
-                          onClick={() => !isPast && handleMinuteSelect(slot.value)}
-                          disabled={isPast}
-                          className={cn(
-                            "h-12 min-w-[72px] rounded-full shadow-sm text-sm font-bold whitespace-nowrap flex-shrink-0 transition-all",
-                            !isSel && !isPast && "bg-reem-cream text-reem-ink hover:bg-reem-gold hover:text-reem-ink",
-                            isSel  && "app-picked",
-                            isPast && "opacity-40 bg-app-gray-200 text-app-gray-400 cursor-not-allowed",
-                          )}
-                        >{slot.label}</button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <button type="button" className={chipCls} onClick={() => setTimeFocus('minute')} aria-label="Change minutes">{minuteChip}</button>
-                )}
-                </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+          <div className="rr-qp rr-time-reveal">
+            <div className="rr-qp-picks">
+              {QUICK_PICKS.map((p) => {
+                const isPast = past(p.min);
+                return (
+                  <button key={p.key} type="button" disabled={isPast} onClick={() => setTime(p.min)}
+                    className={cn("rr-qp-pick", cur === p.min && "rr-qp-on", isPast && "rr-qp-past")}>
+                    <small>{tr(`book.${p.key}`)}</small>
+                    <span>{clockText(p.min)}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="rr-qp-tune">
+              <HoldStep onStep={() => nudge(-timeStep)} label={`− ${timeStep}`}>−{timeStep}</HoldStep>
+              <button type="button" className={cn("rr-qp-time", confirmPulse && "rr-qp-pulse")} disabled={cur === null}
+                onClick={() => { setConfirmPulse(true); setTimeout(() => setConfirmPulse(false), 450); onTimeConfirm?.(); }}>
+                {cur === null ? "– – : – –" : clockText(cur)}
+              </button>
+              <HoldStep onStep={() => nudge(timeStep)} label={`+ ${timeStep}`}>+{timeStep}</HoldStep>
+            </div>
+          </div>
         );
       })()}
     </div>

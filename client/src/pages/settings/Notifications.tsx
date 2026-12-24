@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { readTimeStep, TIME_STEP_KEY, TIME_STEP_EVENT } from "@/components/BookDatePicker";
 import SplashScreen from "@/components/SplashScreen";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -36,6 +37,7 @@ function Toggle({ checked, onChange }: ToggleProps) {
 }
 
 export default function Notifications() {
+  const [timeStep, setTimeStep] = useState<15 | 30>(readTimeStep);
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { isAndroid, isIOS } = getPlatformInfo();
@@ -158,7 +160,7 @@ export default function Notifications() {
 
         <div className="py-6 px-4 space-y-8" style={{ paddingBottom: isAndroid ? 120 : isIOS ? 80 : 24 }}>
           <div>
-            <h2 className="text-note text-ui-label-2 uppercase tracking-wide px-4 mb-2">Preferences</h2>
+            <h2 data-tour="pref-top" className="text-note text-ui-label-2 uppercase tracking-wide px-4 mb-2">Preferences</h2>
             <div className="bg-ui-card rounded-xl overflow-hidden divide-y divide-ui-separator">
               <div className="px-4 py-3">
                 <div className="mb-2">
@@ -215,7 +217,7 @@ export default function Notifications() {
                   <option value="karen-nag">Karen (Premium)</option>
                 </select>
               </div>
-              <div className="px-4 py-3 flex items-center justify-between gap-4">
+              <div className="px-4 py-3 flex items-center justify-between gap-4" data-tour="pref-toggles">
                 <div className="min-w-0 flex-1">
                   <p className="text-white text-body-lg">Nice Reem Mode</p>
                   <p className="text-ui-label-2 text-note mt-0.5">Reem only says encouraging things — no roasts</p>
@@ -251,6 +253,25 @@ export default function Notifications() {
                       style={{ background: openOn === v ? palette.uiLink : palette.uiRaised, }}
                     >
                       {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="px-4 py-3">
+                <p className="text-white text-body-lg">Time steps</p>
+                <p className="text-ui-label-2 text-note mt-0.5">How far the − and + buttons under the date book move the time.</p>
+                <div className="mt-2 grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Time steps">
+                  {([30, 15] as const).map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      role="radio"
+                      aria-checked={timeStep === v}
+                      onClick={() => { setTimeStep(v); try { localStorage.setItem(TIME_STEP_KEY, String(v)); } catch {} window.dispatchEvent(new CustomEvent(TIME_STEP_EVENT)); }}
+                      className="h-9 rounded-lg text-note font-semibold text-white whitespace-nowrap"
+                      style={{ background: timeStep === v ? palette.uiLink : palette.uiRaised }}
+                    >
+                      {v} min
                     </button>
                   ))}
                 </div>

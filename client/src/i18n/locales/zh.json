@@ -110,6 +110,10 @@
     }
   },
   "book": {
+    "morning": "早上",
+    "lunch": "午饭",
+    "afterWork": "下班后",
+    "evening": "晚上",
     "sameTime": "多个日期使用同一时间",
     "hour": "小时",
     "minutes": "分钟",

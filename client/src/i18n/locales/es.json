@@ -111,6 +111,10 @@
     }
   },
   "book": {
+    "morning": "Mañana",
+    "lunch": "Almuerzo",
+    "afterWork": "Al salir",
+    "evening": "Noche",
     "sameTime": "Misma hora para varios días",
     "hour": "Hora",
     "minutes": "Minutos",

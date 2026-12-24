@@ -110,6 +110,10 @@
     }
   },
   "book": {
+    "morning": "Pagi",
+    "lunch": "Makan siang",
+    "afterWork": "Pulang kerja",
+    "evening": "Malam",
     "sameTime": "Jam yang sama untuk beberapa hari",
     "hour": "Jam",
     "minutes": "Menit",
