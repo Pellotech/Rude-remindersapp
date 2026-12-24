@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useState, useEffect, useRef, isValidElement, cloneElement, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { toZoned, zonedNow, formValueToInstant } from "@/lib/timeZone";
@@ -635,7 +636,13 @@ export default function ReminderForm({
       category: selectedCategory,
       level: modeLevel,
     };
-    setOpenPiece(id);
+    // Show the window right away (in the same tap), so the writing box can take the focus now: the phone only
+    // opens the keyboard for a focus that happens inside the tap itself (Dec 24: the first tap felt slow)
+    flushSync(() => setOpenPiece(id));
+    if (id === "remind" && !(window as any).__rrTour) { // not during the tour (no keyboard over Reem)
+      const box = document.querySelector('[data-tour="win-remind"] input, [data-tour="win-remind"] textarea') as HTMLInputElement | null;
+      box?.focus({ preventScroll: true });
+    }
   };
   const backMini = (id: PieceId) => {
     const s = pieceSnap.current;

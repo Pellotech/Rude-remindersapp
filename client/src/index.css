@@ -946,10 +946,10 @@ html .rr-keep-quote-on { border-color: rgb(var(--app-mini-check)); color: rgb(va
 
 /* Mini windows: the real widget, centred over a dark backdrop */
 html .rr-mini-backdrop { position: fixed; inset: 0; z-index: 50; pointer-events: auto; overscroll-behavior: contain; display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); background: rgb(var(--app-mini-backdrop)); }
-html .rr-mini-backdrop-on { display: flex; animation: rr-mini-fade .18s ease; }
+html .rr-mini-backdrop-on { display: flex; animation: rr-mini-fade .12s ease; }
 @keyframes rr-mini-fade { from { opacity: 0; } to { opacity: 1; } }
-html .rr-mini-window { flex-direction: column; width: min(560px, 100%); max-height: 100%; border-radius: 26px; overflow: hidden; background: rgb(var(--app-popup-bg)); box-shadow: 0 18px 40px rgba(0,0,0,.4); animation: rr-mini-pop .22s cubic-bezier(.3,1.4,.6,1); }
-@keyframes rr-mini-pop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+html .rr-mini-window { flex-direction: column; width: min(560px, 100%); max-height: 100%; border-radius: 26px; overflow: hidden; background: rgb(var(--app-popup-bg)); box-shadow: 0 18px 40px rgba(0,0,0,.4); animation: rr-mini-pop .14s ease-out; touch-action: manipulation; } /* quicker, no bounce: taps land straight away */
+@keyframes rr-mini-pop { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 html .rr-mini-window-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: rgb(var(--app-mini-window-bar)); color: rgb(var(--app-mini-window-bar-text)); }
 html .rr-mini-window-title { flex: 1; min-width: 0; text-align: center; font-weight: 700; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html .rr-mini-back { flex: 0 0 auto; font-weight: 600; font-size: .9rem; padding: 6px 8px; color: rgb(var(--app-mini-window-bar-text)); }
