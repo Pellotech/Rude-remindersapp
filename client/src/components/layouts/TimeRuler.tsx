@@ -39,6 +39,7 @@ export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onC
   const [day, setDay] = useState(start.day);
   const [multi, setMulti] = useState<number[]>([]); // 2+ days picked with a hold; empty = one day (`day`)
   const [min, setMin] = useState<number | null>(start.min);
+  const [holdI, setHoldI] = useState<number | null>(null); // the square being held: its ring fills over 1 s
 
   const isMulti = multi.length > 1;
   // with several days, a day whose time has already gone (only ever today) is skipped
@@ -85,9 +86,10 @@ export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onC
   const down = (i: number, e: React.PointerEvent) => {
     press.current = { held: false, x: e.clientX, moved: false };
     clearTimeout(press.current.t);
-    press.current.t = setTimeout(() => { press.current.held = true; holdDay(i); }, HOLD_MS);
+    setHoldI(i);
+    press.current.t = setTimeout(() => { press.current.held = true; setHoldI(null); holdDay(i); }, HOLD_MS);
   };
-  const move = (e: React.PointerEvent) => { if (Math.abs(e.clientX - press.current.x) > 8) { press.current.moved = true; clearTimeout(press.current.t); } };
+  const move = (e: React.PointerEvent) => { if (Math.abs(e.clientX - press.current.x) > 8) { press.current.moved = true; clearTimeout(press.current.t); setHoldI(null); } };
   // Double-tap a day = add it to the set (same as holding). The first tap of a double-tap has already made it the only
   // day, so the second tap puts back what was there before and then adds this day. A double-tap on a day already in the set takes it out (Mo, Dec 24).
   const lastTap = useRef<{ i: number; t: number; prev?: { day: number; multi: number[]; min: number | null } }>({ i: -1, t: 0 });
@@ -103,6 +105,7 @@ export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onC
   };
   const up = (i: number) => {
     clearTimeout(press.current.t);
+    setHoldI(null);
     if (press.current.held || press.current.moved) return;
     const now = Date.now(), last = lastTap.current;
     if (last.i === i && now - last.t < 320 && last.prev) { lastTap.current = { i: -1, t: 0 }; addToSet(i, last.prev); return; }
@@ -122,10 +125,11 @@ export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onC
           const inSet = isMulti && multi.includes(i);
           return (
             <button key={i} type="button" role="option" aria-selected={isMulti ? inSet : i === day} aria-label={dayLabel(i)}
-              onPointerDown={(e) => down(i, e)} onPointerMove={move} onPointerUp={() => up(i)} onPointerCancel={() => clearTimeout(press.current.t)}
+              onPointerDown={(e) => down(i, e)} onPointerMove={move} onPointerUp={() => up(i)} onPointerCancel={() => { clearTimeout(press.current.t); setHoldI(null); }}
               onContextMenu={(e) => e.preventDefault()}
               onClick={(e) => { if (e.detail === 0) tapDay(i); }}
-              className={cn("rr-day-tile", !isMulti && i === day && "rr-day-tile-on", inSet && "rr-day-tile-multi", inSet && i === 0 && skippedToday && "rr-day-tile-skip")}>
+              className={cn("rr-day-tile", !isMulti && i === day && "rr-day-tile-on", inSet && "rr-day-tile-multi", inSet && i === 0 && skippedToday && "rr-day-tile-skip", holdI === i && i < MULTI_DAYS && "rr-day-tile-holding")}>
+              <span className="rr-day-hold" aria-hidden="true" />
               <span className="rr-day-rings" aria-hidden="true"><i /><i /></span>
               <span className="rr-day-ban">{formatDate(d, "EEE")}</span>
               <span className="rr-day-num">{formatDate(d, "d")}</span>

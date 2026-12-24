@@ -756,6 +756,10 @@ html .rr-day-tile-on { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 
 /* held into a set of days: ringed in the mode's colour; today crossed out when its time has gone */
 html .rr-day-tile-multi { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--rr-mode, rgb(var(--app-day-tile-on))), 3px 3px 0 rgb(var(--app-day-tile-page)), 5px 6px 0 rgb(var(--app-day-tile-shadow)); }
 html .rr-day-tile-skip { opacity: .5; }
+/* holding a square: a ring in the mode's colour fills from the bottom over 1 second, so people know how long to hold */
+html .rr-day-hold { position: absolute; inset: -3px; z-index: 2; border-radius: 10px; border: 3px solid var(--rr-mode, rgb(var(--app-day-tile-on))); opacity: 0; pointer-events: none; }
+html .rr-day-tile-holding .rr-day-hold { animation: rr-day-hold-fill 1s linear forwards; }
+@keyframes rr-day-hold-fill { from { opacity: .25; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 html .rr-day-tile-skip .rr-day-num { text-decoration: line-through; }
 html .rr-day-tile { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 html .rr-day-hint { margin: 0 0 2px; font-size: .68rem; font-weight: 600; text-align: center; color: rgb(var(--app-day-hint)); }
