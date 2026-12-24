@@ -10,6 +10,7 @@ import bookOpenImg from '@assets/book-open.png';
 
 import { palette, appColor } from "@/lib/theme";
 import { tr } from "@/i18n";
+import { QuickPicks } from "./QuickPicks";
 interface ScheduleResult {
   scheduledFor?: string;
   isMultiDay: boolean;
@@ -30,57 +31,8 @@ interface BookDatePickerProps {
   onTimeConfirm?: () => void;
 }
 
-// ── Time: four quick picks + a nudge (Dec 24). Steps are 30 minutes, or 15 if Settings says so. ──
-export const TIME_STEP_KEY = "rr_time_step";
-export const TIME_STEP_EVENT = "rr-time-step";
-export const readTimeStep = (): 15 | 30 => { try { return localStorage.getItem(TIME_STEP_KEY) === "15" ? 15 : 30; } catch { return 30; } };
-const QUICK_PICKS = [
-  { key: "morning", min: 9 * 60 },
-  { key: "lunch", min: 12 * 60 + 30 },
-  { key: "afterWork", min: 17 * 60 + 30 },
-  { key: "evening", min: 20 * 60 },
-] as const;
-/** − / + button: a tap moves one step; holding for 1 second starts scrubbing (faster the longer you hold).
- *  Lifting the finger stops it. A tap never scrubs, and a hold never adds an extra step at the end. */
-function HoldStep({ onStep, children, label }: { onStep: () => void; children: React.ReactNode; label: string }) {
-  const step = useRef(onStep);
-  step.current = onStep; // always the newest time, so a scrub keeps counting from where it is
-  const t = useRef<{ wait?: ReturnType<typeof setTimeout>; tick?: ReturnType<typeof setTimeout>; held: boolean }>({ held: false });
-  const stop = () => { clearTimeout(t.current.wait); clearTimeout(t.current.tick); };
-  useEffect(() => stop, []);
-  const scrub = (n: number) => {
-    step.current();
-    t.current.tick = setTimeout(() => scrub(n + 1), n < 6 ? 220 : n < 16 ? 130 : 70);
-  };
-  return (
-    <button
-      type="button"
-      className="rr-qp-step"
-      aria-label={label}
-      onPointerDown={(e) => {
-        if (e.button !== 0) return;
-        (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-        t.current.held = false;
-        stop();
-        t.current.wait = setTimeout(() => { t.current.held = true; scrub(0); }, 1000);
-      }}
-      onPointerUp={() => { stop(); if (!t.current.held) step.current(); t.current.held = false; }}
-      onPointerCancel={() => { stop(); t.current.held = false; }}
-      onContextMenu={(e) => e.preventDefault()}
-      // keyboard / screen readers: Enter or Space = one step
-      onClick={(e) => { if (e.detail === 0) step.current(); }}
-      style={{ touchAction: "none", WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" } as React.CSSProperties}
-    >{children}</button>
-  );
-}
-const clockText = (m: number) => formatDate(new Date(2000, 0, 1, Math.floor(m / 60), m % 60), "h:mm a");
-/** "9:00" big, "AM" small (in 24-hour languages there is no AM/PM, so it's just the time) */
-const ClockParts = ({ m }: { m: number }) => {
-  const d = new Date(2000, 0, 1, Math.floor(m / 60), m % 60);
-  const full = formatDate(d, "h:mm a"), hm = formatDate(d, "h:mm");
-  const rest = full.startsWith(hm) ? full.slice(hm.length).trim() : "";
-  return rest ? <>{hm}<em className="rr-qp-ampm">{rest}</em></> : <>{full}</>;
-};
+// the time picker under the book lives in QuickPicks.tsx (shared with the Quick screen)
+export { TIME_STEP_KEY, TIME_STEP_EVENT, readTimeStep } from "./QuickPicks";
 
 export interface BookSelection { dates: string[]; hour: number | null; minute: number; }
 
@@ -188,9 +140,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   /* ─── selection state ────────────────────────────────────────────────── */
   const [selectedDates, setSelectedDates] = useState<Date[]>(init.dates);
   const [selectedHour, setSelectedHour]   = useState<number | null>(init.hour);
-  const [timeStep, setTimeStep] = useState<15 | 30>(readTimeStep);
-  useEffect(() => { const h = () => setTimeStep(readTimeStep()); window.addEventListener(TIME_STEP_EVENT, h); return () => window.removeEventListener(TIME_STEP_EVENT, h); }, []);
-  const [confirmPulse, setConfirmPulse] = useState(false);
+
   const [selectedMinute, setSelectedMinute] = useState(init.minute);
   useEffect(() => {
     onSelection?.({ dates: selectedDates.map((d) => d.toISOString()), hour: selectedHour, minute: selectedMinute });
@@ -875,48 +825,19 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
       {/* ── TIME: four quick picks, then the time with − / + (30 or 15 minutes). Tap the time to confirm;
            leaving keeps it; only Clear takes it away. ── */}
-      {selectedDates.length > 0 && (() => {
-        const cur = selectedHour === null ? null : selectedHour * 60 + selectedMinute;
-        const past = (m: number) => isTimeInPast(Math.floor(m / 60), m % 60);
-        const setTime = (m: number) => {
-          if (m < 0 || m > 24 * 60 - timeStep || past(m)) return;
-          const h = Math.floor(m / 60), mi = m % 60;
-          setSelectedHour(h); setSelectedMinute(mi);
-          fireChange(selectedDates, h, mi);
-        };
-        // a nudge with no time yet starts from the next free step (9:00 AM, or later today)
-        const startFrom = () => { let m = 9 * 60; while (m < 24 * 60 && past(m)) m += timeStep; return m; };
-        const nudge = (d: number) => {
-          if (cur === null) { setTime(startFrom()); return; }
-          let m = Math.round((cur + d) / timeStep) * timeStep;
-          if (d < 0 && past(m)) return;
-          setTime(m);
-        };
-        return (
-          <div className="rr-qp rr-time-reveal">
-            <div className="rr-qp-picks">
-              {QUICK_PICKS.map((p) => {
-                const isPast = past(p.min);
-                return (
-                  <button key={p.key} type="button" disabled={isPast} onClick={() => setTime(p.min)}
-                    className={cn("rr-qp-pick", cur === p.min && "rr-qp-on", isPast && "rr-qp-past")}>
-                    <small>{tr(`book.${p.key}`)}</small>
-                    <span><ClockParts m={p.min} /></span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="rr-qp-tune">
-              <HoldStep onStep={() => nudge(-timeStep)} label={`− ${timeStep}`}>−{timeStep}</HoldStep>
-              <button type="button" className={cn("rr-qp-time", confirmPulse && "rr-qp-pulse")} disabled={cur === null}
-                onClick={() => { setConfirmPulse(true); setTimeout(() => setConfirmPulse(false), 450); onTimeConfirm?.(); }}>
-                {cur === null ? "– – : – –" : <ClockParts m={cur} />}
-              </button>
-              <HoldStep onStep={() => nudge(timeStep)} label={`+ ${timeStep}`}>+{timeStep}</HoldStep>
-            </div>
-          </div>
-        );
-      })()}
+      {selectedDates.length > 0 && (
+        <QuickPicks
+          className="rr-time-reveal"
+          value={selectedHour === null ? null : selectedHour * 60 + selectedMinute}
+          isPast={(m) => isTimeInPast(Math.floor(m / 60), m % 60)}
+          onChange={(m) => {
+            const h = Math.floor(m / 60), mi = m % 60;
+            setSelectedHour(h); setSelectedMinute(mi);
+            fireChange(selectedDates, h, mi);
+          }}
+          onConfirm={onTimeConfirm}
+        />
+      )}
     </div>
   );
 }

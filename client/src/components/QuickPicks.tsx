@@ -1,0 +1,114 @@
+// QuickPicks: four everyday times (Morning, Lunch, After work, Evening) and the time with − / + under them.
+// Used under the date book (Main puzzle + Full page) and on the Quick screen (Dec 24).
+// Steps are 30 minutes, or 15 if Settings → Time steps says so. Tap the time to confirm.
+import { useEffect, useRef, useState } from "react";
+import { formatDate } from "@/i18n/dates";
+import { tr } from "@/i18n";
+import { cn } from "@/lib/utils";
+
+export const TIME_STEP_KEY = "rr_time_step";
+export const TIME_STEP_EVENT = "rr-time-step";
+export const readTimeStep = (): 15 | 30 => { try { return localStorage.getItem(TIME_STEP_KEY) === "15" ? 15 : 30; } catch { return 30; } };
+export const QUICK_PICKS = [
+  { key: "morning", min: 9 * 60 },
+  { key: "lunch", min: 12 * 60 + 30 },
+  { key: "afterWork", min: 17 * 60 + 30 },
+  { key: "evening", min: 20 * 60 },
+] as const;
+/** − / + button: a tap moves one step; holding for 1 second starts scrubbing (faster the longer you hold).
+ *  Lifting the finger stops it. A tap never scrubs, and a hold never adds an extra step at the end. */
+function HoldStep({ onStep, children, label }: { onStep: () => void; children: React.ReactNode; label: string }) {
+  const step = useRef(onStep);
+  step.current = onStep; // always the newest time, so a scrub keeps counting from where it is
+  const t = useRef<{ wait?: ReturnType<typeof setTimeout>; tick?: ReturnType<typeof setTimeout>; held: boolean }>({ held: false });
+  const stop = () => { clearTimeout(t.current.wait); clearTimeout(t.current.tick); };
+  useEffect(() => stop, []);
+  const scrub = (n: number) => {
+    step.current();
+    t.current.tick = setTimeout(() => scrub(n + 1), n < 6 ? 220 : n < 16 ? 130 : 70);
+  };
+  return (
+    <button
+      type="button"
+      className="rr-qp-step"
+      aria-label={label}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+        t.current.held = false;
+        stop();
+        t.current.wait = setTimeout(() => { t.current.held = true; scrub(0); }, 1000);
+      }}
+      onPointerUp={() => { stop(); if (!t.current.held) step.current(); t.current.held = false; }}
+      onPointerCancel={() => { stop(); t.current.held = false; }}
+      onContextMenu={(e) => e.preventDefault()}
+      // keyboard / screen readers: Enter or Space = one step
+      onClick={(e) => { if (e.detail === 0) step.current(); }}
+      style={{ touchAction: "none", WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" } as React.CSSProperties}
+    >{children}</button>
+  );
+}
+const clockText = (m: number) => formatDate(new Date(2000, 0, 1, Math.floor(m / 60), m % 60), "h:mm a");
+/** "9:00" big, "AM" small (in 24-hour languages there is no AM/PM, so it's just the time) */
+export const ClockParts = ({ m }: { m: number }) => {
+  const d = new Date(2000, 0, 1, Math.floor(m / 60), m % 60);
+  const full = formatDate(d, "h:mm a"), hm = formatDate(d, "h:mm");
+  const rest = full.startsWith(hm) ? full.slice(hm.length).trim() : "";
+  return rest ? <>{hm}<em className="rr-qp-ampm">{rest}</em></> : <>{full}</>;
+};
+
+export function useTimeStep() {
+  const [step, setStep] = useState<15 | 30>(readTimeStep);
+  useEffect(() => { const h = () => setStep(readTimeStep()); window.addEventListener(TIME_STEP_EVENT, h); return () => window.removeEventListener(TIME_STEP_EVENT, h); }, []);
+  return step;
+}
+
+/** The first step that hasn't passed yet, from `from` (default 9:00 AM). null if the whole day has passed. */
+export function firstFree(isPast: (m: number) => boolean, step: number, from = 9 * 60): number | null {
+  for (let m = Math.ceil(from / step) * step; m <= 24 * 60 - step; m += step) if (!isPast(m)) return m;
+  return null;
+}
+
+export function QuickPicks({ value, isPast, onChange, onConfirm, className }: {
+  value: number | null;
+  isPast: (m: number) => boolean;
+  onChange: (m: number) => void;
+  onConfirm?: () => void;
+  className?: string;
+}) {
+  const step = useTimeStep();
+  const [pulse, setPulse] = useState(false);
+  const setTime = (m: number) => { if (m < 0 || m > 24 * 60 - step || isPast(m)) return; onChange(m); };
+  const nudge = (d: number) => {
+    if (value === null) { const f = firstFree(isPast, step); if (f !== null) setTime(f); return; }
+    const m = Math.round((value + d) / step) * step;
+    if (d < 0 && isPast(m)) return;
+    setTime(m);
+  };
+  return (
+    <div className={cn("rr-qp", className)}>
+      <div className="rr-qp-picks">
+        {QUICK_PICKS.map((p) => {
+          const past = isPast(p.min);
+          return (
+            <button key={p.key} type="button" disabled={past} onClick={() => setTime(p.min)}
+              className={cn("rr-qp-pick", value === p.min && "rr-qp-on", past && "rr-qp-past")}>
+              <small>{tr(`book.${p.key}`)}</small>
+              <span><ClockParts m={p.min} /></span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="rr-qp-tune">
+        <HoldStep onStep={() => nudge(-step)} label={`− ${step}`}>−{step}</HoldStep>
+        <button type="button" className={cn("rr-qp-time", pulse && "rr-qp-pulse", value !== null && isPast(value) && "rr-qp-time-past")} disabled={value === null}
+          onClick={() => { setPulse(true); setTimeout(() => setPulse(false), 450); onConfirm?.(); }}>
+          {value === null ? "– – : – –" : <ClockParts m={value} />}
+        </button>
+        <HoldStep onStep={() => nudge(step)} label={`+ ${step}`}>+{step}</HoldStep>
+      </div>
+    </div>
+  );
+}
+
+export default QuickPicks;
