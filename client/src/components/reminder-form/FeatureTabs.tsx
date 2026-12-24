@@ -219,7 +219,7 @@ export function FeatureTabs({
             <div className="space-y-2">
               <p className="text-note font-semibold text-reem-charcoal uppercase tracking-wide">{tr("quotes.pickStyle")}</p>
               <div className="rr-qstyles" role="radiogroup" aria-label={String(tr("quotes.pickStyle"))}>
-                {[...motivationCategories.map((c) => ({ id: c.id, emoji: c.emoji })), { id: "surprise", emoji: "🎲" }].map((c) => (
+                {[{ id: "surprise", emoji: "🎲" }, ...motivationCategories.map((c) => ({ id: c.id, emoji: c.emoji }))].map((c) => (
                   <button key={c.id} type="button" role="radio" aria-checked={selectedCategory === c.id}
                     className={`rr-qstyle${selectedCategory === c.id ? " rr-qstyle-on" : ""}`}
                     onClick={() => onCategorySelect(selectedCategory === c.id ? "" : c.id)}>
