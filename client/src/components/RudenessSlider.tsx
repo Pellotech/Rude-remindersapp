@@ -75,9 +75,11 @@ interface RudenessSliderProps {
   onPremiumPress?: () => void;
   /** About 2 mm wider (less side padding): the Main puzzle and Full page screens. */
   wide?: boolean;
+  /** Quick screen: no side padding at all, so the bezel lines up with the writing area under it */
+  flush?: boolean;
 }
 
-export function RudenessSlider({ value, onChange, title, disableHaptics = false, className, isPremium = false, onPremiumPress, wide = false }: RudenessSliderProps) {
+export function RudenessSlider({ value, onChange, title, disableHaptics = false, className, isPremium = false, onPremiumPress, wide = false, flush = false }: RudenessSliderProps) {
   const [textSize, setTextSize] = useState<TextSize>(() => getTextSize());
   useEffect(() => {
     const h = (e: Event) => setTextSize((e as CustomEvent).detail);
@@ -270,9 +272,9 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
 
   return (
     <div className={cn("-mt-1", className)} dir="ltr">
-      <div className={cn(wide ? "px-2" : "px-3", "pt-3 pb-3 app-slider-panel rounded-lg")}>
+      <div className={cn(flush ? "px-0" : wide ? "px-2" : "px-3", "pt-3 pb-3 app-slider-panel rounded-lg")}>
         {title !== null && <p className="text-sm font-medium text-app-slider-text mb-3">{title ?? tr("rudeness.title")}</p>}
-        <div className="rr-reel-bezel" style={{ marginInline: wide ? 0 : 4 }}>
+        <div className="rr-reel-bezel" style={{ marginInline: wide || flush ? 0 : 4 }}>
           <div
             ref={winRef}
             className={cn("rr-reel", shake && "rr-reel-shake")}

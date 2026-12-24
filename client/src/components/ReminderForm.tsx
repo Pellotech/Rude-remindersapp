@@ -847,7 +847,7 @@ export default function ReminderForm({
                 setRulerKey((k) => k + 1); // the day squares and quick picks start over
                 onRudyEvent?.("clear_all");
               }}>{tr("layout.clearAll")}</button>
-              {isValidElement(rudenessSlot) ? cloneElement(rudenessSlot as any, { title: String(tr("layout.quick")) }) : rudenessSlot}
+              {isValidElement(rudenessSlot) ? cloneElement(rudenessSlot as any, { title: String(tr("layout.quick")), flush: true }) : rudenessSlot}
               {renderMessageField(true)}
               {isDevAccount && (
                 <PopupStylePicker

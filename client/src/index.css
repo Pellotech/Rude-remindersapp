@@ -751,7 +751,7 @@ html .rr-qp-pulse { animation: rr-qp-pulse .45s ease; }
   html .rr-qp-step { height: 3rem; min-width: 4.6rem; font-size: .9rem; }
 }
 /* Quick "When?": tear-off calendar squares (option C, Dec 24) — rings on top, a page peeking out behind */
-html .rr-day-chips { padding: 10px 2px 8px; gap: 9px; }
+html .rr-day-chips { padding: 10px 7px 8px; scroll-padding-inline: 7px; gap: 9px; } /* room each side so the tilted, outlined Today square isn't cut off */
 html .rr-day-tile { position: relative; flex: 0 0 auto; width: 3.7rem; height: 4.35rem; display: flex; flex-direction: column; align-items: center; padding: 0; border: none; border-radius: 8px; background: rgb(var(--app-day-tile)); box-shadow: 3px 3px 0 rgb(var(--app-day-tile-page)), 5px 5px 0 rgb(var(--app-day-tile-shadow)); transition: transform .2s, box-shadow .2s; }
 html .rr-day-tile-on { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 0 0 3px rgb(var(--app-day-tile-on)), 3px 3px 0 rgb(var(--app-day-tile-page)), 5px 6px 0 rgb(var(--app-day-tile-shadow)); }
 /* held into a set of days: ringed in the mode's colour; today crossed out when its time has gone */
