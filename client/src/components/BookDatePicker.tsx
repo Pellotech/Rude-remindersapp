@@ -712,7 +712,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         )}
       </div>
 
-      {/* ── WEEK STRIP (Dec 24): tap a day = flip to it · double-tap it = stamp it (never un-stamps) · hold it 1 s = stamp / un-stamp it ·
+      {/* ── WEEK STRIP (Dec 24): tap a day = flip to it · double-tap it = stamp / un-stamp it · hold it 1 s = stamp / un-stamp it ·
            double-tap the book = stamp the page. No Select button, no date bubbles; Clear all is on the time card. ── */}
       <div className="rr-week" role="listbox" aria-multiselectable="true" aria-label={String(tr("layout.when"))}>
         {pages.map((d, k) => {
@@ -729,12 +729,11 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                 clearTimeout(stripTimer.current); setHoldIdx(null);
                 if (stripPress.current.held || stripPress.current.moved) return;
                 goTo(idx); // the first tap always just opens the day
-                // a second tap on the same day within 320 ms stamps it. It only ever ADDS a stamp: double-tapping a
-                // day that's already stamped just opens it (taking a stamp off = hold the day, or double-tap the book)
+                // a second tap on the same day within 320 ms stamps it, or takes its stamp off (Mo, Dec 24)
                 const now = Date.now();
                 if (lastStripTap.current.idx === idx && now - lastStripTap.current.t < 320) {
                   lastStripTap.current = { idx: 0, t: 0 };
-                  if (!sel) toggleDay(idx);
+                  toggleDay(idx); // stamp it, or take the stamp off if it already has one
                 } else lastStripTap.current = { idx, t: now };
               }}
               onPointerCancel={() => { clearTimeout(stripTimer.current); setHoldIdx(null); }}

@@ -1,6 +1,7 @@
 // Quick layout "When?": a row of tear-off calendar squares, then the quick picks (Morning / Lunch /
 // After work / Evening) with − / + (Dec 24, option A: the picks replace the old tape-measure ruler).
-// Tap a day = that one day. Hold a day for 1 second = add it to (or take it out of) a set of days; the set
+// Tap a day = that one day. Double-tap a day = add it to the set, or take it out. Hold a day for 1 second = add it to
+// (or take it out of) a set of days; the set
 // is ringed in the mode's colour (Dec 24). Several days can only be within the next 7 days (one week).
 // If today is in the set and the time has already passed today, today is skipped (and shown crossed out).
 // Starts on today at the next free step (or tomorrow if today is over). Remount it (key) to reset after Lock it in.
@@ -87,7 +88,27 @@ export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onC
     press.current.t = setTimeout(() => { press.current.held = true; holdDay(i); }, HOLD_MS);
   };
   const move = (e: React.PointerEvent) => { if (Math.abs(e.clientX - press.current.x) > 8) { press.current.moved = true; clearTimeout(press.current.t); } };
-  const up = (i: number) => { clearTimeout(press.current.t); if (!press.current.held && !press.current.moved) tapDay(i); };
+  // Double-tap a day = add it to the set (same as holding). The first tap of a double-tap has already made it the only
+  // day, so the second tap puts back what was there before and then adds this day. A double-tap on a day already in the set takes it out (Mo, Dec 24).
+  const lastTap = useRef<{ i: number; t: number; prev?: { day: number; multi: number[]; min: number | null } }>({ i: -1, t: 0 });
+  const addToSet = (i: number, prev: { day: number; multi: number[]; min: number | null }) => {
+    setDay(prev.day); setMin(prev.min);
+    const base = prev.multi.length ? prev.multi : [prev.day];
+    if (i >= MULTI_DAYS) { setMulti(prev.multi); return; }
+    feel(ImpactStyle.Medium);
+    // already in the set: take it out (with one day left, that day becomes the only one)
+    const next = base.includes(i) ? base.filter((x) => x !== i) : [...base, i];
+    if (next.length <= 1) { if (next.length === 1) setDay(next[0]); setMulti([]); return; }
+    setMulti(next);
+  };
+  const up = (i: number) => {
+    clearTimeout(press.current.t);
+    if (press.current.held || press.current.moved) return;
+    const now = Date.now(), last = lastTap.current;
+    if (last.i === i && now - last.t < 320 && last.prev) { lastTap.current = { i: -1, t: 0 }; addToSet(i, last.prev); return; }
+    lastTap.current = { i, t: now, prev: { day, multi, min } };
+    tapDay(i);
+  };
   useEffect(() => () => clearTimeout(press.current.t), []);
 
   const dayLabel = (i: number) => (i === 0 ? String(tr("book.today")) : i === 1 ? String(tr("layout.tomorrow")) : formatDate(days[i], "EEE d"));
