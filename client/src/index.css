@@ -720,16 +720,16 @@ html .rr-day-num { margin-top: 1px; font-size: 1.45rem; font-weight: 800; line-h
 html .rr-day-lab { max-width: 100%; padding: 0 2px; font-size: .58rem; font-weight: 700; white-space: nowrap; overflow: hidden; color: rgb(var(--app-day-tile-label)); }
 html .rr-ruler { position: relative; margin-top: 8px; border-radius: 14px; overflow: hidden; background: rgb(var(--app-ruler-bg)); border: 2px solid rgb(var(--app-ruler-border)); }
 html .rr-ruler::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(var(--app-ruler-bg)) 0%, rgb(var(--app-ruler-bg) / 0) 22%, rgb(var(--app-ruler-bg) / 0) 78%, rgb(var(--app-ruler-bg)) 100%); }
-html .rr-ruler-time { text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.3; color: rgb(var(--app-ruler-time)); white-space: nowrap; }
+html .rr-ruler-time { text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; line-height: 1.3; color: rgb(var(--app-ruler-time)); white-space: nowrap; }
 html .rr-ruler-time-passed { opacity: .45; text-decoration: line-through; }
-html .rr-ruler-track { display: flex; align-items: flex-end; height: 30px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; outline: none; }
+html .rr-ruler-track { display: flex; align-items: flex-end; height: 35px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; outline: none; }
 html .rr-ruler-track::-webkit-scrollbar { display: none; }
 html .rr-ruler-spacer { flex: 0 0 calc(50% - 6px); }
 html .rr-ruler-tick { position: relative; flex: 0 0 auto; height: 100%; scroll-snap-align: center; }
-html .rr-ruler-tick::before { content: ""; position: absolute; bottom: 0; left: 50%; width: 1px; height: 7px; background: rgb(var(--app-ruler-tick)); }
-html .rr-ruler-tick-hr::before { width: 2px; margin-left: -.5px; height: 13px; background: rgb(var(--app-ruler-hour-tick)); }
-html .rr-ruler-tick-hr span { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; white-space: nowrap; color: rgb(var(--app-ruler-hour-tick)); }
-html .rr-ruler-needle { position: absolute; left: 50%; bottom: 0; width: 3px; height: 20px; margin-left: -1.5px; border-radius: 2px 2px 0 0; background: rgb(var(--app-ruler-needle)); pointer-events: none; z-index: 1; }
+html .rr-ruler-tick::before { content: ""; position: absolute; bottom: 0; left: 50%; width: 1px; height: 8px; background: rgb(var(--app-ruler-tick)); }
+html .rr-ruler-tick-hr::before { width: 2px; margin-left: -.5px; height: 15px; background: rgb(var(--app-ruler-hour-tick)); }
+html .rr-ruler-tick-hr span { position: absolute; bottom: 17px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; white-space: nowrap; color: rgb(var(--app-ruler-hour-tick)); }
+html .rr-ruler-needle { position: absolute; left: 50%; bottom: 0; width: 3px; height: 23px; margin-left: -1.5px; border-radius: 2px 2px 0 0; background: rgb(var(--app-ruler-needle)); pointer-events: none; z-index: 1; }
 html .rr-ruler-warn { margin-top: 6px; font-size: .8rem; font-weight: 600; color: rgb(var(--app-ruler-warn)); }
 
 /* ── Mini layout: puzzle pieces ── */
