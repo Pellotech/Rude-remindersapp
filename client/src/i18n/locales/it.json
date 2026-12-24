@@ -350,7 +350,7 @@
     "swipeHint": "Scorri verso l'alto per altri widget"
   },
   "layout": {
-    "holdDays": "Tieni premuto un giorno per sceglierne più di uno",
+    "holdDays": "Tocca due volte o tieni premuto un giorno per sceglierne più di uno",
     "todaySkipped": "L'orario di oggi è già passato, quindi oggi viene saltato.",
     "picker": "Layout della home",
     "main": "Pagina completa",

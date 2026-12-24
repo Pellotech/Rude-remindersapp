@@ -350,7 +350,7 @@
     "swipeHint": "Desliza hacia arriba para ver más widgets"
   },
   "layout": {
-    "holdDays": "Mantén pulsado un día para elegir varios",
+    "holdDays": "Toca dos veces o mantén un día para elegir varios",
     "todaySkipped": "La hora de hoy ya pasó, así que hoy se omite.",
     "picker": "Diseño de inicio",
     "main": "Página completa",
