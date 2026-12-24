@@ -439,16 +439,18 @@ export function ShareButton({
           </div>
           </div>
 
-          <ScrollHint target={scrollRef} label={tr("share.scrollMore")} bottom={84} />
+          <ScrollHint target={scrollRef} label={tr("share.scrollMore")} bottom={64} />
 
-          <div className="p-4 bg-reem-gold shrink-0">
-            <Button 
-              onClick={handleShare} 
+          {/* a small floating pill (about 2 cm wide), not a full-width bar */}
+          <div className="flex justify-center py-3 shrink-0">
+            <Button
+              onClick={handleShare}
               disabled={isSharing || !imagesLoaded}
-              className="w-full bg-reem-red hover:bg-reem-red-dark text-app-white"
+              className="h-9 min-w-[128px] px-5 rounded-full bg-reem-red hover:bg-reem-red-dark text-app-white text-sm font-bold whitespace-nowrap"
+              style={{ boxShadow: "0 6px 16px rgba(0,0,0,.35)" }}
             >
-              <Share2 className="h-4 w-4 mr-2" />
-              {isSharing ? "Sharing..." : !imagesLoaded ? "Loading..." : "Share Now"}
+              <Share2 className="h-4 w-4 mr-1.5" />
+              {isSharing ? tr("share.sharing") : !imagesLoaded ? "…" : tr("share.share")}
             </Button>
           </div>
         </DialogContent>
