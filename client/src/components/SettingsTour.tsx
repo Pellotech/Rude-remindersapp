@@ -21,11 +21,13 @@ type Row = {
   page?: string;
   /** scroll the real page to this (top of page when missing) */
   scrollTo?: string;
+  /** later scrolls while Reem talks: [selector, from ms] */
+  scrollLater?: [string, number][];
 };
 const ALL_ROWS: Row[] = [
   { key: "personal", title: "Personal information", icon: <User size={18} />, pose: "Rudy_punching_forward", page: "/settings/personal",
     line: "Your name, nickname and password live here. So does Delete Account, but please don't. I'd take it personally." },
-  { key: "reem", title: "Options: your Reem", icon: <SlidersHorizontal size={18} />, pose: "Rudy_walking", page: "/settings/notifications",
+  { key: "reem", title: "Options: your Reem", icon: <SlidersHorizontal size={18} />, pose: "Rudy_walking", page: "/settings/notifications", scrollTo: '[data-tour="pref-top"]', scrollLater: [['[data-tour="pref-toggles"]', 6500]],
     line: "In Options, you set me up. Pick the mode I start in, and which voice reads your reminders out loud. Need a gentler me? Turn on Nice Reem Mode. On Premium, Rude Mode Always Unlocked skips the hold. Otherwise, once you open it, it stays open for 25 minutes." },
   { key: "screens", title: "Options: your screens", icon: <LayoutGrid size={18} />, pose: "Rudy_relaxing_leaning", page: "/settings/notifications", scrollTo: '[data-tour="open-on"]',
     line: "Also in Options: pick which screen the app opens on. Main, Quick, the Full page, or whatever you used last. And the backdrop: Light, Concrete Grey, or Auto, which follows your phone's dark mode." },
@@ -87,14 +89,20 @@ export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
     const r = step >= 0 && step < rows.length ? rows[step] : null;
     const want = r?.page || home.current;
     let stop = false;
+    const timers: number[] = [];
     (async () => {
       if (want && location !== want) { setLocation(want); await sleep(350); }
       if (stop || !r?.page) return;
-      const el = r.scrollTo ? (document.querySelector(r.scrollTo) as HTMLElement | null) : null;
-      if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
-      else window.scrollTo({ top: 0, behavior: "smooth" });
+      const go = (sel?: string) => {
+        const el = sel ? (document.querySelector(sel) as HTMLElement | null) : null;
+        if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      go(r.scrollTo);
+      // as he gets to the toggles, the page slides down to them
+      for (const [sel, ms] of r.scrollLater || []) timers.push(window.setTimeout(() => { if (!stop) go(sel); }, ms));
     })();
-    return () => { stop = true; };
+    return () => { stop = true; timers.forEach(clearTimeout); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, step]);
   const [muted, setMuted] = useState(() => { try { return localStorage.getItem(MUTE_KEY) === "1"; } catch { return false; } });
@@ -143,10 +151,10 @@ export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
   const primary: React.CSSProperties = { display: "flex", alignItems: "center", gap: 6, fontSize: 15, fontWeight: 700, color: "#fff", background: palette.gold, border: "none", borderRadius: 10, padding: "10px 22px" };
   const ghost: React.CSSProperties = { fontSize: 15, color: palette.brown, background: "none", border: `1.5px solid ${palette.gold}`, borderRadius: 10, padding: "9px 18px" };
 
-  const reemTalks = (
+  const reemTalks = (compact = false) => (
     <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
-      <img key={pose} src={POSE(pose)} alt="Reem" style={{ width: 84, height: "auto", flexShrink: 0, mixBlendMode: "multiply", animation: "rudyEntrance 0.4s ease-out" }} />
-      <div style={{ background: "#fff", border: `1.5px solid ${palette.ink}`, borderRadius: 14, padding: "10px 12px", fontSize: 15, lineHeight: 1.4, color: palette.ink, marginBottom: 8 }}>{line}</div>
+      <img key={pose} src={POSE(pose)} alt="Reem" style={{ width: compact ? 58 : 84, height: "auto", flexShrink: 0, mixBlendMode: "multiply", animation: "rudyEntrance 0.4s ease-out" }} />
+      <div style={{ background: "#fff", border: `1.5px solid ${palette.ink}`, borderRadius: 14, padding: compact ? "7px 10px" : "10px 12px", fontSize: compact ? 13.5 : 15, lineHeight: 1.35, color: palette.ink, marginBottom: compact ? 4 : 8 }}>{line}</div>
     </div>
   );
   const backNext = (
@@ -163,8 +171,8 @@ export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
         style={{ position: "fixed", inset: 0, zIndex: 10000, display: "flex", flexDirection: "column", justifyContent: "space-between", paddingTop: "calc(env(safe-area-inset-top) + 10px)", touchAction: "none" }}>
         <style>{`@keyframes rudyEntrance{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}`}</style>
         {topBar(true)}
-        <div style={{ background: palette.creamLight, borderRadius: "18px 18px 0 0", boxShadow: "0 -8px 24px rgba(0,0,0,.35)", padding: "10px 16px calc(env(safe-area-inset-bottom) + 14px)" }}>
-          {reemTalks}
+        <div style={{ width: "100%", maxWidth: 640, margin: "0 auto", background: palette.creamLight, borderRadius: "18px 18px 0 0", boxShadow: "0 -8px 24px rgba(0,0,0,.35)", padding: "8px 14px calc(env(safe-area-inset-bottom) + 10px)" }}>
+          {reemTalks(true)}
           {backNext}
         </div>
       </div>,
@@ -174,7 +182,7 @@ export function SettingsTour({ isOpen, onClose, skipAsk }: Props) {
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label="Reem's Settings tour" onPointerDown={retryVoice}
-      style={{ position: "fixed", inset: 0, zIndex: 10000, background: palette.creamLight, display: "flex", flexDirection: "column", paddingTop: "calc(env(safe-area-inset-top) + 10px)", paddingBottom: "calc(env(safe-area-inset-bottom) + 14px)" }}>
+      style={{ position: "fixed", inset: 0, zIndex: 10000, background: palette.creamLight, display: "flex", flexDirection: "column", paddingInline: "max(0px, calc((100vw - 640px) / 2))", paddingTop: "calc(env(safe-area-inset-top) + 10px)", paddingBottom: "calc(env(safe-area-inset-bottom) + 14px)" }}>
       <style>{`@keyframes rudyEntrance{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}`}</style>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px 6px" }}>
         <div style={{ display: "flex", gap: 5 }}>

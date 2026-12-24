@@ -260,7 +260,8 @@ export function RudenessSlider({ value, onChange, title, disableHaptics = false,
 
   // ── sizes ──
   const sizeScale = { normal: 1, large: 1.15, xlarge: 1.3 }[textSize] ?? 1;
-  const H = Math.round(60 + (sizeScale - 1) * 60); // slim wheel (Mo, Dec 23: 60 px; was 92, first version 118)
+  const isTablet = typeof window !== "undefined" && window.innerWidth >= 768;
+  const H = Math.round((60 + (sizeScale - 1) * 60) * (isTablet ? 1.3 : 1)); // slim wheel (Mo, Dec 23: 60 px; was 92, first version 118); iPad ×1.3
   const faceSize = Math.round(Math.max(24, Math.min(38, H * 0.41))); // faces scale with the wheel
   const wordMax = Math.max(12, Math.round(H * 0.2));
   const R = width / 2;
