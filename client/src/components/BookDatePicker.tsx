@@ -406,9 +406,16 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   useEffect(() => {
     const stamp = (e: Event) => { const i = Number((e as CustomEvent).detail) || currentIdx; if (!isPageSelected(i)) toggleDay(i); };
     const clear = () => handleClear();
+    // the tour "holds" a day: the ring fills for 1 s, then it's stamped
+    const holdDemo = (e: Event) => {
+      const i = Number((e as CustomEvent).detail) || currentIdx;
+      setHoldIdx(i);
+      setTimeout(() => { setHoldIdx(null); if (!isPageSelected(i)) { goTo(i); toggleDay(i); } }, 1000);
+    };
     window.addEventListener("rr-book-stamp", stamp);
     window.addEventListener("rr-book-clear", clear);
-    return () => { window.removeEventListener("rr-book-stamp", stamp); window.removeEventListener("rr-book-clear", clear); };
+    window.addEventListener("rr-book-hold-demo", holdDemo);
+    return () => { window.removeEventListener("rr-book-stamp", stamp); window.removeEventListener("rr-book-clear", clear); window.removeEventListener("rr-book-hold-demo", holdDemo); };
   });
 
   /* ─── time pickers (UNCHANGED) ────────────────────────────────────────── */

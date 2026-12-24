@@ -67,12 +67,16 @@ function tapEvening(scope: string) {
 }
 async function pickDate() {
   if (q('.rr-week-sel')) return; // already picked
-  q('[data-tour="week-2"]')?.click(); // tap tomorrow in the week strip: the book flips there
-  await sleep(1000);
-  window.dispatchEvent(new CustomEvent("rr-book-stamp", { detail: 2 })); // and stamp it (a hold, for the tour)
-  await sleep(900);
+  await sleep(1800);                                                     // "Tap a day in the week strip…"
+  q('[data-tour="week-2"]')?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: 0 }));
+  q('[data-tour="week-2"]')?.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, clientX: 0 })); // tomorrow: the book flips
+  await sleep(1900);                                                     // "…Double-tap it, or hold it, to stamp it."
+  window.dispatchEvent(new CustomEvent("rr-book-hold-demo", { detail: 2 })); // the hold ring fills, then the stamp lands
+  await sleep(2600);                                                     // "Stamp a few days if you like."
+  window.dispatchEvent(new CustomEvent("rr-book-hold-demo", { detail: 4 }));
+  await sleep(1600);
   // the time: as Reem says "tap a time underneath" (the spotlight has moved down to the picks), tap Evening
-  await sleep(3400);
+  await sleep(700);
   tapEvening('[data-tour="date"]');
 }
 const deckIndexOf = (el: Element) => {
@@ -113,6 +117,8 @@ const showQuick = async () => {
   ++peekToken; peek("quick");
   await sleep(4300); // "…and a quick pick for the time" — tap one on the Quick card
   tapEvening('[data-tour="quick-card"]');
+  await sleep(2900); // "Double-tap or hold more days…" — hold Saturday: its ring fills, then it joins the set
+  window.dispatchEvent(new CustomEvent("rr-quick-hold-demo", { detail: 2 }));
 };
 const showLayouts = async () => {
   const me = ++peekToken;
@@ -134,9 +140,9 @@ const STEPS: Step[] = [
   { voice: 4, pose: "Rudy_standing_arms_crossed_sideways", at: "above", win: "remind", target: '[data-tour="win-remind"]', act: typeReminder,
     line: "Next, tell me what you need a nudge about. Keep it short. Two sentences, tops." },
   { voice: 5, pose: "Rudy_leaning", at: "above", win: "when", act: pickDate,
-    // the book first, then (scrolling the window if it has to) down to the quick picks under it
-    targets: [['[data-tour="win-when"]', 0], ['[data-tour="win-when"] .rr-qp', 4800]],
-    line: "Pick a day in the date book. You can plan up to seven days out. Then tap a time underneath, or nudge it with plus and minus. When the stamp lands, you're locked in." },
+    // the whole window, then the week strip (tap, then hold-to-stamp two days), then down to the quick picks
+    targets: [['[data-tour="win-when"]', 0], ['[data-tour="win-when"] .rr-week', 1500], ['[data-tour="win-when"] .rr-qp', 9600]],
+    line: "Tap a day in the week strip and the book flips there. Double-tap it, or hold it, to stamp it. Stamp a few days if you like. Then tap a time underneath, or nudge it with plus and minus." },
   { voice: 6, pose: "Rudy_sitting_bench", at: "above", win: "extras", target: '[data-tour="win-extras"]',
     line: "Extras is where voice, photos and quotes live. Add a photo and I'll show it to you when it's time." },
   { voice: 7, pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Lock it in",
@@ -144,8 +150,8 @@ const STEPS: Step[] = [
   { voice: 8, pose: "Rudy_smirk_content", popup: true,
     line: "That's me, showing up right on time. Your reminder, your picture, and a little push from me. Later, you tell me if you got it done. Be honest." },
   { voice: 9, pose: "Rudy_leaning", act: showQuick,
-    targets: [['[data-tour="quick-card"]', 0], ['[data-tour="quick-card"] .rr-qp', 3600], ['[data-tour="quick-timer"]', 8200]],
-    line: "In a hurry? This is the Quick screen. Mode, words, a day, and a quick pick for the time, all on one card. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, give it a go." },
+    targets: [['[data-tour="quick-card"]', 0], ['[data-tour="quick-card"] .rr-qp', 3600], ['[data-tour="quick-card"] .rr-day-chips', 6900], ['[data-tour="quick-timer"]', 10600]],
+    line: "In a hurry? This is the Quick screen. Mode, words, a day, and a quick pick for the time, all on one card. Double-tap or hold more days to repeat it. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, give it a go." },
   { voice: 10, pose: "Rudy_leaning", at: "above", target: '[data-tour="layouts"]', act: showLayouts,
     line: "Up top are your three screens. Main is the puzzle, Quick is the fast lane, and the Full page has everything spread out. Switch any time, and press and hold one to make it your favourite." },
   { voice: 11, pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="tabs"]',

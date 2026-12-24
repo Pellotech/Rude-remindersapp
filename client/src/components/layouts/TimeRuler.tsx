@@ -113,6 +113,17 @@ export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onC
     tapDay(i);
   };
   useEffect(() => () => clearTimeout(press.current.t), []);
+  // the intro tour "holds" a square: the ring fills for 1 s, then the day joins the set
+  useEffect(() => {
+    const h = (e: Event) => {
+      const i = Number((e as CustomEvent).detail);
+      if (!(i >= 0 && i < MULTI_DAYS)) return;
+      setHoldI(i);
+      setTimeout(() => { setHoldI(null); holdDay(i); }, HOLD_MS);
+    };
+    window.addEventListener("rr-quick-hold-demo", h);
+    return () => window.removeEventListener("rr-quick-hold-demo", h);
+  });
 
   const dayLabel = (i: number) => (i === 0 ? String(tr("book.today")) : i === 1 ? String(tr("layout.tomorrow")) : formatDate(days[i], "EEE d"));
   // the picks only cross out a time when it has gone on every chosen day
