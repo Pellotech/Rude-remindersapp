@@ -60,15 +60,20 @@ async function typeReminder() {
   setInputValue(el, "");
   for (let n = 1; n <= REMINDER_TEXT.length; n++) { setInputValue(el, REMINDER_TEXT.slice(0, n)); await sleep(70); }
 }
+// tap the Evening quick pick (or the last one still ahead today) inside `scope`
+function tapEvening(scope: string) {
+  const picks = Array.from(document.querySelectorAll(`${scope} .rr-qp-pick:not([disabled])`)) as HTMLElement[];
+  (picks[picks.length - 1])?.click();
+}
 async function pickDate() {
   if (q('[data-tour="book-clear"]:not([disabled])')) return; // already picked
   q('[data-tour="book-next"]')?.click();
   await sleep(900);
   q('[data-tour="book-select"]')?.click();
   await sleep(900);
-  // the time: tap a quick pick (Evening if it's still ahead, otherwise the first one that is)
-  const picks = Array.from(document.querySelectorAll('[data-tour="date"] .rr-qp-pick:not([disabled])')) as HTMLElement[];
-  (picks[picks.length - 1])?.click();
+  // the time: as Reem says "tap a time underneath" (the spotlight has moved down to the picks), tap Evening
+  await sleep(3400);
+  tapEvening('[data-tour="date"]');
 }
 const deckIndexOf = (el: Element) => {
   const c = el.closest(".rolodex-card");
@@ -104,7 +109,11 @@ const openPiece = async (id: string) => {
 // The other two screens: Quick stays up for its step; the switcher step flashes Quick and the Full page
 let peekToken = 0;
 const peek = (v: "main" | "quick" | null) => window.dispatchEvent(new CustomEvent("rr-tour-peek", { detail: v }));
-const showQuick = () => { ++peekToken; peek("quick"); };
+const showQuick = async () => {
+  ++peekToken; peek("quick");
+  await sleep(4300); // "…and a quick pick for the time" — tap one on the Quick card
+  tapEvening('[data-tour="quick-card"]');
+};
 const showLayouts = async () => {
   const me = ++peekToken;
   await sleep(2600); // "Main is the puzzle…"
@@ -124,8 +133,10 @@ const STEPS: Step[] = [
     line: "First, my mode. Spin the wheel to pick how I talk to you, from sweet Sympathy all the way to Bold. Keep spinning left and you'll find Rude Mode. You've been warned." },
   { voice: 4, pose: "Rudy_standing_arms_crossed_sideways", at: "above", win: "remind", target: '[data-tour="win-remind"]', act: typeReminder,
     line: "Next, tell me what you need a nudge about. Keep it short. Two sentences, tops." },
-  { voice: 5, pose: "Rudy_leaning", at: "above", win: "when", target: '[data-tour="win-when"]', act: pickDate,
-    line: "Pick a day and a time in the date book. You can plan up to seven days out. When the stamp lands, you're locked in." },
+  { voice: 5, pose: "Rudy_leaning", at: "above", win: "when", act: pickDate,
+    // the book first, then (scrolling the window if it has to) down to the quick picks under it
+    targets: [['[data-tour="win-when"]', 0], ['[data-tour="win-when"] .rr-qp', 4800]],
+    line: "Pick a day in the date book. You can plan up to seven days out. Then tap a time underneath, or nudge it with plus and minus. When the stamp lands, you're locked in." },
   { voice: 6, pose: "Rudy_sitting_bench", at: "above", win: "extras", target: '[data-tour="win-extras"]',
     line: "Extras is where voice, photos and quotes live. Add a photo and I'll show it to you when it's time." },
   { voice: 7, pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Lock it in",
@@ -133,8 +144,8 @@ const STEPS: Step[] = [
   { voice: 8, pose: "Rudy_smirk_content", popup: true,
     line: "That's me, showing up right on time. Your reminder, your picture, and a little push from me. Later, you tell me if you got it done. Be honest." },
   { voice: 9, pose: "Rudy_leaning", act: showQuick,
-    targets: [['[data-tour="quick-card"]', 0], ['[data-tour="quick-timer"]', 5600]],
-    line: "In a hurry? This is the Quick screen. Mode, words, time, all on one card. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, give it a go." },
+    targets: [['[data-tour="quick-card"]', 0], ['[data-tour="quick-card"] .rr-qp', 3600], ['[data-tour="quick-timer"]', 8200]],
+    line: "In a hurry? This is the Quick screen. Mode, words, a day, and a quick pick for the time, all on one card. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, give it a go." },
   { voice: 10, pose: "Rudy_leaning", at: "above", target: '[data-tour="layouts"]', act: showLayouts,
     line: "Up top are your three screens. Main is the puzzle, Quick is the fast lane, and the Full page has everything spread out. Switch any time, and press and hold one to make it your favourite." },
   { voice: 11, pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="tabs"]',
