@@ -2,7 +2,7 @@
 // After work / Evening) with − / + (Dec 24, option A: the picks replace the old tape-measure ruler).
 // Tap a day = that one day (while several are picked, a tap does nothing). Double-tap a day = add it to the set, or take it out. Hold a day for 1 second = add it to
 // (or take it out of) a set of days; the set
-// is ringed in the mode's colour (Dec 24). Several days can only be within the next 7 days (one week).
+// is ringed in the mode's colour (Dec 24). Only the next 7 days are shown, like the date book.
 // If today is in the set and the time has already passed today, today is skipped (and shown crossed out).
 // Starts on today at the next free step (or tomorrow if today is over). Remount it (key) to reset after Lock it in.
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -14,7 +14,7 @@ import { tr } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { QuickPicks, firstFree, readTimeStep } from "@/components/QuickPicks";
 
-const DAYS = 14;
+const DAYS = 7; // today + the next 6 days, the same week as the date book (Dec 24; was 14)
 const MULTI_DAYS = 7; // a set of days stays inside one week (the server repeats by weekday)
 const HOLD_MS = 1000;
 const DAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
