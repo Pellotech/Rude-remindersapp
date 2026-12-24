@@ -593,6 +593,7 @@ html[data-text-size="xlarge"] .rr-sticky { font-size: calc(var(--sn-fs, 13px) * 
   box-shadow: 0 4px 12px rgba(0,0,0,.3); animation: rrHintBob 1.6s ease-in-out infinite;
 }
 .rr-scroll-hint span { white-space: normal; text-align: center; }
+.rr-scroll-hint-page { position: fixed; z-index: 40; }
 .rr-scroll-hint-chev { width: 18px; height: 18px; flex-shrink: 0; }
 @keyframes rrHintBob { 0%,100% { translate: 0 0; } 50% { translate: 0 4px; } }
 @media (prefers-reduced-motion: reduce) { .rr-scroll-hint { animation: none; } }
