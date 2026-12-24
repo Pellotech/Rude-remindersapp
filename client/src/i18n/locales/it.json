@@ -379,6 +379,7 @@
     "setFor": "Per",
     "mode": "Modalità",
     "play": "Riproduci",
-    "playing": "In riproduzione..."
+    "playing": "In riproduzione...",
+    "stop": "Ferma"
   }
 }

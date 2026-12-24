@@ -379,6 +379,7 @@
     "setFor": "Geplant für",
     "mode": "Modus",
     "play": "Abspielen",
-    "playing": "Spielt..."
+    "playing": "Spielt...",
+    "stop": "Stopp"
   }
 }

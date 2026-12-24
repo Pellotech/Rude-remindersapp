@@ -6,7 +6,7 @@ import { Reminder } from "@shared/schema";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { speakWithCallback } from "@/services/ttsService";
+import { speakWithCallback, stop as stopSpeaking } from "@/services/ttsService";
 
 function findPreferredVoice(voices: SpeechSynthesisVoice[], voiceType: string): SpeechSynthesisVoice | undefined {
   console.log(`🎙️ [TTS-DIAG] findPreferredVoice called | voiceType="${voiceType}" | available voices: ${voices.length}`);
@@ -59,6 +59,8 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   }, []);
 
   const closeNotification = useCallback(() => {
+    void stopSpeaking();
+    setIsPlayingVoice(false);
     setShowRichNotification(false);
     setCurrentReminder(null);
   }, []);
@@ -204,6 +206,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
           onMissed={handleMissedReminder}
           onPlayVoice={handleVoicePlay}
           isPlayingVoice={isPlayingVoice}
+          onStopVoice={() => { void stopSpeaking(); setIsPlayingVoice(false); }}
         />
       )}
     </NotificationContext.Provider>

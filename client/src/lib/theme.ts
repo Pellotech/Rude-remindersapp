@@ -332,6 +332,8 @@ export const appColors = {
   noticeText:          { cream: "#92400E", grey: "#92400E" },
   shareButton:         { cream: "#1A3A5C", grey: "#1A3A5C" }, // Share button on a reminder
   shareButtonText:     { cream: "#FFFFFF", grey: "#FFFFFF" },
+  voiceStop:           { cream: "#151515", grey: "#151515" }, // "Stop" pill while a reminder is read out loud
+  voiceStopText:       { cream: "#FFFFFF", grey: "#FFFFFF" },
   rewardButtonHover:   { cream: "#B38A50", grey: "#B38A50" }, // "watch an ad" button when pressed
   offlineIcon:         { cream: "#7C2D12", grey: "#7C2D12" }, // no-internet screen
   offlineTitle:        { cream: "#1F2937", grey: "#1F2937" },

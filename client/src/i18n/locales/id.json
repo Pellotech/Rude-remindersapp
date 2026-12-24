@@ -378,6 +378,7 @@
     "setFor": "Untuk",
     "mode": "Mode",
     "play": "Putar",
-    "playing": "Memutar..."
+    "playing": "Memutar...",
+    "stop": "Berhenti"
   }
 }

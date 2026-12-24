@@ -346,6 +346,7 @@ export function ShareButton({
   };
 
   const handleButtonClick = () => {
+    import("@/services/ttsService").then(({ stop }) => stop()).catch(() => {}); // Reem stops reading when you share
     if (reminder?.rudeMessage) {
       setShowPreview(true);
     } else {

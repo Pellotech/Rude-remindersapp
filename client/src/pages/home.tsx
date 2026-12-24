@@ -577,6 +577,7 @@ export default function Home({ isPremium }: HomeProps) {
           onMissed={handleMissedReminder}
           onPlayVoice={handleVoicePlay}
           isPlayingVoice={isPlayingVoice}
+          onStopVoice={() => { import("@/services/ttsService").then(({ stop }) => stop()); setIsPlayingVoice(false); }}
         />
       )}
 

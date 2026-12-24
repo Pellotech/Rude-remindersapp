@@ -378,6 +378,7 @@
     "setFor": "Zamanı",
     "mode": "Mod",
     "play": "Oynat",
-    "playing": "Oynatılıyor..."
+    "playing": "Oynatılıyor...",
+    "stop": "Durdur"
   }
 }

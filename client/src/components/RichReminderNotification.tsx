@@ -13,7 +13,8 @@ import { useModeCanvas, lookFor, pictureSrc } from "@/lib/modeCanvas";
 import { RUDENESS_LABELS, RUDENESS_COLORS } from "./RudenessSlider";
 import { cn } from "@/lib/utils";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { Volume2, Clock, X, ChevronDown } from "lucide-react";
+import { Volume2, VolumeX, Clock, X, ChevronDown } from "lucide-react";
+import { stop as stopSpeaking } from "@/services/ttsService";
 import { Reminder } from "@shared/schema";
 import { ShareButton } from "./ShareButton";
 import { ItHitToggle } from "./ItHitToggle";
@@ -75,6 +76,8 @@ interface RichReminderNotificationProps {
   onMissed?: () => void;
   onPlayVoice?: () => void;
   isPlayingVoice?: boolean;
+  /** Stop reading the reminder out loud (the Stop pill, Share, closing) */
+  onStopVoice?: () => void;
   /** Hide the Got it done / Let you know later / Didn't do it row — used for
    * the admin review view, where those actions don't apply to someone else's
    * reminder. Defaults to true (shown) for the normal user-facing dialog. */
@@ -91,8 +94,17 @@ export function RichReminderNotification({
   onMissed,
   onPlayVoice,
   isPlayingVoice = false,
+  onStopVoice,
   showActionButtons = true
 }: RichReminderNotificationProps) {
+  // Reem stops talking when you tap Stop, open Share, or close the reminder
+  const stopVoice = () => { if (onStopVoice) onStopVoice(); else void stopSpeaking(); };
+  useEffect(() => { if (!isOpen) void stopSpeaking(); return () => { void stopSpeaking(); }; }, [isOpen]);
+  const stopPill = isPlayingVoice ? (
+    <button type="button" className="rr-voice-stop" onPointerDown={(e) => e.stopPropagation()} onClick={stopVoice} aria-label={String(tr("sheet.stop"))}>
+      <VolumeX className="h-3.5 w-3.5" /> {tr("sheet.stop")}
+    </button>
+  ) : null;
   const [viewingImage, setViewingImage] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -188,6 +200,10 @@ export function RichReminderNotification({
         <DialogContent className="max-w-md p-0 bg-transparent border-0 shadow-none overflow-visible" style={{ maxHeight: dialogMaxHeight }}>
           <DialogHeader className="sr-only"><DialogTitle>{reminder.title}</DialogTitle></DialogHeader>
           <div className="rr-news rr-news-spin" style={{ maxHeight: dialogMaxHeight }}>
+            <div className="rr-news-top">
+              <div onClickCapture={() => { if (isPlayingVoice) stopVoice(); }}><ShareButton reminder={reminder} /></div>
+              {stopPill}
+            </div>
             <div className="rr-news-extra">EXTRA! EXTRA!</div>
             <div className="rr-news-mast">The Bold Box Times</div>
             <div className="rr-news-dateline">
@@ -251,9 +267,10 @@ export function RichReminderNotification({
               <div className="rr-sheet-hint" aria-hidden="true"><span /><span /><span /></div>
             )}
             <span className="rr-sheet-chip">{modeLabel?.emoji} {tr(`rudeness.l${level}`)}</span>
-            <div className="rr-sheet-share" onPointerDown={(e) => e.stopPropagation()}>
+            <div className="rr-sheet-share" onPointerDown={(e) => e.stopPropagation()} onClickCapture={() => { if (isPlayingVoice) stopVoice(); }}>
               <ShareButton reminder={reminder} />
             </div>
+            {stopPill && <div className="rr-sheet-stop">{stopPill}</div>}
             <div className="rr-sheet-title">
               <div className="rr-sheet-glow">
                 {(reminder as any).fromCreator ? (
@@ -348,8 +365,8 @@ export function RichReminderNotification({
                   {({ 'default': 'Scarlett', 'confident-leader': 'Will', 'british-butler': 'Gerald', 'karen-nag': 'Karen' } as Record<string, string>)[reminder.voiceCharacter || 'default'] || reminder.voiceCharacter?.replace('-', ' ') || 'Scarlett'}
                 </span>
                 {onPlayVoice && (
-                  <Button onClick={onPlayVoice} disabled={isPlayingVoice} variant="outline" size="sm" className="h-7 text-xs px-3">
-                    {isPlayingVoice ? tr("sheet.playing") : tr("sheet.play")}
+                  <Button onClick={isPlayingVoice ? stopVoice : onPlayVoice} variant="outline" size="sm" className="h-7 text-xs px-3">
+                    {isPlayingVoice ? tr("sheet.stop") : tr("sheet.play")}
                   </Button>
                 )}
               </div>

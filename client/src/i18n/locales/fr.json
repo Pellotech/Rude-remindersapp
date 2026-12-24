@@ -379,6 +379,7 @@
     "setFor": "Prévu pour",
     "mode": "Mode",
     "play": "Lire",
-    "playing": "Lecture..."
+    "playing": "Lecture...",
+    "stop": "Arrêter"
   }
 }

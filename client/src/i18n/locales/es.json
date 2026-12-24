@@ -379,6 +379,7 @@
     "setFor": "Para",
     "mode": "Modo",
     "play": "Reproducir",
-    "playing": "Sonando..."
+    "playing": "Sonando...",
+    "stop": "Detener"
   }
 }

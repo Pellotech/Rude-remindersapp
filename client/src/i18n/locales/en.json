@@ -380,6 +380,7 @@
     "setFor": "Set for",
     "mode": "Mode",
     "play": "Play",
-    "playing": "Playing..."
+    "playing": "Playing...",
+    "stop": "Stop"
   }
 }
