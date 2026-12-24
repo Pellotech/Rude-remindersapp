@@ -1,7 +1,10 @@
 // Quick layout "When?": a row of tear-off calendar squares, then the quick picks (Morning / Lunch /
 // After work / Evening) with − / + (Dec 24, option A: the picks replace the old tape-measure ruler).
+// Tap a day = that one day. Hold a day for 1 second = add it to (or take it out of) a set of days; the set
+// is ringed in the mode's colour (Dec 24). Several days can only be within the next 7 days (one week).
+// If today is in the set and the time has already passed today, today is skipped (and shown crossed out).
 // Starts on today at the next free step (or tomorrow if today is over). Remount it (key) to reset after Lock it in.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { addDays } from "date-fns";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { zonedNow, fromZoned } from "@/lib/timeZone";
@@ -11,10 +14,13 @@ import { cn } from "@/lib/utils";
 import { QuickPicks, firstFree, readTimeStep } from "@/components/QuickPicks";
 
 const DAYS = 14;
+const MULTI_DAYS = 7; // a set of days stays inside one week (the server repeats by weekday)
+const HOLD_MS = 1000;
+const DAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
-export interface RulerResult { scheduledFor?: string; valid: boolean; }
+export interface RulerResult { scheduledFor?: string; valid: boolean; isMultiDay?: boolean; selectedDays?: string[]; }
 
-export function TimeRuler({ onChange, disableHaptics = false }: { onChange: (r: RulerResult) => void; disableHaptics?: boolean }) {
+export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onChange: (r: RulerResult) => void; disableHaptics?: boolean; modeColor?: string }) {
   const today = useMemo(() => zonedNow(), []);
   const days = useMemo(() => Array.from({ length: DAYS }, (_, i) => addDays(today, i)), [today]);
   const pastOn = (dayIdx: number) => (m: number) => {
@@ -30,42 +36,85 @@ export function TimeRuler({ onChange, disableHaptics = false }: { onChange: (r: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [day, setDay] = useState(start.day);
+  const [multi, setMulti] = useState<number[]>([]); // 2+ days picked with a hold; empty = one day (`day`)
   const [min, setMin] = useState<number | null>(start.min);
 
-  // tell the form whenever the day or time changes
+  const isMulti = multi.length > 1;
+  // with several days, a day whose time has already gone (only ever today) is skipped
+  const liveDays = isMulti ? multi.filter((i) => min === null || !pastOn(i)(min)) : [day];
+  const skippedToday = isMulti && min !== null && multi.includes(0) && pastOn(0)(min);
+
+  // tell the form whenever the days or time change
   useEffect(() => {
-    if (min === null) { onChange({ valid: false }); return; }
-    const dt = new Date(days[day]);
+    if (min === null || liveDays.length === 0) { onChange({ valid: false, isMultiDay: isMulti }); return; }
+    const first = Math.min(...liveDays);
+    const dt = new Date(days[first]);
     dt.setHours(Math.floor(min / 60), min % 60, 0, 0);
     const valid = dt.getTime() > zonedNow().getTime();
-    onChange({ scheduledFor: valid ? fromZoned(dt).toISOString() : undefined, valid });
+    if (liveDays.length > 1) {
+      onChange({ scheduledFor: valid ? fromZoned(dt).toISOString() : undefined, valid, isMultiDay: true, selectedDays: liveDays.sort((a, b) => a - b).map((i) => DAY_NAMES[days[i].getDay()]) });
+    } else {
+      onChange({ scheduledFor: valid ? fromZoned(dt).toISOString() : undefined, valid, isMultiDay: false, selectedDays: [] });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [day, min]);
+  }, [day, min, multi.join(",")]);
 
-  const feel = () => { if (!disableHaptics) Haptics.impact({ style: ImpactStyle.Light }).catch(() => {}); };
-  const pickDay = (i: number) => {
-    setDay(i); feel();
-    // moving to today with a time that has already gone: jump to the next free step
+  const feel = (s: ImpactStyle = ImpactStyle.Light) => { if (!disableHaptics) Haptics.impact({ style: s }).catch(() => {}); };
+  // a time that has gone on the new day: jump to the next free step
+  const keepTimeAhead = (i: number) => {
     if (min !== null && pastOn(i)(min)) {
       const now = zonedNow();
       setMin(firstFree(pastOn(i), readTimeStep(), now.getHours() * 60 + now.getMinutes()));
     }
   };
+  const tapDay = (i: number) => { setMulti([]); setDay(i); feel(); keepTimeAhead(i); };
+  const holdDay = (i: number) => {
+    if (i >= MULTI_DAYS) return; // sets stay within the coming week
+    feel(ImpactStyle.Medium);
+    setMulti((cur) => {
+      const base = cur.length ? cur : [day];
+      const next = base.includes(i) ? base.filter((x) => x !== i) : [...base, i];
+      if (next.length <= 1) { if (next.length === 1) setDay(next[0]); return []; }
+      return next;
+    });
+  };
+
+  // press-and-hold on a square: 1 s = hold; a quick tap = tap; sliding the row cancels both
+  const press = useRef<{ t?: ReturnType<typeof setTimeout>; held: boolean; x: number; moved: boolean }>({ held: false, x: 0, moved: false });
+  const down = (i: number, e: React.PointerEvent) => {
+    press.current = { held: false, x: e.clientX, moved: false };
+    clearTimeout(press.current.t);
+    press.current.t = setTimeout(() => { press.current.held = true; holdDay(i); }, HOLD_MS);
+  };
+  const move = (e: React.PointerEvent) => { if (Math.abs(e.clientX - press.current.x) > 8) { press.current.moved = true; clearTimeout(press.current.t); } };
+  const up = (i: number) => { clearTimeout(press.current.t); if (!press.current.held && !press.current.moved) tapDay(i); };
+  useEffect(() => () => clearTimeout(press.current.t), []);
+
   const dayLabel = (i: number) => (i === 0 ? String(tr("book.today")) : i === 1 ? String(tr("layout.tomorrow")) : formatDate(days[i], "EEE d"));
+  // the picks only cross out a time when it has gone on every chosen day
+  const isPast = (m: number) => (isMulti ? multi.every((i) => pastOn(i)(m)) : pastOn(day)(m));
 
   return (
-    <div className="rr-ruler-wrap" data-deck-control>
-      <div className="rr-day-chips overflow-x-auto" role="listbox" aria-label={String(tr("layout.when"))}>
-        {days.map((d, i) => (
-          <button key={i} type="button" role="option" aria-selected={i === day} aria-label={dayLabel(i)} onClick={() => pickDay(i)} className={cn("rr-day-tile", i === day && "rr-day-tile-on")}>
-            <span className="rr-day-rings" aria-hidden="true"><i /><i /></span>
-            <span className="rr-day-ban">{formatDate(d, "EEE")}</span>
-            <span className="rr-day-num">{formatDate(d, "d")}</span>
-            <span className="rr-day-lab">{i < 2 ? dayLabel(i) : formatDate(d, "MMM")}</span>
-          </button>
-        ))}
+    <div className="rr-ruler-wrap" data-deck-control style={{ ["--rr-mode" as any]: modeColor }}>
+      <div className="rr-day-chips overflow-x-auto" role="listbox" aria-multiselectable="true" aria-label={String(tr("layout.when"))}>
+        {days.map((d, i) => {
+          const inSet = isMulti && multi.includes(i);
+          return (
+            <button key={i} type="button" role="option" aria-selected={isMulti ? inSet : i === day} aria-label={dayLabel(i)}
+              onPointerDown={(e) => down(i, e)} onPointerMove={move} onPointerUp={() => up(i)} onPointerCancel={() => clearTimeout(press.current.t)}
+              onContextMenu={(e) => e.preventDefault()}
+              onClick={(e) => { if (e.detail === 0) tapDay(i); }}
+              className={cn("rr-day-tile", !isMulti && i === day && "rr-day-tile-on", inSet && "rr-day-tile-multi", inSet && i === 0 && skippedToday && "rr-day-tile-skip")}>
+              <span className="rr-day-rings" aria-hidden="true"><i /><i /></span>
+              <span className="rr-day-ban">{formatDate(d, "EEE")}</span>
+              <span className="rr-day-num">{formatDate(d, "d")}</span>
+              <span className="rr-day-lab">{i < 2 ? dayLabel(i) : formatDate(d, "MMM")}</span>
+            </button>
+          );
+        })}
       </div>
-      <QuickPicks value={min} isPast={pastOn(day)} onChange={(m) => { setMin(m); feel(); }} />
+      <p className="rr-day-hint">{skippedToday ? tr("layout.todaySkipped") : tr("layout.holdDays")}</p>
+      <QuickPicks value={min} isPast={isPast} onChange={(m) => { setMin(m); feel(); }} />
     </div>
   );
 }

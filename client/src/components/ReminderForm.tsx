@@ -849,11 +849,13 @@ export default function ReminderForm({
               )}
               <TimeRuler
                 key={rulerKey}
+                modeColor={modeColor}
                 onChange={(r) => {
                   setScheduleValid(r.valid);
                   form.setValue("scheduledFor", r.scheduledFor ? format(toZoned(r.scheduledFor), "yyyy-MM-dd'T'HH:mm") : "");
-                  form.setValue("isMultiDay", false);
-                  form.setValue("selectedDays", []);
+                  // several days (held on the Quick squares) go out like the date book's multi-day reminders
+                  form.setValue("isMultiDay", !!r.isMultiDay);
+                  form.setValue("selectedDays", (r.selectedDays || []) as any);
                   if (r.scheduledFor) {
                     const d = toZoned(r.scheduledFor), now = zonedNow();
                     const tmr = new Date(now); tmr.setDate(now.getDate() + 1);

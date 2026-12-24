@@ -203,6 +203,12 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
   const today = zonedNow(); // "today" in the user's time zone
   const pages = Array.from({ length: 7 }, (_, i) => addDays(today, i));
+  // several days with today among them, and the chosen time already gone today → today is skipped
+  const skipToday = (() => {
+    if (selectedDates.length < 2 || selectedHour === null || !selectedDates.some(d => isSameDay(d, today))) return false;
+    const t = new Date(today); t.setHours(selectedHour, selectedMinute, 0, 0);
+    return t.getTime() <= zonedNow().getTime();
+  })();
 
   /* ─── schedule-change emitter (UNCHANGED) ───────────────────────────── */
   const fireChange = useCallback(
@@ -225,6 +231,21 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         dt.setHours(hour, minute, 0, 0);
         onScheduleChange({ scheduledFor: fromZoned(dt).toISOString(), isMultiDay: false, selectedDays: [], hasValidSchedule: true });
       } else {
+        // Several days: if today is one of them and the time has already gone today, today is skipped
+        // (Dec 24) rather than quietly moved to next week. Shown crossed out under the book.
+        const nowT = zonedNow().getTime();
+        const ahead = dates.filter((d) => { const t = new Date(d); t.setHours(hour, minute, 0, 0); return t.getTime() > nowT; });
+        if (ahead.length === 0) {
+          onScheduleChange({ scheduledFor: undefined, isMultiDay: true, selectedDays: dates.map(d => DAY_NAMES[d.getDay()]), hasValidSchedule: false });
+          return;
+        }
+        if (ahead.length === 1) {
+          const dt = new Date(ahead[0]);
+          dt.setHours(hour, minute, 0, 0);
+          onScheduleChange({ scheduledFor: fromZoned(dt).toISOString(), isMultiDay: false, selectedDays: [], hasValidSchedule: true });
+          return;
+        }
+        dates = [...ahead].sort((a, b) => a.getTime() - b.getTime());
         // For multi-day, pass a time reference using the first selected date + chosen hour/minute
         const timeRef = new Date(dates[0]);
         timeRef.setHours(hour, minute, 0, 0);
@@ -807,6 +828,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             .sort((a, b) => a.getTime() - b.getTime())
             .map((d, i) => (
               <span key={i} style={{
+                ...(skipToday && isSameDay(d, today) ? { textDecoration: 'line-through', opacity: 0.5 } : {}),
                 flex: '1 1 0', minWidth: 0,
                 textAlign: 'center',
                 background: appColor('dateChip'),
@@ -820,6 +842,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             ))}
         </div>
       )}
+      {skipToday && <p className="rr-day-hint" style={{ marginTop: 4 }}>{tr("layout.todaySkipped")}</p>}
 
       </div>{/* end controls + meta wrapper */}
 

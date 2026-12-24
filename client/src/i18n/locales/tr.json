@@ -348,6 +348,8 @@
     "swipeHint": "Daha fazla widget için yukarı kaydırın"
   },
   "layout": {
+    "holdDays": "Birden fazla gün için bir güne basılı tutun",
+    "todaySkipped": "Bugünün saati geçti, bu yüzden bugün atlanıyor.",
     "picker": "Ana ekran düzeni",
     "main": "Tam sayfa",
     "mini": "Ana",

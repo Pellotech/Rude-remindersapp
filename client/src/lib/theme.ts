@@ -305,7 +305,7 @@ export const appColors = {
   pickedHover:         { cream: "#A83030", grey: "#2457B8" },
   pickedText:          { cream: "#FFFFFF", grey: "#FFFFFF" },
   selectOn:            { cream: "#1B2A5E", grey: "#C9A063" }, // Select/Deselect while a page is chosen
-  stamp:               { cream: "#B3261E", grey: "#2457B8" }, // LOCKED IN / LET'S GET IT
+  stamp:               { cream: "#B3261E", grey: "#B3261E" }, // LOCKED IN / LET'S GET IT — red in both backdrops (Dec 24)
   divider:             { cream: "#E3D6B8", grey: "#4A4A4A" }, // line between hours and minutes
 
   // ── Widget deck ────────────────────────────────────────────────────────────
@@ -381,6 +381,7 @@ export const appColors = {
   dayTileShadow:       { cream: "#8A6A44", grey: "#5E5E5E" },
   dayTileRing:         { cream: "#333333", grey: "#333333" }, // binder rings
   dayTileOn:           { cream: "#151515", grey: "#151515" }, // outline of the picked day
+  dayHint:             { cream: "#6B5A44", grey: "#ECECEC" }, // "Hold a day to pick more than one" under the squares
   rulerBg:             { cream: "#FFF7EA", grey: "#F2F2F2" },
   rulerBorder:         { cream: "#C9A063", grey: "#9A9A9A" },
   rulerTick:           { cream: "#B08A5A", grey: "#8A8A8A" }, // 15-minute ticks

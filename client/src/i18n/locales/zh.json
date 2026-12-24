@@ -348,6 +348,8 @@
     "swipeHint": "向上滑动查看更多小组件"
   },
   "layout": {
+    "holdDays": "长按日期可多选",
+    "todaySkipped": "今天的时间已过，今天会跳过。",
     "picker": "主屏幕布局",
     "main": "完整页面",
     "mini": "主页",

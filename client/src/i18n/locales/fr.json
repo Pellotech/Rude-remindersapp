@@ -349,6 +349,8 @@
     "swipeHint": "Balayez vers le haut pour voir d'autres widgets"
   },
   "layout": {
+    "holdDays": "Maintiens un jour pour en choisir plusieurs",
+    "todaySkipped": "L'heure est passée pour aujourd'hui, donc aujourd'hui est ignoré.",
     "picker": "Disposition de l'accueil",
     "main": "Page complète",
     "mini": "Principal",

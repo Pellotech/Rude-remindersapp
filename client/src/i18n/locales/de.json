@@ -349,6 +349,8 @@
     "swipeHint": "Nach oben wischen für weitere Widgets"
   },
   "layout": {
+    "holdDays": "Tag gedrückt halten, um mehrere zu wählen",
+    "todaySkipped": "Die Uhrzeit ist heute schon vorbei, heute fällt also weg.",
     "picker": "Startbildschirm-Layout",
     "main": "Ganze Seite",
     "mini": "Haupt",

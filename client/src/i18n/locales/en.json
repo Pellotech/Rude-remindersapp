@@ -350,6 +350,8 @@
     "swipeHint": "Swipe up for more widgets"
   },
   "layout": {
+    "holdDays": "Hold a day to pick more than one",
+    "todaySkipped": "Today's time has passed, so today is skipped.",
     "picker": "Home screen layout",
     "main": "Full page",
     "mini": "Main",

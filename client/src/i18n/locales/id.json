@@ -348,6 +348,8 @@
     "swipeHint": "Geser ke atas untuk widget lainnya"
   },
   "layout": {
+    "holdDays": "Tahan satu hari untuk memilih beberapa",
+    "todaySkipped": "Waktu hari ini sudah lewat, jadi hari ini dilewati.",
     "picker": "Tata letak layar utama",
     "main": "Halaman penuh",
     "mini": "Utama",

@@ -715,7 +715,7 @@ html .rr-qp { margin-top: 10px; padding: 8px; border-radius: 14px; background: r
 html .rr-qp-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 html .rr-qp-pick { container-type: inline-size; overflow: hidden; min-width: 0; padding: 4px 2px 3px; border-radius: 10px; line-height: 1.15; border: 3px solid rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); }
 html .rr-qp-pick small { display: block; font-size: min(.62rem, 15cqw); text-overflow: clip; font-weight: 800; white-space: nowrap; overflow: hidden; color: rgb(var(--app-qp-label)); }
-html .rr-qp-pick span { display: block; overflow: hidden; text-overflow: clip; font-family: Georgia, "Times New Roman", serif; font-size: min(1rem, 1.1em, 24cqw); /* bigger, but never past its button: AM/PM stays mostly in view */ font-weight: 700; white-space: nowrap; color: rgb(var(--app-qp-text)); }
+html .rr-qp-pick span { display: block; overflow: hidden; text-overflow: clip; line-height: 1.3; padding-bottom: 1px; font-family: Georgia, "Times New Roman", serif; font-size: min(1rem, 1.1em, 24cqw); /* bigger, but never past its button: AM/PM stays mostly in view */ font-weight: 700; white-space: nowrap; color: rgb(var(--app-qp-text)); }
 html .rr-qp-on { background: rgb(var(--app-qp-on)); border-color: rgb(var(--app-qp-on)); }
 html .rr-qp-on small, html .rr-qp-on span { color: rgb(var(--app-qp-on-text)); }
 html .rr-qp-past { opacity: .4; }
@@ -723,7 +723,7 @@ html .rr-qp-past span { text-decoration: line-through; }
 html .rr-qp-tune { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
 html .rr-qp-ampm { font-style: normal; font-size: .62em; margin-left: .15em; letter-spacing: .02em; }
 html .rr-qp-step { flex: 0 0 auto; min-width: 3.9rem; height: 2.5rem; padding: 0 10px; border-radius: 14px; overflow: hidden; /* a big, rounded square: easy to hit */ font-size: .75rem; font-weight: 800; white-space: nowrap; border: 3px solid rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); color: rgb(var(--app-qp-label)); }
-html .rr-qp-time { flex: 1; min-width: 0; overflow: hidden; text-overflow: clip; padding: 0; line-height: 1; background: none; border: none; font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; white-space: nowrap; color: rgb(var(--app-qp-text)); }
+html .rr-qp-time { flex: 1; min-width: 0; overflow: hidden; text-overflow: clip; padding: 3px 0; line-height: 1.3; /* room above and below so the numbers aren't clipped */ background: none; border: none; font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; white-space: nowrap; color: rgb(var(--app-qp-text)); }
 html .rr-qp-time:disabled { opacity: .45; }
 html .rr-qp-time-past { opacity: .45; text-decoration: line-through; }
 html .rr-qp-pulse { animation: rr-qp-pulse .45s ease; }
@@ -738,6 +738,12 @@ html .rr-qp-pulse { animation: rr-qp-pulse .45s ease; }
 html .rr-day-chips { padding: 10px 2px 8px; gap: 9px; }
 html .rr-day-tile { position: relative; flex: 0 0 auto; width: 3.7rem; height: 4.35rem; display: flex; flex-direction: column; align-items: center; padding: 0; border: none; border-radius: 8px; background: rgb(var(--app-day-tile)); box-shadow: 3px 3px 0 rgb(var(--app-day-tile-page)), 5px 5px 0 rgb(var(--app-day-tile-shadow)); transition: transform .2s, box-shadow .2s; }
 html .rr-day-tile-on { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 0 0 3px rgb(var(--app-day-tile-on)), 3px 3px 0 rgb(var(--app-day-tile-page)), 5px 6px 0 rgb(var(--app-day-tile-shadow)); }
+/* held into a set of days: ringed in the mode's colour; today crossed out when its time has gone */
+html .rr-day-tile-multi { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--rr-mode, rgb(var(--app-day-tile-on))), 3px 3px 0 rgb(var(--app-day-tile-page)), 5px 6px 0 rgb(var(--app-day-tile-shadow)); }
+html .rr-day-tile-skip { opacity: .5; }
+html .rr-day-tile-skip .rr-day-num { text-decoration: line-through; }
+html .rr-day-tile { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html .rr-day-hint { margin: 0 0 2px; font-size: .68rem; font-weight: 600; text-align: center; color: rgb(var(--app-day-hint)); }
 html .rr-day-rings { position: absolute; top: -4px; left: 0; right: 0; display: flex; justify-content: space-around; z-index: 1; }
 html .rr-day-rings i { width: 5px; height: 9px; border-radius: 3px; background: rgb(var(--app-day-tile-ring)); }
 html .rr-day-ban { width: 100%; padding: 7px 2px 3px; border-radius: 8px 8px 0 0; font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: clip; color: rgb(var(--app-day-tile-banner-text)); background: rgb(var(--app-day-tile-banner)); }
