@@ -198,7 +198,7 @@ function emailHtml(greetingName: string | null, subject: string, body: string): 
       <h2 style="color:#1B2A5E;margin:0 0 18px;">${escapeHtml(subject)}</h2>
       ${greetingName ? `<p style="color:#374151;font-size:16px;margin:0 0 14px;">Hi ${escapeHtml(greetingName)},</p>` : ""}
       ${paras}
-      <p style="color:#9CA3AF;font-size:12px;margin-top:28px;">Sent by Rude Box Reminders</p>
+      <p style="color:#9CA3AF;font-size:12px;margin-top:28px;">Sent by Bold Box Reminders</p>
     </div>`;
 }
 

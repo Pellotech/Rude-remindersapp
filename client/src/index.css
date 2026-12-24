@@ -118,7 +118,7 @@ html.dark {
 }
 html.dark body { background-color: rgb(var(--app-page-bg)); }
 
-/* Concrete Grey: the gold accents turn grey (c5c6c7, darker 808080), icons included. The Rude Box logo is an image, so it keeps its own colours. */
+/* Concrete Grey: the gold accents turn grey (c5c6c7, darker 808080), icons included. The Bold Box logo is an image, so it keeps its own colours. */
 html.dark .border-reem-gold, html.dark .focus\:border-reem-gold:focus, html.dark .focus-visible\:border-reem-gold:focus-visible { border-color: rgb(var(--app-accent)); }
 html.dark .text-reem-gold { color: rgb(var(--app-accent)); }
 html.dark .bg-reem-gold, html.dark .hover\:bg-reem-gold:hover { background-color: rgb(var(--app-accent)); }

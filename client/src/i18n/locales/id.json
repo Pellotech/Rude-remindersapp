@@ -50,7 +50,7 @@
     "there": "kamu"
   },
   "nav": {
-    "reemsRudeReminders": "Rude Box Reminders",
+    "reemsRudeReminders": "Bold Box Reminders",
     "profile": "Profil",
     "areYouSureYouWant": "Yakin mau keluar?",
     "youLlNeedToSign": "Kamu perlu masuk lagi untuk melihat pengingatmu.",
@@ -94,7 +94,7 @@
     "aMotivationalQuoteFromYour": "Kutipan motivasi dari kategori pilihanmu akan ditambahkan ke pengingat."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Rude Box Reminders",
+    "reemsRudeReminders": "Bold Box Reminders",
     "freeLimitReached": "Batas gratis tercapai",
     "youVeUsedAllYour": "Kamu sudah memakai semua pengingat gratis bulan ini. Akan direset tanggal 1, atau ambil Premium untuk 120 per bulan dan semua fitur.",
     "upgradeToPremium": "Ambil Premium",
@@ -161,9 +161,9 @@
   "analyticsLocked": {
     "completions": "Selesai",
     "youReCrushingItKeep": "Kamu luar biasa, terus naikkan garis itu! 🔥",
-    "reemsRudeReminders": "Rude Box Reminders",
+    "reemsRudeReminders": "Bold Box Reminders",
     "analyticsLocked": "Statistik terkunci",
-    "reemsRudeRemindersIsThe": "Rude Box Reminders adalah aplikasi pembentuk kebiasaan pertama di jenisnya. Statistik ini menunjukkan seberapa konsisten kamu: rangkaian hari, tingkat penyelesaian, dan hari terbaikmu. Karena yang diukur, akan dikerjakan.",
+    "reemsRudeRemindersIsThe": "Bold Box Reminders adalah aplikasi pembentuk kebiasaan pertama di jenisnya. Statistik ini menunjukkan seberapa konsisten kamu: rangkaian hari, tingkat penyelesaian, dan hari terbaikmu. Karena yang diukur, akan dikerjakan.",
     "unlockAnalytics": "Buka statistik"
   },
   "rudeness": {

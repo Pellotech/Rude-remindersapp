@@ -231,7 +231,7 @@ export function ShareButton({
             if (savedUri) {
               console.log(`📁 Image saved at: ${savedUri}`);
               const sharePayload = {
-                title: `Rude Box Reminders: ${reminderTitle}`,
+                title: `Bold Box Reminders: ${reminderTitle}`,
                 text: "Get the app at rudeboxreminders.com",
                 files: [savedUri],
                 dialogTitle: "Share your reminder",
@@ -253,7 +253,7 @@ export function ShareButton({
         // Fallback to text-only share on native
         console.log("📝 Falling back to text-only share");
         const textPayload = {
-          title: `Rude Box Reminders: ${reminderTitle}`,
+          title: `Bold Box Reminders: ${reminderTitle}`,
           text: shareText,
           dialogTitle: "Share your reminder",
         };
@@ -276,7 +276,7 @@ export function ShareButton({
             
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({
-                title: `Rude Box Reminders: ${reminderTitle}`,
+                title: `Bold Box Reminders: ${reminderTitle}`,
                 text: "Get the app at rudeboxreminders.com",
                 files: [file],
               });
@@ -293,7 +293,7 @@ export function ShareButton({
         
         // Fallback to text-only share on web
         await navigator.share({
-          title: `Rude Box Reminders: ${reminderTitle}`,
+          title: `Bold Box Reminders: ${reminderTitle}`,
           text: shareText,
         });
         

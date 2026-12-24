@@ -38,21 +38,21 @@ export function CompletionCelebration({
     if (completionStreak >= 7) {
       return {
         title: "🔥 AMAZING STREAK!",
-        message: `Just completed "${reminderTitle}" - that's ${completionStreak} reminders in a row! Rude Box Reminders keeps me crushing my goals!`,
+        message: `Just completed "${reminderTitle}" - that's ${completionStreak} reminders in a row! Bold Box Reminders keeps me crushing my goals!`,
         icon: Trophy,
         color: "text-app-yellow-500"
       };
     } else if (completionStreak >= 3) {
       return {
         title: "⭐ GREAT PROGRESS!",
-        message: `Completed "${reminderTitle}" and ${completionStreak} other tasks! Rude Box Reminders is keeping me on track.`,
+        message: `Completed "${reminderTitle}" and ${completionStreak} other tasks! Bold Box Reminders is keeping me on track.`,
         icon: Star,
         color: "text-app-blue-500"
       };
     } else {
       return {
         title: "✅ TASK COMPLETE!",
-        message: `Just finished "${reminderTitle}" thanks to Rude Box Reminders! This app gives me exactly the push I need.`,
+        message: `Just finished "${reminderTitle}" thanks to Bold Box Reminders! This app gives me exactly the push I need.`,
         icon: Zap,
         color: "text-app-green-500"
       };

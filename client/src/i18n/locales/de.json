@@ -50,7 +50,7 @@
     "there": "du"
   },
   "nav": {
-    "reemsRudeReminders": "Rude Box Reminders",
+    "reemsRudeReminders": "Bold Box Reminders",
     "profile": "Profil",
     "areYouSureYouWant": "Willst du dich wirklich abmelden?",
     "youLlNeedToSign": "Du musst dich wieder anmelden, um deine Erinnerungen zu sehen.",
@@ -95,7 +95,7 @@
     "aMotivationalQuoteFromYour": "Ein motivierendes Zitat aus der gewählten Kategorie wird deiner Erinnerung hinzugefügt."
   },
   "freeLimit": {
-    "reemsRudeReminders": "Rude Box Reminders",
+    "reemsRudeReminders": "Bold Box Reminders",
     "freeLimitReached": "Gratis-Limit erreicht",
     "youVeUsedAllYour": "Du hast alle Gratis-Erinnerungen für diesen Monat genutzt. Am 1. gibt es neue – oder hol dir Premium mit 120 pro Monat und allen Funktionen.",
     "upgradeToPremium": "Premium holen",
@@ -162,9 +162,9 @@
   "analyticsLocked": {
     "completions": "Erledigt",
     "youReCrushingItKeep": "Du rockst das – lass die Kurve weiter steigen! 🔥",
-    "reemsRudeReminders": "Rude Box Reminders",
+    "reemsRudeReminders": "Bold Box Reminders",
     "analyticsLocked": "Statistik gesperrt",
-    "reemsRudeRemindersIsThe": "Rude Box Reminders ist eine einzigartige App für Gewohnheiten. Diese Statistik zeigt dir genau, wie beständig du bist: Serien, Erfolgsquote und deine besten Tage. Denn was gemessen wird, wird erledigt.",
+    "reemsRudeRemindersIsThe": "Bold Box Reminders ist eine einzigartige App für Gewohnheiten. Diese Statistik zeigt dir genau, wie beständig du bist: Serien, Erfolgsquote und deine besten Tage. Denn was gemessen wird, wird erledigt.",
     "unlockAnalytics": "Statistik freischalten"
   },
   "rudeness": {

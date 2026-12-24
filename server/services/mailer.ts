@@ -6,7 +6,7 @@
 // back to Gmail SMTP exactly as before, which still works on hosts that allow it.
 //
 //   RESEND_API_KEY  – API key from resend.com
-//   MAIL_FROM       – e.g. "Rude Box Reminders <hello@rudeboxreminders.com>"
+//   MAIL_FROM       – e.g. "Bold Box Reminders <hello@rudeboxreminders.com>"
 //                     (the domain must be verified in Resend)
 import nodemailer from "nodemailer";
 
@@ -19,7 +19,7 @@ export interface MailMessage {
   attachments?: { filename: string; content: Buffer }[];
 }
 
-const DEFAULT_NAME = "Rude Box Reminders";
+const DEFAULT_NAME = "Bold Box Reminders";
 
 function fromAddress(): string {
   if (process.env.MAIL_FROM) return process.env.MAIL_FROM;

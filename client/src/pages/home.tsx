@@ -239,7 +239,7 @@ export default function Home({ isPremium }: HomeProps) {
                   ? `${reminder.rudeMessage}\n\n💪 ${reminder.motivationalQuote}`
                   : reminder.rudeMessage;
 
-                new Notification(`Rude Box Reminder: ${reminder.title}`, {
+                new Notification(`Bold Box Reminder: ${reminder.title}`, {
                   body: notificationBody,
                   icon: "/favicon.ico",
                 });

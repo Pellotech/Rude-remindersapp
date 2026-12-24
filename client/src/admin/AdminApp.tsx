@@ -1,4 +1,4 @@
-// Rude Box admin console: its own site (admin.rudeboxreminders.com or /console), sidebar navigation.
+// Bold Box admin console: its own site (admin.rudeboxreminders.com or /console), sidebar navigation.
 import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -310,7 +310,7 @@ function StaffPage() {
       <Panel>
         <div className="text-sm font-semibold text-white mb-2">Add staff</div>
         <p className="text-xs mb-3" style={{ color: palette.uiLabel3 }}>
-          They need an Rude Box account with this email. Admin: users, premium, wind tunnel, costs, flags. Support: users only. Viewer: read-only dashboard, users, costs.
+          They need a Bold Box account with this email. Admin: users, premium, wind tunnel, costs, flags. Support: users only. Viewer: read-only dashboard, users, costs.
         </p>
         <div className="flex flex-wrap gap-2">
           <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="staff@email.com"
@@ -378,7 +378,7 @@ function Gate({ onDone }: { onDone: () => void }) {
     <div className="min-h-screen flex items-center justify-center p-4" style={{ background: "#000" }}>
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl p-6 space-y-3" style={card}>
         <Shield className="h-10 w-10 mx-auto" style={{ color: GOLD }} />
-        <h1 className="text-xl font-bold text-white text-center">Rude Box Admin</h1>
+        <h1 className="text-xl font-bold text-white text-center">Bold Box Admin</h1>
         <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Email" autoComplete="username"
           className="w-full rounded-lg px-3 py-3 text-sm text-white outline-none" style={card} />
         <input value={pw} onChange={(e) => setPw(e.target.value)} type="password" placeholder="Password" autoComplete="current-password"
@@ -490,7 +490,7 @@ export default function AdminApp() {
   return (
     <div className="min-h-screen flex" style={{ background: "#000" }}>
       <aside className="w-56 shrink-0 p-3 space-y-4 border-r hidden md:block" style={{ borderColor: palette.uiSeparator }}>
-        <div className="flex items-center gap-2 px-2 pt-1"><Shield className="h-5 w-5" style={{ color: GOLD }} /><span className="font-bold text-white">Rude Box Admin</span></div>
+        <div className="flex items-center gap-2 px-2 pt-1"><Shield className="h-5 w-5" style={{ color: GOLD }} /><span className="font-bold text-white">Bold Box Admin</span></div>
         {groups.map((g) => (
           <div key={g}>
             <div className="px-2 text-[11px] uppercase tracking-wide mb-1" style={{ color: palette.uiLabel2 }}>{g}</div>
