@@ -365,6 +365,15 @@ export const appColors = {
   dayChipText:         { cream: "#111111", grey: "#111111" },
   dayChipOn:           { cream: "#6B3410", grey: "#333333" }, // the chosen day
   dayChipOnText:       { cream: "#FFFFFF", grey: "#FFFFFF" },
+  dayTile:             { cream: "#FFFFFF", grey: "#FFFFFF" }, // Quick: tear-off calendar square
+  dayTileBanner:       { cream: "#C53B3B", grey: "#C53B3B" }, // its red banner (weekday)
+  dayTileBannerText:   { cream: "#FFFFFF", grey: "#FFFFFF" },
+  dayTileNum:          { cream: "#222222", grey: "#222222" }, // the big date
+  dayTileLabel:        { cream: "#777777", grey: "#777777" }, // Today / Tomorrow / month
+  dayTilePage:         { cream: "#EFE6D3", grey: "#ECECEC" }, // the page peeking out behind
+  dayTileShadow:       { cream: "#8A6A44", grey: "#5E5E5E" },
+  dayTileRing:         { cream: "#333333", grey: "#333333" }, // binder rings
+  dayTileOn:           { cream: "#151515", grey: "#151515" }, // outline of the picked day
   rulerBg:             { cream: "#FFF7EA", grey: "#F2F2F2" },
   rulerBorder:         { cream: "#C9A063", grey: "#9A9A9A" },
   rulerTick:           { cream: "#B08A5A", grey: "#8A8A8A" }, // 15-minute ticks

@@ -709,18 +709,27 @@ html .rr-day-chips { display: flex; gap: 6px; padding-bottom: 2px; scrollbar-wid
 html .rr-day-chips::-webkit-scrollbar { display: none; }
 html .rr-day-chip { flex: 0 0 auto; height: 2.1em; padding: 0 .9em; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; background: rgb(var(--app-day-chip)); border: 1px solid rgb(var(--app-day-chip-border)); color: rgb(var(--app-day-chip-text)); }
 html .rr-day-chip-on { background: rgb(var(--app-day-chip-on)); border-color: rgb(var(--app-day-chip-on)); color: rgb(var(--app-day-chip-on-text)); }
+/* Quick "When?": tear-off calendar squares (option C, Dec 24) — rings on top, a page peeking out behind */
+html .rr-day-chips { padding: 10px 2px 8px; gap: 9px; }
+html .rr-day-tile { position: relative; flex: 0 0 auto; width: 3.7rem; height: 4.35rem; display: flex; flex-direction: column; align-items: center; padding: 0; border: none; border-radius: 8px; background: rgb(var(--app-day-tile)); box-shadow: 3px 3px 0 rgb(var(--app-day-tile-page)), 5px 5px 0 rgb(var(--app-day-tile-shadow)); transition: transform .2s, box-shadow .2s; }
+html .rr-day-tile-on { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 0 0 3px rgb(var(--app-day-tile-on)), 3px 3px 0 rgb(var(--app-day-tile-page)), 5px 6px 0 rgb(var(--app-day-tile-shadow)); }
+html .rr-day-rings { position: absolute; top: -4px; left: 0; right: 0; display: flex; justify-content: space-around; z-index: 1; }
+html .rr-day-rings i { width: 5px; height: 9px; border-radius: 3px; background: rgb(var(--app-day-tile-ring)); }
+html .rr-day-ban { width: 100%; padding: 7px 2px 3px; border-radius: 8px 8px 0 0; font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: clip; color: rgb(var(--app-day-tile-banner-text)); background: rgb(var(--app-day-tile-banner)); }
+html .rr-day-num { margin-top: 1px; font-size: 1.45rem; font-weight: 800; line-height: 1.1; color: rgb(var(--app-day-tile-num)); }
+html .rr-day-lab { max-width: 100%; padding: 0 2px; font-size: .58rem; font-weight: 700; white-space: nowrap; overflow: hidden; color: rgb(var(--app-day-tile-label)); }
 html .rr-ruler { position: relative; margin-top: 8px; border-radius: 14px; overflow: hidden; background: rgb(var(--app-ruler-bg)); border: 2px solid rgb(var(--app-ruler-border)); }
 html .rr-ruler::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(var(--app-ruler-bg)) 0%, rgb(var(--app-ruler-bg) / 0) 22%, rgb(var(--app-ruler-bg) / 0) 78%, rgb(var(--app-ruler-bg)) 100%); }
-html .rr-ruler-time { text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; line-height: 1.5; color: rgb(var(--app-ruler-time)); white-space: nowrap; }
+html .rr-ruler-time { text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.3; color: rgb(var(--app-ruler-time)); white-space: nowrap; }
 html .rr-ruler-time-passed { opacity: .45; text-decoration: line-through; }
-html .rr-ruler-track { display: flex; align-items: flex-end; height: 44px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; outline: none; }
+html .rr-ruler-track { display: flex; align-items: flex-end; height: 30px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; outline: none; }
 html .rr-ruler-track::-webkit-scrollbar { display: none; }
 html .rr-ruler-spacer { flex: 0 0 calc(50% - 6px); }
 html .rr-ruler-tick { position: relative; flex: 0 0 auto; height: 100%; scroll-snap-align: center; }
-html .rr-ruler-tick::before { content: ""; position: absolute; bottom: 0; left: 50%; width: 1px; height: 10px; background: rgb(var(--app-ruler-tick)); }
-html .rr-ruler-tick-hr::before { width: 2px; margin-left: -.5px; height: 20px; background: rgb(var(--app-ruler-hour-tick)); }
-html .rr-ruler-tick-hr span { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; white-space: nowrap; color: rgb(var(--app-ruler-hour-tick)); }
-html .rr-ruler-needle { position: absolute; left: 50%; bottom: 0; width: 3px; height: 30px; margin-left: -1.5px; border-radius: 2px 2px 0 0; background: rgb(var(--app-ruler-needle)); pointer-events: none; z-index: 1; }
+html .rr-ruler-tick::before { content: ""; position: absolute; bottom: 0; left: 50%; width: 1px; height: 7px; background: rgb(var(--app-ruler-tick)); }
+html .rr-ruler-tick-hr::before { width: 2px; margin-left: -.5px; height: 13px; background: rgb(var(--app-ruler-hour-tick)); }
+html .rr-ruler-tick-hr span { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; white-space: nowrap; color: rgb(var(--app-ruler-hour-tick)); }
+html .rr-ruler-needle { position: absolute; left: 50%; bottom: 0; width: 3px; height: 20px; margin-left: -1.5px; border-radius: 2px 2px 0 0; background: rgb(var(--app-ruler-needle)); pointer-events: none; z-index: 1; }
 html .rr-ruler-warn { margin-top: 6px; font-size: .8rem; font-weight: 600; color: rgb(var(--app-ruler-warn)); }
 
 /* ── Mini layout: puzzle pieces ── */

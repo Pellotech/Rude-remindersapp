@@ -1,4 +1,4 @@
-// Quick layout "When?": a row of day chips and a tape-measure ruler you slide under a red needle.
+// Quick layout "When?": a row of tear-off calendar squares (Dec 24, option C) and a tape-measure ruler you slide under a red needle.
 // 15-minute steps over the whole day. A light tick on every step, a stronger one on each hour.
 // Starts today at the next 15 minutes from now. Remount it (key) to reset after Lock it in.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -71,9 +71,12 @@ export function TimeRuler({ onChange, disableHaptics = false }: { onChange: (r: 
   return (
     <div className="rr-ruler-wrap" data-deck-control>
       <div ref={chipsRef} className="rr-day-chips overflow-x-auto" role="listbox" aria-label={String(tr("layout.when"))}>
-        {days.map((_, i) => (
-          <button key={i} type="button" role="option" aria-selected={i === day} onClick={() => pickDay(i)} className={cn("rr-day-chip", i === day && "rr-day-chip-on")}>
-            {dayLabel(i)}
+        {days.map((d, i) => (
+          <button key={i} type="button" role="option" aria-selected={i === day} aria-label={dayLabel(i)} onClick={() => pickDay(i)} className={cn("rr-day-tile", i === day && "rr-day-tile-on")}>
+            <span className="rr-day-rings" aria-hidden="true"><i /><i /></span>
+            <span className="rr-day-ban">{formatDate(d, "EEE")}</span>
+            <span className="rr-day-num">{formatDate(d, "d")}</span>
+            <span className="rr-day-lab">{i < 2 ? dayLabel(i) : formatDate(d, "MMM")}</span>
           </button>
         ))}
       </div>
