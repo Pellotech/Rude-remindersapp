@@ -111,7 +111,7 @@
     }
   },
   "book": {
-    "holdToStamp": "Tap a day to look · hold it, or double-tap the book, to stamp it",
+    "holdToStamp": "Tap a day to look · double-tap or hold it to stamp",
     "morning": "Morning",
     "lunch": "Lunch",
     "afterWork": "After work",

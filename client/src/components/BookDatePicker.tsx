@@ -143,6 +143,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const [holdIdx, setHoldIdx] = useState<number | null>(null); // the strip day being held (ring fills)
   const stripTimer = useRef<ReturnType<typeof setTimeout>>();
   const stripPress = useRef({ x: 0, held: false, moved: false });
+  const lastStripTap = useRef({ idx: 0, t: 0 });
   useEffect(() => () => clearTimeout(stripTimer.current), []);
 
   const [selectedMinute, setSelectedMinute] = useState(init.minute);
@@ -711,7 +712,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         )}
       </div>
 
-      {/* ── WEEK STRIP (Dec 24): tap a day = flip to it · hold it 1 s = stamp / un-stamp it ·
+      {/* ── WEEK STRIP (Dec 24): tap a day = flip to it · double-tap it = stamp it (never un-stamps) · hold it 1 s = stamp / un-stamp it ·
            double-tap the book = stamp the page. No Select button, no date bubbles; Clear all is on the time card. ── */}
       <div className="rr-week" role="listbox" aria-multiselectable="true" aria-label={String(tr("layout.when"))}>
         {pages.map((d, k) => {
@@ -724,7 +725,18 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               onPointerDown={(e) => { stripPress.current = { x: e.clientX, held: false, moved: false }; clearTimeout(stripTimer.current); setHoldIdx(idx);
                 stripTimer.current = setTimeout(() => { stripPress.current.held = true; setHoldIdx(null); goTo(idx); toggleDay(idx); }, 1000); }}
               onPointerMove={(e) => { if (Math.abs(e.clientX - stripPress.current.x) > 8) { stripPress.current.moved = true; clearTimeout(stripTimer.current); setHoldIdx(null); } }}
-              onPointerUp={() => { clearTimeout(stripTimer.current); setHoldIdx(null); if (!stripPress.current.held && !stripPress.current.moved) goTo(idx); }}
+              onPointerUp={() => {
+                clearTimeout(stripTimer.current); setHoldIdx(null);
+                if (stripPress.current.held || stripPress.current.moved) return;
+                goTo(idx); // the first tap always just opens the day
+                // a second tap on the same day within 320 ms stamps it. It only ever ADDS a stamp: double-tapping a
+                // day that's already stamped just opens it (taking a stamp off = hold the day, or double-tap the book)
+                const now = Date.now();
+                if (lastStripTap.current.idx === idx && now - lastStripTap.current.t < 320) {
+                  lastStripTap.current = { idx: 0, t: 0 };
+                  if (!sel) toggleDay(idx);
+                } else lastStripTap.current = { idx, t: now };
+              }}
               onPointerCancel={() => { clearTimeout(stripTimer.current); setHoldIdx(null); }}
               onContextMenu={(e) => e.preventDefault()}
               onClick={(e) => { if (e.detail === 0) toggleDay(idx); }}>

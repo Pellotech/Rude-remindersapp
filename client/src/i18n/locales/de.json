@@ -111,7 +111,7 @@
     }
   },
   "book": {
-    "holdToStamp": "Tag antippen zum Ansehen · gedrückt halten oder Buch doppelt antippen zum Stempeln",
+    "holdToStamp": "Tag antippen zum Ansehen · doppelt tippen oder halten zum Stempeln",
     "morning": "Morgens",
     "lunch": "Mittag",
     "afterWork": "Feierabend",
