@@ -8,9 +8,10 @@ export interface HistoricalQuote {
 // Real quotes only (Dec 24): every quote here is a well-documented one, with the person who actually said or
 // wrote it. Nothing in the app writes quotes any more (the AI used to invent them and put a famous name on them).
 // Add more only from a reliable source; leave out the famous misattributed ones (e.g. Churchill's "success is not final").
+// Keep each one short (a line or two): long passages from books, ads or speeches still under copyright stay out.
 const historicalQuotes: Record<string, HistoricalQuote[]> = {
   sports: [
-    { quote: "I've missed more than 9,000 shots in my career. I've lost almost 300 games. I've failed over and over and over again in my life. And that is why I succeed.", author: "Michael Jordan", category: "sports" },
+    { quote: "I've failed over and over and over again in my life. And that is why I succeed.", author: "Michael Jordan", category: "sports" },
     { quote: "Never say never, because limits, like fears, are often just an illusion.", author: "Michael Jordan", category: "sports" },
     { quote: "Talent wins games, but teamwork and intelligence win championships.", author: "Michael Jordan", category: "sports" },
     { quote: "You miss 100% of the shots you don't take.", author: "Wayne Gretzky", category: "sports" },
@@ -21,7 +22,6 @@ const historicalQuotes: Record<string, HistoricalQuote[]> = {
     { quote: "Excellence is the gradual result of always striving to do better.", author: "Pat Riley", category: "sports" },
     { quote: "It's not whether you get knocked down; it's whether you get up.", author: "Vince Lombardi", category: "sports" },
     { quote: "Run when you can, walk if you have to, crawl if you must; just never give up.", author: "Dean Karnazes", category: "sports" },
-    { quote: "Gold medals aren't really made of gold. They're made of sweat, determination, and a hard-to-find alloy called guts.", author: "Dan Gable", category: "sports" },
     { quote: "Hard work beats talent when talent doesn't work hard.", author: "Tim Notke", category: "sports" },
     { quote: "You can't put a limit on anything. The more you dream, the farther you get.", author: "Michael Phelps", category: "sports" },
   ],
@@ -29,7 +29,6 @@ const historicalQuotes: Record<string, HistoricalQuote[]> = {
     { quote: "Never give in, never, never, never.", author: "Winston Churchill", category: "historical" },
     { quote: "We shall never surrender.", author: "Winston Churchill", category: "historical" },
     { quote: "The time is always right to do what is right.", author: "Martin Luther King Jr.", category: "historical" },
-    { quote: "If you can't fly then run, if you can't run then walk, if you can't walk then crawl, but whatever you do you have to keep moving forward.", author: "Martin Luther King Jr.", category: "historical" },
     { quote: "Nothing in the world is worth having or worth doing unless it means effort, pain, difficulty.", author: "Theodore Roosevelt", category: "historical" },
     { quote: "The only thing we have to fear is fear itself.", author: "Franklin D. Roosevelt", category: "historical" },
     { quote: "You must do the thing you think you cannot do.", author: "Eleanor Roosevelt", category: "historical" },
@@ -53,7 +52,6 @@ const historicalQuotes: Record<string, HistoricalQuote[]> = {
     { quote: "Turn your wounds into wisdom.", author: "Oprah Winfrey", category: "entrepreneurs" },
     { quote: "Doing the best at this moment puts you in the best place for the next moment.", author: "Oprah Winfrey", category: "entrepreneurs" },
     { quote: "When something is important enough, you do it even if the odds are not in your favor.", author: "Elon Musk", category: "entrepreneurs" },
-    { quote: "I knew that if I failed I wouldn't regret that, but I knew the one thing I might regret is not trying.", author: "Jeff Bezos", category: "entrepreneurs" },
     { quote: "Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1.", author: "Warren Buffett", category: "entrepreneurs" },
     { quote: "Price is what you pay. Value is what you get.", author: "Warren Buffett", category: "entrepreneurs" },
     { quote: "Ideas are easy. Implementation is hard.", author: "Guy Kawasaki", category: "entrepreneurs" },
@@ -74,15 +72,12 @@ const historicalQuotes: Record<string, HistoricalQuote[]> = {
     { quote: "Like what you do, and then you will do your best.", author: "Katherine Johnson", category: "scientists" },
   ],
   motivational: [
-    { quote: "You may not control all the events that happen to you, but you can decide not to be reduced by them.", author: "Maya Angelou", category: "motivational" },
     { quote: "If you don't like something, change it. If you can't change it, change your attitude.", author: "Maya Angelou", category: "motivational" },
     { quote: "Nothing will work unless you do.", author: "Maya Angelou", category: "motivational" },
     { quote: "Nothing great was ever achieved without enthusiasm.", author: "Ralph Waldo Emerson", category: "motivational" },
     { quote: "The only impossible journey is the one you never begin.", author: "Tony Robbins", category: "motivational" },
     { quote: "Setting goals is the first step in turning the invisible into the visible.", author: "Tony Robbins", category: "motivational" },
     { quote: "Inaction breeds doubt and fear. Action breeds confidence and courage.", author: "Dale Carnegie", category: "motivational" },
-    { quote: "Most of the important things in the world have been accomplished by people who have kept on trying when there seemed to be no hope at all.", author: "Dale Carnegie", category: "motivational" },
-    { quote: "People often say that motivation doesn't last. Well, neither does bathing. That's why we recommend it daily.", author: "Zig Ziglar", category: "motivational" },
     { quote: "Motivation is what gets you started. Habit is what keeps you going.", author: "Jim Ryun", category: "motivational" },
     { quote: "Discipline is the bridge between goals and accomplishment.", author: "Jim Rohn", category: "motivational" },
     { quote: "Take care of your body. It's the only place you have to live.", author: "Jim Rohn", category: "motivational" },
