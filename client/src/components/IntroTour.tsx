@@ -133,7 +133,7 @@ const STEPS: Step[] = [
     line: "That's me, showing up right on time. Your reminder, your picture, and a little push from me. Later, you tell me if you got it done. Be honest." },
   { voice: 9, pose: "Rudy_leaning", act: showQuick,
     targets: [['[data-tour="quick-card"]', 0], ['[data-tour="quick-timer"]', 5600]],
-    line: "In a hurry? This is the Quick screen. Mode, words, time, all on one card. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, play with it." },
+    line: "In a hurry? This is the Quick screen. Mode, words, time, all on one card. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, give it a go." },
   { voice: 10, pose: "Rudy_leaning", at: "above", target: '[data-tour="layouts"]', act: showLayouts,
     line: "Up top are your three screens. Main is the puzzle, Quick is the fast lane, and the Full page has everything spread out. Switch any time, and press and hold one to make it your favourite." },
   { voice: 11, pose: "Rudy_relaxing_leaning", at: "below", target: '[data-tour="tabs"]',

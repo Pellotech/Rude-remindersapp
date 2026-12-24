@@ -143,6 +143,8 @@ function AppRouter() {
   );
 }
 
+import { SettingsTourHost } from "@/components/SettingsTour";
+
 function App() {
   useBackdropTheme();
   const languageKey = useLanguageKey();
@@ -193,6 +195,8 @@ function App() {
             <Toaster />
             {/* Re-render every screen when the language changes */}
             <AppRouter key={languageKey} />
+            {/* Reem's Settings tour lives above the pages: it walks into Personal information and Options */}
+            <SettingsTourHost />
           </NotificationProvider>
         </TooltipProvider>
       </WouterRouter>

@@ -236,7 +236,7 @@ export default function Notifications() {
                 </div>
                 <Toggle checked={rudeAlways} onChange={(v) => { setRudeAlways(v); try { localStorage.setItem(RUDE_ALWAYS_KEY, v ? "true" : "false"); } catch {} window.dispatchEvent(new CustomEvent(RUDE_ALWAYS_EVENT)); }} />
               </div>
-              <div className="px-4 py-3">
+              <div className="px-4 py-3" data-tour="open-on">
                 <p className="text-white text-body-lg">Open on</p>
                 <p className="text-ui-label-2 text-note mt-0.5">Which home screen the app starts on. You can also long-press one of the three small phones on the home screen to pin it.</p>
                 <div className="mt-2 grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Open on">
