@@ -723,7 +723,7 @@ html .rr-week-ring { position: absolute; inset: 2px; border-radius: 11px; border
 html .rr-week-holding .rr-week-ring { animation: rr-week-fill 1s linear forwards; }
 @keyframes rr-week-fill { from { opacity: .2; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @media (min-width: 768px) { html .rr-week-day small { font-size: min(.78rem, 26cqw); } html .rr-week-day b { width: min(2.45rem, 92cqw); font-size: min(1.4rem, 40cqw); } }
-html .rr-quick-clear { position: absolute; top: 12px; right: 16px; z-index: 2; min-height: 1.75rem; padding: 2px 2px 2px 8px; border: none; background: none; font-size: .78rem; font-weight: 800; text-decoration: underline; color: rgb(var(--app-qp-label)); }
+html .rr-quick-clear { position: absolute; top: 12px; right: 16px; z-index: 2; min-height: 1.75rem; padding: 2px 2px 2px 8px; border: none; background: none; font-size: .78rem; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; color: rgb(var(--app-quick-clear)); }
 html .rr-qp-head { display: flex; justify-content: flex-start; margin: -2px 0 6px; }
 html .rr-qp-clear { min-height: 1.75rem; padding: 2px 6px 2px 2px; border: none; background: none; font-size: .78rem; font-weight: 800; text-decoration: underline; color: rgb(var(--app-qp-label)); }
 /* Date book time: four quick picks + the time with − / + (Dec 24, option A) */

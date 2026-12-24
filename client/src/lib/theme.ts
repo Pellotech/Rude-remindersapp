@@ -365,6 +365,7 @@ export const appColors = {
   dayChipText:         { cream: "#111111", grey: "#111111" },
   dayChipOn:           { cream: "#6B3410", grey: "#333333" }, // the chosen day
   dayChipOnText:       { cream: "#FFFFFF", grey: "#FFFFFF" },
+  quickClear:          { cream: "#8A6A44", grey: "#FFFFFF" }, // Quick screen "Clear all" (white on the grey card)
   qpBox:               { cream: "#FFFFFF", grey: "#FFFFFF" }, // date book: quick picks card
   qpBorder:            { cream: "#C9A063", grey: "#C9A063" },
   qpPick:              { cream: "#FDF3E3", grey: "#F2F2F2" }, // a quick pick / the −+ buttons

@@ -759,9 +759,9 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
       {/* ── TIME: four quick picks, then the time with − / + (30 or 15 minutes). Tap the time to confirm;
            leaving keeps it; only Clear takes it away. ── */}
-      {selectedDates.length > 0 && (
+      {/* always open (Dec 24): a time can be picked before or after the days */}
+      {(
         <QuickPicks
-          className="rr-time-reveal"
           value={selectedHour === null ? null : selectedHour * 60 + selectedMinute}
           isPast={(m) => isTimeInPast(Math.floor(m / 60), m % 60)}
           onChange={(m) => {
