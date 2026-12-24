@@ -397,6 +397,9 @@ export const appColors = {
   sheetBg:             { cream: "#FFFBF3", grey: "#F2F2F2" },
   sheetInk:            { cream: "#1A1A1A", grey: "#111111" },
   sheetSoft:           { cream: "#5A4A3A", grey: "#555555" }, // time, details, quote
+  shareFoot:           { cream: "#151515", grey: "#151515" }, // share card: black footer band
+  shareFootName:       { cream: "#E4C485", grey: "#E4C485" }, // share card: "Bold Box Reminders app" (light gold)
+  shareFootTime:       { cream: "#AAAAAA", grey: "#AAAAAA" }, // share card: the time under it
   sheetLine:           { cream: "#F0E6D2", grey: "#DDDDDD" },
   sheetAccent:         { cream: "#A07840", grey: "#666666" }, // More, section titles
   // ── Pop-up style picker + Newspaper pop-up (dev only for now) ─────────────

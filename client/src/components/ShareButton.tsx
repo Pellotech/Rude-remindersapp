@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { toZoned } from "@/lib/timeZone";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -70,6 +70,18 @@ export function ShareButton({
   const [isSharing, setIsSharing] = useState(false);
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  // Picture band card: every word shows; when the words don't fit, they shrink a little (down to 70%)
+  const fitRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = fitRef.current;
+    if (!el) return;
+    let k = 1;
+    el.style.setProperty("--fit", "1");
+    while (el.scrollHeight > el.clientHeight + 1 && k > 0.7) {
+      k = Math.round((k - 0.04) * 100) / 100;
+      el.style.setProperty("--fit", String(k));
+    }
+  });
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const reminderTitle = reminder?.title || reminder?.originalMessage?.slice(0, 50) || title || "My Reminder";
@@ -405,7 +417,7 @@ export function ShareButton({
               <div className="rr-share-hero-fade" />
               <span className="rr-share-tag">{modeLabel?.emoji} {tr(`rudeness.l${rudenessLevel}`)}</span>
             </div>
-            <div className="rr-share-text">
+            <div className="rr-share-text" ref={fitRef}>
               <h2 className="rr-share-title">{reminderTitle}</h2>
               {rudeMessage && <p className="rr-share-msg">{rudeMessage}</p>}
               {moreResponses.length > 0 && (
@@ -415,9 +427,13 @@ export function ShareButton({
               )}
               {motivationalQuote && <p className="rr-share-quote">{quoteForDisplay(motivationalQuote)}</p>}
             </div>
+            {/* black band: logo on the left, the app's name and the time on the right */}
             <div className="rr-share-foot">
               <img src={logoImage} alt="Bold Box Reminders" crossOrigin="anonymous" />
-              <span>{scheduledTime}</span>
+              <div className="rr-share-foot-r">
+                <b>Bold Box Reminders app</b>
+                <span>{scheduledTime}</span>
+              </div>
             </div>
           </div>
           </div>

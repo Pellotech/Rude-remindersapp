@@ -792,17 +792,20 @@ html .rr-sheet-row { display: flex; align-items: center; justify-content: space-
 
 /* ── Share card: Hero card, 4:5 (ShareButton) ── */
 html .rr-share-card { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; background: rgb(var(--app-sheet-bg)); display: flex; flex-direction: column; }
-html .rr-share-hero { position: relative; flex: 0 0 52%; overflow: hidden; }
-html .rr-share-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-html .rr-share-hero-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--app-sheet-bg) / 0) 45%, rgb(var(--app-sheet-bg) / .7) 78%, rgb(var(--app-sheet-bg)) 100%); }
+html .rr-share-hero { position: relative; flex: 0 0 20%; overflow: hidden; } /* picture band (option B) */
+html .rr-share-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+html .rr-share-hero-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--app-sheet-bg) / 0) 30%, rgb(var(--app-sheet-bg) / .75) 70%, rgb(var(--app-sheet-bg)) 100%); }
 html .rr-share-tag { position: absolute; left: 14px; top: 14px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: rgb(var(--app-white)); background: var(--rr-mode); white-space: nowrap; }
-html .rr-share-text { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 18px; margin-top: -14px; position: relative; }
-html .rr-share-title { margin: 0 0 8px; font-size: 24px; line-height: 1.1; font-weight: 800; color: rgb(var(--app-sheet-ink)); }
-html .rr-share-msg { margin: 0 0 8px; padding-left: 10px; border-left: 4px solid var(--rr-mode); font-size: 14px; line-height: 1.4; color: rgb(var(--app-sheet-ink)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-html .rr-share-more p { margin: 0 0 6px; padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.35; color: rgb(var(--app-sheet-soft)); background: rgb(var(--app-white)); border: 1px solid rgb(var(--app-sheet-line)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-html .rr-share-quote { margin: 4px 0 0; font: italic 12px/1.35 Georgia, serif; color: rgb(var(--app-sheet-soft)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-html .rr-share-foot { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px 12px; font-size: 11px; color: rgb(var(--app-sheet-soft)); }
-html .rr-share-foot img { height: 34px; width: auto; }
+html .rr-share-text { --fit: 1; flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 4px 18px 8px; position: relative; display: flex; flex-direction: column; }
+html .rr-share-title { margin: 0 0 8px; font-size: calc(24px * var(--fit)); line-height: 1.1; font-weight: 800; color: rgb(var(--app-sheet-ink)); }
+html .rr-share-msg { margin: 0 0 8px; padding-left: 10px; border-left: 4px solid var(--rr-mode); font-size: calc(14px * var(--fit)); line-height: 1.4; color: rgb(var(--app-sheet-ink)); }
+html .rr-share-more p { margin: 0 0 6px; padding: 6px 10px; border-radius: 10px; font-size: calc(12.5px * var(--fit)); line-height: 1.35; color: rgb(var(--app-sheet-ink) / .85); background: rgb(var(--app-white)); border: 1px solid rgb(var(--app-sheet-line)); }
+html .rr-share-quote { margin: 4px 0 0; font: italic calc(12px * var(--fit))/1.35 Georgia, serif; color: rgb(var(--app-sheet-soft)); }
+html .rr-share-foot { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 16px 11px; font-size: 11px; background: rgb(var(--app-share-foot)); }
+html .rr-share-foot-r { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+html .rr-share-foot-r b { font-size: 12px; font-weight: 800; color: rgb(var(--app-share-foot-name)); }
+html .rr-share-foot-r span { margin-top: 2px; color: rgb(var(--app-share-foot-time)); }
+html .rr-share-foot img { height: 34px; width: auto; padding: 2px 6px; border-radius: 8px; background: rgb(var(--app-sheet-bg)); } /* the logo has dark letters, so it sits on a light chip in the black band */
 
 /* Pop-up style picker (dev only): slides out of the Quick card once you start writing */
 html .rr-sty-drawer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s ease, opacity .25s ease, margin .3s ease; margin-top: 0 !important; }
