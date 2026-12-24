@@ -387,5 +387,16 @@
     "play": "Oynat",
     "playing": "Oynatılıyor...",
     "stop": "Durdur"
+  },
+  "quotes": {
+    "pickStyle": "Bir alıntı tarzı seç",
+    "sports": "Spor",
+    "historical": "Liderler",
+    "entrepreneurs": "İş dünyası",
+    "scientists": "Büyük zihinler",
+    "motivational": "Yaşam koçları",
+    "surprise": "Şaşırt beni",
+    "freeTry": "İlk alıntı bizden. Bir dene.",
+    "realNote": "Bu tarzda gerçek bir alıntı hatırlatmanla birlikte gelir."
   }
 }

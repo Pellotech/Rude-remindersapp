@@ -115,7 +115,11 @@ export default function ReminderForm({
 
   const hasProAccess = !isFreePlan && user?.subscriptionPlan === 'premium';
   const { gate: gateAttachments, modal: attachmentsModal } = usePaywallGate('MEDIA_ATTACHMENTS', 'Media Attachments', hasProAccess, 'Attach a photo to your reminder — your gym bag, meal prep, a sticky note, anything that makes it real. A picture really is worth a thousand words of nudging. Upgrade to unlock photo attachments.');
-  const { gate: gateQuotes, modal: quotesModal } = usePaywallGate('MOTIVATIONAL_QUOTES', 'Motivational Quotes', hasProAccess, 'Add a hand-picked motivational quote from history\'s greatest minds to each reminder. The right words at the right time can light a fire under you. Upgrade to unlock motivational quotes.');
+  // Free users get one quote on the house to try Quotes; after a reminder goes out with it, Quotes locks again
+  const FREE_QUOTE_KEY = "rr_free_quote_used";
+  const [freeQuoteLeft, setFreeQuoteLeft] = useState(() => { try { return localStorage.getItem(FREE_QUOTE_KEY) !== "1"; } catch { return false; } });
+  const spendFreeQuote = () => { if (hasProAccess) return; try { localStorage.setItem(FREE_QUOTE_KEY, "1"); } catch {} setFreeQuoteLeft(false); };
+  const { gate: gateQuotes, modal: quotesModal } = usePaywallGate('MOTIVATIONAL_QUOTES', 'Motivational Quotes', hasProAccess || freeQuoteLeft, 'Add a hand-picked motivational quote from history\'s greatest minds to each reminder. The right words at the right time can light a fire under you. Upgrade to unlock motivational quotes.');
 
   // Get user settings for simplified interface
   const { data: userSettings } = useQuery({
@@ -371,6 +375,7 @@ export default function ReminderForm({
         // Generate quote based on selected category
         const generatedQuote = await fetchMotivationalQuote(selectedCategory, userSettings);
         finalMotivationalQuote = generatedQuote || "";
+        if (finalMotivationalQuote && !hasProAccess) { spendFreeQuote(); setSelectedCategory(""); }
       } catch (error) {
         console.error("Failed to generate quote on submission:", error);
       }
@@ -566,6 +571,7 @@ export default function ReminderForm({
       onVoiceTap={onVoiceTap}
       onPhotoTap={onPhotoTap}
       onQuotesTap={onQuotesTap}
+      freeQuoteLeft={freeQuoteLeft}
     />
   );
 

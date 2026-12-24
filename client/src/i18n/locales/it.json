@@ -388,5 +388,16 @@
     "play": "Riproduci",
     "playing": "In riproduzione...",
     "stop": "Ferma"
+  },
+  "quotes": {
+    "pickStyle": "Scegli uno stile di citazione",
+    "sports": "Sport",
+    "historical": "Leader",
+    "entrepreneurs": "Business",
+    "scientists": "Grandi menti",
+    "motivational": "Life coach",
+    "surprise": "Sorprendimi",
+    "freeTry": "La prima citazione è offerta da noi. Provala.",
+    "realNote": "Una citazione vera in questo stile arriva con il tuo promemoria."
   }
 }

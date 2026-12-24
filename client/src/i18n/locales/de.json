@@ -388,5 +388,16 @@
     "play": "Abspielen",
     "playing": "Spielt...",
     "stop": "Stopp"
+  },
+  "quotes": {
+    "pickStyle": "Zitat-Stil wählen",
+    "sports": "Sport",
+    "historical": "Anführer",
+    "entrepreneurs": "Business",
+    "scientists": "Große Köpfe",
+    "motivational": "Life-Coaches",
+    "surprise": "Überrasch mich",
+    "freeTry": "Dein erstes Zitat geht auf uns. Probier's aus.",
+    "realNote": "Ein echtes Zitat in diesem Stil kommt mit deiner Erinnerung."
   }
 }

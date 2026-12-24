@@ -388,5 +388,16 @@
     "play": "Lire",
     "playing": "Lecture...",
     "stop": "Arrêter"
+  },
+  "quotes": {
+    "pickStyle": "Choisis un style de citation",
+    "sports": "Sport",
+    "historical": "Leaders",
+    "entrepreneurs": "Business",
+    "scientists": "Grands esprits",
+    "motivational": "Coachs de vie",
+    "surprise": "Surprends-moi",
+    "freeTry": "Ta première citation est offerte. Essaie-la.",
+    "realNote": "Une vraie citation de ce style accompagne ton rappel."
   }
 }

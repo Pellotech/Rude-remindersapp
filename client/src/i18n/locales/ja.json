@@ -387,5 +387,16 @@
     "play": "再生",
     "playing": "再生中...",
     "stop": "停止"
+  },
+  "quotes": {
+    "pickStyle": "名言のスタイルを選ぶ",
+    "sports": "スポーツ",
+    "historical": "リーダー",
+    "entrepreneurs": "ビジネス",
+    "scientists": "偉大な頭脳",
+    "motivational": "ライフコーチ",
+    "surprise": "おまかせ",
+    "freeTry": "最初の名言は無料です。試してみてください。",
+    "realNote": "このスタイルの本物の名言がリマインダーと一緒に届きます。"
   }
 }

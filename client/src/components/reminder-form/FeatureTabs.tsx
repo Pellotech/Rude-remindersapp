@@ -15,7 +15,7 @@ import { tr } from "@/i18n";
 export function FeatureTabs({
   form, voiceCharacters, setSelectedVoice, hasProAccess, isFreePlan, isMobileWithCamera,
   gateAttachments, gateQuotes, attachments, selectedCategory, onCategorySelect,
-  onVoiceTap, onPhotoTap, onQuotesTap,
+  onVoiceTap, onPhotoTap, onQuotesTap, freeQuoteLeft,
 }: {
   form: UseFormReturn<ReminderFormData>;
   voiceCharacters: any[];
@@ -31,7 +31,10 @@ export function FeatureTabs({
   onVoiceTap?: () => void;
   onPhotoTap?: () => void;
   onQuotesTap?: () => void;
+  /** a free user's one free quote is still unused (Quotes opens for them, once) */
+  freeQuoteLeft?: boolean;
 }) {
+  const quotesOpen = hasProAccess || !!freeQuoteLeft;
   const [, setLocation] = useLocation();
   const { selectedAttachments, setSelectedAttachments, fileInputRef, handleFileSelect, handlePhotoAttachment, removeAttachment } = attachments;
 
@@ -107,7 +110,7 @@ export function FeatureTabs({
           <button
             type="button"
             onClick={() => {
-              if (!hasProAccess) { showLockedTooltip('quotes'); return; }
+              if (!quotesOpen) { showLockedTooltip('quotes'); return; }
               if (activeFeatureTab === 'quotes') { setActiveFeatureTab(null); }
               else { gateQuotes(() => { setActiveFeatureTab('quotes'); onQuotesTap?.(); }); }
             }}
@@ -117,7 +120,7 @@ export function FeatureTabs({
           >
             <Quote className="h-5 w-5" />
             {tr("features.quotes")}
-            {!hasProAccess && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-app-feature-tab-text/50" />}
+            {!quotesOpen && <Lock className="h-2.5 w-2.5 absolute top-1 right-1 text-app-feature-tab-text/50" />}
             <span className={`h-1 w-5 rounded-full mt-0.5 transition-all duration-200 ${activeFeatureTab === 'quotes' ? 'app-feature-tab-bar' : 'bg-transparent'}`} />
           </button>
         )}
@@ -211,29 +214,21 @@ export function FeatureTabs({
             </div>
           )}
 
-          {/* Quotes panel */}
+          {/* Quotes panel (Dec 24): six small style cards in two rows, not a dropdown. Tap again to remove the quote. */}
           {activeFeatureTab === 'quotes' && (
-            <div className="space-y-3">
-              <p className="text-note font-semibold text-reem-charcoal uppercase tracking-wide">{tr("features.motivationStyle")}</p>
-              <Select value={selectedCategory} onValueChange={onCategorySelect}>
-                <SelectTrigger className="w-full text-body-sm h-10 rounded-lg app-field">
-                  <SelectValue placeholder={tr("features.chooseAMotivationStyle")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {motivationCategories.map((category) => {
-                    const IconComponent = category.icon;
-                    return (
-                      <SelectItem key={category.id} value={category.id}>
-                        <div className="flex items-center space-x-2 text-body-sm text-reem-charcoal">
-                          <IconComponent className="h-4 w-4" />
-                          <span>{category.name}</span>
-                        </div>
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
-              <p className="text-caption text-reem-charcoal">{tr("features.aMotivationalQuoteFromYour")}</p>
+            <div className="space-y-2">
+              <p className="text-note font-semibold text-reem-charcoal uppercase tracking-wide">{tr("quotes.pickStyle")}</p>
+              <div className="rr-qstyles" role="radiogroup" aria-label={String(tr("quotes.pickStyle"))}>
+                {[...motivationCategories.map((c) => ({ id: c.id, emoji: c.emoji })), { id: "surprise", emoji: "🎲" }].map((c) => (
+                  <button key={c.id} type="button" role="radio" aria-checked={selectedCategory === c.id}
+                    className={`rr-qstyle${selectedCategory === c.id ? " rr-qstyle-on" : ""}`}
+                    onClick={() => onCategorySelect(selectedCategory === c.id ? "" : c.id)}>
+                    <span aria-hidden="true">{c.emoji}</span>
+                    <b>{tr(`quotes.${c.id}`)}</b>
+                  </button>
+                ))}
+              </div>
+              <p className="text-caption text-reem-charcoal">{!hasProAccess ? tr("quotes.freeTry") : tr("quotes.realNote")}</p>
             </div>
           )}
         </div>

@@ -387,5 +387,16 @@
     "play": "播放",
     "playing": "播放中...",
     "stop": "停止"
+  },
+  "quotes": {
+    "pickStyle": "选择名言风格",
+    "sports": "体育",
+    "historical": "领袖",
+    "entrepreneurs": "商业",
+    "scientists": "伟大头脑",
+    "motivational": "人生导师",
+    "surprise": "随机惊喜",
+    "freeTry": "第一条名言免费，试试看。",
+    "realNote": "这种风格的真实名言会随提醒一起送达。"
   }
 }

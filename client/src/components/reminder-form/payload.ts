@@ -21,6 +21,11 @@ export function reminderExtras(userSettings: any) {
 
 /** A motivational quote for the chosen category (server first, then built-in lists). */
 export async function fetchMotivationalQuote(category: string, userSettings: any): Promise<string | null> {
+  // 🎲 Surprise me: a different style each time
+  if (category === "surprise") {
+    const styles = QuotesService.getCategories();
+    category = styles[Math.floor(Math.random() * styles.length)];
+  }
   try {
     // Make API call to get quote for the specific category - use getFullApiUrl and auth token
     const token = getAuthToken();
@@ -51,20 +56,7 @@ export async function fetchMotivationalQuote(category: string, userSettings: any
   } catch (error) {
     console.error("Error fetching quote for submission:", error);
 
-    // Fallback to client-side quotes if API fails
-    const userData = userSettings;
-    if (userData?.ethnicitySpecificQuotes && userData?.ethnicity) {
-      const culturalQuote = CulturalQuotesService.getPersonalizedQuote(
-        userData.ethnicity,
-        true,
-        userData.gender,
-        userData.genderSpecificReminders
-      );
-      if (culturalQuote) {
-        return culturalQuote;
-      }
-    }
-
+    // Fallback when the server can't be reached: a real quote from the same checked list
     // Final fallback to general quotes
     const quote = QuotesService.getRandomQuote(category);
     if (quote) {

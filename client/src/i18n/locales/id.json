@@ -387,5 +387,16 @@
     "play": "Putar",
     "playing": "Memutar...",
     "stop": "Berhenti"
+  },
+  "quotes": {
+    "pickStyle": "Pilih gaya kutipan",
+    "sports": "Olahraga",
+    "historical": "Pemimpin",
+    "entrepreneurs": "Bisnis",
+    "scientists": "Pemikir Hebat",
+    "motivational": "Pelatih Hidup",
+    "surprise": "Kejutkan aku",
+    "freeTry": "Kutipan pertamamu gratis. Coba saja.",
+    "realNote": "Kutipan asli dengan gaya ini datang bersama pengingatmu."
   }
 }

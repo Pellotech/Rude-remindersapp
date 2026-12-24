@@ -864,6 +864,17 @@ html .rr-sheet-more { display: flex; align-items: center; justify-content: cente
 html .rr-sheet-sec { margin-top: 12px; }
 html .rr-sheet-sec h4 { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--app-sheet-accent)); }
 html .rr-sheet-resp { margin: 0 0 6px; padding: 8px 10px; font-size: 13px; line-height: 1.4; color: rgb(var(--app-sheet-ink)); background: rgb(var(--app-white)); border: 1px solid rgb(var(--app-sheet-line)); border-radius: 12px; }
+/* Quotes panel (Dec 24): six small style cards in two rows of three */
+html .rr-qstyles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+html .rr-qstyle { container-type: inline-size; min-width: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 3px 6px; border-radius: 12px; background: rgb(var(--app-qp-box)); border: 3px solid rgb(var(--app-qp-pick)); }
+html .rr-qstyle span { font-size: 1.15rem; line-height: 1.2; }
+html .rr-qstyle b { max-width: 100%; font-size: min(.74rem, 15cqw); font-weight: 800; white-space: nowrap; overflow: hidden; color: rgb(var(--app-qp-text)); }
+html .rr-qstyle-on { border-color: rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); box-shadow: 0 0 0 2px rgb(var(--app-qp-border)); }
+/* the quote in the reminder pop-up: serif quote, the author under it, a thin bar in the mode's colour */
+html .rr-sheet-q { display: flex; gap: 9px; }
+html .rr-sheet-q-rail { flex: 0 0 3px; border-radius: 2px; background: var(--rr-mode); }
+html .rr-sheet-q blockquote { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; line-height: 1.38; color: rgb(var(--app-sheet-ink)); }
+html .rr-sheet-q cite { display: block; margin-top: 3px; font-style: normal; font-size: 11.5px; font-weight: 700; color: rgb(var(--app-sheet-soft)); }
 html .rr-sheet-quote { margin: 0; padding: 10px 12px; font: italic 13px/1.4 Georgia, serif; color: rgb(var(--app-sheet-soft)); background: rgb(var(--app-keep-card)); border: 1px solid rgb(var(--app-keep-edge)); border-radius: 12px; }
 html .rr-sheet-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 2px; font-size: 12.5px; color: rgb(var(--app-sheet-soft)); border-bottom: 1px solid rgb(var(--app-sheet-line)); }
 

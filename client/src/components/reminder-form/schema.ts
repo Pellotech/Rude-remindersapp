@@ -39,6 +39,7 @@ export type ReminderFormData = z.infer<typeof formSchema>;
 export const motivationCategories = [
   {
     id: "sports",
+    emoji: "⚡",
     name: "Sports Champions",
     icon: Zap,
     description: "Motivation from legendary athletes",
@@ -46,6 +47,7 @@ export const motivationCategories = [
   },
   {
     id: "historical",
+    emoji: "👑",
     name: "Historical Leaders",
     icon: Crown,
     description: "Wisdom from great leaders",
@@ -53,6 +55,7 @@ export const motivationCategories = [
   },
   {
     id: "entrepreneurs",
+    emoji: "💼",
     name: "Business Innovators",
     icon: Bot,
     description: "Insights from successful entrepreneurs",
@@ -60,6 +63,7 @@ export const motivationCategories = [
   },
   {
     id: "scientists",
+    emoji: "🔭",
     name: "Great Minds",
     icon: User,
     description: "Knowledge from brilliant scientists",
@@ -67,6 +71,7 @@ export const motivationCategories = [
   },
   {
     id: "motivational",
+    emoji: "❤️",
     name: "Life Coaches",
     icon: Heart,
     description: "General motivational wisdom",

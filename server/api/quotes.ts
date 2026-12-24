@@ -23,7 +23,7 @@ export function registerQuotesRoutes(app: Express) {
       res.json({
         quote,
         isPremium,
-        source: isPremium ? 'ai-generated' : 'cultural-library',
+        source: 'library', // real quotes only
         generatedAt: new Date().toISOString()
       });
     } catch (error) {
@@ -42,7 +42,7 @@ export function registerQuotesRoutes(app: Express) {
       res.json({
         quote,
         isPremium,
-        source: isPremium ? 'ai-generated' : 'cultural-library',
+        source: 'library', // real quotes only
         category: 'sports',
         generatedAt: new Date().toISOString()
       });
@@ -61,7 +61,7 @@ export function registerQuotesRoutes(app: Express) {
       res.json({
         quote,
         isPremium,
-        source: isPremium ? 'ai-generated' : 'cultural-library',
+        source: 'library', // real quotes only
         category: 'historical',
         generatedAt: new Date().toISOString()
       });
@@ -80,7 +80,7 @@ export function registerQuotesRoutes(app: Express) {
       res.json({
         quote,
         isPremium,
-        source: isPremium ? 'ai-generated' : 'cultural-library',
+        source: 'library', // real quotes only
         category: 'entrepreneurs',
         generatedAt: new Date().toISOString()
       });
@@ -99,7 +99,7 @@ export function registerQuotesRoutes(app: Express) {
       res.json({
         quote,
         isPremium,
-        source: isPremium ? 'ai-generated' : 'cultural-library',
+        source: 'library', // real quotes only
         category: 'scientists',
         generatedAt: new Date().toISOString()
       });
@@ -118,7 +118,7 @@ export function registerQuotesRoutes(app: Express) {
       res.json({
         quote,
         isPremium,
-        source: isPremium ? 'ai-generated' : 'cultural-library',
+        source: 'library', // real quotes only
         category: 'motivational',
         generatedAt: new Date().toISOString()
       });

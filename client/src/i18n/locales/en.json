@@ -389,5 +389,16 @@
     "play": "Play",
     "playing": "Playing...",
     "stop": "Stop"
+  },
+  "quotes": {
+    "pickStyle": "Pick a quote style",
+    "sports": "Sports",
+    "historical": "Leaders",
+    "entrepreneurs": "Business",
+    "scientists": "Great Minds",
+    "motivational": "Life Coaches",
+    "surprise": "Surprise me",
+    "freeTry": "Your first quote is on us. Try it out.",
+    "realNote": "A real quote in this style comes with your reminder."
   }
 }

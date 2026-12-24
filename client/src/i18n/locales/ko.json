@@ -387,5 +387,16 @@
     "play": "재생",
     "playing": "재생 중...",
     "stop": "중지"
+  },
+  "quotes": {
+    "pickStyle": "명언 스타일 고르기",
+    "sports": "스포츠",
+    "historical": "리더",
+    "entrepreneurs": "비즈니스",
+    "scientists": "위대한 지성",
+    "motivational": "라이프 코치",
+    "surprise": "랜덤",
+    "freeTry": "첫 명언은 무료예요. 써 보세요.",
+    "realNote": "이 스타일의 진짜 명언이 알림과 함께 와요."
   }
 }

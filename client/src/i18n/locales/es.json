@@ -388,5 +388,16 @@
     "play": "Reproducir",
     "playing": "Sonando...",
     "stop": "Detener"
+  },
+  "quotes": {
+    "pickStyle": "Elige un estilo de cita",
+    "sports": "Deporte",
+    "historical": "Líderes",
+    "entrepreneurs": "Negocios",
+    "scientists": "Grandes mentes",
+    "motivational": "Coaches",
+    "surprise": "Sorpréndeme",
+    "freeTry": "Tu primera cita va por nuestra cuenta. Pruébala.",
+    "realNote": "Una cita real de este estilo llega con tu recordatorio."
   }
 }

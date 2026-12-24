@@ -388,5 +388,16 @@
     "play": "Tocar",
     "playing": "Tocando...",
     "stop": "Parar"
+  },
+  "quotes": {
+    "pickStyle": "Escolha um estilo de frase",
+    "sports": "Esporte",
+    "historical": "Líderes",
+    "entrepreneurs": "Negócios",
+    "scientists": "Grandes mentes",
+    "motivational": "Coaches",
+    "surprise": "Me surpreenda",
+    "freeTry": "A primeira frase é por nossa conta. Experimente.",
+    "realNote": "Uma frase real deste estilo vem com o seu lembrete."
   }
 }

@@ -84,6 +84,21 @@ interface RichReminderNotificationProps {
   showActionButtons?: boolean;
 }
 
+/** "Quote text" - Author → the quote, with the author on its own line (falls back to the plain quote) */
+function QuoteBlock({ text }: { text: string }) {
+  const m = text.trim().match(/^["“«„]?([\s\S]+?)["”»“]?\s+[-–—]\s+([^"“”]{2,80})$/);
+  const body = m ? m[1].trim() : text.trim();
+  return (
+    <div className="rr-sheet-q">
+      <span className="rr-sheet-q-rail" aria-hidden="true" />
+      <div>
+        <blockquote>{quoteForDisplay(body)}</blockquote>
+        {m && <cite>— {m[2].trim()}</cite>}
+      </div>
+    </div>
+  );
+}
+
 export function RichReminderNotification({
   isOpen,
   onClose,
@@ -350,7 +365,7 @@ export function RichReminderNotification({
             {reminder.motivationalQuote && (
               <section className="rr-sheet-sec">
                 <h4>{tr("sheet.quote")}</h4>
-                <p className="rr-sheet-quote">{quoteForDisplay(reminder.motivationalQuote)}</p>
+                <QuoteBlock text={reminder.motivationalQuote} />
               </section>
             )}
 

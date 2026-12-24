@@ -388,5 +388,16 @@
     "play": "تشغيل",
     "playing": "يعمل...",
     "stop": "إيقاف"
+  },
+  "quotes": {
+    "pickStyle": "اختر نوع الاقتباس",
+    "sports": "رياضة",
+    "historical": "قادة",
+    "entrepreneurs": "أعمال",
+    "scientists": "عقول عظيمة",
+    "motivational": "مدربو حياة",
+    "surprise": "فاجئني",
+    "freeTry": "أول اقتباس علينا. جرّبه.",
+    "realNote": "يصلك اقتباس حقيقي من هذا النوع مع تذكيرك."
   }
 }
