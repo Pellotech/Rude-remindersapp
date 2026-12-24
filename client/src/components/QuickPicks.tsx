@@ -69,11 +69,13 @@ export function firstFree(isPast: (m: number) => boolean, step: number, from = 9
   return null;
 }
 
-export function QuickPicks({ value, isPast, onChange, onConfirm, className }: {
+export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, className }: {
   value: number | null;
   isPast: (m: number) => boolean;
   onChange: (m: number) => void;
   onConfirm?: () => void;
+  /** date book: a small "Clear all" at the top left (clears the days and the time) */
+  onClearAll?: () => void;
   className?: string;
 }) {
   const step = useTimeStep();
@@ -87,6 +89,11 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, className }: {
   };
   return (
     <div className={cn("rr-qp", className)}>
+      {onClearAll && (
+        <div className="rr-qp-head">
+          <button type="button" className="rr-qp-clear" onClick={onClearAll}>{tr("layout.clearAll")}</button>
+        </div>
+      )}
       <div className="rr-qp-picks">
         {QUICK_PICKS.map((p) => {
           const past = isPast(p.min);

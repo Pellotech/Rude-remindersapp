@@ -66,10 +66,10 @@ function tapEvening(scope: string) {
   (picks[picks.length - 1])?.click();
 }
 async function pickDate() {
-  if (q('[data-tour="book-clear"]:not([disabled])')) return; // already picked
-  q('[data-tour="book-next"]')?.click();
-  await sleep(900);
-  q('[data-tour="book-select"]')?.click();
+  if (q('.rr-week-sel')) return; // already picked
+  q('[data-tour="week-2"]')?.click(); // tap tomorrow in the week strip: the book flips there
+  await sleep(1000);
+  window.dispatchEvent(new CustomEvent("rr-book-stamp", { detail: 2 })); // and stamp it (a hold, for the tour)
   await sleep(900);
   // the time: as Reem says "tap a time underneath" (the spotlight has moved down to the picks), tap Evening
   await sleep(3400);
@@ -195,7 +195,7 @@ export function IntroTour({ isOpen, onClose, onSettings }: IntroTourProps) {
       const s = saved.current;
       const el = titleInput();
       if (el && s) setInputValue(el, s.title);
-      q('[data-tour="book-clear"]:not([disabled])')?.click();
+      window.dispatchEvent(new CustomEvent("rr-book-clear"));
       if (s) void moveSlider(s.level);
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => { (window as any).__rrTour = false; window.dispatchEvent(new CustomEvent("rr-tour-end")); }, 2500);

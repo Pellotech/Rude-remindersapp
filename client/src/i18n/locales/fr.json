@@ -111,6 +111,7 @@
     }
   },
   "book": {
+    "holdToStamp": "Touche un jour pour le voir · maintiens-le ou touche deux fois le livre pour le tamponner",
     "morning": "Matin",
     "lunch": "Déjeuner",
     "afterWork": "Après boulot",

@@ -110,6 +110,7 @@
     }
   },
   "book": {
+    "holdToStamp": "点日期查看 · 长按或双击书本即可盖章",
     "morning": "早上",
     "lunch": "午饭",
     "afterWork": "下班后",

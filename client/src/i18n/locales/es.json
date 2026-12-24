@@ -111,6 +111,7 @@
     }
   },
   "book": {
+    "holdToStamp": "Toca un día para verlo · mantenlo o toca dos veces el libro para sellarlo",
     "morning": "Mañana",
     "lunch": "Almuerzo",
     "afterWork": "Al salir",

@@ -110,6 +110,7 @@
     }
   },
   "book": {
+    "holdToStamp": "日付をタップで表示 · 長押しか本をダブルタップでスタンプ",
     "morning": "朝",
     "lunch": "お昼",
     "afterWork": "仕事後",

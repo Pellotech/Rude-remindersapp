@@ -110,6 +110,7 @@
     }
   },
   "book": {
+    "holdToStamp": "Ketuk hari untuk melihat · tahan, atau ketuk buku dua kali, untuk memberi cap",
     "morning": "Pagi",
     "lunch": "Makan siang",
     "afterWork": "Pulang kerja",

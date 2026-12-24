@@ -140,6 +140,10 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   /* ─── selection state ────────────────────────────────────────────────── */
   const [selectedDates, setSelectedDates] = useState<Date[]>(init.dates);
   const [selectedHour, setSelectedHour]   = useState<number | null>(init.hour);
+  const [holdIdx, setHoldIdx] = useState<number | null>(null); // the strip day being held (ring fills)
+  const stripTimer = useRef<ReturnType<typeof setTimeout>>();
+  const stripPress = useRef({ x: 0, held: false, moved: false });
+  useEffect(() => () => clearTimeout(stripTimer.current), []);
 
   const [selectedMinute, setSelectedMinute] = useState(init.minute);
   useEffect(() => {
@@ -372,9 +376,10 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   };
 
   /* ─── select / deselect ───────────────────────────────────────────────── */
-  const handleSelectBtn = () => {
-    if (displayIdx === 0) { navigate(1); return; }
-    const pageDate = getPageDate(displayIdx);
+  /* stamp / un-stamp a day (page 1-7): hold it in the week strip, or double-tap the open book */
+  const toggleDay = (idx: number) => {
+    if (idx < 1 || idx > 7) return;
+    const pageDate = getPageDate(idx);
     const already  = selectedDates.some(d => isSameDay(d, pageDate));
     if (already) {
       const newDates = selectedDates.filter(d => !isSameDay(d, pageDate));
@@ -391,6 +396,19 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
       else                                    onDateEventFired?.('date_future');
     }
   };
+  const goTo = (idx: number) => {
+    if (idx === currentIdx) return;
+    direction.current = idx > currentIdx ? 'forward' : 'back';
+    navigate(idx);
+  };
+  // the intro tour stamps / clears through these (it can't hold a finger down)
+  useEffect(() => {
+    const stamp = (e: Event) => { const i = Number((e as CustomEvent).detail) || currentIdx; if (!isPageSelected(i)) toggleDay(i); };
+    const clear = () => handleClear();
+    window.addEventListener("rr-book-stamp", stamp);
+    window.addEventListener("rr-book-clear", clear);
+    return () => { window.removeEventListener("rr-book-stamp", stamp); window.removeEventListener("rr-book-clear", clear); };
+  });
 
   /* ─── time pickers (UNCHANGED) ────────────────────────────────────────── */
   const handleHourSelect = (hour: number) => {
@@ -405,10 +423,19 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
   /* ─── swipe handlers ──────────────────────────────────────────────────── */
   const onTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
+  const lastTap = useRef(0), lastTouch = useRef(0);
+  const bookTap = () => {
+    const now = Date.now();
+    if (!bookOpen || currentIdx === 0) { lastTap.current = 0; navigate(1); return; } // tap the cover: it opens
+    if (now - lastTap.current < 320) { lastTap.current = 0; toggleDay(displayIdx); } // double-tap: stamp
+    else lastTap.current = now;
+  };
   const onTouchEnd   = (e: React.TouchEvent) => {
     if (touchStartX.current === null) return;
     const dx = e.changedTouches[0].clientX - touchStartX.current;
     touchStartX.current = null;
+    lastTouch.current = Date.now();
+    if (Math.abs(dx) < 10) { bookTap(); return; }
     if (Math.abs(dx) > 35) {
       direction.current = dx < 0 ? 'forward' : 'back';
       navigate(dx < 0 ? currentIdx + 1 : currentIdx - 1);
@@ -419,6 +446,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
     if (mouseStartX.current === null) return;
     const dx = e.clientX - mouseStartX.current;
     mouseStartX.current = null;
+    if (Date.now() - lastTouch.current < 800) return; // the phone's copy of a touch, already handled
+    if (Math.abs(dx) < 10) { bookTap(); return; }
     if (Math.abs(dx) > 35) {
       direction.current = dx < 0 ? 'forward' : 'back';
       navigate(dx < 0 ? currentIdx + 1 : currentIdx - 1);
@@ -682,169 +711,33 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         )}
       </div>
 
-      {/* ── CONTROLS + META WRAPPER ───────────────────────────────────────── */}
-      <div style={{ width: '100%', maxWidth: '100%', alignSelf: 'center' }}>
-
-      {/* ── CONTROLS ROW ──────────────────────────────────────────────────── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: isTablet ? 48 : 36, marginTop: 10 }}>
-
-        {/* ← */}
-        <button
-          type="button"
-          onClick={() => { direction.current = 'back'; navigate(Math.max(0, currentIdx - 1)); }}
-          disabled={currentIdx === 0}
-          style={{
-            width: isTablet ? 80 : 42, height: isTablet ? 48 : 36, flexShrink: 0,
-            background: appColor('bookButton'), border: `1.5px solid ${appColor('bookButtonBorder')}`,
-            borderRadius: 20, color: appColor('bookButtonText'), cursor: 'pointer',
-            fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            opacity: currentIdx === 0 ? 0.4 : 1,
-            transition: 'background 0.15s, color 0.15s',
-          }}
-          onMouseEnter={e => { if (currentIdx !== 0) { (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButtonHover'); (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonHoverText'); } }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButton'); (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonText'); }}
-        >←</button>
-
-        {/* Spacer (left) — shrinks Select button by ~25% total */}
-        <div style={{ flex: 1 }} />
-
-        {/* Centre button */}
-        <button
-          type="button"
-          data-tour="book-select"
-          onClick={handleSelectBtn}
-          style={{
-            flex: 6, height: isTablet ? 48 : 36, borderRadius: 20, cursor: 'pointer',
-            fontSize: isTablet ? 14 : 12, fontWeight: 500, padding: '0 8px',
-            transition: 'background 0.15s, color 0.15s, border 0.15s',
-            ...(displayIdx === 0
-              ? { background: appColor('bookButton'), color: appColor('bookButtonText'), border: `1.5px solid ${appColor('bookButtonBorder')}` }
-              : currentDisplaySelected
-                ? { background: appColor('selectOn'), color: appColor('selectOnText'), border: `1.5px solid ${appColor('bookButtonBorder')}` }
-                : { background: appColor('bookButton'), color: appColor('bookButtonText'), border: `1.5px solid ${appColor('bookButtonBorder')}` }
-            ),
-          }}
-          onMouseEnter={e => {
-            // Touch screens fake a hover on tap, which left the button gold when the book opened
-            if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) return;
-            if (displayIdx !== 0 && currentDisplaySelected) return;
-            (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButtonHover');
-            (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonHoverText');
-          }}
-          onMouseLeave={e => {
-            const btn = e.currentTarget as HTMLButtonElement;
-            if (displayIdx !== 0 && currentDisplaySelected) {
-              btn.style.background = appColor('selectOn');
-              btn.style.color = appColor('selectOnText');
-            } else {
-              btn.style.background = appColor('bookButton');
-              btn.style.color = appColor('bookButtonText');
-            }
-          }}
-        >
-          {displayIdx === 0
-            ? tr("book.openCover")
-            : currentDisplaySelected ? tr("book.deselect") : tr("book.select")}
-        </button>
-
-        {/* Spacer (right) */}
-        <div style={{ flex: 1 }} />
-
-        {/* → */}
-        <button
-          type="button"
-          data-tour="book-next"
-          onClick={() => { direction.current = 'forward'; navigate(Math.min(7, currentIdx + 1)); }}
-          disabled={currentIdx === 7}
-          style={{
-            width: isTablet ? 80 : 42, height: isTablet ? 48 : 36, flexShrink: 0,
-            background: appColor('bookButton'), border: `1.5px solid ${appColor('bookButtonBorder')}`,
-            borderRadius: 20, color: appColor('bookButtonText'), cursor: 'pointer',
-            fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            opacity: currentIdx === 7 ? 0.4 : 1,
-            transition: 'background 0.15s, color 0.15s',
-          }}
-          onMouseEnter={e => { if (currentIdx !== 7) { (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButtonHover'); (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonHoverText'); } }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = appColor('bookButton'); (e.currentTarget as HTMLButtonElement).style.color = appColor('bookButtonText'); }}
-        >→</button>
+      {/* ── WEEK STRIP (Dec 24): tap a day = flip to it · hold it 1 s = stamp / un-stamp it ·
+           double-tap the book = stamp the page. No Select button, no date bubbles; Clear all is on the time card. ── */}
+      <div className="rr-week" role="listbox" aria-multiselectable="true" aria-label={String(tr("layout.when"))}>
+        {pages.map((d, k) => {
+          const idx = k + 1;
+          const sel = selectedDates.some((x) => isSameDay(x, d));
+          const skip = sel && skipToday && isSameDay(d, today);
+          return (
+            <button key={idx} type="button" role="option" aria-selected={sel} data-tour={`week-${idx}`}
+              className={cn("rr-week-day", currentIdx === idx && "rr-week-cur", sel && "rr-week-sel", holdIdx === idx && "rr-week-holding", skip && "rr-week-skip")}
+              onPointerDown={(e) => { stripPress.current = { x: e.clientX, held: false, moved: false }; clearTimeout(stripTimer.current); setHoldIdx(idx);
+                stripTimer.current = setTimeout(() => { stripPress.current.held = true; setHoldIdx(null); goTo(idx); toggleDay(idx); }, 1000); }}
+              onPointerMove={(e) => { if (Math.abs(e.clientX - stripPress.current.x) > 8) { stripPress.current.moved = true; clearTimeout(stripTimer.current); setHoldIdx(null); } }}
+              onPointerUp={() => { clearTimeout(stripTimer.current); setHoldIdx(null); if (!stripPress.current.held && !stripPress.current.moved) goTo(idx); }}
+              onPointerCancel={() => { clearTimeout(stripTimer.current); setHoldIdx(null); }}
+              onContextMenu={(e) => e.preventDefault()}
+              onClick={(e) => { if (e.detail === 0) toggleDay(idx); }}>
+              <span className="rr-week-ring" aria-hidden="true" />
+              <small>{formatDate(d, 'EEE')}</small>
+              <b>{formatDate(d, 'd')}</b>
+            </button>
+          );
+        })}
       </div>
-
-      {/* ── META ROW ──────────────────────────────────────────────────────── */}
-      <div style={{ display: 'flex', alignItems: 'center', marginTop: 6, minHeight: 28, position: 'relative' }}>
-
-        {/* Clear button — left */}
-        <button
-          type="button"
-          data-tour="book-clear"
-          onClick={handleClear}
-          disabled={selectedDates.length === 0}
-          style={{
-            minWidth: 46, height: 28, borderRadius: 20,
-            border: `1.5px solid ${appColor('bookButtonBorder')}`,
-            background: appColor('bookButton'),
-            color: appColor('bookButtonText'),
-            fontSize: 11, fontWeight: 500,
-            padding: '0 10px', flexShrink: 0, cursor: 'pointer',
-            opacity: selectedDates.length > 0 ? 1 : 0.4,
-            pointerEvents: selectedDates.length > 0 ? 'auto' : 'none',
-            transition: 'border 0.15s, background 0.15s, color 0.15s, opacity 0.15s',
-          }}
-        >{tr("book.clear")}</button>
-
-        {/* Progress dots — absolutely centered */}
-        <div style={{
-          position: 'absolute', left: '50%', transform: 'translateX(-50%)',
-          display: 'flex', alignItems: 'center', gap: 4,
-        }}>
-          {Array.from({ length: 8 }, (_, i) => {
-            const isCurrent   = i === currentIdx;
-            const isDotCover  = i === 0;
-            const dotSelected = i > 0 && isPageSelected(i);
-            let bg = appColor('bookDot');
-            if (isDotCover)  bg = appColor('bookDotCover');
-            if (dotSelected) bg = appColor('bookDotPicked');
-            if (isCurrent)   bg = appColor('bookDotCurrent');
-            return (
-              <div key={i} style={{
-                height: 6,
-                width: isCurrent ? 14 : 6,
-                borderRadius: isCurrent ? 3 : '50%',
-                background: bg,
-                transition: 'width 0.25s, background 0.25s',
-              }} />
-            );
-          })}
-        </div>
-
-      </div>
-
-      {/* ── DATE CHIPS ROW ─────────────────────────────────────────────────── */}
-      {selectedDates.length > 0 && (
-        <div style={{
-          display: 'flex', flexWrap: 'nowrap', gap: 4,
-          marginTop: 6, width: '100%', overflow: 'hidden',
-        }}>
-          {[...selectedDates]
-            .sort((a, b) => a.getTime() - b.getTime())
-            .map((d, i) => (
-              <span key={i} style={{
-                ...(skipToday && isSameDay(d, today) ? { textDecoration: 'line-through', opacity: 0.5 } : {}),
-                flex: '1 1 0', minWidth: 0,
-                textAlign: 'center',
-                background: appColor('dateChip'),
-                color: appColor('dateChipText'),
-                border: `1.5px solid ${appColor('dateChipBorder')}`,
-                fontSize: 10, borderRadius: 8, padding: '2px 0',
-                whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-              }}>
-                {chipLabel(d)}
-              </span>
-            ))}
-        </div>
-      )}
-      {skipToday && <p className="rr-day-hint" style={{ marginTop: 4 }}>{tr("layout.todaySkipped")}</p>}
-
-      </div>{/* end controls + meta wrapper */}
+      <p className="rr-day-hint" style={{ marginTop: 4 }}>
+        {skipToday ? tr("layout.todaySkipped") : selectedDates.length === 0 ? tr("book.holdToStamp") : "\u00A0"}
+      </p>
 
       {/* ── TIME: four quick picks, then the time with − / + (30 or 15 minutes). Tap the time to confirm;
            leaving keeps it; only Clear takes it away. ── */}
@@ -859,6 +752,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             fireChange(selectedDates, h, mi);
           }}
           onConfirm={onTimeConfirm}
+          onClearAll={handleClear}
         />
       )}
     </div>
