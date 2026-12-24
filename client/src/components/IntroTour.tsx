@@ -76,7 +76,7 @@ async function pickDate() {
   window.dispatchEvent(new CustomEvent("rr-book-hold-demo", { detail: 4 }));
   await sleep(1600);
   // the time: as Reem says "tap a time underneath" (the spotlight has moved down to the picks), tap Evening
-  await sleep(700);
+  await sleep(1900); // "…Morning, Lunch, After work or Evening" — tap Evening
   tapEvening('[data-tour="date"]');
 }
 const deckIndexOf = (el: Element) => {
@@ -142,14 +142,14 @@ const STEPS: Step[] = [
   { voice: 5, pose: "Rudy_leaning", at: "above", win: "when", act: pickDate,
     // the whole window, then the week strip (tap, then hold-to-stamp two days), then down to the quick picks
     targets: [['[data-tour="win-when"]', 0], ['[data-tour="win-when"] .rr-week', 1500], ['[data-tour="win-when"] .rr-qp', 9600]],
-    line: "Tap a day in the week strip and the book flips there. Double-tap it, or hold it, to stamp it. Stamp a few days if you like. Then tap a time underneath, or nudge it with plus and minus." },
+    line: "Tap a day in the week strip and the book flips there. Double-tap it, or hold it, to stamp it. Stamp a few days if you like. Then pick a time underneath: Morning, Lunch, After work or Evening. Or nudge it with plus and minus, 30 minutes at a time." },
   { voice: 6, pose: "Rudy_sitting_bench", at: "above", win: "extras", target: '[data-tour="win-extras"]',
     line: "Extras is where voice, photos and quotes live. Add a photo and I'll show it to you when it's time." },
   { voice: 7, pose: "Rudy_thumbs_up_smile", at: "above", target: '[data-tour="create"]', next: "Lock it in",
     line: "Then hit Lock it in. Go on, I'll wait. Not for long." },
   { voice: 8, pose: "Rudy_smirk_content", popup: true,
     line: "That's me, showing up right on time. Your reminder, your picture, and a little push from me. Later, you tell me if you got it done. Be honest." },
-  { voice: 9, pose: "Rudy_leaning", act: showQuick,
+  { voice: 9, pose: "Rudy_leaning", at: "above", act: showQuick, // Reem moves above whatever is lit, so he never covers it
     targets: [['[data-tour="quick-card"]', 0], ['[data-tour="quick-card"] .rr-qp', 3600], ['[data-tour="quick-card"] .rr-day-chips', 6900], ['[data-tour="quick-timer"]', 10600]],
     line: "In a hurry? This is the Quick screen. Mode, words, a day, and a quick pick for the time, all on one card. Double-tap or hold more days to repeat it. And down here is Quick Reminder: ten seconds to thirty minutes, no date needed. Go ahead, give it a go." },
   { voice: 10, pose: "Rudy_leaning", at: "above", target: '[data-tour="layouts"]', act: showLayouts,

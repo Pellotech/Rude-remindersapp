@@ -836,7 +836,17 @@ export default function ReminderForm({
         {/* Quick: one widget — mode reel (titled "Quick") · what · day chips + time ruler · summary — then Lock it in */}
         {layout === "quick" && (
           <div className="space-y-3" style={{ paddingBottom: bottomInset }}>
-            <div className={`${widgetClass} space-y-3 rr-quick-card`} data-tour="quick-card">
+            <div className={`${widgetClass} space-y-3 rr-quick-card relative`} data-tour="quick-card">
+              {/* Clear all (top right, beside the "Quick" title): the words, days and time go; the mode stays */}
+              <button type="button" className="rr-quick-clear" onClick={() => {
+                form.setValue("originalMessage", "");
+                form.setValue("scheduledFor", "");
+                form.setValue("isMultiDay", false);
+                form.setValue("selectedDays", []);
+                setScheduleValid(false);
+                setRulerKey((k) => k + 1); // the day squares and quick picks start over
+                onRudyEvent?.("clear_all");
+              }}>{tr("layout.clearAll")}</button>
               {isValidElement(rudenessSlot) ? cloneElement(rudenessSlot as any, { title: String(tr("layout.quick")) }) : rudenessSlot}
               {renderMessageField(true)}
               {isDevAccount && (
