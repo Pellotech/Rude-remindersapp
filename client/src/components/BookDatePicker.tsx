@@ -74,6 +74,13 @@ function HoldStep({ onStep, children, label }: { onStep: () => void; children: R
   );
 }
 const clockText = (m: number) => formatDate(new Date(2000, 0, 1, Math.floor(m / 60), m % 60), "h:mm a");
+/** "9:00" big, "AM" small (in 24-hour languages there is no AM/PM, so it's just the time) */
+const ClockParts = ({ m }: { m: number }) => {
+  const d = new Date(2000, 0, 1, Math.floor(m / 60), m % 60);
+  const full = formatDate(d, "h:mm a"), hm = formatDate(d, "h:mm");
+  const rest = full.startsWith(hm) ? full.slice(hm.length).trim() : "";
+  return rest ? <>{hm}<em className="rr-qp-ampm">{rest}</em></> : <>{full}</>;
+};
 
 export interface BookSelection { dates: string[]; hour: number | null; minute: number; }
 
@@ -133,7 +140,8 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const init = initRef.current;
   const isTablet = typeof window !== 'undefined' && window.innerWidth >= 768;
   // The closed cover and the open spread are the same book: same height, the open one is two pages wide.
-  const BK = 1.2; // the whole book is 20% bigger (Dec 24)
+  const BK = 1.2 * 0.93;  // the book: 20% bigger (Dec 24), then 7% back down
+  const BKF = 1.2 * 0.88; // the words and numbers on it: 12% smaller than the 20% bump
   const BOOK_H = Math.round((isTablet ? 260 : 176) * BK);
   /* ─── navigation state ───────────────────────────────────────────────── */
   const [currentIdx, setCurrentIdx]       = useState(init.page);
@@ -614,10 +622,10 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             }}>
               {ghostPage && (
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: Math.round((isTablet ? 44 : 30) * BK), fontWeight: 500, color: 'rgba(50,20,5,0.28)', lineHeight: 1 }}>
+                  <div style={{ fontSize: Math.round((isTablet ? 44 : 30) * BKF), fontWeight: 500, color: 'rgba(50,20,5,0.28)', lineHeight: 1 }}>
                     {formatDate(ghostPage, 'd')}
                   </div>
-                  <div style={{ fontSize: Math.round((isTablet ? 13 : 10) * BK), color: 'rgba(50,20,5,0.25)', marginTop: 2 }}>
+                  <div style={{ fontSize: Math.round((isTablet ? 13 : 10) * BKF), color: 'rgba(50,20,5,0.25)', marginTop: 2 }}>
                     {formatDate(ghostPage, 'EEE')}
                   </div>
                 </div>
@@ -650,16 +658,16 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               )}
 
               <div ref={contentRef} key={`content-${displayIdx}`} style={{ position: 'relative', zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: Math.round((isTablet ? 76 : 50) * BK), fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
+                <div style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: Math.round((isTablet ? 76 : 50) * BKF), fontWeight: 400, lineHeight: 1, color: palette.charcoal }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'd') : ''}
                 </div>
                 <div style={{
-                  fontSize: Math.round((isTablet ? 20 : 13) * BK),
+                  fontSize: Math.round((isTablet ? 20 : 13) * BKF),
                   color: '#3d2010',
                 }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'EEEE') : ''}
                 </div>
-                <div style={{ fontSize: Math.round((isTablet ? 16 : 11) * BK), fontWeight: 600, color: '#8a5a1a' }}>
+                <div style={{ fontSize: Math.round((isTablet ? 16 : 11) * BKF), fontWeight: 600, color: '#8a5a1a' }}>
                   {getPageDate(displayIdx) ? formatDate(getPageDate(displayIdx)!, 'MMM') : ''}
                 </div>
               </div>
@@ -893,7 +901,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
                   <button key={p.key} type="button" disabled={isPast} onClick={() => setTime(p.min)}
                     className={cn("rr-qp-pick", cur === p.min && "rr-qp-on", isPast && "rr-qp-past")}>
                     <small>{tr(`book.${p.key}`)}</small>
-                    <span>{clockText(p.min)}</span>
+                    <span><ClockParts m={p.min} /></span>
                   </button>
                 );
               })}
@@ -902,7 +910,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
               <HoldStep onStep={() => nudge(-timeStep)} label={`− ${timeStep}`}>−{timeStep}</HoldStep>
               <button type="button" className={cn("rr-qp-time", confirmPulse && "rr-qp-pulse")} disabled={cur === null}
                 onClick={() => { setConfirmPulse(true); setTimeout(() => setConfirmPulse(false), 450); onTimeConfirm?.(); }}>
-                {cur === null ? "– – : – –" : clockText(cur)}
+                {cur === null ? "– – : – –" : <ClockParts m={cur} />}
               </button>
               <HoldStep onStep={() => nudge(timeStep)} label={`+ ${timeStep}`}>+{timeStep}</HoldStep>
             </div>

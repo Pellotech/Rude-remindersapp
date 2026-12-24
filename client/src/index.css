@@ -712,24 +712,25 @@ html .rr-day-chip-on { background: rgb(var(--app-day-chip-on)); border-color: rg
 /* Date book time: four quick picks + the time with − / + (Dec 24, option A) */
 html .rr-qp { margin-top: 10px; padding: 8px; border-radius: 14px; background: rgb(var(--app-qp-box)); border: 1.5px solid rgb(var(--app-qp-border)); }
 html .rr-qp-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-html .rr-qp-pick { min-width: 0; padding: 4px 2px 3px; border-radius: 10px; line-height: 1.15; border: 1.5px solid rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); }
-html .rr-qp-pick small { display: block; font-size: .6rem; font-weight: 800; white-space: nowrap; overflow: hidden; color: rgb(var(--app-qp-label)); }
-html .rr-qp-pick span { display: block; font-family: Georgia, "Times New Roman", serif; font-size: .85rem; font-weight: 700; white-space: nowrap; color: rgb(var(--app-qp-text)); }
+html .rr-qp-pick { container-type: inline-size; min-width: 0; padding: 4px 2px 3px; border-radius: 10px; line-height: 1.15; border: 1.5px solid rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); }
+html .rr-qp-pick small { display: block; font-size: min(.6rem, 15cqw); font-weight: 800; white-space: nowrap; overflow: hidden; color: rgb(var(--app-qp-label)); }
+html .rr-qp-pick span { display: block; font-family: Georgia, "Times New Roman", serif; font-size: min(.85rem, 24cqw); font-weight: 700; white-space: nowrap; color: rgb(var(--app-qp-text)); }
 html .rr-qp-on { background: rgb(var(--app-qp-on)); border-color: rgb(var(--app-qp-on)); }
 html .rr-qp-on small, html .rr-qp-on span { color: rgb(var(--app-qp-on-text)); }
 html .rr-qp-past { opacity: .4; }
 html .rr-qp-past span { text-decoration: line-through; }
-html .rr-qp-tune { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
-html .rr-qp-step { flex: 0 0 auto; min-width: 2.9rem; height: 2rem; padding: 0 8px; border-radius: 999px; font-size: .75rem; font-weight: 800; white-space: nowrap; border: 1.5px solid rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); color: rgb(var(--app-qp-label)); }
-html .rr-qp-time { flex: 1; min-width: 0; background: none; border: none; font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; white-space: nowrap; color: rgb(var(--app-qp-text)); }
+html .rr-qp-tune { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
+html .rr-qp-ampm { font-style: normal; font-size: .62em; margin-left: .15em; letter-spacing: .02em; }
+html .rr-qp-step { flex: 0 0 auto; min-width: 3.9rem; height: 2.5rem; padding: 0 10px; border-radius: 14px; /* a big, rounded square: easy to hit */ font-size: .75rem; font-weight: 800; white-space: nowrap; border: 1.5px solid rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); color: rgb(var(--app-qp-label)); }
+html .rr-qp-time { flex: 1; min-width: 0; padding: 0; line-height: 1; background: none; border: none; font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; white-space: nowrap; color: rgb(var(--app-qp-text)); }
 html .rr-qp-time:disabled { opacity: .45; }
 html .rr-qp-pulse { animation: rr-qp-pulse .45s ease; }
 @keyframes rr-qp-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @media (min-width: 768px) {
-  html .rr-qp-pick small { font-size: .75rem; }
-  html .rr-qp-pick span { font-size: 1.05rem; }
+  html .rr-qp-pick small { font-size: min(.75rem, 15cqw); }
+  html .rr-qp-pick span { font-size: min(1.05rem, 24cqw); }
   html .rr-qp-time { font-size: 1.75rem; }
-  html .rr-qp-step { height: 2.5rem; font-size: .9rem; }
+  html .rr-qp-step { height: 3rem; min-width: 4.6rem; font-size: .9rem; }
 }
 /* Quick "When?": tear-off calendar squares (option C, Dec 24) — rings on top, a page peeking out behind */
 html .rr-day-chips { padding: 10px 2px 8px; gap: 9px; }
