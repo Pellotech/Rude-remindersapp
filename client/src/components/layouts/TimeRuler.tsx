@@ -1,6 +1,6 @@
 // Quick layout "When?": a row of tear-off calendar squares, then the quick picks (Morning / Lunch /
 // After work / Evening) with − / + (Dec 24, option A: the picks replace the old tape-measure ruler).
-// Tap a day = that one day. Double-tap a day = add it to the set, or take it out. Hold a day for 1 second = add it to
+// Tap a day = that one day (while several are picked, a tap does nothing). Double-tap a day = add it to the set, or take it out. Hold a day for 1 second = add it to
 // (or take it out of) a set of days; the set
 // is ringed in the mode's colour (Dec 24). Several days can only be within the next 7 days (one week).
 // If today is in the set and the time has already passed today, today is skipped (and shown crossed out).
@@ -69,7 +69,9 @@ export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onC
       setMin(firstFree(pastOn(i), readTimeStep(), now.getHours() * 60 + now.getMinutes()));
     }
   };
-  const tapDay = (i: number) => { setMulti([]); setDay(i); feel(); keepTimeAhead(i); };
+  // A tap picks one day. While several days are picked, a tap changes nothing (Mo, Dec 24): the set is only changed
+  // by double-tapping or holding a day, or by Clear all.
+  const tapDay = (i: number) => { if (multi.length > 1) return; setDay(i); feel(); keepTimeAhead(i); };
   const holdDay = (i: number) => {
     if (i >= MULTI_DAYS) return; // sets stay within the coming week
     feel(ImpactStyle.Medium);
