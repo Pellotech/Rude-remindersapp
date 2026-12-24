@@ -36,3 +36,36 @@ export function ScrollHint({ target, label, bottom = 12 }: { target: RefObject<H
     </button>
   );
 }
+
+/**
+ * PageScrollHint — the same pill, pinned above the ad banner, for a whole page that scrolls
+ * (Reminder Bank, Stats Bank). Shown on the first few visits to that page while there's more below;
+ * it goes away as soon as they scroll a little, or tap it.
+ */
+export function PageScrollHint({ visitKey, label, bottom = 90, maxVisits = 3 }: { visitKey: string; label: string; bottom?: number; maxVisits?: number }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    let visits = 0;
+    try { visits = parseInt(localStorage.getItem(visitKey) || "0", 10) || 0; localStorage.setItem(visitKey, String(visits + 1)); } catch {}
+    if (visits >= maxVisits) return;
+    const start = window.scrollY;
+    const more = () => document.documentElement.scrollHeight - window.innerHeight - window.scrollY > 40;
+    const check = () => { if (window.scrollY - start > 60 || !more()) setShow(false); };
+    const t = setTimeout(() => setShow(more()), 700); // let the list load first
+    window.addEventListener("scroll", check, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener("scroll", check); };
+  }, [visitKey, maxVisits]);
+  if (!show) return null;
+  return (
+    <button
+      type="button"
+      className="rr-scroll-hint rr-scroll-hint-page"
+      style={{ bottom: `calc(env(safe-area-inset-bottom) + ${bottom}px)` }}
+      onClick={() => { setShow(false); window.scrollBy({ top: window.innerHeight * 0.7, behavior: "smooth" }); }}
+      data-testid="page-scroll-hint"
+    >
+      <span>{label}</span>
+      <ChevronDown className="rr-scroll-hint-chev" />
+    </button>
+  );
+}

@@ -24,6 +24,7 @@ import { FreePlanUsage } from "@/components/FreePlanUsage";
 import { CreateTooltip, useCreateTooltip } from "@/components/CreateTooltip";
 import { MotivationalPopup } from "@/components/MotivationalPopup";
 import { IntroTour, useIntroTour } from "@/components/IntroTour";
+import { PageScrollHint } from "@/components/ScrollHint";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { resyncReminderNotifications } from "@/lib/notificationResync";
@@ -535,6 +536,8 @@ export default function Home({ isPremium }: HomeProps) {
           </TabsContent>
 
           <TabsContent value="analytics" className="space-y-4">
+            {/* first few visits: a "scroll for more" pill above the banner */}
+            {activeTab === "analytics" && <PageScrollHint visitKey="rr_hint_stats" label={String(tr("share.scrollMore"))} bottom={bannerShown ? (isAndroid ? 120 : 110) : 24} />}
             {isPremium ? (
               <AnalyticsPanel
                 onRudyEvent={fireEvent}
@@ -550,6 +553,7 @@ export default function Home({ isPremium }: HomeProps) {
             value="manage"
             className="space-y-6 w-full overflow-x-hidden"
           >
+            {activeTab === "manage" && <PageScrollHint visitKey="rr_hint_bank" label={String(tr("share.scrollMore"))} bottom={bannerShown ? (isAndroid ? 120 : 110) : 24} />}
             {isPremium ? (
               <RemindersList onEvent={(e) => fireEvent(e as RudyEventType)} />
             ) : (
