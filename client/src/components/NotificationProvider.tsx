@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { speakWithCallback, stop as stopSpeaking } from "@/services/ttsService";
+import { Capacitor } from "@capacitor/core";
 
 function findPreferredVoice(voices: SpeechSynthesisVoice[], voiceType: string): SpeechSynthesisVoice | undefined {
   console.log(`🎙️ [TTS-DIAG] findPreferredVoice called | voiceType="${voiceType}" | available voices: ${voices.length}`);
@@ -32,6 +33,14 @@ function findPreferredVoice(voices: SpeechSynthesisVoice[], voiceType: string): 
   return result;
 }
 
+// Reminders whose pop-up has been shown on this phone (so opening the app shows each one once)
+const SEEN_KEY = "rr_popup_seen";
+const readSeen = (): string[] => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || "[]"); } catch { return []; } };
+const markSeen = (id: string) => {
+  try { const s = readSeen().filter((x) => x !== id); s.push(id); localStorage.setItem(SEEN_KEY, JSON.stringify(s.slice(-150))); } catch {}
+};
+const CATCH_UP_HOURS = 12; // a reminder that went off in the last 12 hours pops up when the app is opened
+
 interface NotificationContextType {
   showNotification: (reminder: Reminder) => void;
   closeNotification: () => void;
@@ -52,13 +61,19 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   const { toast } = useToast();
   const autoPlayedRef = useRef<string | null>(null);
 
+  const openIdRef = useRef<string | null>(null);
   const showNotification = useCallback((reminder: Reminder) => {
     console.log('📱 Global: Showing full-screen popup for reminder:', reminder.title);
+    if (reminder.id !== '__tour__') markSeen(reminder.id);
+    // already showing this one (e.g. the notification was tapped and the app-open check found it too): keep it, voice and all
+    if (openIdRef.current === reminder.id) return;
+    openIdRef.current = reminder.id;
     setCurrentReminder(reminder);
     setShowRichNotification(true);
   }, []);
 
   const closeNotification = useCallback(() => {
+    openIdRef.current = null;
     void stopSpeaking();
     setIsPlayingVoice(false);
     setShowRichNotification(false);
@@ -97,6 +112,41 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       window.removeEventListener(NOTIFICATION_RECEIVED_EVENT, handleNotificationReceived);
     };
   }, [showNotification, queryClient, toast]);
+
+  // Opening the app (or coming back to it): if a reminder went off and its pop-up hasn't been seen yet,
+  // show it with Reem reading it, so nobody has to dig it out of the history. A short wait first, so a
+  // tapped notification (which opens its own reminder) goes first.
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        if (openIdRef.current || (window as any).__rrTour) return;
+        try {
+          const list = ((await apiRequest('/api/reminders')) || []) as Reminder[];
+          const now = Date.now(), seen = new Set(readSeen());
+          const due = list
+            .filter((r: any) => r.scheduledFor && !r.completed && !r.notAccomplished && !seen.has(r.id))
+            .filter((r: any) => { const t = new Date(r.scheduledFor).getTime(); return t <= now && now - t < CATCH_UP_HOURS * 3600e3; })
+            .sort((a: any, b: any) => new Date(b.scheduledFor).getTime() - new Date(a.scheduledFor).getTime());
+          if (due[0] && !openIdRef.current) showNotification(due[0]);
+        } catch (e) { console.warn('[popup] app-open check skipped', e); }
+      }, 1200);
+    };
+    check();
+    let remove: (() => void) | undefined;
+    if (Capacitor.isNativePlatform()) {
+      import("@capacitor/app").then(({ App }) =>
+        App.addListener("appStateChange", ({ isActive }) => { if (isActive) check(); }).then((h) => { remove = () => h.remove(); })
+      ).catch(() => {});
+    } else {
+      const vis = () => { if (document.visibilityState === "visible") check(); };
+      document.addEventListener("visibilitychange", vis);
+      remove = () => document.removeEventListener("visibilitychange", vis);
+    }
+    return () => { clearTimeout(timer); remove?.(); };
+  }, [isAuthenticated, showNotification]);
 
   useEffect(() => {
     if (showRichNotification && currentReminder && currentReminder.rudeMessage && currentReminder.id !== '__tour__') {

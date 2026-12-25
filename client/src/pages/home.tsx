@@ -29,6 +29,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { resyncReminderNotifications } from "@/lib/notificationResync";
 import { Reminder } from "@shared/schema";
+import { useNotificationContext } from "@/components/NotificationProvider";
 
 import { tr } from "@/i18n";
 /**
@@ -208,6 +209,9 @@ export default function Home({ isPremium }: HomeProps) {
     queryKey: ["/api/voices"],
   });
 
+  const notifCtx = useNotificationContext();
+  const notifCtxRef = useRef(notifCtx);
+  notifCtxRef.current = notifCtx;
   useEffect(() => {
     if (typeof window !== "undefined") {
       const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
@@ -229,9 +233,9 @@ export default function Home({ isPremium }: HomeProps) {
           ) {
             const { reminder } = data;
 
-            // Set the current reminder and show rich notification
-            setCurrentReminder(reminder);
-            setShowRichNotification(true);
+            // One pop-up for the whole app (it reads the reminder out loud itself)
+            if (notifCtxRef.current) notifCtxRef.current.showNotification(reminder);
+            else { setCurrentReminder(reminder); setShowRichNotification(true); }
 
             // Show browser notification if enabled (as fallback)
             if (reminder.browserNotification && "Notification" in window) {
@@ -247,8 +251,8 @@ export default function Home({ isPremium }: HomeProps) {
               }
             }
 
-            // Play voice notification if enabled
-            if (reminder.voiceNotification) {
+            // Voice: the shared pop-up plays it (only the fallback copy here needs it)
+            if (!notifCtxRef.current && reminder.voiceNotification) {
               const voiceText =
                 reminder.responses && reminder.responses.length > 0
                   ? reminder.responses.slice(0, 2).join(" ... ")

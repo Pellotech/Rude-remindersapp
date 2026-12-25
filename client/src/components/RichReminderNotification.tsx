@@ -114,7 +114,14 @@ export function RichReminderNotification({
 }: RichReminderNotificationProps) {
   // Reem stops talking when you tap Stop, open Share, or close the reminder
   const stopVoice = () => { if (onStopVoice) onStopVoice(); else void stopSpeaking(); };
-  useEffect(() => { if (!isOpen) void stopSpeaking(); return () => { void stopSpeaking(); }; }, [isOpen]);
+  // Only when THIS card was open and closes (Dec 25): a closed copy of the card mounting somewhere else
+  // used to call stop() and cut Reem off mid-sentence
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (isOpen) { wasOpen.current = true; return; }
+    if (wasOpen.current) { wasOpen.current = false; void stopSpeaking(); }
+  }, [isOpen]);
+  useEffect(() => () => { if (wasOpen.current) void stopSpeaking(); }, []);
   const stopPill = isPlayingVoice ? (
     <button type="button" className="rr-voice-stop" onPointerDown={(e) => e.stopPropagation()} onClick={stopVoice} aria-label={String(tr("sheet.stop"))}>
       <VolumeX className="h-3.5 w-3.5" /> {tr("sheet.stop")}
