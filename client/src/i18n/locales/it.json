@@ -111,6 +111,7 @@
     }
   },
   "book": {
+    "stampFirst": "Prima timbra un giorno: toccalo due volte o tienilo premuto",
     "holdToStamp": "Tocca un giorno per vederlo · toccalo due volte o tienilo premuto per timbrarlo",
     "morning": "Mattina",
     "lunch": "Pranzo",

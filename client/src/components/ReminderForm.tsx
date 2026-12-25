@@ -649,7 +649,9 @@ export default function ReminderForm({
     if (s) {
       if (id === "mode") onRudenessRestore?.(s.level);
       if (id === "remind") form.setValue("originalMessage", s.message);
-      // When: leaving the window keeps the day and time (only Clear takes them away)
+      // When: leaving the window keeps the day and time (only Clear takes them away). A time with no day is
+      // nothing on its own, so Back / tapping outside drops it.
+      if (id === "when" && whenNeedsDay()) window.dispatchEvent(new CustomEvent("rr-book-clear"));
       if (id === "when" && false) {
         form.setValue("scheduledFor", s.scheduledFor);
         form.setValue("isMultiDay", s.isMultiDay);
@@ -668,7 +670,15 @@ export default function ReminderForm({
     pieceSnap.current = null;
     setOpenPiece(null);
   };
-  const doneMini = () => { pieceSnap.current = null; setOpenPiece(null); };
+  // When: a time but no day yet → Done (or tapping the time) stays put; the week strip shakes and says to stamp a day
+  const whenNeedsDay = () => {
+    const sel = bookSelRef.current;
+    return openPiece === "when" && !!sel && sel.hour !== null && sel.dates.length === 0;
+  };
+  const doneMini = () => {
+    if (whenNeedsDay()) { window.dispatchEvent(new CustomEvent("rr-book-need-day")); return; }
+    pieceSnap.current = null; setOpenPiece(null);
+  };
   const clearMini = () => {
     form.setValue("originalMessage", "");
     form.setValue("scheduledFor", "");

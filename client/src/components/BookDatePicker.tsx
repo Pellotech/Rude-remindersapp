@@ -10,7 +10,7 @@ import bookOpenImg from '@assets/book-open.png';
 
 import { palette, appColor } from "@/lib/theme";
 import { tr } from "@/i18n";
-import { QuickPicks } from "./QuickPicks";
+import { QuickPicks, ClockParts } from "./QuickPicks";
 interface ScheduleResult {
   scheduledFor?: string;
   isMultiDay: boolean;
@@ -141,6 +141,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const [selectedDates, setSelectedDates] = useState<Date[]>(init.dates);
   const [selectedHour, setSelectedHour]   = useState<number | null>(init.hour);
   const [holdIdx, setHoldIdx] = useState<number | null>(null); // the strip day being held (ring fills)
+  const [needDay, setNeedDay] = useState(0); // Done was tapped with a time but no day: shake the strip (counts up to replay it)
   const stripTimer = useRef<ReturnType<typeof setTimeout>>();
   const stripPress = useRef({ x: 0, held: false, moved: false });
   const lastStripTap = useRef({ idx: 0, t: 0 });
@@ -443,9 +444,11 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
       setTimeout(() => { setHoldIdx(null); if (!isPageSelected(i)) { goTo(i); toggleDay(i); } }, 1000);
     };
     window.addEventListener("rr-book-stamp", stamp);
+    const needADay = () => setNeedDay((n) => n + 1);
+    window.addEventListener("rr-book-need-day", needADay);
     window.addEventListener("rr-book-clear", clear);
     window.addEventListener("rr-book-hold-demo", holdDemo);
-    return () => { window.removeEventListener("rr-book-stamp", stamp); window.removeEventListener("rr-book-clear", clear); window.removeEventListener("rr-book-hold-demo", holdDemo); };
+    return () => { window.removeEventListener("rr-book-stamp", stamp); window.removeEventListener("rr-book-clear", clear); window.removeEventListener("rr-book-hold-demo", holdDemo); window.removeEventListener("rr-book-need-day", needADay); };
   });
 
   /* ─── time pickers (UNCHANGED) ────────────────────────────────────────── */
@@ -679,7 +682,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
             {/* Right page: the chosen day; turns forward when you go to a later day */}
             <div ref={pageRef} style={{
               position: 'absolute', left: '52%', width: '42%', top: '7%', height: '86%',
-              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 4, paddingTop: isTablet ? 30 : 20,
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: 4, paddingTop: isTablet ? 16 : 9, /* 3 mm higher (Dec 24), room for the time at the bottom */
               transformOrigin: 'left center', transformStyle: 'preserve-3d', backfaceVisibility: 'hidden',
               background: isExiting && direction.current === 'forward' ? 'linear-gradient(90deg, #e6d3a2, #f0e2b8)' : 'transparent',
               ...(isExiting && direction.current === 'forward'
@@ -712,6 +715,12 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
               {/* Rubber stamp — the date sits at the top of the page; the stamp lands below it, overlapping the
                   bottom of the date a little. The spot changes from day to day (7 spots), like a real stamp. */}
+              {/* the time picked, near the bottom of the page (2 mm up), so it's clear what Done will lock in */}
+              {selectedHour !== null && (
+                <div className="rr-page-time" style={{ fontSize: isTablet ? 25 : 19 }}>
+                  <ClockParts m={selectedHour * 60 + selectedMinute} />
+                </div>
+              )}
               {isPageSelected(displayIdx) && (() => {
                 const locked = rudenessLevel < 3;
                 const w = stampW;
@@ -751,7 +760,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
       {/* ── WEEK STRIP (Dec 24): tap a day = flip to it · double-tap it = stamp / un-stamp it · hold it 1 s = stamp / un-stamp it ·
            double-tap the book = stamp the page. No Select button, no date bubbles; Clear all is on the time card. ── */}
-      <div className="rr-week" role="listbox" aria-multiselectable="true" aria-label={String(tr("layout.when"))}>
+      <div key={needDay} className={cn("rr-week", needDay > 0 && selectedDates.length === 0 && "rr-week-shake")} role="listbox" aria-multiselectable="true" aria-label={String(tr("layout.when"))}>
         {pages.map((d, k) => {
           const idx = k + 1;
           const sel = selectedDates.some((x) => isSameDay(x, d));
@@ -784,7 +793,9 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         })}
       </div>
       <p className="rr-day-hint" style={{ marginTop: 4 }}>
-        {skipToday ? tr("layout.todaySkipped") : selectedDates.length === 0 ? tr("book.holdToStamp") : "\u00A0"}
+        {needDay > 0 && selectedDates.length === 0
+          ? <span className="rr-day-hint-red">{tr("book.stampFirst")}</span>
+          : skipToday ? tr("layout.todaySkipped") : selectedDates.length === 0 ? tr("book.holdToStamp") : "\u00A0"}
       </p>
 
       {/* ── TIME: four quick picks, then the time with − / + (30 or 15 minutes). Tap the time to confirm;

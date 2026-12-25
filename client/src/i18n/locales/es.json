@@ -111,6 +111,7 @@
     }
   },
   "book": {
+    "stampFirst": "Primero sella un día: tócalo dos veces o mantenlo",
     "holdToStamp": "Toca un día para verlo · tócalo dos veces o mantenlo para sellarlo",
     "morning": "Mañana",
     "lunch": "Almuerzo",

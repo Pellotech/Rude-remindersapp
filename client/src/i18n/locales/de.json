@@ -111,6 +111,7 @@
     }
   },
   "book": {
+    "stampFirst": "Erst einen Tag stempeln: doppelt tippen oder halten",
     "holdToStamp": "Tag antippen zum Ansehen · doppelt tippen oder halten zum Stempeln",
     "morning": "Morgens",
     "lunch": "Mittag",

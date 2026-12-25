@@ -110,6 +110,7 @@
     }
   },
   "book": {
+    "stampFirst": "Cap satu hari dulu: ketuk dua kali atau tahan",
     "holdToStamp": "Ketuk hari untuk melihat · ketuk dua kali atau tahan untuk memberi cap",
     "morning": "Pagi",
     "lunch": "Makan siang",

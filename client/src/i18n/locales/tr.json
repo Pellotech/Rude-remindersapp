@@ -110,6 +110,7 @@
     }
   },
   "book": {
+    "stampFirst": "Önce bir günü damgala: iki kez dokun ya da basılı tut",
     "holdToStamp": "Görmek için güne dokun · damgalamak için iki kez dokun ya da basılı tut",
     "morning": "Sabah",
     "lunch": "Öğle",

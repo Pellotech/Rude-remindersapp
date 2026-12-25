@@ -111,6 +111,7 @@
     }
   },
   "book": {
+    "stampFirst": "Tamponne d'abord un jour : touche deux fois ou maintiens",
     "holdToStamp": "Touche un jour pour le voir · touche deux fois ou maintiens pour le tamponner",
     "morning": "Matin",
     "lunch": "Déjeuner",

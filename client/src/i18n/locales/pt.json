@@ -111,6 +111,7 @@
     }
   },
   "book": {
+    "stampFirst": "Carimbe um dia primeiro: toque duas vezes ou segure",
     "holdToStamp": "Toque num dia para ver · toque duas vezes ou segure para carimbar",
     "morning": "Manhã",
     "lunch": "Almoço",

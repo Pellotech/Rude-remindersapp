@@ -110,6 +110,7 @@
     }
   },
   "book": {
+    "stampFirst": "请先给日期盖章：双击或长按",
     "holdToStamp": "点日期查看 · 双击或长按即可盖章",
     "morning": "早上",
     "lunch": "午饭",

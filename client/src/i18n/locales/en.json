@@ -111,6 +111,7 @@
     }
   },
   "book": {
+    "stampFirst": "Stamp a day first: double-tap or hold one",
     "holdToStamp": "Tap a day to look · double-tap or hold it to stamp",
     "morning": "Morning",
     "lunch": "Lunch",
