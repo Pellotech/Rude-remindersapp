@@ -88,7 +88,7 @@ function layout(W: number, k: number, g: number): { H: number; geo: Record<Piece
   return { H, geo: { mode, remind, when, extras } };
 }
 
-export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack, onDone, onClearAll, footer, bottomInset = 0 }: {
+export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack, onDone, onOutside, onClearAll, footer, bottomInset = 0 }: {
   pieces: MiniPiece[];
   modeColor: string;
   textScale: number;
@@ -96,6 +96,8 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
   onOpen: (id: PieceId) => void;
   onBack: (id: PieceId) => void;
   onDone: (id: PieceId) => void;
+  /** tapping outside the window: keeps the changes (like Done) */
+  onOutside?: (id: PieceId) => void;
   onClearAll: () => void;
   footer: ReactNode;
   /** Room kept free at the bottom for the ad banner / nav bar, so a window never sits under it. */
@@ -232,8 +234,8 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
           className={cn("rr-mini-backdrop", open && "rr-mini-backdrop-on")}
           aria-hidden={!open}
           style={vv ? { top: vv.top, bottom: "auto", height: vv.h, paddingTop: 8, paddingBottom: 8, alignItems: "flex-end" } : { paddingBottom: Math.max(16, bottomInset) }}
-          // Tapping outside the window = Back (nothing changed in it is kept)
-          onClick={(e) => { if (e.target === e.currentTarget && openId) onBack(openId); }}
+          // Tapping outside the window keeps the changes (Back is the only way to throw them away)
+          onClick={(e) => { if (e.target === e.currentTarget && openId) (onOutside ?? onDone)(openId); }}
         >
           {pieces.map((p) => (
             <div key={p.id} data-tour={`win-${p.id}`} role="dialog" aria-modal="true" aria-label={p.label} className="rr-mini-window" ref={p.id === openId ? winRef : undefined}

@@ -649,10 +649,8 @@ export default function ReminderForm({
     if (s) {
       if (id === "mode") onRudenessRestore?.(s.level);
       if (id === "remind") form.setValue("originalMessage", s.message);
-      // When: leaving the window keeps the day and time (only Clear takes them away). A time with no day is
-      // nothing on its own, so Back / tapping outside drops it.
-      if (id === "when" && whenNeedsDay()) window.dispatchEvent(new CustomEvent("rr-book-clear"));
-      if (id === "when" && false) {
+      // Back throws away what changed in the window (Dec 24): the days and time go back to how they were
+      if (id === "when") {
         form.setValue("scheduledFor", s.scheduledFor);
         form.setValue("isMultiDay", s.isMultiDay);
         form.setValue("selectedDays", s.selectedDays);
@@ -677,6 +675,11 @@ export default function ReminderForm({
   };
   const doneMini = () => {
     if (whenNeedsDay()) { window.dispatchEvent(new CustomEvent("rr-book-need-day")); return; }
+    pieceSnap.current = null; setOpenPiece(null);
+  };
+  // Tapping outside the window keeps what changed, like Done. A time with no day is nothing on its own, so it's dropped
+  const outsideMini = () => {
+    if (whenNeedsDay()) window.dispatchEvent(new CustomEvent("rr-book-clear"));
     pieceSnap.current = null; setOpenPiece(null);
   };
   const clearMini = () => {
@@ -920,6 +923,7 @@ export default function ReminderForm({
               onOpen={openMini}
               onBack={backMini}
               onDone={doneMini}
+              onOutside={outsideMini}
               onClearAll={clearMini}
               bottomInset={bottomInset}
               footer={
