@@ -27,6 +27,8 @@ function HoldStep({ onStep, children, label, off, looksOff = off, glow, onBlocke
   const offRef = useRef(off); offRef.current = off;
   const blocked = useRef(onBlocked); blocked.current = onBlocked;
   const [shake, setShake] = useState(0);
+  const [shaking, setShaking] = useState(false); // only while it plays (a leftover class would replay when the window reopens)
+  useEffect(() => { if (!shake) return; setShaking(true); const t = setTimeout(() => setShaking(false), 400); return () => clearTimeout(t); }, [shake]);
   const tap = () => { if (offRef.current) { setShake((n) => n + 1); blocked.current?.(); } else step.current(); };
   const t = useRef<{ wait?: ReturnType<typeof setTimeout>; tick?: ReturnType<typeof setTimeout>; held: boolean }>({ held: false });
   const stop = () => { clearTimeout(t.current.wait); clearTimeout(t.current.tick); };
@@ -38,8 +40,8 @@ function HoldStep({ onStep, children, label, off, looksOff = off, glow, onBlocke
   return (
     <button
       type="button"
-      key={shake ? `s${shake}` : glow ? `g${glow}` : "b"}
-      className={cn("rr-qp-step", looksOff && "rr-qp-step-off", shake > 0 && "rr-qp-step-shake", !!glow && !looksOff && "rr-qp-step-glow")}
+      key={shaking ? `s${shake}` : glow ? `g${glow}` : "b"}
+      className={cn("rr-qp-step", looksOff && "rr-qp-step-off", shaking && "rr-qp-step-shake", !!glow && !looksOff && "rr-qp-step-glow")}
       aria-label={label}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
@@ -98,6 +100,8 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
   const step = useTimeStep();
   const [pulse, setPulse] = useState(false);
   const [glow, setGlow] = useState(0);
+  const [glowing, setGlowing] = useState(false); // +step glows for its 3 pulses, then the class comes off
+  useEffect(() => { if (!glow) return; setGlowing(true); const t = setTimeout(() => setGlowing(false), 3400); return () => clearTimeout(t); }, [glow]);
   // Limits: −step can't go into the past (or before midnight); +step stops at the last slot of the day
   const lower = value === null ? null : Math.round((value - step) / step) * step;
   const pastWall = lower !== null && lower >= 0 && isPast(lower);
@@ -171,7 +175,7 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
           onClick={() => { setPulse(true); setTimeout(() => setPulse(false), 450); onConfirm?.(); }}>
           {value === null ? "– – : – –" : <span key={value} className="rr-qp-hl"><ClockParts m={value} /></span>}
         </button>
-        <HoldStep onStep={() => nudge(step)} label={`+ ${step}`} off={atMax} glow={glow}>+{step}<em className="rr-qp-min">{tr("book.min")}</em></HoldStep>
+        <HoldStep onStep={() => nudge(step)} label={`+ ${step}`} off={atMax} glow={glowing ? glow : 0}>+{step}<em className="rr-qp-min">{tr("book.min")}</em></HoldStep>
       </div>
       <div className="rr-qp-edge" aria-live="polite">{edge}</div>
     </div>

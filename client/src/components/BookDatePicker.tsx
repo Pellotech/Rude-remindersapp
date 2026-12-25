@@ -141,7 +141,11 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const [selectedDates, setSelectedDates] = useState<Date[]>(init.dates);
   const [selectedHour, setSelectedHour]   = useState<number | null>(init.hour);
   const [holdIdx, setHoldIdx] = useState<number | null>(null); // the strip day being held (ring fills)
-  const [needDay, setNeedDay] = useState(0); // Done was tapped with a time but no day: shake the strip (counts up to replay it)
+  const [needDay, setNeedDay] = useState(0);
+  // the shake only lasts while it plays: windows stay mounted (hidden), and a class left on would replay
+  // the wiggle every time the window is shown again
+  const [shakeOn, setShakeOn] = useState(false);
+  useEffect(() => { if (!needDay) return; setShakeOn(true); const t = setTimeout(() => setShakeOn(false), 500); return () => clearTimeout(t); }, [needDay]); // Done was tapped with a time but no day: shake the strip (counts up to replay it)
   const stripTimer = useRef<ReturnType<typeof setTimeout>>();
   const stripPress = useRef({ x: 0, held: false, moved: false });
   const lastStripTap = useRef({ idx: 0, t: 0 });
@@ -762,7 +766,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
 
       {/* ── WEEK STRIP (Dec 24): tap a day = flip to it · double-tap it = stamp / un-stamp it · hold it 1 s = stamp / un-stamp it ·
            double-tap the book = stamp the page. No Select button, no date bubbles; Clear all is on the time card. ── */}
-      <div key={needDay} className={cn("rr-week", needDay > 0 && selectedDates.length === 0 && "rr-week-shake")} role="listbox" aria-multiselectable="true" aria-label={String(tr("layout.when"))}>
+      <div key={needDay} className={cn("rr-week", shakeOn && selectedDates.length === 0 && "rr-week-shake")} role="listbox" aria-multiselectable="true" aria-label={String(tr("layout.when"))}>
         {pages.map((d, k) => {
           const idx = k + 1;
           const sel = selectedDates.some((x) => isSameDay(x, d));
@@ -809,6 +813,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
           isPast={(m) => isTimeInPast(Math.floor(m / 60), m % 60)}
           bumpPast={selectedDates.length === 1}
           locked={selectedDates.length === 0}
+          autoFill
           onLocked={() => setNeedDay((n) => n + 1)}
           onChange={(m) => {
             const h = Math.floor(m / 60), mi = m % 60;
