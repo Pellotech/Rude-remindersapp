@@ -112,6 +112,9 @@
   },
   "book": {
     "stampFirst": "Carimbe um dia primeiro: toque duas vezes ou segure",
+    "earliestToday": "O horário mais cedo que resta hoje",
+    "lastTime": "Último horário deste dia",
+    "startOfDay": "Início do dia",
     "holdToStamp": "Toque num dia para ver · toque duas vezes ou segure para carimbar",
     "morning": "Manhã",
     "lunch": "Almoço",
@@ -205,6 +208,7 @@
   "reem": {
     "gibberish": ["Do que você está falando?", "Tá tudo bem? kkk", "Foi o seu bolso que escreveu isso? De novo.", "Eu não falo 'teclado amassado'. Palavras, por favor.", "Hã… tudo certo? Isso não é um lembrete, é um espirro."],
     "gibberishHint": "Foi de propósito? Toque de novo para manter assim.",
+    "pastTime": ["Esse barco já zarpou. Toque em +30 e pegue o próximo.", "Não consigo te levar de volta no tempo. Toque em +30.", "Essa hora já passou, campeão. O +30 é seu amigo.", "Boa tentativa. O passado está fechado. Toque em +30.", "Voltar no tempo? Não no meu app. Aperte +30."],
     "rudeAsk": "Tem certeza? Segure o rolo por 2 segundos.",
     "rudeGo": "Tudo bem. Você pediu.",
     "rudePremium": "O Modo Rude é Premium. Faça o upgrade e eu paro de me segurar.",

@@ -3,7 +3,7 @@
 // Steps are 30 minutes, or 15 if Settings → Time steps says so. Tap the time to confirm.
 import { useEffect, useRef, useState } from "react";
 import { formatDate } from "@/i18n/dates";
-import { tr } from "@/i18n";
+import { tr, trList } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 export const TIME_STEP_KEY = "rr_time_step";
@@ -17,9 +17,17 @@ export const QUICK_PICKS = [
 ] as const;
 /** − / + button: a tap moves one step; holding for 1 second starts scrubbing (faster the longer you hold).
  *  Lifting the finger stops it. A tap never scrubs, and a hold never adds an extra step at the end. */
-function HoldStep({ onStep, children, label }: { onStep: () => void; children: React.ReactNode; label: string }) {
+function HoldStep({ onStep, children, label, off, glow, onBlocked }: {
+  onStep: () => void; children: React.ReactNode; label: string;
+  /** can't go further (the past, or the end of the day): dashed and crossed out; a tap shakes it */
+  off?: boolean; glow?: number; onBlocked?: () => void;
+}) {
   const step = useRef(onStep);
   step.current = onStep; // always the newest time, so a scrub keeps counting from where it is
+  const offRef = useRef(off); offRef.current = off;
+  const blocked = useRef(onBlocked); blocked.current = onBlocked;
+  const [shake, setShake] = useState(0);
+  const tap = () => { if (offRef.current) { setShake((n) => n + 1); blocked.current?.(); } else step.current(); };
   const t = useRef<{ wait?: ReturnType<typeof setTimeout>; tick?: ReturnType<typeof setTimeout>; held: boolean }>({ held: false });
   const stop = () => { clearTimeout(t.current.wait); clearTimeout(t.current.tick); };
   useEffect(() => stop, []);
@@ -30,7 +38,8 @@ function HoldStep({ onStep, children, label }: { onStep: () => void; children: R
   return (
     <button
       type="button"
-      className="rr-qp-step"
+      key={shake ? `s${shake}` : glow ? `g${glow}` : "b"}
+      className={cn("rr-qp-step", off && "rr-qp-step-off", shake > 0 && "rr-qp-step-shake", !!glow && !off && "rr-qp-step-glow")}
       aria-label={label}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
@@ -39,11 +48,11 @@ function HoldStep({ onStep, children, label }: { onStep: () => void; children: R
         stop();
         t.current.wait = setTimeout(() => { t.current.held = true; scrub(0); }, 1000);
       }}
-      onPointerUp={() => { stop(); if (!t.current.held) step.current(); t.current.held = false; }}
+      onPointerUp={() => { stop(); if (!t.current.held) tap(); t.current.held = false; }}
       onPointerCancel={() => { stop(); t.current.held = false; }}
       onContextMenu={(e) => e.preventDefault()}
       // keyboard / screen readers: Enter or Space = one step
-      onClick={(e) => { if (e.detail === 0) step.current(); }}
+      onClick={(e) => { if (e.detail === 0) tap(); }}
       style={{ touchAction: "none", WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" } as React.CSSProperties}
     >{children}</button>
   );
@@ -80,6 +89,19 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
 }) {
   const step = useTimeStep();
   const [pulse, setPulse] = useState(false);
+  const [glow, setGlow] = useState(0);
+  // Limits: −step can't go into the past (or before midnight); +step stops at the last slot of the day
+  const lower = value === null ? null : Math.round((value - step) / step) * step;
+  const pastWall = lower !== null && lower >= 0 && isPast(lower);
+  const atMin = lower !== null && (lower < 0 || pastWall);
+  const atMax = value !== null && value + step > 24 * 60 - step;
+  const edge = atMin ? (pastWall ? tr("book.earliestToday") : tr("book.startOfDay")) : atMax ? tr("book.lastTime") : "";
+  const reemPast = () => {
+    const lines = trList("reem.pastTime");
+    const raw = lines.length ? lines[Math.floor(Math.random() * lines.length)] : "That ship has sailed. Tap +30 and catch the next one.";
+    window.dispatchEvent(new CustomEvent("rr-reem-say", { detail: { text: String(raw).replace(/\+30/g, `+${step}`), pose: "standingArmsCrossedSideways" } }));
+    setGlow((n) => n + 1);
+  };
   const setTime = (m: number) => { if (m < 0 || m > 24 * 60 - step || isPast(m)) return; onChange(m); };
   const nudge = (d: number) => {
     if (value === null) { const f = firstFree(isPast, step); if (f !== null) setTime(f); return; }
@@ -107,13 +129,14 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
         })}
       </div>
       <div className="rr-qp-tune">
-        <HoldStep onStep={() => nudge(-step)} label={`− ${step}`}>−{step}</HoldStep>
+        <HoldStep onStep={() => nudge(-step)} label={`− ${step}`} off={atMin} onBlocked={pastWall ? reemPast : undefined}>−{step}</HoldStep>
         <button type="button" className={cn("rr-qp-time", pulse && "rr-qp-pulse", value !== null && isPast(value) && "rr-qp-time-past")} disabled={value === null}
           onClick={() => { setPulse(true); setTimeout(() => setPulse(false), 450); onConfirm?.(); }}>
-          {value === null ? "– – : – –" : <ClockParts m={value} />}
+          {value === null ? "– – : – –" : <span key={value} className="rr-qp-hl"><ClockParts m={value} /></span>}
         </button>
-        <HoldStep onStep={() => nudge(step)} label={`+ ${step}`}>+{step}</HoldStep>
+        <HoldStep onStep={() => nudge(step)} label={`+ ${step}`} off={atMax} glow={glow}>+{step}</HoldStep>
       </div>
+      <div className="rr-qp-edge" aria-live="polite">{edge}</div>
     </div>
   );
 }

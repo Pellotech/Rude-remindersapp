@@ -112,6 +112,9 @@
   },
   "book": {
     "stampFirst": "Stamp a day first: double-tap or hold one",
+    "earliestToday": "Earliest time left today",
+    "lastTime": "Last time this day",
+    "startOfDay": "Start of the day",
     "holdToStamp": "Tap a day to look · double-tap or hold it to stamp",
     "morning": "Morning",
     "lunch": "Lunch",
@@ -205,6 +208,7 @@
   "reem": {
     "gibberish": ["What are you even talking about?", "You okay? lol", "Did your pocket write that? Try again.", "I don't speak keyboard smash. Words, please.", "Uh… you good? That's not a reminder, that's a sneeze."],
     "gibberishHint": "Meant it? Tap again to keep it as it is.",
+    "pastTime": ["That ship has sailed. Tap +30 and catch the next one.", "I can't take you back in time. Tap +30.", "That time's already gone, champ. +30 is your friend.", "Nice try. The past is closed. Tap +30 instead.", "Rewinding time? Not in my app. Hit +30."],
     "rudeAsk": "You sure? Hold the reel for 2 seconds.",
     "rudeGo": "Alright. You asked for it.",
     "rudePremium": "Rude Mode is Premium. Upgrade and I'll stop holding back.",

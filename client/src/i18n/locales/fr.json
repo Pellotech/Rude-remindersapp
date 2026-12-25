@@ -112,6 +112,9 @@
   },
   "book": {
     "stampFirst": "Tamponne d'abord un jour : touche deux fois ou maintiens",
+    "earliestToday": "Heure la plus tôt restante aujourd'hui",
+    "lastTime": "Dernière heure de ce jour",
+    "startOfDay": "Début de la journée",
     "holdToStamp": "Touche un jour pour le voir · touche deux fois ou maintiens pour le tamponner",
     "morning": "Matin",
     "lunch": "Déjeuner",
@@ -205,6 +208,7 @@
   "reem": {
     "gibberish": ["Tu parles de quoi, là ?", "Ça va ? lol", "C'est ta poche qui a écrit ça ? Recommence.", "Je ne parle pas le 'clavier écrasé'. Des mots, s'il te plaît.", "Euh… ça va ? Ce n'est pas un rappel, c'est un éternuement."],
     "gibberishHint": "C'est voulu ? Touche encore pour le garder tel quel.",
+    "pastTime": ["Le train est parti. Touche +30 et prends le suivant.", "Je ne peux pas te ramener dans le temps. Touche +30.", "Cette heure est déjà passée, champion. +30 est ton ami.", "Bien essayé. Le passé est fermé. Touche plutôt +30.", "Remonter le temps ? Pas dans mon appli. Appuie sur +30."],
     "rudeAsk": "Tu es sûr ? Maintiens le rouleau 2 secondes.",
     "rudeGo": "D'accord. Tu l'as cherché.",
     "rudePremium": "Le Mode Grossier est Premium. Passe à Premium et je ne me retiens plus.",

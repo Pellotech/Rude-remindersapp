@@ -112,6 +112,9 @@
   },
   "book": {
     "stampFirst": "Erst einen Tag stempeln: doppelt tippen oder halten",
+    "earliestToday": "Früheste Zeit, die heute bleibt",
+    "lastTime": "Letzte Zeit an diesem Tag",
+    "startOfDay": "Tagesbeginn",
     "holdToStamp": "Tag antippen zum Ansehen · doppelt tippen oder halten zum Stempeln",
     "morning": "Morgens",
     "lunch": "Mittag",
@@ -205,6 +208,7 @@
   "reem": {
     "gibberish": ["Wovon redest du überhaupt?", "Alles okay? lol", "Hat das deine Hosentasche geschrieben? Nochmal.", "Ich spreche kein Tastatur-Gehämmer. Wörter, bitte.", "Äh… alles gut? Das ist keine Erinnerung, das ist ein Nieser."],
     "gibberishHint": "Absicht? Tipp nochmal, dann bleibt es so.",
+    "pastTime": ["Der Zug ist abgefahren. Tipp +30 und nimm den nächsten.", "Ich kann dich nicht in der Zeit zurückschicken. Tipp +30.", "Die Zeit ist schon vorbei, Champ. +30 ist dein Freund.", "Netter Versuch. Die Vergangenheit ist zu. Tipp lieber +30.", "Zeit zurückdrehen? Nicht in meiner App. Drück +30."],
     "rudeAsk": "Sicher? Halte die Walze 2 Sekunden gedrückt.",
     "rudeGo": "Na gut. Du wolltest es so.",
     "rudePremium": "Der Frech-Modus ist Premium. Upgrade, und ich halte mich nicht mehr zurück.",

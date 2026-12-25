@@ -112,6 +112,9 @@
   },
   "book": {
     "stampFirst": "Prima timbra un giorno: toccalo due volte o tienilo premuto",
+    "earliestToday": "L'ora più presto rimasta oggi",
+    "lastTime": "Ultima ora di questo giorno",
+    "startOfDay": "Inizio della giornata",
     "holdToStamp": "Tocca un giorno per vederlo · toccalo due volte o tienilo premuto per timbrarlo",
     "morning": "Mattina",
     "lunch": "Pranzo",
@@ -205,6 +208,7 @@
   "reem": {
     "gibberish": ["Ma di cosa stai parlando?", "Tutto ok? lol", "L'ha scritto la tua tasca? Riprova.", "Non parlo 'tastiera schiacciata'. Parole, per favore.", "Ehm… tutto bene? Non è un promemoria, è uno starnuto."],
     "gibberishHint": "Era voluto? Tocca di nuovo per lasciarlo così.",
+    "pastTime": ["Quella nave è salpata. Tocca +30 e prendi la prossima.", "Non posso riportarti indietro nel tempo. Tocca +30.", "Quell'ora è già passata, campione. +30 è tuo amico.", "Bel tentativo. Il passato è chiuso. Tocca +30.", "Riavvolgere il tempo? Non nella mia app. Premi +30."],
     "rudeAsk": "Sicuro? Tieni premuto il rullo per 2 secondi.",
     "rudeGo": "Va bene. L'hai voluto tu.",
     "rudePremium": "La Modalità Scortese è Premium. Passa a Premium e smetto di trattenermi.",

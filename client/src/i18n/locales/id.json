@@ -111,6 +111,9 @@
   },
   "book": {
     "stampFirst": "Cap satu hari dulu: ketuk dua kali atau tahan",
+    "earliestToday": "Waktu paling awal yang tersisa hari ini",
+    "lastTime": "Waktu terakhir di hari tersebut",
+    "startOfDay": "Awal hari",
     "holdToStamp": "Ketuk hari untuk melihat · ketuk dua kali atau tahan untuk memberi cap",
     "morning": "Pagi",
     "lunch": "Makan siang",
@@ -204,6 +207,7 @@
   "reem": {
     "gibberish": ["Kamu ngomong apa sih?", "Kamu baik-baik aja? wkwk", "Itu yang nulis kantongmu ya? Coba lagi.", "Aku nggak ngerti bahasa keyboard dipencet asal. Pakai kata, dong.", "Eh… kamu oke? Itu bukan pengingat, itu bersin."],
     "gibberishHint": "Sengaja? Ketuk lagi untuk tetap menyimpannya.",
+    "pastTime": ["Kapalnya sudah berlayar. Ketuk +30 dan kejar yang berikutnya.", "Aku nggak bisa bawa kamu mundur waktu. Ketuk +30.", "Waktu itu sudah lewat, jagoan. +30 temanmu.", "Usaha bagus. Masa lalu sudah tutup. Ketuk +30 saja.", "Memutar balik waktu? Nggak di aplikasiku. Tekan +30."],
     "rudeAsk": "Yakin? Tahan gulungannya selama 2 detik.",
     "rudeGo": "Baiklah. Kamu yang minta.",
     "rudePremium": "Mode Kasar khusus Premium. Upgrade dan aku nggak akan menahan diri lagi.",

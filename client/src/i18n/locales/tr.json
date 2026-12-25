@@ -111,6 +111,9 @@
   },
   "book": {
     "stampFirst": "Önce bir günü damgala: iki kez dokun ya da basılı tut",
+    "earliestToday": "Bugün kalan en erken saat",
+    "lastTime": "Bu günün son saati",
+    "startOfDay": "Günün başlangıcı",
     "holdToStamp": "Görmek için güne dokun · damgalamak için iki kez dokun ya da basılı tut",
     "morning": "Sabah",
     "lunch": "Öğle",
@@ -204,6 +207,7 @@
   "reem": {
     "gibberish": ["Neden bahsediyorsun sen?", "İyi misin? lol", "Bunu cebin mi yazdı? Tekrar dene.", "Klavye ezmesi dilini bilmiyorum. Kelimeler lütfen.", "Ee… iyi misin? Bu hatırlatma değil, hapşırık."],
     "gibberishHint": "Bilerek mi? Böyle kalsın diye tekrar dokun.",
+    "pastTime": ["O gemi çoktan kalktı. +30'a dokun, sonrakine yetiş.", "Seni zamanda geri götüremem. +30'a dokun.", "O saat çoktan geçti, şampiyon. +30 senin dostun.", "İyi denemeydi. Geçmiş kapandı. Onun yerine +30'a dokun.", "Zamanı geri sarmak mı? Benim uygulamamda olmaz. +30'a bas."],
     "rudeAsk": "Emin misin? Makarayı 2 saniye basılı tut.",
     "rudeGo": "Peki. Sen istedin.",
     "rudePremium": "Kaba Mod Premium'a özel. Yükselt, ben de kendimi tutmayı bırakayım.",
