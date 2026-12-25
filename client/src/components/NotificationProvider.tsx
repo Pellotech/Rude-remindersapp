@@ -130,7 +130,11 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
             .filter((r: any) => r.scheduledFor && !r.completed && !r.notAccomplished && !seen.has(r.id))
             .filter((r: any) => { const t = new Date(r.scheduledFor).getTime(); return t <= now && now - t < CATCH_UP_HOURS * 3600e3; })
             .sort((a: any, b: any) => new Date(b.scheduledFor).getTime() - new Date(a.scheduledFor).getTime());
-          if (due[0] && !openIdRef.current) showNotification(due[0]);
+          if (due[0] && !openIdRef.current) {
+            // only the newest pops up; the older missed ones count as seen and stay in the history
+            due.slice(1).forEach((r) => markSeen(r.id));
+            showNotification(due[0]);
+          }
         } catch (e) { console.warn('[popup] app-open check skipped', e); }
       }, 1200);
     };
