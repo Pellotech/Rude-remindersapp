@@ -78,7 +78,7 @@ export function firstFree(isPast: (m: number) => boolean, step: number, from = 9
   return null;
 }
 
-export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, className, bumpPast = true }: {
+export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, className, bumpPast = true, locked = false, onLocked }: {
   value: number | null;
   isPast: (m: number) => boolean;
   onChange: (m: number) => void;
@@ -89,6 +89,9 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
   /** move a time that's already gone to the next open slot. Only when the time is for today alone;
    *  with several days picked the time stays and today is just skipped (as before) */
   bumpPast?: boolean;
+  /** date book: nothing stamped yet. The picks look normal but a tap only points at the week strip */
+  locked?: boolean;
+  onLocked?: () => void;
 }) {
   const step = useTimeStep();
   const [pulse, setPulse] = useState(false);
@@ -96,13 +99,13 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
   // Limits: −step can't go into the past (or before midnight); +step stops at the last slot of the day
   const lower = value === null ? null : Math.round((value - step) / step) * step;
   const pastWall = lower !== null && lower >= 0 && isPast(lower);
-  const atMin = lower !== null && (lower < 0 || pastWall);
-  const atMax = value !== null && value + step > 24 * 60 - step;
+  const atMin = !locked && lower !== null && (lower < 0 || pastWall);
+  const atMax = !locked && value !== null && value + step > 24 * 60 - step;
   const edge = atMin ? (pastWall ? tr("book.earliestToday") : tr("book.startOfDay")) : atMax ? tr("book.lastTime") : "";
   // The picked time is already in the past (it was picked on another day, then today was stamped or
   // opened, or the clock moved on): jump to the earliest time still open today
   useEffect(() => {
-    if (!bumpPast || value === null || !isPast(value)) return;
+    if (locked || !bumpPast || value === null || !isPast(value)) return;
     const f = firstFree(isPast, step, 0);
     if (f !== null && f !== value) onChange(f);
   });
@@ -117,8 +120,9 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
     window.dispatchEvent(new CustomEvent("rr-reem-say", { detail: { text: String(raw).replace(/\+30/g, `+${step}`), pose: "standingArmsCrossedSideways" } }));
     setGlow((n) => n + 1);
   };
-  const setTime = (m: number) => { if (m < 0 || m > 24 * 60 - step || isPast(m)) return; onChange(m); };
+  const setTime = (m: number) => { if (locked) { onLocked?.(); return; } if (m < 0 || m > 24 * 60 - step || isPast(m)) return; onChange(m); };
   const nudge = (d: number) => {
+    if (locked) { onLocked?.(); return; }
     if (value === null || isPast(value)) { const f = firstFree(isPast, step, value === null ? 9 * 60 : 0); if (f !== null) setTime(f); return; }
     const m = Math.round((value + d) / step) * step;
     if (d < 0 && isPast(m)) return;
@@ -135,7 +139,7 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
         {QUICK_PICKS.map((p) => {
           const past = isPast(p.min);
           return (
-            <button key={p.key} type="button" aria-disabled={past || undefined} onClick={() => (past ? reemTomorrow() : setTime(p.min))}
+            <button key={p.key} type="button" aria-disabled={past || undefined} onClick={() => (locked ? onLocked?.() : past ? reemTomorrow() : setTime(p.min))}
               className={cn("rr-qp-pick", value === p.min && "rr-qp-on", past && "rr-qp-past")}>
               <small>{tr(`book.${p.key}`)}</small>
               <span><ClockParts m={p.min} /></span>
