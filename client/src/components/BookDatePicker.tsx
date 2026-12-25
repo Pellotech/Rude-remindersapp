@@ -320,22 +320,43 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   const currentDisplaySelected = isPageSelected(displayIdx);
 
   /* ─── navigate ────────────────────────────────────────────────────────── */
+  // Turning pages never drops a tap (Dec 24): a tap that comes in while a page is still turning finishes that turn
+  // at once and goes straight to the new day, and a turn can never be left half-way (which showed blank pages).
+  const releaseTimer = useRef<ReturnType<typeof setTimeout>>();
+  const openTimer = useRef<ReturnType<typeof setTimeout>>();
+  const pendingIdx = useRef<number | null>(null);
   const navigate = (newIdx: number) => {
     if (newIdx < 0 || newIdx > 7 || newIdx === currentIdx) return;
+
+    // the cover is still opening: remember where to go once it's open
+    if (openTimer.current && !bookOpen) { pendingIdx.current = newIdx; return; }
+
+    // a page is still turning: finish it now and jump to the new day without another turn
+    if (isAnimating.current && bookOpen && newIdx >= 1) {
+      if (navTimer.current) clearTimeout(navTimer.current);
+      clearTimeout(releaseTimer.current);
+      setIsExiting(false);
+      setCurrentIdx(newIdx);
+      setDisplayIdx(newIdx);
+      isAnimating.current = false;
+      return;
+    }
     if (isAnimating.current) return;
     isAnimating.current = true;
 
     /* First open: closed → open */
     if (!bookOpen && newIdx >= 1) {
       setClosedExiting(true);
-      setTimeout(() => {
+      openTimer.current = setTimeout(() => {
+        openTimer.current = undefined;
+        const target = pendingIdx.current ?? newIdx;
+        pendingIdx.current = null;
         openKey.current += 1;
-        setCurrentIdx(newIdx);
-        setDisplayIdx(newIdx);
+        setCurrentIdx(target);
+        setDisplayIdx(target);
         setBookOpen(true);
         setClosedExiting(false);
-        /* release lock after open-in animation */
-        setTimeout(() => { isAnimating.current = false; }, 350);
+        releaseTimer.current = setTimeout(() => { isAnimating.current = false; }, 350);
       }, 200);
       return;
     }
@@ -345,11 +366,11 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
       setAnimDir('backward');
       setIsExiting(true);
       setCurrentIdx(0);
-      setTimeout(() => {
+      navTimer.current = setTimeout(() => {
         setBookOpen(false);
         setDisplayIdx(0);
         setIsExiting(false);
-        setTimeout(() => { isAnimating.current = false; }, 350);
+        releaseTimer.current = setTimeout(() => { isAnimating.current = false; }, 350);
       }, 240);
       return;
     }
@@ -362,10 +383,19 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
     navTimer.current = setTimeout(() => {
       setDisplayIdx(newIdx);
       setIsExiting(false);
-      /* release after full 500ms flip completes */
-      setTimeout(() => { isAnimating.current = false; }, 260);
+      releaseTimer.current = setTimeout(() => { isAnimating.current = false; }, 260);
     }, 250);
   };
+  // safety net: if a page ever stays mid-turn (or the page shown doesn't match the day picked), put it right
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (isExiting) setIsExiting(false);
+      if (bookOpen && currentIdx >= 1 && displayIdx !== currentIdx) setDisplayIdx(currentIdx);
+      isAnimating.current = false;
+    }, 900);
+    return () => clearTimeout(t);
+  }, [isExiting, displayIdx, currentIdx, bookOpen]);
+  useEffect(() => () => { clearTimeout(releaseTimer.current); clearTimeout(openTimer.current); if (navTimer.current) clearTimeout(navTimer.current); }, []);
 
   /* ─── clear all ──────────────────────────────────────────────────────── */
   const handleClear = () => {
