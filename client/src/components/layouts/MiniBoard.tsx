@@ -10,6 +10,8 @@
 // Every piece is cut from the same grid with an even gap (the seam) between neighbours,
 // and its contents are clipped to its own outline, so nothing can spill over another piece.
 // Tapping a piece opens its real widget in a centred window (Back = throw away, Done = keep).
+import { Capacitor } from "@capacitor/core";
+import { Keyboard } from "@capacitor/keyboard";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { tr } from "@/i18n";
@@ -118,8 +120,39 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
   // The keyboard: the window lives in the part of the screen the keyboard leaves free, so the writing box
   // sits just above the keys instead of half under them (iPhone shrinks the "visual viewport", Android the page)
   const [vv, setVv] = useState<{ top: number; h: number } | null>(null);
+  // iPhone app: the keyboard plugin says how tall the keyboard will be BEFORE it slides up, so the window
+  // glides up with it (same moment, same speed) instead of jumping once it has landed. iOS's own page
+  // scroll is switched off while a window is open, so nothing behind it shuffles about either.
+  const isIOSApp = Capacitor.isNativePlatform() && Capacitor.getPlatform() === "ios";
+  const winRef = useRef<HTMLDivElement | null>(null);
+  const liftRef = useRef(0);
+  const [lift, setLift] = useState(0);
   useEffect(() => {
-    if (!openId) { setVv(null); return; }
+    if (!openId || !isIOSApp) return;
+    const place = (kb: number) => {
+      const w = winRef.current;
+      let l = 0;
+      if (w && kb > 0) {
+        const r = w.getBoundingClientRect();
+        const top = r.top + liftRef.current, bottom = r.bottom + liftRef.current; // where it sits with no lift
+        const need = bottom - (window.innerHeight - kb - 10);                     // 10px above the keys
+        l = Math.max(0, Math.min(need, top - 12));                                // never above the screen
+      }
+      liftRef.current = l;
+      setLift(l);
+    };
+    Keyboard.setScroll({ isDisabled: true }).catch(() => {});
+    const show = Keyboard.addListener("keyboardWillShow", (info) => place(info.keyboardHeight));
+    const hide = Keyboard.addListener("keyboardWillHide", () => place(0));
+    return () => {
+      show.then((x) => x.remove()); hide.then((x) => x.remove());
+      Keyboard.setScroll({ isDisabled: false }).catch(() => {});
+      liftRef.current = 0; setLift(0);
+    };
+  }, [openId, isIOSApp]);
+  // Android / web: the window moves into the part of the screen the keyboard leaves free
+  useEffect(() => {
+    if (!openId || isIOSApp) { setVv(null); return; }
     const v = window.visualViewport;
     if (!v) return;
     const upd = () => {
@@ -134,7 +167,7 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
     v.addEventListener("resize", upd);
     v.addEventListener("scroll", upd);
     return () => { v.removeEventListener("resize", upd); v.removeEventListener("scroll", upd); };
-  }, [openId]);
+  }, [openId, isIOSApp]);
   // Reem sitting on the banner goes behind the window (it dims him); Reem walking in still comes in front
   useEffect(() => {
     if (!openId) return;
@@ -203,7 +236,8 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
           onClick={(e) => { if (e.target === e.currentTarget && openId) onBack(openId); }}
         >
           {pieces.map((p) => (
-            <div key={p.id} data-tour={`win-${p.id}`} role="dialog" aria-modal="true" aria-label={p.label} className="rr-mini-window" style={{ display: p.id === openId ? "flex" : "none" }}>
+            <div key={p.id} data-tour={`win-${p.id}`} role="dialog" aria-modal="true" aria-label={p.label} className="rr-mini-window" ref={p.id === openId ? winRef : undefined}
+              style={{ display: p.id === openId ? "flex" : "none", transform: p.id === openId && lift ? `translateY(${-lift}px)` : undefined, transition: "transform .32s cubic-bezier(.25,.9,.3,1)" }}>
               <div className="rr-mini-window-bar">
                 <button type="button" className="rr-mini-back" onClick={() => onBack(p.id)}>‹ {tr("settingsLanding.back")}</button>
                 <span className="rr-mini-window-title">{p.label}</span>

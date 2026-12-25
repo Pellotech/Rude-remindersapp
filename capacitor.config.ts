@@ -14,6 +14,9 @@ const config: CapacitorConfig = {
     Camera: {
       permissions: ["camera", "photos"]
     },
+    Keyboard: {
+      resize: "none" as any        // the page keeps its size; the open window glides up above the keys itself
+    },
     LocalNotifications: {
       smallIcon: "ic_stat_reem",   // white ⚡ in the status bar
       iconColor: "#C9A063",        // gold accent
