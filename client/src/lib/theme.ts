@@ -382,6 +382,7 @@ export const appColors = {
   dayTileShadow:       { cream: "#8A6A44", grey: "#5E5E5E" },
   dayTileRing:         { cream: "#333333", grey: "#333333" }, // binder rings
   dayTileOn:           { cream: "#151515", grey: "#151515" }, // outline of the picked day
+  qpStepText:          { cream: "#111111", grey: "#111111" }, // −30 min / +30 min lettering: black
   qpStepOff:           { cream: "#BBBBBB", grey: "#9A9A9A" }, // −/+ when it can't go further (dashed, crossed out)
   dayHintRed:          { cream: "#B3261E", grey: "#FFD2CC" }, // "Stamp a day first"
   dayHint:             { cream: "#6B5A44", grey: "#ECECEC" }, // "Hold a day to pick more than one" under the squares
