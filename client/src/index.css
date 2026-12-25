@@ -749,7 +749,7 @@ html .rr-qp-past span { text-decoration: line-through; }
 html .rr-qp-tune { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; }
 html .rr-qp-ampm { font-style: normal; font-size: .62em; margin-left: .15em; letter-spacing: .02em; }
 html .rr-qp-step { flex: 0 0 auto; min-width: 3.9rem; height: 2.5rem; padding: 0 10px; border-radius: 14px; overflow: hidden; /* a big, rounded square: easy to hit */ font-size: .75rem; font-weight: 800; white-space: nowrap; border: 3px solid rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); color: rgb(var(--app-qp-label)); }
-html .rr-qp-time { flex: 1; min-width: 0; overflow: hidden; text-overflow: clip; padding: 3px 0; line-height: 1.3; /* room above and below so the numbers aren't clipped */ background: none; border: none; font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; white-space: nowrap; color: rgb(var(--app-qp-text)); }
+html .rr-qp-time { flex: 1; min-width: 0; overflow: hidden; text-overflow: clip; padding: 3px 0; line-height: 1.3; /* room above and below so the numbers aren't clipped */ background: none; border: none; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 700; /* bold, one size up (Dec 25) */ white-space: nowrap; color: rgb(var(--app-qp-text)); }
 html .rr-qp-time:disabled { opacity: .45; }
 /* the picked time: a soft gold highlighter stroke (option A); pops a little when it changes */
 html .rr-qp-hl { display: inline-block; padding: 0 .3em; border-radius: 3px; background: linear-gradient(transparent 68%, rgb(var(--app-qp-border) / .38) 68%, rgb(var(--app-qp-border) / .38) 92%, transparent 92%); animation: rr-qp-hl-pop .35s ease; }
@@ -772,7 +772,7 @@ html .rr-qp-pulse { animation: rr-qp-pulse .45s ease; }
 @media (min-width: 768px) {
   html .rr-qp-pick small { font-size: min(.75rem, 15cqw); }
   html .rr-qp-pick span { font-size: min(1.3rem, 26cqw); }
-  html .rr-qp-time { font-size: 1.75rem; }
+  html .rr-qp-time { font-size: 1.875rem; }
   html .rr-qp-step { height: 3rem; min-width: 4.6rem; font-size: .9rem; }
 }
 /* Quick "When?": tear-off calendar squares (option C, Dec 24) — rings on top, a page peeking out behind */
