@@ -78,7 +78,7 @@ export function firstFree(isPast: (m: number) => boolean, step: number, from = 9
   return null;
 }
 
-export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, className }: {
+export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, className, bumpPast = true }: {
   value: number | null;
   isPast: (m: number) => boolean;
   onChange: (m: number) => void;
@@ -86,6 +86,9 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
   /** date book: a small "Clear all" at the top left (clears the days and the time) */
   onClearAll?: () => void;
   className?: string;
+  /** move a time that's already gone to the next open slot. Only when the time is for today alone;
+   *  with several days picked the time stays and today is just skipped (as before) */
+  bumpPast?: boolean;
 }) {
   const step = useTimeStep();
   const [pulse, setPulse] = useState(false);
@@ -96,6 +99,18 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
   const atMin = lower !== null && (lower < 0 || pastWall);
   const atMax = value !== null && value + step > 24 * 60 - step;
   const edge = atMin ? (pastWall ? tr("book.earliestToday") : tr("book.startOfDay")) : atMax ? tr("book.lastTime") : "";
+  // The picked time is already in the past (it was picked on another day, then today was stamped or
+  // opened, or the clock moved on): jump to the earliest time still open today
+  useEffect(() => {
+    if (!bumpPast || value === null || !isPast(value)) return;
+    const f = firstFree(isPast, step, 0);
+    if (f !== null && f !== value) onChange(f);
+  });
+  const reemTomorrow = () => {
+    const lines = trList("reem.pastPick");
+    const raw = lines.length ? lines[Math.floor(Math.random() * lines.length)] : "That ship has sailed. Pick a later time or try tomorrow.";
+    window.dispatchEvent(new CustomEvent("rr-reem-say", { detail: { text: String(raw), pose: "standingArmsCrossedSideways" } }));
+  };
   const reemPast = () => {
     const lines = trList("reem.pastTime");
     const raw = lines.length ? lines[Math.floor(Math.random() * lines.length)] : "That ship has sailed. Tap +30 and catch the next one.";
@@ -104,7 +119,7 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
   };
   const setTime = (m: number) => { if (m < 0 || m > 24 * 60 - step || isPast(m)) return; onChange(m); };
   const nudge = (d: number) => {
-    if (value === null) { const f = firstFree(isPast, step); if (f !== null) setTime(f); return; }
+    if (value === null || isPast(value)) { const f = firstFree(isPast, step, value === null ? 9 * 60 : 0); if (f !== null) setTime(f); return; }
     const m = Math.round((value + d) / step) * step;
     if (d < 0 && isPast(m)) return;
     setTime(m);
@@ -120,7 +135,7 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
         {QUICK_PICKS.map((p) => {
           const past = isPast(p.min);
           return (
-            <button key={p.key} type="button" disabled={past} onClick={() => setTime(p.min)}
+            <button key={p.key} type="button" aria-disabled={past || undefined} onClick={() => (past ? reemTomorrow() : setTime(p.min))}
               className={cn("rr-qp-pick", value === p.min && "rr-qp-on", past && "rr-qp-past")}>
               <small>{tr(`book.${p.key}`)}</small>
               <span><ClockParts m={p.min} /></span>

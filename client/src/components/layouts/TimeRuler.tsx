@@ -152,7 +152,7 @@ export function TimeRuler({ onChange, disableHaptics = false, modeColor }: { onC
         })}
       </div>
       <p className="rr-day-hint">{skippedToday ? tr("layout.todaySkipped") : tr("layout.holdDays")}</p>
-      <QuickPicks value={min} isPast={isPast} onChange={(m) => { setMin(m); feel(); }} />
+      <QuickPicks value={min} isPast={isPast} bumpPast={!isMulti} onChange={(m) => { setMin(m); feel(); }} />
     </div>
   );
 }

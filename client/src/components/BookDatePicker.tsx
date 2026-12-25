@@ -287,10 +287,13 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
   };
 
   const isTimeInPast = (hour: number, minute = 0) => {
-    if (selectedDates.length !== 1) return false;
+    // one stamped day → that day; nothing stamped yet → the page that's open (so today's gone hours
+    // are struck out the moment the book opens on today); several days → never (today gets skipped)
+    const day = selectedDates.length === 1 ? selectedDates[0] : selectedDates.length === 0 ? pages[currentIdx - 1] : undefined;
+    if (!day) return false;
     const now = zonedNow();
-    if (!isSameDay(selectedDates[0], now)) return false;
-    const slot = new Date(selectedDates[0]);
+    if (!isSameDay(day, now)) return false;
+    const slot = new Date(day);
     slot.setHours(hour, minute, 0, 0);
     return slot < now;
   };
@@ -805,6 +808,7 @@ export function BookDatePicker({ onScheduleChange, onDateEventFired, rudenessLev
         <QuickPicks
           value={selectedHour === null ? null : selectedHour * 60 + selectedMinute}
           isPast={(m) => isTimeInPast(Math.floor(m / 60), m % 60)}
+          bumpPast={selectedDates.length === 1}
           onChange={(m) => {
             const h = Math.floor(m / 60), mi = m % 60;
             setSelectedHour(h); setSelectedMinute(mi);

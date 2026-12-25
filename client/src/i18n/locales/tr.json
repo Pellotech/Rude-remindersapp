@@ -208,6 +208,7 @@
     "gibberish": ["Neden bahsediyorsun sen?", "İyi misin? lol", "Bunu cebin mi yazdı? Tekrar dene.", "Klavye ezmesi dilini bilmiyorum. Kelimeler lütfen.", "Ee… iyi misin? Bu hatırlatma değil, hapşırık."],
     "gibberishHint": "Bilerek mi? Böyle kalsın diye tekrar dokun.",
     "pastTime": ["O gemi çoktan kalktı. +30'a dokun, sonrakine yetiş.", "Seni zamanda geri götüremem. +30'a dokun.", "O saat çoktan geçti, şampiyon. +30 senin dostun.", "İyi denemeydi. Geçmiş kapandı. Onun yerine +30'a dokun.", "Zamanı geri sarmak mı? Benim uygulamamda olmaz. +30'a bas."],
+    "pastPick": ["O gemi çoktan kalktı. Daha geç bir saat seç.", "O saat bugün çoktan geçti. Yarın bomboş.", "Onun için çok geç, şampiyon. Yarını seç.", "Geçmişe kayıt yapamam. İleride bir saat seç.", "İyi denemeydi. O saat çoktan geçti. Daha geç birini seç."],
     "rudeAsk": "Emin misin? Makarayı 2 saniye basılı tut.",
     "rudeGo": "Peki. Sen istedin.",
     "rudePremium": "Kaba Mod Premium'a özel. Yükselt, ben de kendimi tutmayı bırakayım.",

@@ -209,6 +209,7 @@
     "gibberish": ["Ma di cosa stai parlando?", "Tutto ok? lol", "L'ha scritto la tua tasca? Riprova.", "Non parlo 'tastiera schiacciata'. Parole, per favore.", "Ehm… tutto bene? Non è un promemoria, è uno starnuto."],
     "gibberishHint": "Era voluto? Tocca di nuovo per lasciarlo così.",
     "pastTime": ["Quella nave è salpata. Tocca +30 e prendi la prossima.", "Non posso riportarti indietro nel tempo. Tocca +30.", "Quell'ora è già passata, campione. +30 è tuo amico.", "Bel tentativo. Il passato è chiuso. Tocca +30.", "Riavvolgere il tempo? Non nella mia app. Premi +30."],
+    "pastPick": ["Quella nave è salpata. Scegli un'ora più tardi.", "Quell'ora oggi è già passata. Domani è tutto libero.", "Troppo tardi per quella, campione. Punta a domani.", "Non posso prenotare il passato. Scegli più avanti.", "Bel tentativo. Quell'ora è già passata. Scegline una più tardi."],
     "rudeAsk": "Sicuro? Tieni premuto il rullo per 2 secondi.",
     "rudeGo": "Va bene. L'hai voluto tu.",
     "rudePremium": "La Modalità Scortese è Premium. Passa a Premium e smetto di trattenermi.",

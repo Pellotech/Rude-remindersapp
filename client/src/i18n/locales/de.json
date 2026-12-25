@@ -209,6 +209,7 @@
     "gibberish": ["Wovon redest du überhaupt?", "Alles okay? lol", "Hat das deine Hosentasche geschrieben? Nochmal.", "Ich spreche kein Tastatur-Gehämmer. Wörter, bitte.", "Äh… alles gut? Das ist keine Erinnerung, das ist ein Nieser."],
     "gibberishHint": "Absicht? Tipp nochmal, dann bleibt es so.",
     "pastTime": ["Der Zug ist abgefahren. Tipp +30 und nimm den nächsten.", "Ich kann dich nicht in der Zeit zurückschicken. Tipp +30.", "Die Zeit ist schon vorbei, Champ. +30 ist dein Freund.", "Netter Versuch. Die Vergangenheit ist zu. Tipp lieber +30.", "Zeit zurückdrehen? Nicht in meiner App. Drück +30."],
+    "pastPick": ["Der Zug ist abgefahren. Nimm eine spätere Zeit.", "Die Zeit ist heute schon vorbei. Morgen ist alles frei.", "Dafür ist es zu spät, Champ. Nimm morgen.", "Die Vergangenheit kann ich nicht buchen. Nimm etwas Späteres.", "Netter Versuch. Die Stunde ist schon vorbei. Nimm eine spätere."],
     "rudeAsk": "Sicher? Halte die Walze 2 Sekunden gedrückt.",
     "rudeGo": "Na gut. Du wolltest es so.",
     "rudePremium": "Der Frech-Modus ist Premium. Upgrade, und ich halte mich nicht mehr zurück.",
