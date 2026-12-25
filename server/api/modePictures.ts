@@ -22,8 +22,9 @@ export interface ModeCanvasLook {
   tint: number; shadow: boolean;
 }
 export const DEFAULT_LOOK: ModeCanvasLook = {
-  height: 160, zoom: 100, y: 0, solid: 38, reach: 60, topBottomFade: 0, rectFade: false, fadeOut: true,
-  blur: 12, blurSides: 24, blurTopBottom: 16, tint: 31, shadow: true,
+  // the owner's chosen look (Dec 25)
+  height: 176, zoom: 100, y: 0, solid: 92, reach: 100, topBottomFade: 2, rectFade: true, fadeOut: true,
+  blur: 2, blurSides: 7, blurTopBottom: 5, tint: 31, shadow: true,
 };
 const num = (v: any, lo: number, hi: number, d: number) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : d; };
 function cleanLook(v: any): ModeCanvasLook {
