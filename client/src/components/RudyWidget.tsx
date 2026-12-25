@@ -616,7 +616,7 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   useEffect(() => {
     const h = (e: Event) => {
       const d = (e as CustomEvent).detail || {};
-      if (!d.text || !popInEnabled()) return;
+      if (!d.text || (!popInEnabled() && !d.force)) return; // force: the past-time warning always shows
       popIn(String(d.text), (RUDY_IMAGES as Record<string, string>)[d.pose] || RUDY_IMAGES.idle, false);
     };
     window.addEventListener("rr-reem-say", h);

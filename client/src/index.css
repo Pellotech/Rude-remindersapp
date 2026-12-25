@@ -732,8 +732,8 @@ html .rr-qp-clear { min-height: 1.75rem; padding: 2px 6px 2px 2px; border: none;
 html .rr-qp { margin-top: 10px; padding: 10px 9px; border-radius: 14px; background: rgb(var(--app-qp-box)); border: 3px solid rgb(var(--app-qp-border)); }
 html .rr-qp-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 html .rr-qp-pick { container-type: inline-size; overflow: hidden; min-width: 0; padding: 6px 2px 5px; border-radius: 11px; line-height: 1.15; border: 3px solid rgb(var(--app-qp-border)); background: rgb(var(--app-qp-pick)); }
-html .rr-qp-pick small { display: block; font-size: min(.62rem, 15cqw); text-overflow: clip; font-weight: 800; white-space: nowrap; overflow: hidden; color: rgb(var(--app-qp-label)); }
-html .rr-qp-pick span { display: block; overflow: hidden; text-overflow: clip; line-height: 1.3; padding-bottom: 1px; font-family: Georgia, "Times New Roman", serif; font-size: min(1rem, 1.1em, 24cqw); /* bigger, but never past its button: AM/PM stays mostly in view */ font-weight: 700; white-space: nowrap; color: rgb(var(--app-qp-text)); }
+html .rr-qp-pick small { display: block; font-size: min(.68rem, 15cqw); text-overflow: clip; font-weight: 800; white-space: nowrap; overflow: hidden; color: rgb(var(--app-qp-label)); }
+html .rr-qp-pick span { display: block; overflow: hidden; text-overflow: clip; line-height: 1.3; padding-bottom: 1px; font-family: Georgia, "Times New Roman", serif; font-size: min(1.09rem, 26cqw); /* option B (Large) one size smaller = about 17.5px (Dec 24); never past the button */ font-weight: 700; white-space: nowrap; color: rgb(var(--app-qp-text)); }
 html .rr-qp-on { background: rgb(var(--app-qp-on)); border-color: rgb(var(--app-qp-on)); }
 html .rr-qp-on small, html .rr-qp-on span { color: rgb(var(--app-qp-on-text)); }
 html .rr-qp-past { opacity: .4; }
@@ -763,7 +763,7 @@ html .rr-qp-pulse { animation: rr-qp-pulse .45s ease; }
 @keyframes rr-qp-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @media (min-width: 768px) {
   html .rr-qp-pick small { font-size: min(.75rem, 15cqw); }
-  html .rr-qp-pick span { font-size: min(1.2rem, 24cqw); }
+  html .rr-qp-pick span { font-size: min(1.3rem, 26cqw); }
   html .rr-qp-time { font-size: 1.75rem; }
   html .rr-qp-step { height: 3rem; min-width: 4.6rem; font-size: .9rem; }
 }

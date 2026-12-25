@@ -122,15 +122,19 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
     const f = firstFree(isPast, step, 0);
     if (f !== null && f !== value) onChange(f);
   });
+  // Reem walks in with the line. This one is too important to miss, so he comes even if his pop-ins are off
+  const say = (line: string) => {
+    window.dispatchEvent(new CustomEvent("rr-reem-say", { detail: { text: line, pose: "standingArmsCrossedSideways", force: true } }));
+  };
   const reemTomorrow = () => {
     const lines = trList("reem.pastPick");
     const raw = lines.length ? lines[Math.floor(Math.random() * lines.length)] : "That ship has sailed. Pick a later time or try tomorrow.";
-    window.dispatchEvent(new CustomEvent("rr-reem-say", { detail: { text: String(raw), pose: "standingArmsCrossedSideways" } }));
+    say(String(raw));
   };
   const reemPast = () => {
     const lines = trList("reem.pastTime");
     const raw = lines.length ? lines[Math.floor(Math.random() * lines.length)] : "That ship has sailed. Tap +30 and catch the next one.";
-    window.dispatchEvent(new CustomEvent("rr-reem-say", { detail: { text: String(raw).replace(/\+30/g, `+${step}`), pose: "standingArmsCrossedSideways" } }));
+    say(String(raw).replace(/\+30/g, `+${step}`));
     setGlow((n) => n + 1);
     setWallWarned(true);
   };
