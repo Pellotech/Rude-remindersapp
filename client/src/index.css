@@ -747,6 +747,9 @@ html .rr-qp-time:disabled { opacity: .45; }
 html .rr-qp-hl { display: inline-block; padding: 0 .3em; border-radius: 3px; background: linear-gradient(transparent 68%, rgb(var(--app-qp-border) / .38) 68%, rgb(var(--app-qp-border) / .38) 92%, transparent 92%); animation: rr-qp-hl-pop .35s ease; }
 @keyframes rr-qp-hl-pop { 0% { transform: scale(1.08); } 100% { transform: scale(1); } }
 /* −/+ can't go further: dashed, faded, crossed out; a tap shakes it. +step glows when Reem points at it */
+/* −30 min / +30 min (option D): each button at least as wide as one quick pick above it */
+html .rr-qp-tune .rr-qp-step { flex: 0 0 auto; min-width: calc((100% - 18px) / 4); padding: 0 6px; font-size: .85rem; }
+html .rr-qp-min { font-style: normal; font-size: .68em; font-weight: 700; margin-left: 2px; opacity: .75; }
 html .rr-qp-step-off { position: relative; opacity: .4; border-style: dashed; border-color: rgb(var(--app-qp-step-off)); }
 html .rr-qp-step-off::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: 2px; background: rgb(var(--app-qp-step-off)); transform: rotate(-14deg); }
 html .rr-qp-step-shake { animation: rr-qp-shake .35s; }

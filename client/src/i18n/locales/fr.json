@@ -112,6 +112,7 @@
   },
   "book": {
     "stampFirst": "Tamponne d'abord un jour : touche deux fois ou maintiens",
+    "min": "min",
     "earliestToday": "Heure la plus tôt restante aujourd'hui",
     "lastTime": "Dernière heure de ce jour",
     "startOfDay": "Début de la journée",

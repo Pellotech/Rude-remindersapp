@@ -112,6 +112,7 @@
   },
   "book": {
     "stampFirst": "Primero sella un día: tócalo dos veces o mantenlo",
+    "min": "min",
     "earliestToday": "La hora más temprana que queda hoy",
     "lastTime": "Última hora de este día",
     "startOfDay": "Inicio del día",

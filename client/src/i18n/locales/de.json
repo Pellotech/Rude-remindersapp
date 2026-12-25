@@ -112,6 +112,7 @@
   },
   "book": {
     "stampFirst": "Erst einen Tag stempeln: doppelt tippen oder halten",
+    "min": "Min.",
     "earliestToday": "Früheste Zeit, die heute bleibt",
     "lastTime": "Letzte Zeit an diesem Tag",
     "startOfDay": "Tagesbeginn",

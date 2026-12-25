@@ -111,6 +111,7 @@
   },
   "book": {
     "stampFirst": "먼저 날짜에 도장을 찍으세요: 두 번 탭하거나 길게 누르기",
+    "min": "분",
     "earliestToday": "오늘 남은 가장 이른 시간",
     "lastTime": "이날의 마지막 시간",
     "startOfDay": "하루의 시작",

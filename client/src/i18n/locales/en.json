@@ -112,6 +112,7 @@
   },
   "book": {
     "stampFirst": "Stamp a day first: double-tap or hold one",
+    "min": "min",
     "earliestToday": "Earliest time left today",
     "lastTime": "Last time this day",
     "startOfDay": "Start of the day",

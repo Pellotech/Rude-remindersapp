@@ -17,10 +17,10 @@ export const QUICK_PICKS = [
 ] as const;
 /** − / + button: a tap moves one step; holding for 1 second starts scrubbing (faster the longer you hold).
  *  Lifting the finger stops it. A tap never scrubs, and a hold never adds an extra step at the end. */
-function HoldStep({ onStep, children, label, off, glow, onBlocked }: {
+function HoldStep({ onStep, children, label, off, looksOff = off, glow, onBlocked }: {
   onStep: () => void; children: React.ReactNode; label: string;
   /** can't go further (the past, or the end of the day): dashed and crossed out; a tap shakes it */
-  off?: boolean; glow?: number; onBlocked?: () => void;
+  off?: boolean; looksOff?: boolean; glow?: number; onBlocked?: () => void;
 }) {
   const step = useRef(onStep);
   step.current = onStep; // always the newest time, so a scrub keeps counting from where it is
@@ -39,7 +39,7 @@ function HoldStep({ onStep, children, label, off, glow, onBlocked }: {
     <button
       type="button"
       key={shake ? `s${shake}` : glow ? `g${glow}` : "b"}
-      className={cn("rr-qp-step", off && "rr-qp-step-off", shake > 0 && "rr-qp-step-shake", !!glow && !off && "rr-qp-step-glow")}
+      className={cn("rr-qp-step", looksOff && "rr-qp-step-off", shake > 0 && "rr-qp-step-shake", !!glow && !looksOff && "rr-qp-step-glow")}
       aria-label={label}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
@@ -78,7 +78,7 @@ export function firstFree(isPast: (m: number) => boolean, step: number, from = 9
   return null;
 }
 
-export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, className, bumpPast = true, locked = false, onLocked }: {
+export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, className, bumpPast = true, locked = false, onLocked, autoFill = false }: {
   value: number | null;
   isPast: (m: number) => boolean;
   onChange: (m: number) => void;
@@ -92,6 +92,8 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
   /** date book: nothing stamped yet. The picks look normal but a tap only points at the week strip */
   locked?: boolean;
   onLocked?: () => void;
+  /** date book: when today is stamped and no time is picked yet, show the earliest open time by itself */
+  autoFill?: boolean;
 }) {
   const step = useTimeStep();
   const [pulse, setPulse] = useState(false);
@@ -99,13 +101,24 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
   // Limits: −step can't go into the past (or before midnight); +step stops at the last slot of the day
   const lower = value === null ? null : Math.round((value - step) / step) * step;
   const pastWall = lower !== null && lower >= 0 && isPast(lower);
+  // At the past wall, −step still looks normal until it's tapped: the first tap brings Reem, then it greys out
+  const [wallWarned, setWallWarned] = useState(false);
+  const wallHit = !locked && pastWall;
+  useEffect(() => { if (!wallHit) setWallWarned(false); }, [wallHit]);
   const atMin = !locked && lower !== null && (lower < 0 || pastWall);
+  const minLooksOff = atMin && (!pastWall || wallWarned);
   const atMax = !locked && value !== null && value + step > 24 * 60 - step;
-  const edge = atMin ? (pastWall ? tr("book.earliestToday") : tr("book.startOfDay")) : atMax ? tr("book.lastTime") : "";
+  const edge = minLooksOff ? (pastWall ? tr("book.earliestToday") : tr("book.startOfDay")) : atMax ? tr("book.lastTime") : "";
   // The picked time is already in the past (it was picked on another day, then today was stamped or
   // opened, or the clock moved on): jump to the earliest time still open today
   useEffect(() => {
-    if (locked || !bumpPast || value === null || !isPast(value)) return;
+    if (locked || !bumpPast) return;
+    if (value === null) {
+      // isPast(0) is only true when the day is today (midnight has passed)
+      if (autoFill && isPast(0)) { const f = firstFree(isPast, step, 0); if (f !== null) onChange(f); }
+      return;
+    }
+    if (!isPast(value)) return;
     const f = firstFree(isPast, step, 0);
     if (f !== null && f !== value) onChange(f);
   });
@@ -119,6 +132,7 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
     const raw = lines.length ? lines[Math.floor(Math.random() * lines.length)] : "That ship has sailed. Tap +30 and catch the next one.";
     window.dispatchEvent(new CustomEvent("rr-reem-say", { detail: { text: String(raw).replace(/\+30/g, `+${step}`), pose: "standingArmsCrossedSideways" } }));
     setGlow((n) => n + 1);
+    setWallWarned(true);
   };
   const setTime = (m: number) => { if (locked) { onLocked?.(); return; } if (m < 0 || m > 24 * 60 - step || isPast(m)) return; onChange(m); };
   const nudge = (d: number) => {
@@ -148,12 +162,12 @@ export function QuickPicks({ value, isPast, onChange, onConfirm, onClearAll, cla
         })}
       </div>
       <div className="rr-qp-tune">
-        <HoldStep onStep={() => nudge(-step)} label={`− ${step}`} off={atMin} onBlocked={pastWall ? reemPast : undefined}>−{step}</HoldStep>
+        <HoldStep onStep={() => nudge(-step)} label={`− ${step}`} off={atMin} looksOff={minLooksOff} onBlocked={pastWall ? reemPast : undefined}>−{step}<em className="rr-qp-min">{tr("book.min")}</em></HoldStep>
         <button type="button" className={cn("rr-qp-time", pulse && "rr-qp-pulse", value !== null && isPast(value) && "rr-qp-time-past")} disabled={value === null}
           onClick={() => { setPulse(true); setTimeout(() => setPulse(false), 450); onConfirm?.(); }}>
           {value === null ? "– – : – –" : <span key={value} className="rr-qp-hl"><ClockParts m={value} /></span>}
         </button>
-        <HoldStep onStep={() => nudge(step)} label={`+ ${step}`} off={atMax} glow={glow}>+{step}</HoldStep>
+        <HoldStep onStep={() => nudge(step)} label={`+ ${step}`} off={atMax} glow={glow}>+{step}<em className="rr-qp-min">{tr("book.min")}</em></HoldStep>
       </div>
       <div className="rr-qp-edge" aria-live="polite">{edge}</div>
     </div>

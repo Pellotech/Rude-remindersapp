@@ -111,6 +111,7 @@
   },
   "book": {
     "stampFirst": "先に日付にスタンプを：ダブルタップか長押し",
+    "min": "分",
     "earliestToday": "今日残っている一番早い時間",
     "lastTime": "この日の最後の時間",
     "startOfDay": "一日の始まり",

@@ -111,6 +111,7 @@
   },
   "book": {
     "stampFirst": "Cap satu hari dulu: ketuk dua kali atau tahan",
+    "min": "mnt",
     "earliestToday": "Waktu paling awal yang tersisa hari ini",
     "lastTime": "Waktu terakhir di hari tersebut",
     "startOfDay": "Awal hari",

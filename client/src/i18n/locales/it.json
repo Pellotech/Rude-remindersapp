@@ -112,6 +112,7 @@
   },
   "book": {
     "stampFirst": "Prima timbra un giorno: toccalo due volte o tienilo premuto",
+    "min": "min",
     "earliestToday": "L'ora più presto rimasta oggi",
     "lastTime": "Ultima ora di questo giorno",
     "startOfDay": "Inizio della giornata",

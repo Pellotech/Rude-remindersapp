@@ -111,6 +111,7 @@
   },
   "book": {
     "stampFirst": "Önce bir günü damgala: iki kez dokun ya da basılı tut",
+    "min": "dk",
     "earliestToday": "Bugün kalan en erken saat",
     "lastTime": "Bu günün son saati",
     "startOfDay": "Günün başlangıcı",

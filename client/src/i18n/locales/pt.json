@@ -112,6 +112,7 @@
   },
   "book": {
     "stampFirst": "Carimbe um dia primeiro: toque duas vezes ou segure",
+    "min": "min",
     "earliestToday": "O horário mais cedo que resta hoje",
     "lastTime": "Último horário deste dia",
     "startOfDay": "Início do dia",

@@ -111,6 +111,7 @@
   },
   "book": {
     "stampFirst": "请先给日期盖章：双击或长按",
+    "min": "分钟",
     "earliestToday": "今天剩下的最早时间",
     "lastTime": "这一天的最后时间",
     "startOfDay": "一天的开始",
