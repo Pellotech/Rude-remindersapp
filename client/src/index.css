@@ -431,6 +431,8 @@ html[data-text-size="xlarge"] .reem-tight-tab { font-size: 0.76rem; gap: 0.25rem
   transition: opacity 0.25s ease;
   -webkit-tap-highlight-color: transparent;
 }
+/* a window or pop-up is open: sitting Reem drops behind it (he walks in front when he talks) */
+html.rr-window-open .reem-perch, body[data-scroll-locked] .reem-perch { z-index: 40; }
 .reem-perch img {
   width: 100%;
   height: 100%;
@@ -763,6 +765,10 @@ html .rr-day-tile-holding .rr-day-hold { animation: rr-day-hold-fill 1s linear f
 @keyframes rr-day-hold-fill { from { opacity: .25; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 html .rr-day-tile-skip .rr-day-num { text-decoration: line-through; }
 html .rr-day-tile { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html .rr-page-time { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 6; text-align: center; font-family: Georgia, "Times New Roman", serif; font-weight: 700; color: #2b1a0e; white-space: nowrap; pointer-events: none; }
+html .rr-day-hint-red { font-weight: 800; color: rgb(var(--app-day-hint-red)); }
+html .rr-week-shake { animation: rr-week-shake .45s; }
+@keyframes rr-week-shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 html .rr-day-hint { margin: 0 0 2px; font-size: .68rem; font-weight: 600; text-align: center; color: rgb(var(--app-day-hint)); }
 html .rr-day-rings { position: absolute; top: -4px; left: 0; right: 0; display: flex; justify-content: space-around; z-index: 1; }
 html .rr-day-rings i { width: 5px; height: 9px; border-radius: 3px; background: rgb(var(--app-day-tile-ring)); }

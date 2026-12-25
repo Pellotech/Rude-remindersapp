@@ -115,6 +115,33 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
   const { H, geo } = layout(W, k, g);
   const open = pieces.find((p) => p.id === openId) || null;
 
+  // The keyboard: the window lives in the part of the screen the keyboard leaves free, so the writing box
+  // sits just above the keys instead of half under them (iPhone shrinks the "visual viewport", Android the page)
+  const [vv, setVv] = useState<{ top: number; h: number } | null>(null);
+  useEffect(() => {
+    if (!openId) { setVv(null); return; }
+    const v = window.visualViewport;
+    if (!v) return;
+    const upd = () => {
+      const kb = window.innerHeight - v.height > 120; // keyboard (or anything that big) is up
+      setVv(kb ? { top: v.offsetTop, h: v.height } : null);
+      if (kb) {
+        const el = document.activeElement as HTMLElement | null;
+        if (el && el.closest(".rr-mini-window")) setTimeout(() => el.scrollIntoView({ block: "nearest" }), 60);
+      }
+    };
+    upd();
+    v.addEventListener("resize", upd);
+    v.addEventListener("scroll", upd);
+    return () => { v.removeEventListener("resize", upd); v.removeEventListener("scroll", upd); };
+  }, [openId]);
+  // Reem sitting on the banner goes behind the window (it dims him); Reem walking in still comes in front
+  useEffect(() => {
+    if (!openId) return;
+    document.documentElement.classList.add("rr-window-open");
+    return () => document.documentElement.classList.remove("rr-window-open");
+  }, [openId]);
+
   // While a window is open, the page behind it must not scroll (iPhone ignores overflow:hidden alone,
   // so the page is pinned in place and put back exactly where it was on close)
   useEffect(() => {
@@ -171,7 +198,7 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
         <div
           className={cn("rr-mini-backdrop", open && "rr-mini-backdrop-on")}
           aria-hidden={!open}
-          style={{ paddingBottom: Math.max(16, bottomInset) }}
+          style={vv ? { top: vv.top, bottom: "auto", height: vv.h, paddingTop: 8, paddingBottom: 8, alignItems: "flex-end" } : { paddingBottom: Math.max(16, bottomInset) }}
           // Tapping outside the window = Back (nothing changed in it is kept)
           onClick={(e) => { if (e.target === e.currentTarget && openId) onBack(openId); }}
         >
