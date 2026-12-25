@@ -152,9 +152,48 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
       liftRef.current = 0; setLift(0);
     };
   }, [openId, isIOSApp]);
-  // Android / web: the window moves into the part of the screen the keyboard leaves free
+  // Android app: the phone shrinks the whole page when the keyboard opens, which re-centred the window
+  // (a jump, and about 2 cm of gap). Now, while the keyboard is up, the window sits on the bottom edge
+  // (10px above the keys), and the move is animated from where it was, so it glides instead of jumping.
+  const isAndroidApp = Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
+  const [androidKb, setAndroidKb] = useState(false);
+  const flipFrom = useRef<number | null>(null);
+  const lastTop = useRef<number | null>(null);
   useEffect(() => {
-    if (!openId || isIOSApp) { setVv(null); return; }
+    if (!openId || !isAndroidApp) { setAndroidKb(false); return; }
+    let base = window.innerHeight;
+    const remember = () => { const w = winRef.current; if (w) lastTop.current = w.getBoundingClientRect().top; };
+    const raf = requestAnimationFrame(remember);
+    const onResize = () => {
+      if (window.innerHeight > base) base = window.innerHeight;
+      const up = window.innerHeight < base - 120;
+      flipFrom.current = lastTop.current;
+      setAndroidKb(up);
+    };
+    const will = () => remember(); // just before the keyboard moves: where the window is now
+    window.addEventListener("resize", onResize);
+    const a = Keyboard.addListener("keyboardWillShow", will);
+    const b = Keyboard.addListener("keyboardWillHide", will);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); a.then((x) => x.remove()); b.then((x) => x.remove()); };
+  }, [openId, isAndroidApp]);
+  useLayoutEffect(() => {
+    const w = winRef.current, from = flipFrom.current;
+    flipFrom.current = null;
+    if (!w || from === null) return;
+    const to = w.getBoundingClientRect().top;
+    const dy = from - to;
+    if (Math.abs(dy) > 2) {
+      w.style.transition = "none";
+      w.style.transform = `translateY(${dy}px)`;
+      void w.getBoundingClientRect();
+      w.style.transition = "transform .3s cubic-bezier(.25,.9,.3,1)";
+      w.style.transform = "";
+    }
+    lastTop.current = to;
+  }, [androidKb]);
+  // Web (in a browser): the window moves into the part of the screen the keyboard leaves free
+  useEffect(() => {
+    if (!openId || isIOSApp || isAndroidApp) { setVv(null); return; }
     const v = window.visualViewport;
     if (!v) return;
     const upd = () => {
@@ -169,7 +208,7 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
     v.addEventListener("resize", upd);
     v.addEventListener("scroll", upd);
     return () => { v.removeEventListener("resize", upd); v.removeEventListener("scroll", upd); };
-  }, [openId, isIOSApp]);
+  }, [openId, isIOSApp, isAndroidApp]);
   // Reem sitting on the banner goes behind the window (it dims him); Reem walking in still comes in front
   useEffect(() => {
     if (!openId) return;
@@ -233,7 +272,7 @@ export function MiniBoard({ pieces, modeColor, textScale, openId, onOpen, onBack
         <div
           className={cn("rr-mini-backdrop", open && "rr-mini-backdrop-on")}
           aria-hidden={!open}
-          style={vv ? { top: vv.top, bottom: "auto", height: vv.h, paddingTop: 8, paddingBottom: 8, alignItems: "flex-end" } : { paddingBottom: Math.max(16, bottomInset) }}
+          style={androidKb ? { paddingBottom: 10, alignItems: "flex-end" } : vv ? { top: vv.top, bottom: "auto", height: vv.h, paddingTop: 8, paddingBottom: 8, alignItems: "flex-end" } : { paddingBottom: Math.max(16, bottomInset) }}
           // Tapping outside the window keeps the changes (Back is the only way to throw them away)
           onClick={(e) => { if (e.target === e.currentTarget && openId) (onOutside ?? onDone)(openId); }}
         >
