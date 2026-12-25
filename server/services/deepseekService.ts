@@ -162,7 +162,7 @@ Requirements:
 5. Keep responses concise but impactful (1-2 sentences max)
 6. Make it feel personal and motivational, not generic
 7. For sarcastic/joking tones: Use clever wordplay, witty observations, or playful roasts that make people smile while pushing them to act
-8. Reference the actual task ("${task}") creatively rather than just saying it generically
+8. Mention the actual task in your own natural words, woven into the sentence. NEVER put the task in quotation marks and never copy it word for word. If the task has typos or doubled letters (e.g. "get sstuff done"), write the corrected version ("get your stuff done")
 
 ${context.language && context.language !== 'en' ? `LANGUAGE: Write all ${count} messages in ${languageInfo(context.language).english}. Keep the task wording recognisable. The rules about English openers above apply to their ${languageInfo(context.language).english} equivalents.
 
@@ -183,7 +183,10 @@ Format: Return exactly ${count} messages, one per line, numbered 1-${count}.`;
       // Match patterns like "1. message" or "1) message" or just "message"
       const match = line.match(/^\d+[.)]\s*(.+)$/) || [null, line.trim()];
       if (match[1] && match[1].length > minLength) { // Ensure meaningful response
-        responses.push(match[1]);
+        // no quoted task: drop quotation marks the AI wrapped around a phrase inside the line
+        // (apostrophes like "don't" are left alone; a line fully wrapped in quotes loses them too)
+        const unquoted = match[1].replace(/["“”«»„]([^"“”«»„]{1,80})["“”«»„]/g, "$1").replace(/^["“”]+|["“”]+$/g, "").trim();
+        responses.push(unquoted);
       }
     }
 
@@ -202,17 +205,17 @@ Format: Return exactly ${count} messages, one per line, numbered 1-${count}.`;
     if (rudenessLevel === 1) {
       return [
         `I know it's not always easy, but ${task} is worth it — and so are you.`,
-        `Long day? Even a small step toward "${task}" counts. I believe in you.`,
-        `It's okay if you're not feeling it. Just start "${task}" — you've got more in you than you think.`,
+        `Long day? Even a small step toward ${task} counts. I believe in you.`,
+        `It's okay if you're not feeling it. Just start on ${task}. You've got more in you than you think.`,
         `Be kind to yourself today, and when you're ready, ${task}. You've got this.`,
       ].slice(0, count);
     }
 
     const fallbacks = [
       `Time to ${task} - your future self will thank you!`,
-      `Ready to tackle "${task}"? Let's make it happen!`,
+      `Ready to tackle ${task}? Let's make it happen!`,
       `${task} is calling your name - time to answer!`,
-      `Every moment you delay "${task}" is a missed opportunity!`
+      `Every moment you put off ${task} is a missed opportunity!`
     ];
 
     if (rudenessLevel >= 4) {
