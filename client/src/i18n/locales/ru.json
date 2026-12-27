@@ -379,6 +379,7 @@
     "pieceExtras": "Дополнительно"
   },
   "sheet": {
+    "quoteWord": "Цитата",
     "gotItDone": "Сделано 👊",
     "later": "Скажу позже",
     "didnt": "Не сделал.",

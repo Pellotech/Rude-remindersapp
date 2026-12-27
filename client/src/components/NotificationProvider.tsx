@@ -6,7 +6,7 @@ import { Reminder } from "@shared/schema";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { speakWithCallback, stop as stopSpeaking } from "@/services/ttsService";
+import { speakWithCallback, stop as stopSpeaking, reminderVoiceText } from "@/services/ttsService";
 import { Capacitor } from "@capacitor/core";
 
 function findPreferredVoice(voices: SpeechSynthesisVoice[], voiceType: string): SpeechSynthesisVoice | undefined {
@@ -179,10 +179,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
 
     setIsPlayingVoice(true);
 
-    const variations = currentReminder.responses && currentReminder.responses.length > 0
-      ? currentReminder.responses.slice(0, 2)
-      : [currentReminder.rudeMessage];
-    const fullText = variations.join(' ... ');
+    const fullText = reminderVoiceText(currentReminder as any);
     const character = currentReminder.voiceCharacter || 'default';
 
     speakWithCallback(fullText, character, () => setIsPlayingVoice(false), () => setIsPlayingVoice(false));

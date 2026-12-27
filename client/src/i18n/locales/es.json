@@ -380,6 +380,7 @@
     "pieceExtras": "Extras"
   },
   "sheet": {
+    "quoteWord": "Cita",
     "gotItDone": "Hecho 👊",
     "later": "Te aviso luego",
     "didnt": "No lo hice.",

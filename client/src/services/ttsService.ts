@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { languageInfo } from '@shared/languages';
-import { getCurrentLanguage } from '@/i18n';
+import { getCurrentLanguage, tr } from '@/i18n';
 
 type VoiceProfile = {
   rate: number;
@@ -187,4 +187,20 @@ export function speakWithCallback(
     utterance.onerror = () => { console.error(`🎙️ [TTS] Browser utterance ERROR`); onError?.(); };
     window.speechSynthesis.speak(utterance);
   }
+}
+
+/** What Reem reads out for a reminder (every pop-up, the newspaper too): Reem's first two responses,
+ *  then, if there's a quote, the word "Quote" and the quote with who said it (Dec 27). */
+export function reminderVoiceText(r: { responses?: string[] | null; rudeMessage?: string | null; motivationalQuote?: string | null }): string {
+  const lines = r.responses && r.responses.length > 0 ? r.responses.slice(0, 2) : [r.rudeMessage || ""];
+  let text = lines.filter(Boolean).join(" ... ");
+  const q = (r.motivationalQuote || "").trim();
+  if (q) {
+    // "Be the change." - Gandhi  →  Be the change. ... Gandhi
+    const m = q.match(/^["“«„]?([\s\S]+?)["”»“]?\s+[-–—]\s+([^"“”]{2,80})$/);
+    const body = (m ? m[1] : q).replace(/^["“«„]+|["”»“]+$/g, "").trim();
+    const who = m ? m[2].trim() : "";
+    text += ` ... ${String(tr("sheet.quoteWord"))}. ${body}${who ? ` ... ${who}.` : ""}`;
+  }
+  return text;
 }

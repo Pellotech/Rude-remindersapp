@@ -30,6 +30,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { resyncReminderNotifications } from "@/lib/notificationResync";
 import { Reminder } from "@shared/schema";
 import { useNotificationContext } from "@/components/NotificationProvider";
+import { reminderVoiceText } from "@/services/ttsService";
 
 import { tr } from "@/i18n";
 /**
@@ -253,11 +254,8 @@ export default function Home({ isPremium }: HomeProps) {
 
             // Voice: the shared pop-up plays it (only the fallback copy here needs it)
             if (!notifCtxRef.current && reminder.voiceNotification) {
-              const voiceText =
-                reminder.responses && reminder.responses.length > 0
-                  ? reminder.responses.slice(0, 2).join(" ... ")
-                  : reminder.rudeMessage;
-              import("@/services/ttsService").then(({ speak }) => {
+              import("@/services/ttsService").then(({ speak, reminderVoiceText }) => {
+                const voiceText = reminderVoiceText(reminder);
                 speak(voiceText, reminder.voiceCharacter || "default");
               });
             }
@@ -284,10 +282,7 @@ export default function Home({ isPremium }: HomeProps) {
 
     setIsPlayingVoice(true);
 
-    const voiceText =
-      currentReminder.responses && currentReminder.responses.length > 0
-        ? currentReminder.responses.slice(0, 2).join(" ... ")
-        : currentReminder.rudeMessage;
+    const voiceText = reminderVoiceText(currentReminder as any);
 
     import("@/services/ttsService")
       .then(({ speakWithCallback }) => {
