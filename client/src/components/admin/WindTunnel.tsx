@@ -87,6 +87,7 @@ export function WindTunnel() {
   // Who the user sees it's from. Remembered on this device.
   const [senderLabel, setSenderLabel] = useState(() => { try { return localStorage.getItem('wt_sender_label') || ''; } catch { return ''; } });
   const [body, setBody] = useState('');
+  const [readAloud, setReadAloud] = useState(true); // reminder: Reem reads it out loud when it pops up
   // Voice note (owner only): recorded here or chosen from a file; uploaded as soon as it is ready
   const [voiceUrl, setVoiceUrl] = useState('');
   const [voiceName, setVoiceName] = useState('');
@@ -122,6 +123,7 @@ export function WindTunnel() {
     mutationFn: () => {
       const payload: Record<string, unknown> = { userId: user!.id, via, subject, body, timeMode: mode };
       if (voiceUrl) payload.voiceUrl = voiceUrl;
+      payload.readAloud = readAloud;
       if (senderLabel.trim()) { payload.senderLabel = senderLabel.trim(); try { localStorage.setItem('wt_sender_label', senderLabel.trim()); } catch {} }
       if (mode === 'user_local') { payload.localDate = localDate; payload.localTime = localTime; }
       if (mode === 'my_time') payload.atIso = myTime ? new Date(myTime).toISOString() : '';
@@ -247,6 +249,12 @@ export function WindTunnel() {
             value={subject} onChange={(e) => setSubject(e.target.value)} data-testid="input-wt-subject" />
           <textarea className={inputCls} style={{ ...raised, minHeight: 110 }} maxLength={2000} placeholder="Your message — delivered exactly as written"
             value={body} onChange={(e) => setBody(e.target.value)} data-testid="input-wt-body" />
+          {via !== 'email' && (
+            <label className="flex items-center gap-2 text-sm text-white" data-testid="toggle-wt-read-aloud">
+              <input type="checkbox" checked={readAloud} onChange={(e) => setReadAloud(e.target.checked)} />
+              Reem reads it out loud when it pops up
+            </label>
+          )}
 
           {(
             <div className="rounded-lg p-3" style={raised}>

@@ -104,6 +104,7 @@ export async function ensureWindTunnelTables(): Promise<void> {
       )`);
     await db.execute(sql`ALTER TABLE creator_messages ADD COLUMN IF NOT EXISTS voice_url text`);
     await db.execute(sql`ALTER TABLE creator_messages ADD COLUMN IF NOT EXISTS sender_label text`);
+    await db.execute(sql`ALTER TABLE creator_messages ADD COLUMN IF NOT EXISTS read_aloud boolean DEFAULT true`);
     await db.execute(sql`ALTER TABLE reminders ADD COLUMN IF NOT EXISTS creator_label text`);
     await db.execute(sql`CREATE INDEX IF NOT EXISTS creator_messages_due_idx ON creator_messages (status, deliver_at)`);
   } catch (err) {
@@ -153,6 +154,7 @@ export interface SendInput {
   role?: SenderRole;    // default owner
   voiceUrl?: string;    // a voice note (owner only); attached to the reminder
   senderLabel?: string; // the name/title the user sees as the sender (empty: "the Bold Box team")
+  readAloud?: boolean;  // reminder: Reem reads it out loud when it pops up (default on)
 }
 
 /** Works out the real instant to deliver at. Throws a plain-English Error when it can't. */
@@ -267,6 +269,7 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
     createdBy: input.createdBy,
     voiceUrl: input.voiceUrl ?? null,
     senderLabel: input.senderLabel ?? null,
+    readAloud: input.readAloud !== false,
   };
   const written: CreatorMessage[] = [];
 
@@ -288,7 +291,7 @@ export async function sendCreatorMessage(input: SendInput): Promise<CreatorMessa
         fromCreator: true,
         creatorLabel: input.senderLabel ?? null,
         browserNotification: true,
-        voiceNotification: false,
+        voiceNotification: input.readAloud !== false,
         emailNotification: false,
       }).returning();
       const [log] = await db.insert(creatorMessages).values({ ...base, kind: "reminder", deliverAt: when, reminderId: rem.id }).returning();
@@ -352,7 +355,7 @@ export async function approveCreatorMessage(id: string): Promise<boolean> {
         fromCreator: true,
         creatorLabel: row.senderLabel ?? null,
         browserNotification: true,
-        voiceNotification: false,
+        voiceNotification: row.readAloud !== false,
         emailNotification: false,
       }).returning();
       await db.update(creatorMessages).set({ status: "scheduled", reminderId: rem.id, deliverAt }).where(eq(creatorMessages.id, id));

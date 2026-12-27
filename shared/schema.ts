@@ -146,6 +146,7 @@ export const creatorMessages = pgTable("creator_messages", {
   sentAt: timestamp("sent_at"),
   voiceUrl: text("voice_url"), // a voice note (owner only): attached to the email / reminder
   senderLabel: text("sender_label"), // the name/title shown to the user as the sender
+  readAloud: boolean("read_aloud").default(true), // Reem reads the reminder out loud when it pops up
 });
 export type CreatorMessage = typeof creatorMessages.$inferSelect;
 

@@ -153,7 +153,9 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   }, [isAuthenticated, showNotification]);
 
   useEffect(() => {
-    if (showRichNotification && currentReminder && currentReminder.rudeMessage && currentReminder.id !== '__tour__') {
+    // a reminder from the team (Wind tunnel) sent with "read out loud" off stays silent until Play is tapped
+    const quietFromTeam = (currentReminder as any)?.fromCreator && (currentReminder as any)?.voiceNotification === false;
+    if (showRichNotification && currentReminder && currentReminder.rudeMessage && currentReminder.id !== '__tour__' && !quietFromTeam) {
       if (autoPlayedRef.current === currentReminder.id) {
         console.log(`🎙️ [TTS-DIAG] Auto-play skipped — already played for reminder ${currentReminder.id}`);
         return;

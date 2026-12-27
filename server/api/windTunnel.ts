@@ -104,6 +104,7 @@ export function registerWindTunnelRoutes(app: Express) {
         role: await roleOf(req),
         voiceUrl,
         senderLabel,
+        readAloud: b.readAloud !== false,
       });
       res.json({ sent });
     } catch (err: any) {
