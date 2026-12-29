@@ -227,9 +227,9 @@
   },
   "reemTap": {
     "l1": ["Tu t'en sors mieux que tu ne le penses.", "Sois gentil avec toi aujourd'hui, d'accord ?", "Je t'encourage. Toujours.", "Les petits pas comptent aussi. Je suis fier de toi.", "Merci d'être passé. Tu vas y arriver."],
-    "l2": ["Héé, attention ! Maintenant, au boulot.", "Fais pas le relou. Au travail.", "Mignon. Maintenant, bouge-toi.", "Haha, ok, ok. Au boulot !", "Moins de tapotis, plus de victoires. Go !"],
+    "l2": ["Héé, attention ! Maintenant, au boulot.", "Tu peux le faire. Alors pourquoi tu me tapotes ?", "Mignon. Maintenant, bouge-toi.", "Gros potentiel, petit effort. Corrige ça !", "Moins de tapotis, plus de victoires. Go !"],
     "l3": ["Non mais dis donc !", "Pardon, je te gênais ?", "Oh, une petite tape. Quelle originalité.", "Oui ? Je peux t'aider ?", "Doucement, je marque comme une pêche."],
-    "l4": ["Pas touche. Les yeux sur l'objectif.", "Moins de tapotis, plus d'action.", "Retape-moi quand c'est fait.", "Pas besoin d'un check. J'ai besoin de résultats.", "Belle énergie. Mets-la dans ta tâche."]
+    "l4": ["Pas touche. Les yeux sur l'objectif.", "Moins de tapotis, plus d'action.", "Retouche-moi quand c'est fait, mains molles.", "Pas besoin d'un check. J'ai besoin de résultats.", "Lâche le téléphone. Au boulot. Maintenant."]
   },
   "reemLines": {
     "idle": {
@@ -266,15 +266,15 @@
     },
     "slider_2": {
       "rude": ["Motivant. Allez coach, bouge-toi.", "Mode discours motivant. Maintenant, mérite-le."],
-      "positive": ["Motivant, alors. Tu vas y arriver.", "C'est parti ! Un pas après l'autre."]
+      "positive": ["Tu peux le faire. Alors arrête de perdre ton temps.", "Allez ! Tu peux le faire. Commence maintenant."]
     },
     "slider_3": {
       "rude": ["Sarcastique. L'honnêteté avec un sourire. Bon choix.", "Oh, ça va être drôle. Pour moi."],
       "positive": ["Sarcastique mais efficace. Tu te connais.", "Le juste milieu. Un rire et un coup de pouce."]
     },
     "slider_4": {
-      "rude": ["Mode Audace. Plus d'excuses à partir de maintenant.", "Audace. Dis-le, puis fais-le."],
-      "positive": ["Mode Audace. Franc-parler, vrais résultats.", "Tu le veux brut. Respect."]
+      "rude": ["Mode Audace. Plus d'excuses à partir de maintenant.", "Fini la mollesse. Bouge."],
+      "positive": ["Mode Audace. Franc-parler, vrais résultats.", "Tu veux de la discipline. Tu l'as."]
     },
     "slider_5": {
       "rude": ["Mode Grossier. Tu l'as cherché.", "Mode Grossier. Tes excuses vont pleurer."],

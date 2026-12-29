@@ -227,9 +227,9 @@
   },
   "reemTap": {
     "l1": ["Du machst das besser, als du denkst.", "Sei heute nett zu dir, okay?", "Ich feuere dich an. Immer.", "Kleine Schritte zählen auch. Ich bin stolz auf dich.", "Danke, dass du vorbeischaust. Du schaffst das."],
-    "l2": ["Heyy, pass auf! Jetzt erledige das.", "Sei keine Nervensäge. An die Arbeit.", "Süß. Jetzt beweg dich.", "Haha, okay, okay. Zurück an die Arbeit!", "Weniger tippen, mehr gewinnen. Los!"],
+    "l2": ["Heyy, pass auf! Jetzt erledige das.", "Du schaffst das. Warum stupst du mich also an?", "Süß. Jetzt beweg dich.", "Großes Potenzial, kleiner Einsatz. Ändern!", "Weniger tippen, mehr gewinnen. Los!"],
     "l3": ["Na hör mal!", "Entschuldigung, stand ich im Weg?", "Oh, ein Antippen. Wie originell.", "Ja? Kann ich helfen?", "Vorsicht, ich kriege schnell blaue Flecken."],
-    "l4": ["Finger weg. Augen aufs Ziel.", "Weniger tippen, mehr machen.", "Tipp mich wieder an, wenn's erledigt ist.", "Ich brauche kein High Five. Ich brauche Ergebnisse.", "Gute Energie. Jetzt steck sie in die Aufgabe."]
+    "l4": ["Finger weg. Augen aufs Ziel.", "Weniger tippen, mehr machen.", "Tipp mich wieder an, wenn's erledigt ist, Weichei.", "Ich brauche kein High Five. Ich brauche Ergebnisse.", "Handy weg. An die Arbeit. Jetzt."]
   },
   "reemLines": {
     "idle": {
@@ -266,15 +266,15 @@
     },
     "slider_2": {
       "rude": ["Motivierend. Okay, Coach, dann beweg dich mal.", "Pep-Talk-Modus. Jetzt verdien ihn dir."],
-      "positive": ["Motivierend also. Du schaffst das.", "Los geht's! Schritt für Schritt."]
+      "positive": ["Du schaffst das. Also hör auf, Zeit zu verschwenden.", "Los geht's! Du kannst das. Fang jetzt an."]
     },
     "slider_3": {
       "rude": ["Sarkastisch. Ehrlichkeit mit Grinsen. Gute Wahl.", "Oh, das wird lustig. Für mich."],
       "positive": ["Sarkastisch, aber wirksam. Du kennst dich.", "Der Sweet Spot. Ein Lacher und ein Schubs."]
     },
     "slider_4": {
-      "rude": ["Mutig-Modus. Ab jetzt keine Ausreden.", "Mutig. Sag es, dann tu es."],
-      "positive": ["Mutig-Modus. Klare Worte, echte Ergebnisse.", "Du willst es ungeschönt. Respekt."]
+      "rude": ["Mutig-Modus. Ab jetzt keine Ausreden.", "Schluss mit weich. Beweg dich."],
+      "positive": ["Mutig-Modus. Klare Worte, echte Ergebnisse.", "Du willst Disziplin. Bekommst du."]
     },
     "slider_5": {
       "rude": ["Frech-Modus. Du hast es so gewollt.", "Frech-Modus. Deine Ausreden fangen gleich an zu weinen."],

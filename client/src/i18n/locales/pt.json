@@ -227,9 +227,9 @@
   },
   "reemTap": {
     "l1": ["Você está indo melhor do que pensa.", "Seja gentil consigo hoje, tá?", "Estou torcendo por você. Sempre.", "Passos pequenos também contam. Tenho orgulho de você.", "Valeu por passar aqui. Você consegue."],
-    "l2": ["Eii, cuidado! Agora vai lá e faz.", "Não seja chato. Ao trabalho.", "Fofo. Agora se mexe.", "Haha, tá bom, tá bom. Ao trabalho!", "Menos toques, mais vitórias. Vai!"],
+    "l2": ["Eii, cuidado! Agora vai lá e faz.", "Você consegue. Então por que está me cutucando?", "Fofo. Agora se mexe.", "Muito potencial, pouco esforço. Resolva isso!", "Menos toques, mais vitórias. Vai!"],
     "l3": ["Com licença, hein!", "Com licença, eu estava no caminho?", "Ah, um toque. Que original.", "Sim? Posso ajudar?", "Cuidado, eu fico roxo igual pêssego."],
-    "l4": ["Mãos para lá. Olhos no objetivo.", "Menos toques, mais ação.", "Toque de novo quando estiver feito.", "Não preciso de um toca aqui. Preciso de resultados.", "Boa energia. Agora coloque na tarefa."]
+    "l4": ["Mãos para lá. Olhos no objetivo.", "Menos toques, mais ação.", "Me toque de novo quando estiver feito, mão mole.", "Não preciso de um toca aqui. Preciso de resultados.", "Larga o celular. Ao trabalho. Agora."]
   },
   "reemLines": {
     "idle": {
@@ -266,15 +266,15 @@
     },
     "slider_2": {
       "rude": ["Motivador. Vai, coach, se mexe.", "Modo papo motivacional. Agora faça por merecer."],
-      "positive": ["Motivador, então. Você consegue.", "Bora! Um passo de cada vez."]
+      "positive": ["Você consegue. Então pare de perder tempo.", "Vamos! Você consegue. Comece agora."]
     },
     "slider_3": {
       "rude": ["Sarcástico. Honestidade com um sorrisinho. Boa escolha.", "Ah, isso vai ser divertido. Pra mim."],
       "positive": ["Sarcástico mas eficaz. Você se conhece.", "O ponto certo. Uma risada e um empurrão."]
     },
     "slider_4": {
-      "rude": ["Modo Ousado. Daqui pra frente, sem desculpas.", "Ousado. Fale e depois faça."],
-      "positive": ["Modo Ousado. Papo reto, resultado real.", "Você quer sem filtro. Respeito."]
+      "rude": ["Modo Ousado. Daqui pra frente, sem desculpas.", "Moleza acaba aqui. Mexa-se."],
+      "positive": ["Modo Ousado. Papo reto, resultado real.", "Você quer disciplina. Conseguiu."]
     },
     "slider_5": {
       "rude": ["Modo Rude. Você pediu.", "Modo Rude. Suas desculpas vão chorar."],

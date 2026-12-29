@@ -227,9 +227,9 @@
   },
   "reemTap": {
     "l1": ["Lo estás haciendo mejor de lo que crees.", "Sé amable contigo hoy, ¿vale?", "Te estoy animando. Siempre.", "Los pasos pequeños también cuentan. Estoy orgulloso de ti.", "Gracias por pasar. Tú puedes."],
-    "l2": ["¡Eyy, cuidado! Ahora ve y hazlo.", "No seas pesado. A trabajar.", "Qué lindo. Ahora muévete.", "Jaja, vale, vale. ¡A trabajar!", "Menos toques, más logros. ¡Vamos!"],
+    "l2": ["¡Eyy, cuidado! Ahora ve y hazlo.", "Tú puedes. ¿Entonces por qué me tocas?", "Qué lindo. Ahora muévete.", "Mucho potencial, poco esfuerzo. ¡Arréglalo!", "Menos toques, más logros. ¡Vamos!"],
     "l3": ["¡Perdona, tú!", "Disculpa, ¿estaba en tu camino?", "Oh, un toque. Qué original.", "¿Sí? ¿Te ayudo en algo?", "Cuidado, me salen moratones como a un melocotón."],
-    "l4": ["Las manos quietas. Ojos en la meta.", "Menos tocar, más hacer.", "Tócame otra vez cuando esté hecho.", "No necesito un choca esos cinco. Necesito resultados.", "Buena energía. Ahora ponla en la tarea."]
+    "l4": ["Las manos quietas. Ojos en la meta.", "Menos tocar, más hacer.", "Tócame otra vez cuando esté hecho, manos blandas.", "No necesito un choca esos cinco. Necesito resultados.", "Suelta el móvil. A trabajar. Ya."]
   },
   "reemLines": {
     "idle": {
@@ -266,15 +266,15 @@
     },
     "slider_2": {
       "rude": ["Motivador. A ver, coach, muévete.", "Modo charla motivadora. Ahora gánatela."],
-      "positive": ["Motivador, entonces. Tú puedes.", "¡Vamos! Paso a paso."]
+      "positive": ["Tú puedes. Así que deja de perder el tiempo.", "¡Vamos! Tú puedes. Empieza ya."]
     },
     "slider_3": {
       "rude": ["Sarcástico. Honestidad con sonrisa. Buena elección.", "Ay, esto va a ser divertido. Para mí."],
       "positive": ["Sarcástico pero eficaz. Te conoces bien.", "El punto justo. Una risa y un empujón."]
     },
     "slider_4": {
-      "rude": ["Modo Audaz. Se acabaron las excusas.", "Audaz. Dilo y luego hazlo."],
-      "positive": ["Modo Audaz. Palabras claras, resultados reales.", "Lo quieres sin filtro. Respeto."]
+      "rude": ["Modo Audaz. Se acabaron las excusas.", "Se acabó lo blando. Muévete."],
+      "positive": ["Modo Audaz. Palabras claras, resultados reales.", "Quieres disciplina. La tienes."]
     },
     "slider_5": {
       "rude": ["Modo Grosero. Tú lo pediste.", "Modo Grosero. Tus excusas están a punto de llorar."],

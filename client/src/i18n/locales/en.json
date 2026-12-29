@@ -227,9 +227,9 @@
   },
   "reemTap": {
     "l1": ["You're doing better than you think.", "Be kind to yourself today, okay?", "I'm cheering for you. Always.", "Small steps still count. Proud of you.", "Thanks for checking in. You've got this."],
-    "l2": ["Heyy, watch it! Now go get it done.", "Don't be a pain. Get to work.", "Cute. Now get moving.", "Haha, okay okay. Back to work!", "Tap less, win more. Go!"],
+    "l2": ["Heyy, watch it! Now go get it done.", "You've got this. So why are you poking me?", "Cute. Now get moving.", "Big potential, tiny effort. Fix it!", "Tap less, win more. Go!"],
     "l3": ["Excuse you!", "Excuse me, was I in the way?", "Oh, a tap. How original.", "Yes? Can I help you?", "Careful, I bruise like a peach."],
-    "l4": ["Hands off. Eyes on the goal.", "Less tapping, more doing.", "Tap me again when it's done.", "I don't need a high five. I need results.", "Good energy. Now put it into the task."]
+    "l4": ["Hands off. Eyes on the goal.", "Less tapping, more doing.", "Tap me again when it's done, soft hands.", "I don't need a high five. I need results.", "Drop the phone. Get to work. Now."]
   },
   "reemLines": {
     "idle": {
@@ -266,15 +266,15 @@
     },
     "slider_2": {
       "rude": ["Motivational. Okay coach, let's see you move.", "Pep talk mode. Now earn it."],
-      "positive": ["Motivational it is. You've got this.", "Let's go! One step at a time."]
+      "positive": ["You've got this. So stop wasting time.", "Let's go! You can do it. Start now."]
     },
     "slider_3": {
       "rude": ["Sarcastic. Honesty with a smirk. Good choice.", "Oh, this'll be fun. For me."],
       "positive": ["Sarcastic but effective. You know yourself.", "The sweet spot. A laugh and a push."]
     },
     "slider_4": {
-      "rude": ["Bold Mode. No excuses from here.", "Bold. Say it, then do it."],
-      "positive": ["Bold Mode. Straight talk, real results.", "You want it raw. Respect."]
+      "rude": ["Bold Mode. No excuses from here.", "Soft ends here. Move."],
+      "positive": ["Bold Mode. Straight talk, real results.", "You want discipline. You got it."]
     },
     "slider_5": {
       "rude": ["Rude Mode. You asked for this.", "Rude Mode. Your excuses are about to cry."],

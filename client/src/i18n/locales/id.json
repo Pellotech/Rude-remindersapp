@@ -226,9 +226,9 @@
   },
   "reemTap": {
     "l1": ["Kamu lebih hebat dari yang kamu kira.", "Hari ini baik-baiklah pada dirimu, oke?", "Aku mendukungmu. Selalu.", "Langkah kecil tetap berarti. Aku bangga padamu.", "Makasih sudah mampir. Kamu pasti bisa."],
-    "l2": ["Heyy, hati-hati! Sekarang selesaikan.", "Jangan ngeselin. Kerja sana.", "Lucu. Sekarang gerak.", "Haha, oke oke. Balik kerja!", "Kurangi tap, perbanyak menang. Ayo!"],
+    "l2": ["Heyy, hati-hati! Sekarang selesaikan.", "Kamu pasti bisa. Terus kenapa colek-colek aku?", "Lucu. Sekarang gerak.", "Potensi besar, usaha kecil. Perbaiki!", "Kurangi tap, perbanyak menang. Ayo!"],
     "l3": ["Permisi, ya!", "Maaf, aku menghalangi?", "Oh, ditoel. Orisinal sekali.", "Ya? Ada yang bisa kubantu?", "Hati-hati, aku gampang memar kayak buah persik."],
-    "l4": ["Tangan jauh-jauh. Fokus ke tujuan.", "Kurangi menyentuh, perbanyak bertindak.", "Sentuh aku lagi kalau sudah selesai.", "Aku nggak butuh tos. Aku butuh hasil.", "Energi bagus. Sekarang pakai buat tugasmu."]
+    "l4": ["Tangan jauh-jauh. Fokus ke tujuan.", "Kurangi menyentuh, perbanyak bertindak.", "Ketuk aku lagi kalau sudah selesai, tangan lembek.", "Aku nggak butuh tos. Aku butuh hasil.", "Taruh HP-nya. Kerja. Sekarang."]
   },
   "reemLines": {
     "idle": {
@@ -265,15 +265,15 @@
     },
     "slider_2": {
       "rude": ["Memotivasi. Oke pelatih, ayo bergerak.", "Mode semangat. Sekarang buktikan."],
-      "positive": ["Memotivasi, ya. Kamu pasti bisa.", "Ayo! Satu langkah demi satu langkah."]
+      "positive": ["Kamu pasti bisa. Jadi berhenti buang waktu.", "Ayo! Kamu bisa. Mulai sekarang."]
     },
     "slider_3": {
       "rude": ["Sarkastis. Jujur sambil menyeringai. Pilihan bagus.", "Wah, ini bakal seru. Buatku."],
       "positive": ["Sarkastis tapi ampuh. Kamu kenal dirimu.", "Titik pas. Tawa dan dorongan."]
     },
     "slider_4": {
-      "rude": ["Mode Berani. Mulai sekarang tanpa alasan.", "Berani. Ucapkan, lalu lakukan."],
-      "positive": ["Mode Berani. Bicara lugas, hasil nyata.", "Kamu mau apa adanya. Salut."]
+      "rude": ["Mode Berani. Mulai sekarang tanpa alasan.", "Lembek berakhir di sini. Gerak."],
+      "positive": ["Mode Berani. Bicara lugas, hasil nyata.", "Kamu mau disiplin. Kamu dapat."]
     },
     "slider_5": {
       "rude": ["Mode Kasar. Kamu yang minta.", "Mode Kasar. Alasanmu sebentar lagi menangis."],

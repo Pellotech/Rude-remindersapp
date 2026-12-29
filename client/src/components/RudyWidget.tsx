@@ -372,7 +372,8 @@ const RUDY_LINES = {
 
 // How often Reem picks a rude line, by the mode on the reel (1 Sympathy … 5 Rude Mode).
 // Mode reactions (slider_N) always match the mode itself; everything else leans the way the mode does.
-const RUDE_SHARE: Record<number, number> = { 1: 0, 2: 0.15, 3: 0.5, 4: 0.35, 5: 0.85 };
+// (Dec 28 characters) Motivational pushes harder, Bold leans savage: drill-sergeant discipline, light insults, no swearing
+const RUDE_SHARE: Record<number, number> = { 1: 0, 2: 0.25, 3: 0.5, 4: 0.6, 5: 0.85 };
 
 const getRudyLine = (category: keyof typeof RUDY_LINES, niceMode = false, level = 3): string => {
   const cat = RUDY_LINES[category];
@@ -642,7 +643,8 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
     }
     const savage = step >= 0 && step <= 3;
     // Other modes (and Nice Mode): a fist bump with a line that fits the mode, cycling through 5
-    // (1 Sympathy, 2 Motivational: playful, 3 Sarcastic, 4 Bold: firm, no insults; Rude's fist bump uses reem.bump)
+    // (1 Sympathy, 2 Motivational: big belief, no time wasted, 3 Sarcastic: the old friend's jokes, 4 Bold: drill sergeant,
+    //  light insults, no swearing; Rude's fist bump uses reem.bump)
     let bumpLine = tr("reem.bump");
     const lvl = rudenessLevel ?? 2;
     if (!savage && !(lvl >= 5 && !niceMode)) {

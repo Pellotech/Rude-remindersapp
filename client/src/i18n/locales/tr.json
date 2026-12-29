@@ -226,9 +226,9 @@
   },
   "reemTap": {
     "l1": ["Sandığından daha iyi gidiyorsun.", "Bugün kendine iyi davran, tamam mı?", "Seni destekliyorum. Her zaman.", "Küçük adımlar da sayılır. Seninle gurur duyuyorum.", "Uğradığın için sağ ol. Başarabilirsin."],
-    "l2": ["Heyy, dikkat et! Şimdi git ve hallet.", "Baş belası olma. İşine dön.", "Tatlı. Şimdi harekete geç.", "Haha, tamam tamam. İşe dön!", "Az dokun, çok kazan. Hadi!"],
+    "l2": ["Heyy, dikkat et! Şimdi git ve hallet.", "Yapabilirsin. O zaman neden beni dürtüyorsun?", "Tatlı. Şimdi harekete geç.", "Büyük potansiyel, küçük çaba. Düzelt!", "Az dokun, çok kazan. Hadi!"],
     "l3": ["Pardon, pardon!", "Affedersin, yolunda mıydım?", "Ah, bir dokunuş. Ne kadar orijinal.", "Evet? Yardımcı olabilir miyim?", "Dikkat, şeftali gibi çabuk morarırım."],
-    "l4": ["Eller yukarı. Gözün hedefte olsun.", "Daha az dokun, daha çok yap.", "Bitince bana tekrar dokun.", "Beşlik istemiyorum. Sonuç istiyorum.", "Güzel enerji. Şimdi onu işe aktar."]
+    "l4": ["Eller yukarı. Gözün hedefte olsun.", "Daha az dokun, daha çok yap.", "Bitince bir daha dokun, yumuşak eller.", "Beşlik istemiyorum. Sonuç istiyorum.", "Telefonu bırak. İşe koyul. Hemen."]
   },
   "reemLines": {
     "idle": {
@@ -265,15 +265,15 @@
     },
     "slider_2": {
       "rude": ["Motive edici. Hadi koç, kıpırda.", "Moral konuşması modu. Şimdi hak et."],
-      "positive": ["Motive edici o zaman. Yaparsın.", "Hadi! Adım adım."]
+      "positive": ["Yapabilirsin. O yüzden vakit kaybetmeyi bırak.", "Hadi! Yapabilirsin. Şimdi başla."]
     },
     "slider_3": {
       "rude": ["Alaycı. Sırıtarak dürüstlük. İyi seçim.", "Ah, bu eğlenceli olacak. Benim için."],
       "positive": ["Alaycı ama etkili. Kendini tanıyorsun.", "Tam kıvamı. Bir kahkaha, bir itiş."]
     },
     "slider_4": {
-      "rude": ["Cesur Mod. Bundan sonra bahane yok.", "Cesur. Söyle, sonra yap."],
-      "positive": ["Cesur Mod. Dobra konuşma, gerçek sonuç.", "Filtresiz istiyorsun. Saygı duyarım."]
+      "rude": ["Cesur Mod. Bundan sonra bahane yok.", "Yumuşaklık burada biter. Kıpırda."],
+      "positive": ["Cesur Mod. Dobra konuşma, gerçek sonuç.", "Disiplin mi istiyorsun? Al bakalım."]
     },
     "slider_5": {
       "rude": ["Kaba Mod. Sen istedin.", "Kaba Mod. Bahanelerin ağlamak üzere."],
