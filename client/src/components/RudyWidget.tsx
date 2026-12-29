@@ -631,10 +631,10 @@ export default function RudyWidget({ nudgeEvent, nudgeKey, onNudgeHandled, isPre
   // Tap Reem while he's on screen: fist bump, then he heads off
   const bumpAndLeave = () => {
     clearTimers();
-    // Rude Mode: he mostly yells, then storms off.
+    // Bold and Rude Mode: he's dismissive. He mostly yells, then storms off (back for both, Dec 29).
     // It cycles: four different yells, then a fist bump, and round again.
     let step = -1;
-    if ((rudenessLevel ?? 0) >= 5 && !niceMode) {
+    if ((rudenessLevel ?? 0) >= 4 && !niceMode) {
       try {
         const n = parseInt(localStorage.getItem("reemTouchCount") || "0", 10) || 0;
         localStorage.setItem("reemTouchCount", String(n + 1));
