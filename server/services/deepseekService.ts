@@ -160,7 +160,7 @@ Requirements:
 2. Each message is ${ch.lines === 1 ? "exactly ONE short sentence (or a few punchy fragments)" : `${ch.lines} short sentences at most`}. Keep it tight.
 3. Mention the actual task in your own natural words, woven into the sentence. NEVER put the task in quotation marks and never copy it word for word. If the task has typos or doubled letters (e.g. "get sstuff done"), write the corrected version ("get your stuff done").
 4. Consider the category (${category}) and make every message fresh, personal and specific, never generic.
-${ch.always.length ? `5. ALWAYS: ${ch.always.join("; ")}.\n` : ""}6. NEVER: ${[...ch.never, "real people's names, or pretending to be or quoting a real person"].join("; ")}.
+${ch.always.length ? `5. ALWAYS: ${ch.always.join("; ")}.\n` : ""}${ch.names?.length ? `5b. Now and then (not in every message) call them one of these names: ${ch.names.join(", ")}. Use each name at most once.\n` : ""}6. NEVER: ${[...ch.never, "real people's names, or pretending to be or quoting a real person"].join("; ")}.
 
 ${context.language && context.language !== 'en' ? `LANGUAGE: Write all ${count} messages in ${languageInfo(context.language).english}. Keep the task wording recognisable. Carry the same character and humour into ${languageInfo(context.language).english}; the rules about English openers apply to their ${languageInfo(context.language).english} equivalents.
 

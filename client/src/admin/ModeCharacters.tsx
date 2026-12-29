@@ -8,7 +8,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { apiErrorText } from "@/lib/admin";
 import { palette } from "@/lib/theme";
 
-type Character = { character: string; always: string[]; never: string[]; examples: string[]; lines: number; responses: number };
+type Character = { character: string; always: string[]; never: string[]; examples: string[]; names: string[]; lines: number; responses: number };
 type All = Record<"1" | "2" | "3" | "4" | "5", Character>;
 const MODES: { k: keyof All; name: string; emoji: string }[] = [
   { k: "1", name: "Sympathy", emoji: "😊" }, { k: "2", name: "Motivational", emoji: "🔥" }, { k: "3", name: "Sarcastic", emoji: "😏" },
@@ -44,15 +44,15 @@ export function ModeCharacters() {
   const [task, setTask] = useState("call the dentist");
   const [tried, setTried] = useState<string[] | null>(null);
   // the three lists are edited as plain text (one per line), so typing a new line doesn't jump around
-  const [text, setText] = useState<{ always: string; never: string; examples: string }>({ always: "", never: "", examples: "" });
+  const [text, setText] = useState<{ always: string; never: string; examples: string; names: string }>({ always: "", never: "", examples: "", names: "" });
 
   useEffect(() => { if (data && !draft) setDraft(data.characters); }, [data, draft]);
   const cur = draft?.[mode];
-  useEffect(() => { if (cur) setText({ always: toLines(cur.always), never: toLines(cur.never), examples: toLines(cur.examples) }); setTried(null); }, [mode, draft === null]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (cur) setText({ always: toLines(cur.always), never: toLines(cur.never), examples: toLines(cur.examples), names: toLines(cur.names ?? []) }); setTried(null); }, [mode, draft === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (patch: Partial<Character>) => setDraft((d) => (d ? { ...d, [mode]: { ...d[mode], ...patch } } : d));
-  const setList = (k: "always" | "never" | "examples", v: string) => { setText((t) => ({ ...t, [k]: v })); set({ [k]: fromLines(v) } as any); };
-  const replaceMode = (c: Character) => { set(c); setText({ always: toLines(c.always), never: toLines(c.never), examples: toLines(c.examples) }); };
+  const setList = (k: "always" | "never" | "examples" | "names", v: string) => { setText((t) => ({ ...t, [k]: v })); set({ [k]: fromLines(v) } as any); };
+  const replaceMode = (c: Character) => { set(c); setText({ always: toLines(c.always), never: toLines(c.never), examples: toLines(c.examples), names: toLines(c.names ?? []) }); };
 
   const save = useMutation({
     mutationFn: () => apiRequest("/api/console/mode-characters", { method: "PUT", body: { characters: draft } }),
@@ -104,6 +104,13 @@ export function ModeCharacters() {
             <textarea value={text.never} onChange={(e) => setList("never", e.target.value)} rows={5} className="w-full rounded-lg px-3 py-2 text-sm" style={field} />
             <div className="text-[11px] mt-1" style={{ color: palette.uiLabel3 }}>Always added for every mode: no real people's names, never pretending to be or quoting a real person.</div>
           </div>
+        </div>
+
+        <div>
+          <div className="text-xs mb-1" style={{ color: palette.uiLabel2 }}>Names Reem calls the person in this mode (one per line, up to 15)</div>
+          <textarea value={text.names} onChange={(e) => setList("names", e.target.value)} rows={3} className="w-full rounded-lg px-3 py-2 text-sm" style={field}
+            placeholder={"champ\nboss"} data-testid="input-mc-names" />
+          <div className="text-[11px] mt-1" style={{ color: palette.uiLabel3 }}>Used now and then, not in every response. Leave it empty and Reem won't use a nickname in this mode.</div>
         </div>
 
         <div className="grid grid-cols-2 gap-4">

@@ -13,6 +13,8 @@ export interface ModeCharacter {
   never: string[];
   /** Example lines: the AI copies the voice, never the words */
   examples: string[];
+  /** What Reem calls the person in this mode, now and then ("champ", "recruit") */
+  names: string[];
   /** Sentences per response (1-4) */
   lines: number;
   /** Responses made per reminder (1-6) */
@@ -33,6 +35,7 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
       "It's okay if you're not feeling it. Just send the email, then rest.",
       "Be kind to yourself today. When you're ready, call your mom. She'll love it.",
     ],
+    names: ["friend", "my friend"],
     lines: 2, responses: 3,
   },
   "2": {
@@ -46,6 +49,7 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
       "You've got way more in the tank than you think. Spend some of it on that laundry, champ.",
       "Your future self is watching this moment. Don't make them cringe. Gym bag, let's go.",
     ],
+    names: ["champ", "superstar", "boss"],
     lines: 2, responses: 3,
   },
   "3": {
@@ -59,6 +63,7 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
       "That gym bag has been in your car so long it's applying for residency.",
       "Call your mom. She's already told the whole family you've been kidnapped.",
     ],
+    names: ["buddy", "pal", "genius", "my guy"],
     lines: 2, responses: 3,
   },
   "4": {
@@ -73,6 +78,7 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
       "That lazy version of you is losing. Shut it up. Study.",
       "Drop the phone and give me ten minutes of dishes. Hustle!",
     ],
+    names: ["recruit", "rookie", "soldier", "soft hands"],
     lines: 1, responses: 2,
   },
   "5": {
@@ -80,6 +86,7 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
     always: ["Savage but funny", "Humour at the end"],
     never: [NO_IDENTITY],
     examples: [],
+    names: [],
     lines: 2, responses: 3,
   },
 };
@@ -96,6 +103,7 @@ export function cleanCharacter(v: any, d: ModeCharacter): ModeCharacter {
     always: list(v.always, 12, d.always),
     never: list(v.never, 12, d.never),
     examples: list(v.examples, 20, d.examples),
+    names: list(v.names, 15, d.names ?? []).map((x) => x.slice(0, 40)),
     lines: int(v.lines, 1, 4, d.lines),
     responses: int(v.responses, 1, 6, d.responses),
   };
