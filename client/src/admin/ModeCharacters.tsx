@@ -8,7 +8,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { apiErrorText } from "@/lib/admin";
 import { palette } from "@/lib/theme";
 
-type Character = { character: string; always: string[]; never: string[]; examples: string[]; names: string[]; lines: number; responses: number };
+type Character = { character: string; always: string[]; never: string[]; examples: string[]; names: string[]; namesMen: string[]; namesWomen: string[]; nameUse: string; lines: number; responses: number };
 type All = Record<"1" | "2" | "3" | "4" | "5", Character>;
 const MODES: { k: keyof All; name: string; emoji: string }[] = [
   { k: "1", name: "Sympathy", emoji: "😊" }, { k: "2", name: "Motivational", emoji: "🔥" }, { k: "3", name: "Sarcastic", emoji: "😏" },
@@ -44,15 +44,19 @@ export function ModeCharacters() {
   const [task, setTask] = useState("call the dentist");
   const [tried, setTried] = useState<string[] | null>(null);
   // the three lists are edited as plain text (one per line), so typing a new line doesn't jump around
-  const [text, setText] = useState<{ always: string; never: string; examples: string; names: string }>({ always: "", never: "", examples: "", names: "" });
+  type Lists = { always: string; never: string; examples: string; names: string; namesMen: string; namesWomen: string };
+  const [text, setText] = useState<Lists>({ always: "", never: "", examples: "", names: "", namesMen: "", namesWomen: "" });
+  const [tryName, setTryName] = useState("Mohammed");
+  const [tryGender, setTryGender] = useState<"" | "male" | "female">("");
 
   useEffect(() => { if (data && !draft) setDraft(data.characters); }, [data, draft]);
   const cur = draft?.[mode];
-  useEffect(() => { if (cur) setText({ always: toLines(cur.always), never: toLines(cur.never), examples: toLines(cur.examples), names: toLines(cur.names ?? []) }); setTried(null); }, [mode, draft === null]); // eslint-disable-line react-hooks/exhaustive-deps
+  const listsOf = (c: Character): Lists => ({ always: toLines(c.always), never: toLines(c.never), examples: toLines(c.examples), names: toLines(c.names ?? []), namesMen: toLines(c.namesMen ?? []), namesWomen: toLines(c.namesWomen ?? []) });
+  useEffect(() => { if (cur) setText(listsOf(cur)); setTried(null); }, [mode, draft === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (patch: Partial<Character>) => setDraft((d) => (d ? { ...d, [mode]: { ...d[mode], ...patch } } : d));
-  const setList = (k: "always" | "never" | "examples" | "names", v: string) => { setText((t) => ({ ...t, [k]: v })); set({ [k]: fromLines(v) } as any); };
-  const replaceMode = (c: Character) => { set(c); setText({ always: toLines(c.always), never: toLines(c.never), examples: toLines(c.examples), names: toLines(c.names ?? []) }); };
+  const setList = (k: keyof Lists, v: string) => { setText((t) => ({ ...t, [k]: v })); set({ [k]: fromLines(v) } as any); };
+  const replaceMode = (c: Character) => { set(c); setText(listsOf(c)); };
 
   const save = useMutation({
     mutationFn: () => apiRequest("/api/console/mode-characters", { method: "PUT", body: { characters: draft } }),
@@ -60,7 +64,7 @@ export function ModeCharacters() {
     onError: (e) => setMsg(apiErrorText(e, "Couldn't save")),
   });
   const tryIt = useMutation({
-    mutationFn: () => apiRequest("/api/console/mode-characters/try", { method: "POST", body: { level: Number(mode), task, character: cur } }),
+    mutationFn: () => apiRequest("/api/console/mode-characters/try", { method: "POST", body: { level: Number(mode), task, character: cur, name: tryName, gender: tryGender } }),
     onSuccess: (r: any) => setTried(r.responses || []),
     onError: (e) => { setTried(null); setMsg(apiErrorText(e, "The try didn't work")); },
   });
@@ -113,6 +117,25 @@ export function ModeCharacters() {
           <div className="text-[11px] mt-1" style={{ color: palette.uiLabel3 }}>Used now and then, not in every response. Leave it empty and Reem won't use a nickname in this mode.</div>
         </div>
 
+        <div className="grid md:grid-cols-2 gap-4">
+          <div>
+            <div className="text-xs mb-1" style={{ color: palette.uiLabel2 }}>Extra names for men (one per line)</div>
+            <textarea value={text.namesMen} onChange={(e) => setList("namesMen", e.target.value)} rows={2} className="w-full rounded-lg px-3 py-2 text-sm" style={field} placeholder={"big guy\nking"} />
+          </div>
+          <div>
+            <div className="text-xs mb-1" style={{ color: palette.uiLabel2 }}>Extra names for women (one per line)</div>
+            <textarea value={text.namesWomen} onChange={(e) => setList("namesWomen", e.target.value)} rows={2} className="w-full rounded-lg px-3 py-2 text-sm" style={field} placeholder={"girl\nqueen"} />
+          </div>
+        </div>
+        <div className="text-[11px] -mt-2" style={{ color: palette.uiLabel3 }}>Only for people who picked "Man" or "Woman" in Personal Info. Everyone else gets no gendered words at all.</div>
+
+        <div>
+          <div className="text-xs mb-1" style={{ color: palette.uiLabel2 }}>How this mode says their own name ({"{name}"} = their nickname, or first name)</div>
+          <input value={cur.nameUse ?? ""} onChange={(e) => set({ nameUse: e.target.value })} maxLength={300} className="w-full rounded-lg px-3 py-2 text-sm" style={field}
+            placeholder={'Bark it like a drill sergeant: "{name}! Move!"'} data-testid="input-mc-name-use" />
+          <div className="text-[11px] mt-1" style={{ color: palette.uiLabel3 }}>Reem uses their name in about one response per reminder.</div>
+        </div>
+
         <div className="grid grid-cols-2 gap-4">
           <Stepper label="Sentences per response" hint="1 = one punchy line" value={cur.lines} min={1} max={4} onChange={(n) => set({ lines: n })} />
           <Stepper label="Responses per reminder" hint="Reem reads the first 2 out loud" value={cur.responses} min={1} max={6} onChange={(n) => set({ responses: n })} />
@@ -125,6 +148,13 @@ export function ModeCharacters() {
 
         <div className="rounded-xl p-3 space-y-2" style={{ background: palette.uiRaised }}>
           <div className="text-xs" style={{ color: palette.uiLabel2 }}>Try it: see what this mode writes (with your unsaved changes) before you save</div>
+          <div className="flex flex-wrap gap-2 items-center text-xs" style={{ color: palette.uiLabel2 }}>
+            Test as
+            <input value={tryName} onChange={(e) => setTryName(e.target.value)} maxLength={40} className="rounded-lg px-2 py-1 text-sm w-32" style={field} placeholder="(no name)" />
+            <select value={tryGender} onChange={(e) => setTryGender(e.target.value as any)} className="rounded-lg px-2 py-1 text-sm" style={field}>
+              <option value="">Just their name</option><option value="male">Man</option><option value="female">Woman</option>
+            </select>
+          </div>
           <div className="flex gap-2">
             <input value={task} onChange={(e) => setTask(e.target.value)} maxLength={200} className="flex-1 rounded-lg px-3 py-2 text-sm" style={field} placeholder="A task, e.g. call the dentist" />
             <button type="button" onClick={() => { setMsg(""); tryIt.mutate(); }} disabled={tryIt.isPending || !task.trim()}

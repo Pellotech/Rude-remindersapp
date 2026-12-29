@@ -49,7 +49,8 @@ export function registerDevToolsRoutes(app: Express) {
             category: category || 'general',
             rudenessLevel: sampleReminder.rudenessLevel!,
             gender: user?.gender || undefined,
-            culturalBackground: user?.ethnicity || undefined,
+            genderSpecificReminders: user?.genderSpecificReminders || false,
+            userName: (user as any)?.nickname || user?.firstName || undefined,
             timeOfDay
           };
 

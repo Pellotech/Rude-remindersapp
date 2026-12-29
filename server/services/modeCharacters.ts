@@ -15,6 +15,11 @@ export interface ModeCharacter {
   examples: string[];
   /** What Reem calls the person in this mode, now and then ("champ", "recruit") */
   names: string[];
+  /** Extra names only for people who chose "Man" / "Woman" in Personal Info */
+  namesMen: string[];
+  namesWomen: string[];
+  /** How this mode says the person's own name ({name} = their nickname or first name) */
+  nameUse: string;
   /** Sentences per response (1-4) */
   lines: number;
   /** Responses made per reminder (1-6) */
@@ -36,6 +41,8 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
       "Be kind to yourself today. When you're ready, call your mom. She'll love it.",
     ],
     names: ["friend", "my friend"],
+    namesMen: ["buddy"], namesWomen: ["hon"],
+    nameUse: "Warm, like a friend checking in: \"You've got this, {name}.\"",
     lines: 2, responses: 3,
   },
   "2": {
@@ -50,6 +57,8 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
       "Your future self is watching this moment. Don't make them cringe. Gym bag, let's go.",
     ],
     names: ["champ", "superstar", "boss"],
+    namesMen: ["big guy", "king"], namesWomen: ["girl", "queen"],
+    nameUse: "Hype it up like a coach on stage: \"Let's go, {name}!\" or \"Come on, {name}!\"",
     lines: 2, responses: 3,
   },
   "3": {
@@ -63,7 +72,9 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
       "That gym bag has been in your car so long it's applying for residency.",
       "Call your mom. She's already told the whole family you've been kidnapped.",
     ],
-    names: ["buddy", "pal", "genius", "my guy"],
+    names: ["buddy", "pal", "genius", "chief"],
+    namesMen: ["my man", "bro"], namesWomen: ["girl", "sis"],
+    nameUse: "Like an old friend who has seen it all: \"Oh, {name}. {name}, {name}, {name}.\"",
     lines: 2, responses: 3,
   },
   "4": {
@@ -79,6 +90,8 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
       "Drop the phone and give me ten minutes of dishes. Hustle!",
     ],
     names: ["recruit", "rookie", "soldier", "soft hands"],
+    namesMen: ["son", "big man"], namesWomen: ["girl", "lady"],
+    nameUse: "Bark it like a drill sergeant: \"{name}! Move!\"",
     lines: 1, responses: 2,
   },
   "5": {
@@ -87,6 +100,8 @@ export const DEFAULT_CHARACTERS: ModeCharacters = {
     never: [NO_IDENTITY],
     examples: [],
     names: [],
+    namesMen: [], namesWomen: [],
+    nameUse: "Like you are deeply disappointed in them: \"Really, {name}?\"",
     lines: 2, responses: 3,
   },
 };
@@ -104,6 +119,9 @@ export function cleanCharacter(v: any, d: ModeCharacter): ModeCharacter {
     never: list(v.never, 12, d.never),
     examples: list(v.examples, 20, d.examples),
     names: list(v.names, 15, d.names ?? []).map((x) => x.slice(0, 40)),
+    namesMen: list(v.namesMen, 15, d.namesMen ?? []).map((x) => x.slice(0, 40)),
+    namesWomen: list(v.namesWomen, 15, d.namesWomen ?? []).map((x) => x.slice(0, 40)),
+    nameUse: typeof v.nameUse === "string" ? v.nameUse.trim().slice(0, 300) : (d.nameUse ?? ""),
     lines: int(v.lines, 1, 4, d.lines),
     responses: int(v.responses, 1, 6, d.responses),
   };

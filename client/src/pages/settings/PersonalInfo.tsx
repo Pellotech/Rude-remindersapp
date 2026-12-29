@@ -258,6 +258,28 @@ export default function PersonalInfo() {
               </p>
             </div>
             <div className="px-4 py-3 border-b border-ui-separator">
+              <label className="text-note text-ui-label-2 uppercase tracking-wide">Reem calls you</label>
+              {/* Optional (Dec 29): "Man" / "Woman" lets Reem use words like "big guy" or "come on, girl" in reminders.
+                  "Just my name" (the default) = no gendered words at all. */}
+              <select
+                value={currentSettings.genderSpecificReminders && (currentSettings.gender === "male" || currentSettings.gender === "female") ? currentSettings.gender : ""}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  updateSetting("gender", v || null);
+                  updateSetting("genderSpecificReminders", !!v);
+                }}
+                className="w-full bg-transparent text-white text-body-lg mt-1 outline-none"
+                data-testid="select-reem-calls-you"
+              >
+                <option value="" className="text-black">Just my name</option>
+                <option value="male" className="text-black">Man ("big guy", "king")</option>
+                <option value="female" className="text-black">Woman ("come on, girl", "queen")</option>
+              </select>
+              <p className="text-caption text-ui-label-2 mt-1">
+                Optional. Only used to word your reminders. Pick "Just my name" and Reem never uses he/she words.
+              </p>
+            </div>
+            <div className="px-4 py-3 border-b border-ui-separator">
               <label className="text-note text-ui-label-2 uppercase tracking-wide">Email</label>
               <p className="text-ui-label-3 text-body-lg mt-1 break-all" data-testid="text-email">{user?.email || "—"}</p>
               <p className="text-caption text-ui-label-2 mt-1">This is your sign-in email. Need it changed? Email us from Help &amp; Support.</p>

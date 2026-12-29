@@ -65,7 +65,9 @@ class SmartResponseService {
           rudenessLevel: reminder.rudenessLevel,
           gender: user?.gender || undefined,
           genderSpecificReminders: user?.genderSpecificReminders || false,
-          culturalBackground: user?.ethnicity || undefined,
+          // name for the AI: nickname, else first name (Personal Info says it's used in reminders).
+          // Cultural background is no longer asked for in the app, so it isn't sent (Dec 29).
+          userName: (user as any)?.nickname || user?.firstName || undefined,
           timeOfDay,
           clientLocalTime,
           language,

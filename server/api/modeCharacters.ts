@@ -36,6 +36,9 @@ export function registerModeCharacterRoutes(app: Express) {
       const hour = new Date().getHours();
       const responses = await ai.generatePersonalizedResponses({
         task, category: "general", rudenessLevel: level, language: "en", character,
+        userName: typeof req.body?.name === "string" ? req.body.name.trim().slice(0, 40) : undefined,
+        gender: req.body?.gender === "male" || req.body?.gender === "female" ? req.body.gender : undefined,
+        genderSpecificReminders: req.body?.gender === "male" || req.body?.gender === "female",
         timeOfDay: hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening",
         userId: String(getAuthUserId(req) ?? ""),
       } as any, character.responses);

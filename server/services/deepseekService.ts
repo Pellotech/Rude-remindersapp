@@ -37,6 +37,8 @@ interface ReminderContext {
   userId?: string;
   /** The creator's own lines (premium library) — shown to the AI as examples of the voice */
   styleExamples?: string[];
+  /** The person's nickname (or first name): Reem may use it about once per reminder */
+  userName?: string;
   /** Console "Try it": use this (unsaved) character instead of the saved one */
   character?: ModeCharacter;
 }
@@ -123,21 +125,19 @@ export class DeepSeekService {
   }
 
   private buildPrompt(context: ReminderContext, count: number, ch: ModeCharacter): string {
-    const { task, category, rudenessLevel, gender, genderSpecificReminders, culturalBackground, timeOfDay } = context;
+    const { task, category, rudenessLevel, gender, genderSpecificReminders, timeOfDay } = context;
     
     
-    // Build gender-specific guidance if enabled
-    let genderGuidance = '';
-    if (genderSpecificReminders && gender) {
-      if (gender === 'male') {
-        genderGuidance = '\n- Use masculine terms like "Big guy", "Chief", "Sir", "Mr", or "Boss" when appropriate';
-      } else if (gender === 'female') {
-        genderGuidance = '\n- Use friendly, encouraging terms that feel supportive and empowering';
-      } else {
-        genderGuidance = '\n- Use respectful, gender-neutral language throughout';
-      }
-    }
-    
+    // Gender only when the person chose "Man" or "Woman" in Personal Info (it turns genderSpecificReminders on)
+    const g = genderSpecificReminders && (gender === 'male' || gender === 'female') ? gender : null;
+    const allNames = [...(ch.names ?? []), ...(g === 'male' ? ch.namesMen ?? [] : g === 'female' ? ch.namesWomen ?? [] : [])];
+    const name = (context.userName || '').trim().slice(0, 40);
+    const personBlock = [
+      name ? `- Their name is ${name}. Use it in about one of the ${count} messages (never in all of them)${ch.nameUse ? `, the way this character would: ${ch.nameUse.replace(/\{name\}/g, name)}` : ''}.` : '',
+      g ? `- They are a ${g === 'male' ? 'man' : 'woman'}. Gendered ways of addressing them are welcome when they fit this character${g === 'male' ? ' (e.g. "big guy")' : ' (e.g. "come on, girl")'}, never in every message.` : '- Do not assume their gender: no gendered words like "girl", "bro", "sir" or "ma\'am".',
+      allNames.length ? `- Now and then (not in every message) call them one of these names: ${allNames.join(', ')}. Use each name at most once.` : '',
+    ].filter(Boolean).join('\n');
+
     const examples = [...ch.examples, ...(context.styleExamples ?? [])].slice(0, 16);
     const styleBlock = examples.length
       ? `\nExample lines in this mode's voice are below. Study the voice, rhythm and humour, then write NEW lines in the same spirit. Never copy them word for word:\n${examples.map((l) => `- ${l}`).join('\n')}\n`
@@ -149,8 +149,9 @@ Context:
 - Category: ${category}
 - Mode: level ${rudenessLevel} of 5 (character below)
 - Time: ${timeOfDay}
-${gender ? `- User identifies as: ${gender}` : ''}
-${culturalBackground ? `- Cultural background: ${culturalBackground}` : ''}${genderGuidance}
+
+ABOUT THE PERSON:
+${personBlock}
 
 CHARACTER (this is who you are in this mode; stay in it for every message):
 ${ch.character}
@@ -160,7 +161,7 @@ Requirements:
 2. Each message is ${ch.lines === 1 ? "exactly ONE short sentence (or a few punchy fragments)" : `${ch.lines} short sentences at most`}. Keep it tight.
 3. Mention the actual task in your own natural words, woven into the sentence. NEVER put the task in quotation marks and never copy it word for word. If the task has typos or doubled letters (e.g. "get sstuff done"), write the corrected version ("get your stuff done").
 4. Consider the category (${category}) and make every message fresh, personal and specific, never generic.
-${ch.always.length ? `5. ALWAYS: ${ch.always.join("; ")}.\n` : ""}${ch.names?.length ? `5b. Now and then (not in every message) call them one of these names: ${ch.names.join(", ")}. Use each name at most once.\n` : ""}6. NEVER: ${[...ch.never, "real people's names, or pretending to be or quoting a real person"].join("; ")}.
+${ch.always.length ? `5. ALWAYS: ${ch.always.join("; ")}.\n` : ""}6. NEVER: ${[...ch.never, "real people's names, or pretending to be or quoting a real person"].join("; ")}.
 
 ${context.language && context.language !== 'en' ? `LANGUAGE: Write all ${count} messages in ${languageInfo(context.language).english}. Keep the task wording recognisable. Carry the same character and humour into ${languageInfo(context.language).english}; the rules about English openers apply to their ${languageInfo(context.language).english} equivalents.
 
