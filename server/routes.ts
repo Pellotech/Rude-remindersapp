@@ -24,6 +24,7 @@ import { registerWindTunnelRoutes } from "./api/windTunnel";
 import { registerCostRoutes } from "./api/costs";
 import { registerConsoleRoutes } from "./api/console";
 import { registerModePictureRoutes } from "./api/modePictures";
+import { registerModeCharacterRoutes } from "./api/modeCharacters";
 import { startWindTunnelScheduler } from "./services/windTunnelService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -53,6 +54,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   registerCostRoutes(app);
   registerConsoleRoutes(app);
   registerModePictureRoutes(app);
+  registerModeCharacterRoutes(app);
 
   const httpServer = createServer(app);
 

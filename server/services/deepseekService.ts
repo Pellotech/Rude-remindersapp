@@ -1,5 +1,6 @@
 import { languageInfo, type LanguageCode } from "@shared/languages";
 import { requireAi, recordAiUsage } from "./costGuard";
+import { getModeCharacter, type ModeCharacter } from "./modeCharacters";
 
 interface DeepSeekResponse {
   id: string;
@@ -36,6 +37,8 @@ interface ReminderContext {
   userId?: string;
   /** The creator's own lines (premium library) — shown to the AI as examples of the voice */
   styleExamples?: string[];
+  /** Console "Try it": use this (unsaved) character instead of the saved one */
+  character?: ModeCharacter;
 }
 
 export class DeepSeekService {
@@ -51,7 +54,10 @@ export class DeepSeekService {
 
   async generatePersonalizedResponses(context: ReminderContext, count: number = 4): Promise<string[]> {
     try {
-      const prompt = this.buildPrompt(context, count);
+      // The mode's character (console → Mode characters) decides the voice and how many responses are made
+      const ch = context.character ?? await getModeCharacter(context.rudenessLevel);
+      count = ch.responses;
+      const prompt = this.buildPrompt(context, count, ch);
 
       // Use client's local time if provided; fall back to server UTC only as last resort
       const currentDateTimeStr = context.clientLocalTime || new Date().toLocaleString('en-US', {
@@ -83,8 +89,8 @@ export class DeepSeekService {
               content: prompt
             }
           ],
-          temperature: 0.8,
-          max_tokens: 500
+          temperature: 0.85,
+          max_tokens: Math.min(900, 120 + count * ch.lines * 60)
         })
       });
 
@@ -101,7 +107,7 @@ export class DeepSeekService {
       }
 
       const parsed = this.parseResponses(content, count, context.language);
-      return this.scoreAndRankResponses(parsed, context.rudenessLevel, context.task);
+      return this.scoreAndRankResponses(parsed, context.rudenessLevel, context.task).slice(0, count);
     } catch (error) {
       const { log: slog } = await import('../utils/logger');
       slog.error('ai_generation_failed', {
@@ -116,18 +122,9 @@ export class DeepSeekService {
     }
   }
 
-  private buildPrompt(context: ReminderContext, count: number): string {
+  private buildPrompt(context: ReminderContext, count: number, ch: ModeCharacter): string {
     const { task, category, rudenessLevel, gender, genderSpecificReminders, culturalBackground, timeOfDay } = context;
     
-    const rudenessMap = {
-      1: 'SYMPATHETIC and encouraging — warm, kind and understanding. Acknowledge that it might be hard, that they may be tired, busy or not feeling it, then gently encourage them that even a small step counts and that you believe in them. No sarcasm, no teasing, no insults, no pressure or guilt',
-      2: 'motivational and uplifting',
-      3: 'direct and no-nonsense with sarcastic humor - be witty and clever',
-      4: 'tough love and brutally honest with joking tone at the end - roast them but make them laugh',
-      5: 'harshly motivating and unfiltered with humor at the end - be savage but hilarious'
-    };
-
-    const tone = rudenessMap[rudenessLevel as keyof typeof rudenessMap] || 'motivating';
     
     // Build gender-specific guidance if enabled
     let genderGuidance = '';
@@ -141,32 +138,31 @@ export class DeepSeekService {
       }
     }
     
-    const styleBlock = context.styleExamples?.length
-      ? `\nThe creator's own lines are below. Study their voice, humor and warmth, then write NEW lines in the same spirit. Never copy them word for word:\n${context.styleExamples.map((l) => `- ${l}`).join('\n')}\n`
+    const examples = [...ch.examples, ...(context.styleExamples ?? [])].slice(0, 16);
+    const styleBlock = examples.length
+      ? `\nExample lines in this mode's voice are below. Study the voice, rhythm and humour, then write NEW lines in the same spirit. Never copy them word for word:\n${examples.map((l) => `- ${l}`).join('\n')}\n`
       : '';
 
     return `Generate ${count} unique, personalized reminder messages for this task: "${task}"
 
 Context:
 - Category: ${category}
-- Tone: ${tone} (level ${rudenessLevel}/5)
+- Mode: level ${rudenessLevel} of 5 (character below)
 - Time: ${timeOfDay}
 ${gender ? `- User identifies as: ${gender}` : ''}
 ${culturalBackground ? `- Cultural background: ${culturalBackground}` : ''}${genderGuidance}
 
+CHARACTER (this is who you are in this mode; stay in it for every message):
+${ch.character}
+
 Requirements:
-1. Each message must start with a DIFFERENT opening word or phrase — vary your openers creatively. Do NOT start more than one message with the same word. If you use "Time to" or "Don't forget" use it maximum once across all ${count} messages.
-2. Make each response unique and fresh - no repetitive patterns
-3. Consider the specific category context (${category})
-4. Match the requested tone level - for levels 3-5, include humor/jokes/wit but keep it motivational
-5. Keep responses concise but impactful (1-2 sentences max)
-6. Make it feel personal and motivational, not generic
-7. For sarcastic/joking tones: Use clever wordplay, witty observations, or playful roasts that make people smile while pushing them to act
-8. Mention the actual task in your own natural words, woven into the sentence. NEVER put the task in quotation marks and never copy it word for word. If the task has typos or doubled letters (e.g. "get sstuff done"), write the corrected version ("get your stuff done")
+1. Each message must start with a DIFFERENT opening word or phrase. Do NOT start more than one message with the same word. If you use "Time to" or "Don't forget" use it maximum once across all ${count} messages.
+2. Each message is ${ch.lines === 1 ? "exactly ONE short sentence (or a few punchy fragments)" : `${ch.lines} short sentences at most`}. Keep it tight.
+3. Mention the actual task in your own natural words, woven into the sentence. NEVER put the task in quotation marks and never copy it word for word. If the task has typos or doubled letters (e.g. "get sstuff done"), write the corrected version ("get your stuff done").
+4. Consider the category (${category}) and make every message fresh, personal and specific, never generic.
+${ch.always.length ? `5. ALWAYS: ${ch.always.join("; ")}.\n` : ""}6. NEVER: ${[...ch.never, "real people's names, or pretending to be or quoting a real person"].join("; ")}.
 
-${context.language && context.language !== 'en' ? `LANGUAGE: Write all ${count} messages in ${languageInfo(context.language).english}. Keep the task wording recognisable. The rules about English openers above apply to their ${languageInfo(context.language).english} equivalents.
-
-` : ''}${rudenessLevel === 1 ? `9. SYMPATHY LEVEL: lead with empathy ("I know it's been a long day", "It's okay if you're not feeling it"), then encourage. Sound like a caring friend, never a drill sergeant.
+${context.language && context.language !== 'en' ? `LANGUAGE: Write all ${count} messages in ${languageInfo(context.language).english}. Keep the task wording recognisable. Carry the same character and humour into ${languageInfo(context.language).english}; the rules about English openers apply to their ${languageInfo(context.language).english} equivalents.
 
 ` : ''}${styleBlock}
 Format: Return exactly ${count} messages, one per line, numbered 1-${count}.`;
