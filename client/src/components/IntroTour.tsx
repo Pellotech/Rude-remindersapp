@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { previewAs } from "@/lib/previewMode";
 import { createPortal } from "react-dom";
 import { ArrowRight, X, Volume2, VolumeX } from "lucide-react";
 import { palette, appColor } from "@/lib/theme";
@@ -392,7 +393,7 @@ export function useIntroTour(opts?: { storageKey?: string; maxShows?: number }) 
       }
     }
     const count = parseInt(localStorage.getItem(storageKey) || '0', 10);
-    if (count < maxShows) {
+    if (count < maxShows && !previewAs()) { // never starts by itself inside the console's device preview
       const timer = setTimeout(() => setShowIntro(true), 1000);
       return () => clearTimeout(timer);
     }

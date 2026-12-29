@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Capacitor } from "@capacitor/core";
 import { getFullApiUrl, getAuthToken, apiRequest, queryClient } from "@/lib/queryClient";
 import { revenueCatService } from "@/services/revenueCatService";
+import { previewAs } from "@/lib/previewMode";
+import { isAdminEmail } from "@/lib/admin";
 
 // Module-level guard so multiple components mounting useAuth don't all
 // fire logIn + sync-subscription concurrently for the same user.
@@ -93,12 +95,21 @@ export function useAuth() {
     inFlightSync.set(userId, run);
   }, [(user as any)?.id, (user as any)?.subscriptionStatus]);
 
+  // Console device preview: an admin can view the app as Free / Premium / Logged out (display only)
+  const pv = previewAs();
+  const shown = useMemo(() => {
+    if (!pv || !user || !isAdminEmail((user as any)?.email)) return user;
+    if (pv === "loggedOut") return null;
+    const premium = pv === "premium";
+    return { ...(user as any), subscriptionPlan: premium ? "premium" : "free", subscriptionStatus: premium ? "active" : "free" };
+  }, [pv, user]);
+
   return {
-    user,
+    user: shown,
     isLoading,
     isError,
     error,
-    isAuthenticated: !!user,
+    isAuthenticated: !!shown,
     refetch,
   };
 }

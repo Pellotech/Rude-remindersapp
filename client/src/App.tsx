@@ -5,6 +5,9 @@ import { queryPersister, QUERY_CACHE_BUSTER } from "./lib/queryPersister";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { NotificationProvider } from "@/components/NotificationProvider";
+import { lazy, Suspense } from "react";
+import { previewAs } from "@/lib/previewMode";
+const PreviewPopup = lazy(() => import("@/components/dev/PreviewPopup"));
 import { useAuth } from "@/hooks/useAuth";
 import Home from "@/pages/home";
 import Settings from "@/pages/SettingsLanding";
@@ -112,6 +115,9 @@ function AppRouter() {
     <Switch>
       <Route path="/index.html" component={HomeRouter} />
       <Route path="/" component={HomeRouter} />
+      {previewAs() && (
+        <Route path="/__preview/:id">{(p: any) => <Suspense fallback={null}><PreviewPopup id={p.id} /></Suspense>}</Route>
+      )}
       <Route path="/login" component={LoginPage} />
       <Route path="/forgot-password" component={ForgotPassword} />
       <Route path="/reset-password" component={ResetPassword} />

@@ -8,6 +8,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { speakWithCallback, stop as stopSpeaking, reminderVoiceText } from "@/services/ttsService";
 import { Capacitor } from "@capacitor/core";
+import { previewAs } from "@/lib/previewMode";
 
 function findPreferredVoice(voices: SpeechSynthesisVoice[], voiceType: string): SpeechSynthesisVoice | undefined {
   console.log(`🎙️ [TTS-DIAG] findPreferredVoice called | voiceType="${voiceType}" | available voices: ${voices.length}`);
@@ -117,7 +118,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   // show it with Reem reading it, so nobody has to dig it out of the history. A short wait first, so a
   // tapped notification (which opens its own reminder) goes first.
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || previewAs()) return; // not inside the console's device preview
     let timer: ReturnType<typeof setTimeout> | undefined;
     const check = () => {
       clearTimeout(timer);

@@ -328,6 +328,7 @@ app.use("/api/auth/reset-password", authLimiter);
   if (app.get("env") !== "development") {
     app.use((req, res, next) => {
       if (req.method !== "GET" || req.path.startsWith("/api")) return next();
+      if (req.query?.rr_preview) return next(); // console "App pages": the real app inside its device frame
       // ADMIN_HOST="admin324.rudeboxreminders.com" (comma-separated for more). Unset = any admin.* host.
       const host = (req.hostname || "").toLowerCase();
       const adminHosts = (process.env.ADMIN_HOST || "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
