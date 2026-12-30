@@ -51,10 +51,11 @@ export function registerStatsRoutes(app: Express) {
           return d >= start && d <= end && d <= now;
         }).length;
 
-      // Count 'completed' events whose createdAt (when marked done) falls in [start, end]
+      // Count 'completed' events on the REMINDER'S own day (scheduledFor), not the day it was ticked off:
+      // done on Sunday for a Friday reminder still counts for Friday (Dec 29). Same rule as 'missed'.
       const countCompleted = (start: Date, end: Date) =>
         completedEvents.filter(e => {
-          const d = new Date(e.createdAt);
+          const d = new Date(e.scheduledFor);
           return d >= start && d <= end;
         }).length;
 

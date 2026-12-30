@@ -469,9 +469,10 @@ export function AnalyticsPanel({ onRudyEvent, className, bottomInset, lockedTitl
             <p className="text-lg font-bold text-app-gray-900 truncate">
               {(() => {
                 const dc = (reminders as any[])
-                  .filter((r: any) => r.completed && r.completedAt)
+                  .filter((r: any) => r.completed && r.scheduledFor)
                   .reduce((acc: any, r: any) => {
-                    const day = toZoned(r.completedAt).toLocaleDateString("en-US", { weekday: "short" });
+                    // the reminder's own day, not the day it was ticked off (Dec 29)
+                    const day = toZoned(r.scheduledFor).toLocaleDateString("en-US", { weekday: "short" });
                     acc[day] = (acc[day] || 0) + 1;
                     return acc;
                   }, {});

@@ -368,8 +368,9 @@ export default function Home({ isPremium }: HomeProps) {
   const completedToday = reminders.filter(
     (r: Reminder) =>
       r.completed &&
-      r.completedAt &&
-      toZoned(r.completedAt).toDateString() === zonedNow().toDateString(),
+      r.scheduledFor &&
+      // today's reminders that are done (a late tick for Friday's reminder counts for Friday, Dec 29)
+      toZoned(r.scheduledFor).toDateString() === zonedNow().toDateString(),
   );
 
   // ── Free plan usage math ──
